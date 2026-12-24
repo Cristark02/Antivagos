@@ -23,7 +23,21 @@ correr() {
 
 go_()     { [[ -d foco/pc ]] || { echo "falta foco/pc"; return 1; }; (cd foco/pc && go vet ./... && go test -race ./...); }
 kotlin_() { ./gradlew :shared:jvmTest -q --console=plain; }
-apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain; }
+apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain && manifiesto_; }
+
+# El manifiesto que va en el APK, con lo que añadan las bibliotecas.
+manifiesto_() {
+  local m=androidApp/build/intermediates/packaged_manifests/fossDebug/processFossDebugManifestForPackage/AndroidManifest.xml
+  [[ -s $m ]] || { echo "falta $m"; return 1; }
+  if grep -n 'permission\.CAMERA\|hardware\.camera' "$m"; then
+    echo "el manifiesto final pide la cámara (foco/docs/permisos.md)"; return 1
+  fi
+  local p
+  for p in INTERNET ACCESS_LOCAL_NETWORK ACCESS_NETWORK_STATE CHANGE_WIFI_MULTICAST_STATE; do
+    grep -q "android.permission.$p\"" "$m" || { echo "al manifiesto final le falta $p"; return 1; }
+  done
+  grep -q 'android:scheme="foco"' "$m" || { echo "el manifiesto final no abre foco://"; return 1; }
+}
 
 case "${1:-}" in
   go)     correr go go_ ;;

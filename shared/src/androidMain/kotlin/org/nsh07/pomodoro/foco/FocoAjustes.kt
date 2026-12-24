@@ -65,7 +65,6 @@ fun FocoAjustes() {
 
     var editando by rememberSaveable { mutableStateOf(false) }
     if (editando) DialogoCodigo(foco, codigo) { editando = false }
-    PantallaPrevia(Permiso.RED_LOCAL, desdeAjustes = true)
     PantallaPrevia(Permiso.AVISOS, desdeAjustes = true)
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -74,7 +73,7 @@ fun FocoAjustes() {
             supportingContent = {
                 Text(
                     codigo?.let { "${textoDe(conexion, pcVisto)} · $it" }
-                        ?: "Sin emparejar. Toca para escribir su código"
+                        ?: "Sin emparejar. Toca para escribir su código, o escanea el QR de «foco emparejar»"
                 )
             },
             shapes = segmentedListItemShapes(0, total),

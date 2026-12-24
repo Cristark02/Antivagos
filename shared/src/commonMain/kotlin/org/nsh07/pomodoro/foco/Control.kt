@@ -54,6 +54,11 @@ class Control(
     /** La explicación que hay que enseñar ahora, antes de pedir ese permiso */
     val pantalla: StateFlow<Permiso?> = _pantalla.asStateFlow()
 
+    private val _avisoQr = MutableStateFlow<AvisoQr?>(null)
+
+    /** Lo que hay que enseñar tras abrir un QR */
+    val avisoQr: StateFlow<AvisoQr?> = _avisoQr.asStateFlow()
+
     @Volatile
     private var sincronizador: Sincronizador? = null
     private var trabajo: Job? = null
@@ -90,6 +95,48 @@ class Control(
         _codigo.value = null
         sincronizar()
         escuchar(false)
+    }
+
+    /**
+     * Un enlace `foco://`, normalmente de un QR del ordenador. También puede abrirlo cualquier web:
+     * sincronizar exige una firma válida, y emparejar, que el usuario lo confirme.
+     */
+    fun abrirEnlace(texto: String) {
+        _avisoQr.value = when (val enlace = leerEnlace(texto)) {
+            null -> AvisoQr("Este QR no es de Foco o está dañado.")
+            is EnlaceFoco.Pair -> confirmar(enlace.codigo)
+            is EnlaceFoco.Sync -> when (sincronizador?.nodo?.recibirQr(enlace.datos)) {
+                null -> AvisoQr(
+                    "Primero hay que emparejar: escribe el código de tu ordenador en Ajustes, o " +
+                            "ejecuta en él «foco emparejar» y escanea el QR."
+                )
+
+                Recibido.APLICADO -> null // ya se ve en el temporizador
+                Recibido.AL_DIA -> AvisoQr("Ya estaba sincronizado con tu ordenador.")
+                Recibido.ANTIGUO ->
+                    AvisoQr("Este QR es antiguo. Escanea el que muestra ahora tu ordenador.")
+
+                Recibido.NO_VALIDO ->
+                    AvisoQr("Este QR no es de tu ordenador, o el código de emparejamiento ha cambiado.")
+            }
+        }
+    }
+
+    private fun confirmar(codigo: String) = when (almacen.codigo) {
+        codigo -> AvisoQr("Ya estabas emparejado con este ordenador.")
+        null -> AvisoQr(EMPAREJAR, codigo)
+        else -> AvisoQr("$EMPAREJAR El móvil dejará de sincronizarse con el de ahora.", codigo)
+    }
+
+    /** El usuario acepta lo que dice [avisoQr]. */
+    fun aceptarQr() {
+        val codigo = _avisoQr.value?.codigo
+        cerrarQr()
+        if (codigo != null) emparejar(codigo)
+    }
+
+    fun cerrarQr() {
+        _avisoQr.value = null
     }
 
     fun pedir(permiso: Permiso) {
@@ -169,5 +216,9 @@ class Control(
             anterior?.cancelAndJoin()
             nuevo?.servir()
         }
+    }
+
+    private companion object {
+        const val EMPAREJAR = "Acepta solo si acabas de escanear el QR de tu ordenador."
     }
 }

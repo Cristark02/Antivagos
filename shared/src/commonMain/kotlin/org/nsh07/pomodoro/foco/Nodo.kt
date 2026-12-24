@@ -10,6 +10,9 @@ enum class Status { STOPPED, RUNNING, PAUSED }
 /** La cuenta de un temporizador en un instante, en milisegundos. */
 data class Estado(val mode: TimerMode, val status: Status, val elapsed: Long, val duration: Long)
 
+/** Qué ha pasado con el mensaje de un QR. */
+enum class Recibido { APLICADO, AL_DIA, ANTIGUO, NO_VALIDO }
+
 /** Parado, los demás campos no significan nada: se usan los mismos que envía el PC. */
 val PARADO = Estado(TimerMode.FOCUS, Status.STOPPED, 0, 0)
 
@@ -84,6 +87,31 @@ class Nodo(
         val m = Mensaje.abrir(datos, clave) ?: return
         // Fuera del cerrojo: la app puede volver a llamar al nodo
         cerrojo.withLock { procesar(m) }?.let(alCambiar)
+    }
+
+    /**
+     * Como [recibir], para un mensaje llegado por QR: dice qué ha pasado y no se fía de uno viejo,
+     * que puede ser una foto o un enlace guardado.
+     */
+    fun recibirQr(datos: ByteArray): Recibido {
+        val m = Mensaje.abrir(datos, clave)?.takeIf { it.type == Mensaje.STATE }
+            ?: return Recibido.NO_VALIDO
+        val nuevo = cerrojo.withLock {
+            if (antiguo(m)) return Recibido.ANTIGUO
+            val visto = peerVisto
+            procesar(m).also { peerVisto = visto } // un QR no dice que el PC esté en la red
+        } ?: return Recibido.AL_DIA
+        alCambiar(nuevo)
+        return Recibido.APLICADO
+    }
+
+    /** De un cambio anterior, o del mismo pero de hace un rato: dentro de un rev solo se avanza. */
+    private fun antiguo(m: Mensaje): Boolean {
+        val orden = m.rev!!.compareTo(rev).let { if (it != 0) it else comparar(m.device, autor) }
+        val actual = actual()
+        return orden < 0 || orden == 0 && actual.status == Status.RUNNING &&
+                m.status == "running" && m.mode == actual.mode.name.lowercase() &&
+                m.elapsedMs!! < actual.elapsed - TOLERANCIA
     }
 
     /** Devuelve el estado que la app debe aplicar, si lo hay. */

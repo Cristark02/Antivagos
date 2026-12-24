@@ -3,7 +3,9 @@ package respaldo
 import (
 	"bytes"
 	"encoding/base64"
+	"encoding/json"
 	"image/png"
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -122,6 +124,30 @@ func TestLosQRLlenanLaVentana(t *testing.T) {
 		imagen, _ := QR(tipo, n, clave)
 		if c, err := png.DecodeConfig(bytes.NewReader(imagen)); err != nil || c.Width < 300 || c.Width > 380 {
 			t.Errorf("%s mide %d, %v", tipo, c.Width, err)
+		}
+	}
+}
+
+// El mismo caso lo lee el móvil en QrTest.kt.
+func TestLosEnlacesSonLosDelCasoComun(t *testing.T) {
+	var caso struct{ Key, Sync, Pair string }
+	datos, err := os.ReadFile("../../vectors/qr.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(datos, &caso); err != nil {
+		t.Fatal(err)
+	}
+	n := nodoDe((&sincro.Bus{}).Conectar(), &reloj{time.Unix(1_000_000, 0)}, "pc-a1b2c3d4")
+	n.Restaurar(6)
+	n.Cambio(enFoco(754 * time.Second))
+	for tipo, quiero := range map[string]string{Sync: caso.Sync, Pair: caso.Pair} {
+		imagen, err := QR(tipo, n, caso.Key)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := descifrar(t, imagen); got != quiero {
+			t.Errorf("%s = %s", tipo, got)
 		}
 	}
 }

@@ -36,6 +36,7 @@ import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.di.ActivityCallbacks
 import org.nsh07.pomodoro.foco.Bloqueo
 import org.nsh07.pomodoro.foco.Control
+import org.nsh07.pomodoro.foco.PantallaQr
 import org.nsh07.pomodoro.service.TimerManager
 import org.nsh07.pomodoro.service.TimerService
 import org.nsh07.pomodoro.ui.AppScreen
@@ -55,6 +56,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Foco: al girar la pantalla o volver desde recientes llega otra vez el mismo enlace
+        if (savedInstanceState == null &&
+            intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0
+        ) abrirEnlace(intent)
 
         activityCallbacks.activityTurnScreenOn = {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
@@ -86,8 +91,19 @@ class MainActivity : ComponentActivity() {
                 }
 
                 AppScreen(isAODEnabled = settingsState.aodEnabled)
+                PantallaQr()
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        abrirEnlace(intent)
+    }
+
+    /** Foco: los QR del ordenador son enlaces foco:// */
+    private fun abrirEnlace(intent: Intent) {
+        if (intent.action == Intent.ACTION_VIEW) intent.dataString?.let(foco::abrirEnlace)
     }
 
     override fun onStart() {
