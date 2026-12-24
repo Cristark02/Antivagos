@@ -20,6 +20,7 @@ Cada app lleva su propia cuenta. Foco solo transmite los cambios.
 - La clave del HMAC son los bytes UTF-8 del código; el MAC va en minúsculas
 - `state` lleva todos los campos; `ack`, solo `type`, `rev` y `device`; `hello`, solo `type` y `device`. Números enteros no negativos; `device` no vacío y sin `|`
 - `device`: en `state`, quién hizo ese `rev` (no quién envía); en `ack` y `hello`, quién envía
+- Con `stopped`, `mode`, `elapsed_ms` y `duration_ms` no significan nada: Focus Timer, parado, no los dice y el PC envía `focus`, 0 y 0
 - Casos comunes a Go y Kotlin en `foco/vectors/messages.json`
 
 ## Reglas

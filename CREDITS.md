@@ -6,6 +6,7 @@ Foco se distribuye bajo GPL-3.0, como los proyectos en los que se apoya.
 |---|---|---|---|
 | [Tomato](https://github.com/nsh07/Tomato) | nsh07 y colaboradores | GPL-3.0 | Base de la app Android (fork, con su historial) |
 | [Focus Timer](https://github.com/focustimerhq/FocusTimer) | Kamil Prusko y colaboradores | GPL-3.0 | App de GNOME, sin modificar; se controla por D-Bus |
+| [godbus](https://github.com/godbus/dbus) | Georg Reinke y colaboradores | BSD-2-Clause | Biblioteca de D-Bus del programa de PC, sin modificar |
 | [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro DNS en Android |
 
 Foco no está afiliado a estos proyectos ni avalado por ellos.
