@@ -86,6 +86,21 @@ func (n *Nodo) Estado() Estado {
 	return n.actual()
 }
 
+// Restaurar recupera el rev de antes de reiniciar, para que los cambios nuevos
+// no parezcan antiguos. El estado llega después, de la app o de otro equipo.
+func (n *Nodo) Restaurar(rev int64) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	n.rev = rev
+}
+
+// Rev es el número del último cambio conocido.
+func (n *Nodo) Rev() int64 {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	return n.rev
+}
+
 // PeerVisto es false si aún no se ha oído a nadie o el último cambio no tuvo ack.
 func (n *Nodo) PeerVisto() bool {
 	n.mu.Lock()
@@ -116,7 +131,7 @@ func (n *Nodo) procesar(m Mensaje) (Estado, bool) {
 
 	switch m.Type {
 	case TipoHello:
-		if !propio && n.rev > 0 {
+		if !propio && n.autor != "" {
 			n.enviarEstado()
 		}
 	case TipoAck:

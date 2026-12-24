@@ -4,7 +4,6 @@ package main
 import (
 	"context"
 	"crypto/sha256"
-	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -43,9 +42,13 @@ func equipo(idMaquina string) string {
 }
 
 func sincronizar() error {
-	codigo := os.Getenv("FOCO_CODIGO")
-	if codigo == "" {
-		return errors.New("falta el código de emparejamiento en FOCO_CODIGO")
+	codigo, err := leerCodigo()
+	if err != nil {
+		return err
+	}
+	ficheroRev, err := rutaRev()
+	if err != nil {
+		return err
 	}
 	id, err := os.ReadFile("/etc/machine-id")
 	if err != nil {
@@ -56,36 +59,45 @@ func sincronizar() error {
 		return err
 	}
 	defer bus.Close()
-	red, err := sincro.AbrirUDP(nil, sincro.PuertoMulticast)
-	if err != nil {
-		return err
-	}
-	defer red.Cerrar()
+	enlace := sincro.NuevoEnlace(func() (sincro.Transporte, error) {
+		red, err := sincro.AbrirUDP(nil, sincro.PuertoMulticast)
+		if err != nil {
+			return nil, err // no un *UDP nil dentro de la interfaz
+		}
+		return red, nil
+	}, 5*time.Second)
 
 	puente := focustimer.NuevoPuente(bus)
-	nodo := sincro.NuevoNodo(equipo(string(id)), codigo, red, time.Now, puente.Aplicar)
+	nodo := sincro.NuevoNodo(equipo(string(id)), codigo, enlace, time.Now, puente.Aplicar)
+	nodo.Restaurar(leerRev(ficheroRev))
 	ctx, parar := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer parar()
 
 	fin := make(chan error, 2)
-	go func() { fin <- red.Servir(nodo) }()
+	go func() { fin <- enlace.Servir(ctx, nodo) }()
 	go func() { fin <- puente.Servir(ctx, nodo) }()
-	go vigilar(ctx, nodo, bloqueo.NuevaGuardia(socketAyudante, time.Now))
-	nodo.Hola()
+	go vigilar(ctx, nodo, bloqueo.NuevaGuardia(socketAyudante, time.Now), ficheroRev)
 	return <-fin
 }
 
 // vigilar pide bloquear o desbloquear según la cuenta del nodo, que sigue aunque
-// Focus Timer esté cerrado.
-func vigilar(ctx context.Context, nodo *sincro.Nodo, guardia *bloqueo.Guardia) {
+// Focus Timer esté cerrado. De paso guarda el rev cuando cambia.
+func vigilar(ctx context.Context, nodo *sincro.Nodo, guardia *bloqueo.Guardia, ficheroRev string) {
 	reloj := time.NewTicker(500 * time.Millisecond)
 	defer reloj.Stop()
-	ultimo := ""
+	ultimo, guardado := "", nodo.Rev()
 	for {
 		select {
 		case <-ctx.Done():
 			return
 		case <-reloj.C:
+		}
+		if rev := nodo.Rev(); rev != guardado {
+			if err := guardarRev(ficheroRev, rev); err != nil {
+				log.Print("No se pudo guardar el rev: ", err)
+			} else {
+				guardado = rev
+			}
 		}
 		fallo := ""
 		if err := guardia.Revisar(nodo.Estado()); err != nil {
