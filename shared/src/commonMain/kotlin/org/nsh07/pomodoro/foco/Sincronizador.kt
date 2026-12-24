@@ -35,10 +35,11 @@ class Sincronizador(
 
     /** Trabaja hasta que se cancele. */
     suspend fun servir() {
-        timer.awaitRestore()
-        if (!pendiente) nodo.local(timer.syncState())
+        // Antes de esperar: una acción que llegue mientras se restaura también hay que contarla
         timer.onSessionChange = ::anotar
         try {
+            timer.awaitRestore()
+            if (!pendiente) nodo.local(timer.syncState())
             nodo.hola()
             for (aviso in avisos) {
                 timer.applyRemote {

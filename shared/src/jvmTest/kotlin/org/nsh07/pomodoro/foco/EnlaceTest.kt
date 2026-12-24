@@ -168,3 +168,46 @@ class EnlaceTest {
         }
     }
 }
+
+/** Cuándo hay que volver a llamar a tick: fuera de eso no se despierta a nadie. */
+class EsperaTest {
+    private var ahora = 1_000L
+    private val nodo = Nodo("movil", CLAVE, {}, { ahora }) {}
+
+    @Test
+    fun `sin nada pendiente no hay espera`() {
+        assertEquals(null, nodo.espera())
+        nodo.local(foco(Status.RUNNING, 0))
+        assertEquals(null, nodo.espera())
+    }
+
+    @Test
+    fun `tras un cambio espera a los reenvios, al ack y a la repeticion`() {
+        nodo.cambio(foco(Status.RUNNING, 0))
+        val plazos = mutableListOf<Long>()
+        repeat(5) {
+            val espera = nodo.espera()!!
+            plazos += espera
+            ahora += espera
+            nodo.tick()
+        }
+        assertEquals(listOf<Long>(100, 100, 1_800, 3_200, 5_000), plazos)
+    }
+
+    @Test
+    fun `en pausa, pasados reenvios y ack, no queda nada`() {
+        nodo.cambio(foco(Status.PAUSED, SEGUNDO))
+        repeat(3) {
+            ahora += nodo.espera()!!
+            nodo.tick()
+        }
+        assertEquals(null, nodo.espera())
+    }
+
+    @Test
+    fun `un plazo ya pasado da cero`() {
+        nodo.cambio(foco(Status.RUNNING, 0))
+        ahora += 60 * SEGUNDO
+        assertEquals(0, nodo.espera())
+    }
+}

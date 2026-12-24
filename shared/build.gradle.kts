@@ -37,6 +37,7 @@ plugins {
 tasks.withType(Test::class) {
     systemProperty("room.schemaDir", "$projectDir/schemas")
     inputs.dir("$rootDir/foco/vectors") // casos de Foco comunes con Go
+    inputs.file("$rootDir/foco/docs/permisos.md") // los textos se comprueban contra él
     testLogging {
         exceptionFormat = TestExceptionFormat.FULL
         events = setOf(TestLogEvent.PASSED, TestLogEvent.SKIPPED, TestLogEvent.FAILED)

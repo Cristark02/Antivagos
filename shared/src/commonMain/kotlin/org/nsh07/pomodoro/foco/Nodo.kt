@@ -129,6 +129,18 @@ class Nodo(
         return e
     }
 
+    /**
+     * Milisegundos hasta que [tick] tenga algo que hacer, o null si no hay nada pendiente: así el
+     * móvil no se despierta para nada. Cambia al enviar o recibir.
+     */
+    fun espera(): Long? = cerrojo.withLock {
+        val repite = quedan > 0 || (autor == id && estado.status == Status.RUNNING)
+        val plazo = listOfNotNull(limiteAck, proximo.takeIf { repite }).minOrNull()
+            ?: return null
+        val t = ahora()
+        if (plazo <= t) 0 else plazo - t // proximo empieza en MIN_VALUE: restar antes desbordaría
+    }
+
     /** Hace lo que depende del tiempo: reenvíos, repeticiones y plazo del ack. */
     fun tick() = cerrojo.withLock {
         val t = ahora()
