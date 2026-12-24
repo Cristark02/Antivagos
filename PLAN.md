@@ -2,7 +2,7 @@
 
 Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesita al usuario). Detalle en `foco/docs/bloques/NN.md`.
 
-- [ ] 00 Base: compilar Tomato y darle identidad propia
+- [~] 00 Base: compilar Tomato y darle identidad propia
 - [ ] 01 PC: mensajes y reglas de sincronización
 - [ ] 02 PC: conexión con Focus Timer
 - [ ] 03 PC: bloqueo e instalador
@@ -27,3 +27,4 @@ Una línea por decisión, con el motivo.
 - Se envía el tiempo transcurrido, no la hora: da igual que los relojes no coincidan.
 - Permisos opcionales y explicados en `foco/docs/permisos.md`; sin cámara, porque el QR es un enlace.
 - La pausa mantiene el bloqueo: si no, pausar sería la forma de saltárselo.
+- Id `app.foco.pomodoro` (nombre visible Foco): neutro y distinto del de Tomato; `namespace` y paquetes no cambian. Se cambia `app_name`, así Ajustes y Acerca de también dicen Foco.

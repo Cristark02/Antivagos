@@ -45,7 +45,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.nsh07.pomodoro"
+        applicationId = "app.foco.pomodoro"
 
         minSdk = libs.versions.app.minSdk.get().toInt()
         targetSdk = libs.versions.app.targetSdk.get().toInt()

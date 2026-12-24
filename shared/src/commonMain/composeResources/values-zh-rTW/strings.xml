@@ -20,7 +20,7 @@
     <string name="alarm_sound">鬧鐘聲音</string>
     <string name="always_on_display">螢幕長亮模式</string>
     <string name="always_on_display_desc">在計時畫面任意點擊以切換至螢幕長亮模式</string>
-    <string name="app_name" translatable="false">Tomato</string>
+    <string name="app_name" translatable="false">Foco</string>
     <string name="black_theme">純黑主題</string>
     <string name="black_theme_desc">使用純黑的深色主題</string>
     <string name="break_">休息</string>
