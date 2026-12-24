@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+# Instala Foco para Linux. Uso: ./install.sh [--dry-run]
+# Se puede repetir para actualizar: conserva la lista y el código.
+set -euo pipefail
+aqui="$(cd "$(dirname "$0")" && pwd)"
+source "$aqui/comun.sh"
+export PATH="$PATH:$HOME/.local/bin"
+
+tmp=""
+if ((!SECO)); then
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+fi
+
+# escribir DESTINO [root]: crea el fichero con lo que llega por la entrada.
+escribir() {
+  local destino="$1" como="${2:-}"
+  if ((SECO)); then
+    echo "+ crear $destino con:"
+    sed 's/^/    /'
+  elif [[ $como == root ]]; then
+    cat >"$tmp/fichero"
+    sudo install -Dm644 "$tmp/fichero" "$destino"
+  else
+    mkdir -p "$(dirname "$destino")"
+    cat >"$destino"
+  fi
+}
+
+echo "== Programa"
+(cd "$aqui" && hacer go build -trimpath -o "${tmp:-<temporal>}/foco" .)
+hacer sudo install -Dm755 "${tmp:-<temporal>}/foco" "$BINARIO"
+
+echo "== Lista de bloqueo"
+if [[ -e $ETC/blocklist.json ]]; then
+  echo "Se conserva $ETC/blocklist.json"
+else
+  hacer sudo install -Dm644 "$aqui/../blocklist.json" "$ETC/blocklist.json"
+fi
+
+echo "== Ayudante (root): edita /etc/hosts durante el foco"
+escribir "$UNIDAD_SISTEMA" root <<UNIDAD
+[Unit]
+Description=Foco: bloqueo durante el foco
+
+[Service]
+ExecStart=$BINARIO helper --uid $(id -u)
+ExecStopPost=$BINARIO helper --limpiar
+Restart=always
+RestartSec=2
+RuntimeDirectory=foco
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_KILL
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+# La carpeta y no solo hosts: si otro programa lo reemplaza, se sigue viendo.
+ReadWritePaths=/etc
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
+UNIDAD
+hacer sudo systemctl daemon-reload
+hacer sudo systemctl enable foco-helper.service
+hacer sudo systemctl restart foco-helper.service
+
+echo "== Puerto UDP $PUERTO en el cortafuegos"
+if tiene ufw; then
+  hacer sudo ufw allow "$PUERTO/udp" comment Foco
+fi
+if tiene firewall-cmd; then
+  hacer sudo firewall-cmd --permanent "--add-port=$PUERTO/udp" &&
+    hacer sudo firewall-cmd --reload ||
+    echo "firewalld no responde: abre el puerto $PUERTO/udp a mano."
+fi
+
+echo "== Código de emparejamiento"
+codigo="$CONFIG/foco/codigo"
+if [[ -s $codigo ]]; then
+  echo "Se conserva $codigo"
+elif ((SECO)); then
+  echo "+ crear $codigo (solo para ti, 0600) con un código nuevo"
+else
+  (
+    umask 077
+    mkdir -p "$(dirname "$codigo")"
+    # 80 bits al azar, en grupos de 4 para poder teclearlo.
+    head -c 10 /dev/urandom | base32 | sed 's/..../&-/g; s/-$//' >"$codigo"
+  )
+fi
+
+echo "== Servicio de usuario: sincroniza con el móvil y Focus Timer"
+escribir "$UNIDAD_USUARIO" <<UNIDAD
+[Unit]
+Description=Foco: sincronización con el móvil y Focus Timer
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=$BINARIO
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+UNIDAD
+hacer systemctl --user daemon-reload
+hacer systemctl --user enable foco.service
+hacer systemctl --user restart foco.service
+
+if ((!SECO)); then
+  echo
+  echo "Instalado. Código para el móvil: $(cat "$codigo")"
+fi
