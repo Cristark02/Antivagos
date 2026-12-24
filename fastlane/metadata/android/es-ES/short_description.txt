@@ -1,1 +1,1 @@
-Temporizador Pomodoro minimalista
+Pomodoro que se sincroniza con tu PC Linux y bloquea redes sociales

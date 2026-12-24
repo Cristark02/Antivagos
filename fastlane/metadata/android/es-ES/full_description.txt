@@ -1,12 +1,15 @@
-<i>Tomato</i> es un temporizador Pomodoro minimalista para Android basado en Material 3 Expressive.
+<b>Foco</b> es un pomodoro que va al paso de tu ordenador y aparta las redes sociales mientras te concentras.
 
-Tomato es totalmente gratuito y de código abierto, para siempre. Puedes encontrar el código fuente e informar de errores o sugerir funciones en https://github.com/nsh07/Tomato.
+Es un fork de Tomato, con su interfaz Material 3 Expressive, sus estadísticas, widgets y Live Updates. Foco añade:
 
-<b>Características:</b>
-- Interfaz de usuario sencilla y minimalista basada en las últimas directrices de Material 3 Expressive.
-- Estadísticas detalladas de los tiempos de trabajo/estudio de forma fácil de entender
-     - Estadísticas del día actual visibles de un vistazo
-     - Estadísticas de la última semana y del último mes mostradas en un gráfico claro y fácil de leer
-     - Estadísticas adicionales de la última semana y del último mes que muestran a qué hora del día eres más productivo
-- Parámetros del temporizador personalizables
-- Compatibilidad con las Actualizaciones en Directo de Android 16
+<ul>
+<li><b>Sincronización con Focus Timer de GNOME</b>: empieza, pausa o salta en un equipo y el otro lo sigue, por tu red local. Sin servidor ni cuenta.</li>
+<li><b>Bloqueo durante el foco</b>: Instagram, TikTok, X, Facebook, Reddit, Discord y YouTube, los que elijas. Usa una VPN local por la que solo pasan las consultas DNS y que se apaga al acabar el foco.</li>
+<li><b>QR de respaldo</b>: si la red no deja que los equipos se vean, escanea un código con la cámara del móvil. Foco nunca pide la cámara.</li>
+</ul>
+
+La sincronización necesita un programa en un ordenador Linux con Focus Timer; está en el mismo repositorio. Sin él, el temporizador y el bloqueo funcionan solos.
+
+Cada permiso es opcional y se explica antes de que Android lo pida. Sin anuncios, analíticas ni seguimiento.
+
+Foco no está afiliado a Tomato ni a Focus Timer.

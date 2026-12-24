@@ -1,1 +1,1 @@
-Minimalist Pomodoro timer
+Pomodoro timer that syncs with your Linux PC and blocks social media

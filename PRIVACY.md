@@ -1,0 +1,42 @@
+# Privacidad
+
+Foco no tiene servidor, cuentas, anuncios, analíticas ni informes de error. Nadie recibe tus datos: ni quien lo mantiene ni terceros.
+
+## Qué ve
+- **El temporizador**: fase, estado y tiempo. El móvil y el ordenador se lo cuentan por tu red local.
+- **Los nombres de las webs y servicios que se abren en el móvil** (por ejemplo, `tiktok.com`), solo si activas el bloqueo y solo durante el foco.
+
+## Qué no ve
+- El contenido de lo que visitas, tus mensajes ni tus contraseñas: por la VPN del móvil solo pasan consultas DNS.
+- Qué webs abres en el ordenador: allí solo se cambia `/etc/hosts`.
+
+## Qué sale de tus equipos
+- **Por la red local**, mensajes con el estado del temporizador y un identificador del equipo (`movil-` o `pc-` y unas letras y números). Van firmados con tu código, así que nadie sin él puede falsificarlos, pero **no van cifrados**: alguien en la misma wifi podría leerlos.
+- **Consultas DNS del móvil durante el foco**: las permitidas se reenvían sin cambios al DNS de tu red, el mismo que ya usa Android, pero **sin cifrar**, aunque Android las cifrase con el DNS privado en «Automático». Las bloqueadas no salen del móvil.
+
+## Qué guarda
+- **Móvil**: el código de emparejamiento, un identificador al azar, el número del último cambio, si ya se explicaron los avisos y qué has elegido bloquear. No entra en las copias de seguridad. Las estadísticas y ajustes del temporizador sí pueden entrar en la copia de Android, si la tienes activada.
+- **Ordenador**: el código (`~/.config/foco/codigo`, solo legible por ti), el número del último cambio (`~/.local/state/foco/rev`) y, si lo pides, que no se avise más (`~/.config/foco/sin-aviso`). El registro del sistema (`journalctl`) anota los cambios de fase y los errores.
+- Los nombres de las webs no se guardan ni se registran.
+
+Al desinstalar se borra todo, salvo el registro del sistema, que caduca solo.
+
+## Permisos de Android
+Los que Android pregunta son opcionales: sin ellos solo se pierde su función.
+
+| Permiso | Para qué |
+|---|---|
+| VPN (Android lo pregunta) | Bloquear durante el foco. Es local: no hay servidor al otro lado |
+| Red local (Android 17 lo pregunta) | Hablar con tu ordenador |
+| Notificaciones (Android 13 o posterior lo pregunta) | Ver la cuenta atrás y el aviso de fin de fase |
+| Acceso a No molestar (en ajustes de Android) | Activarlo durante el foco, si lo eliges |
+| Internet, estado de la red y multicast | La red local y reenviar el DNS. Android no tiene un permiso de «solo red local» sin el de internet |
+| Alarmas exactas | Avisar a la hora justa |
+| Servicio en primer plano (tres permisos) | Que el temporizador y el bloqueo sigan con la app cerrada |
+| Notificación destacada y vibración | La cuenta atrás en la barra de estado y vibrar al acabar |
+| Arranque y mantener despierto | Los añade la biblioteca de widgets de Android para actualizarlos |
+
+Foco no pide la cámara: el QR lo lee la cámara de tu móvil.
+
+## En el ordenador
+Un ayudante con permisos de administrador edita `/etc/hosts` y cierra las apps que hayas puesto en la lista. Solo acepta «bloquear», «desbloquear» y «estado», y solo de tu usuario. No usa la red.

@@ -85,3 +85,6 @@ Una línea por decisión, con el motivo.
 - Un cambio sin confirmar se repite con cada `hello`, no cada pocos segundos: basta y no gasta batería.
 - «No volver a avisar» en el aviso del QR crea `~/.config/foco/sin-aviso`; se borra para recuperarlo. Sin pantalla de ajustes en el PC.
 - El código y el id tampoco pasan al móvil nuevo al cambiar de teléfono: dos móviles con el mismo id se tomarían por uno. Hay que emparejar otra vez.
+- «Acerca de» conserva a la autoría de Tomato y su botón de apoyo, pero quita el chat de Tomato: los problemas de Foco no son suyos. Los enlaces usan `HEAD`, que vale con cualquier rama principal.
+- La ficha de Tomato se borra de `fastlane/` en vez de convivir: F-Droid publicaría sus traducciones. Al traer cambios del original, descartar los de esa carpeta.
+- Etiquetas `foco-X.Y.Z`, no `v…`: las `v…` son de Tomato y lanzan sus paquetes en GitHub Actions.

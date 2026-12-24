@@ -1,12 +1,15 @@
-<i>Tomato</i> is a minimalist Pomodoro timer for Android based on Material 3 Expressive.
+<b>Foco</b> is a Pomodoro timer that stays in step with your computer and keeps social media away while you focus.
 
-Tomato is fully free and open-source, forever. You can find the source code and report bugs or suggest features at https://github.com/nsh07/Tomato
+It is a fork of Tomato, with its Material 3 Expressive interface, statistics, widgets and Live Updates. Foco adds:
 
-<b>Features:</b>
-- Simple, minimalist UI based on the latest Material 3 Expressive guidelines
-- Detailed statistics of work/study times in an easy-to-understand manner
-     - Stats for the current day visible at a glance
-     - Stats for the last week and last month are shown in an easy-to-read, clean graph
-     - Additional stats for last week and month showing at what time of the day you're the most productive
-- Customizable timer parameters
-- Support for Android 16 Live Updates
+<ul>
+<li><b>Sync with GNOME Focus Timer</b>: start, pause or skip on either device and the other follows, over your local network. No server and no account.</li>
+<li><b>Blocking during focus</b>: Instagram, TikTok, X, Facebook, Reddit, Discord and YouTube, whichever you choose. It uses a local VPN that only handles DNS lookups and turns itself off when focus ends.</li>
+<li><b>QR fallback</b>: if the network keeps your devices apart, scan a code with your camera app. Foco itself never asks for the camera.</li>
+</ul>
+
+Sync needs a small companion program on a Linux computer running Focus Timer; it is in the same repository. Without it, the timer and the blocking work on their own.
+
+Every permission is optional and is explained before Android asks for it. No ads, analytics or tracking. The screens Foco adds are in Spanish only for now.
+
+Foco is not affiliated with Tomato or Focus Timer.
