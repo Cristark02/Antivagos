@@ -15,10 +15,5 @@
   ~ If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
-
-    <uses-permission
-        android:name="android.permission.ACCESS_NETWORK_STATE"
-        tools:node="remove" />
-</manifest>
+<!-- Foco: aquí Tomato quitaba ACCESS_NETWORK_STATE; hace falta para seguir los cambios de red -->
+<manifest />
