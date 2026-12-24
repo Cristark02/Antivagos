@@ -36,6 +36,7 @@ plugins {
 
 tasks.withType(Test::class) {
     systemProperty("room.schemaDir", "$projectDir/schemas")
+    inputs.dir("$rootDir/foco/vectors") // casos de Foco comunes con Go
     testLogging {
         exceptionFormat = TestExceptionFormat.FULL
         events = setOf(TestLogEvent.PASSED, TestLogEvent.SKIPPED, TestLogEvent.FAILED)
@@ -100,6 +101,8 @@ kotlin {
             implementation(libs.material.kolor)
 
             implementation(libs.filekit.core) // file handling
+
+            implementation(libs.kotlinx.serialization.json) // mensajes de Foco
         }
 
         commonTest.dependencies {

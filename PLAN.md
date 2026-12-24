@@ -6,7 +6,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 01 PC: mensajes y reglas de sincronización
 - [x] 02 PC: conexión con Focus Timer
 - [x] 03 PC: bloqueo e instalador
-- [ ] 04 Android: sincronización en el temporizador
+- [~] 04 Android: sincronización en el temporizador
 - [ ] 05 Android: red local y permisos
 - [ ] 06 Android: bloqueo por DNS
 - [ ] 07 QR de respaldo
