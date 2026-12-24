@@ -40,7 +40,8 @@ class SharedPreferencesTimerStateStore(context: Context) : TimerStateStore {
             pauseDuration = prefs.getLong(KEY_PAUSE_DURATION, 0L),
             lastSavedDuration = prefs.getLong(KEY_LAST_SAVED_DURATION, 0L),
             timerRunning = prefs.getBoolean(KEY_TIMER_RUNNING, false),
-            infiniteFocus = prefs.getBoolean(KEY_INFINITE_FOCUS, false)
+            infiniteFocus = prefs.getBoolean(KEY_INFINITE_FOCUS, false),
+            remoteDuration = prefs.getLong(KEY_REMOTE_DURATION, 0L)
         )
     }
 
@@ -54,6 +55,7 @@ class SharedPreferencesTimerStateStore(context: Context) : TimerStateStore {
             putLong(KEY_LAST_SAVED_DURATION, state.lastSavedDuration)
             putBoolean(KEY_TIMER_RUNNING, state.timerRunning)
             putBoolean(KEY_INFINITE_FOCUS, state.infiniteFocus)
+            putLong(KEY_REMOTE_DURATION, state.remoteDuration)
         }
     }
 
@@ -69,6 +71,7 @@ class SharedPreferencesTimerStateStore(context: Context) : TimerStateStore {
         const val KEY_LAST_SAVED_DURATION = "last_saved_duration"
         const val KEY_TIMER_RUNNING = "timer_running"
         const val KEY_INFINITE_FOCUS = "infinite_focus"
+        const val KEY_REMOTE_DURATION = "remote_duration"
 
         const val NO_SESSION = Long.MIN_VALUE
 

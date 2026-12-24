@@ -31,6 +31,9 @@ import org.jetbrains.compose.resources.getString
 import org.nsh07.pomodoro.data.StatRepository
 import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.data.Topic
+import org.nsh07.pomodoro.foco.Estado
+import org.nsh07.pomodoro.foco.PARADO
+import org.nsh07.pomodoro.foco.Status
 import org.nsh07.pomodoro.ui.timerScreen.viewModel.TimerMode
 import org.nsh07.pomodoro.ui.timerScreen.viewModel.TimerState
 import org.nsh07.pomodoro.utils.millisecondsToStr
@@ -66,6 +69,10 @@ class TimerManager(
     private var pauseDuration = 0L
     private var lastSavedDuration = 0L
 
+    /** Foco: length of the current interval as set by another device, 0 to use the topic's */
+    private var remoteDuration = 0L
+    private var snapshotRemoteDuration = 0L
+
     private val timerStateSnapshot by lazy { stateRepository.timerStateSnapshot }
     private var hasSnapshot = false
     private val saveLock = Mutex()
@@ -99,7 +106,8 @@ class TimerManager(
                 pauseDuration = pauseDuration,
                 lastSavedDuration = lastSavedDuration,
                 timerRunning = _timerState.value.timerRunning,
-                infiniteFocus = _timerState.value.infiniteFocus
+                infiniteFocus = _timerState.value.infiniteFocus,
+                remoteDuration = remoteDuration
             )
         )
     }
@@ -117,6 +125,7 @@ class TimerManager(
         pauseTime = stored.pauseTime
         pauseDuration = stored.pauseDuration
         lastSavedDuration = stored.lastSavedDuration
+        remoteDuration = stored.remoteDuration
 
         val infiniteLabel = getString(Res.string.infinite)
         _timerState.update {
@@ -124,7 +133,7 @@ class TimerManager(
                 it.copy(timerRunning = stored.timerRunning, infiniteFocus = stored.infiniteFocus),
                 topic,
                 infiniteLabel
-            )
+            ).withRemoteDuration()
         }
 
         val remaining = remainingInInterval()
@@ -144,22 +153,23 @@ class TimerManager(
         return (now - startTime - pauseDuration).coerceAtLeast(0L)
     }
 
-    /** Time left in the current interval. Negative once the interval is over. */
-    private fun remainingInInterval(): Long {
+    /** Foco: how long the current interval lasts, [Long.MAX_VALUE] if it is infinite */
+    private fun intervalDuration(): Long {
         val currentTopic = stateRepository.currentTopic.value
         val timerState = _timerState.value
-        val elapsed = elapsedInInterval()
 
-        return when (timerState.timerMode) {
-            TimerMode.FOCUS ->
-                if (!timerState.infiniteFocus) currentTopic.focusTime - elapsed
-                else Long.MAX_VALUE - elapsed
-
-            TimerMode.SHORT_BREAK -> currentTopic.shortBreakTime - elapsed
-
-            else -> currentTopic.longBreakTime - elapsed
+        return when {
+            timerState.timerMode == TimerMode.FOCUS && timerState.infiniteFocus -> Long.MAX_VALUE
+            // Selecting another topic rewrites the total time, and discards the remote duration
+            remoteDuration != 0L && remoteDuration == timerState.totalTime -> remoteDuration
+            timerState.timerMode == TimerMode.FOCUS -> currentTopic.focusTime
+            timerState.timerMode == TimerMode.SHORT_BREAK -> currentTopic.shortBreakTime
+            else -> currentTopic.longBreakTime
         }
     }
+
+    /** Time left in the current interval. Negative once the interval is over. */
+    private fun remainingInInterval(): Long = intervalDuration() - elapsedInInterval()
 
     private fun updateExpiryAlarm() {
         val timerState = _timerState.value
@@ -181,6 +191,7 @@ class TimerManager(
      */
     private fun beginInterval(startNow: Boolean) {
         lastSavedDuration = 0L
+        remoteDuration = 0L
         pauseTime = 0L
         pauseDuration = 0L
         startTime = if (startNow) currentTime() else 0L
@@ -378,16 +389,7 @@ class TimerManager(
         val currentTopic = stateRepository.currentTopic.value
 
         // An interval cannot contribute more time than its own length
-        val intervalDuration = when (timerState.timerMode) {
-            TimerMode.FOCUS ->
-                if (!timerState.infiniteFocus) currentTopic.focusTime else Long.MAX_VALUE
-
-            TimerMode.SHORT_BREAK -> currentTopic.shortBreakTime
-
-            else -> currentTopic.longBreakTime
-        }
-
-        val elapsed = elapsedInInterval().coerceAtMost(intervalDuration)
+        val elapsed = elapsedInInterval().coerceAtMost(intervalDuration())
         val duration = (elapsed - lastSavedDuration).coerceIn(0L, MAX_SAVED_DURATION)
 
         if (duration > 0L) {
@@ -520,6 +522,7 @@ class TimerManager(
                 pauseDuration,
                 _timerState.value
             )
+            snapshotRemoteDuration = remoteDuration
             hasSnapshot = true
             beginInterval(startNow = false)
         }
@@ -552,6 +555,7 @@ class TimerManager(
     fun undoReset() {
         if (!hasSnapshot) return // nothing to restore, the timer was never reset
         lastSavedDuration = timerStateSnapshot.lastSavedDuration
+        remoteDuration = snapshotRemoteDuration
         time = timerStateSnapshot.time
         cycles = timerStateSnapshot.cycles
         startTime = timerStateSnapshot.startTime
@@ -562,7 +566,92 @@ class TimerManager(
         persist()
     }
 
+    /** Foco: the session as it is told to other devices */
+    fun syncState(): Estado {
+        val timerState = _timerState.value
+        val status = when {
+            timerState.timerRunning -> Status.RUNNING
+            cycles == 0 && startTime == 0L -> return PARADO // as good as reset
+            else -> Status.PAUSED
+        }
+        val duration = intervalDuration().coerceAtMost(INFINITE_DURATION)
+        return Estado(
+            timerState.timerMode, status, elapsedInInterval().coerceAtMost(duration), duration
+        )
+    }
+
+    /**
+     * Foco: puts the timer in the state of another device. The caller must then make sure that there
+     * is a loop, see [startLoopIfRunning].
+     *
+     * @param remote Read once the interval can no longer expire, so that it is never out of date
+     */
+    suspend fun applyRemote(remote: () -> Estado) {
+        awaitRestore()
+        val infiniteLabel = getString(Res.string.infinite)
+
+        expiryLock.withLock {
+            val state = remote()
+            if (state.status == Status.STOPPED) {
+                if (syncState().status != Status.STOPPED) resetTimer {}
+                return
+            }
+
+            val topic = stateRepository.currentTopic.value
+            val infinite = state.mode == TimerMode.FOCUS && state.duration >= INFINITE_DURATION
+            val running = state.status == Status.RUNNING
+
+            saveLock.withLock {
+                saveElapsedTime()
+                beginInterval(startNow = true)
+                remoteDuration = if (infinite) 0L else state.duration.coerceAtMost(INFINITE_DURATION)
+                // The time already elapsed is a negative pause, since the device may have been up
+                // for less than that
+                pauseDuration =
+                    -if (infinite) state.elapsed else state.elapsed.coerceIn(0L, remoteDuration)
+                if (!running) pauseTime = startTime
+                lastSavedDuration = -pauseDuration
+            }
+
+            // Stays in the current cycle if it can, else moves on to the next one in that mode
+            val cycleCount = topic.sessionLength * 2
+            cycles = (0..<cycleCount).map { (cycles + it) % cycleCount }.firstOrNull {
+                when {
+                    it % 2 == 0 -> state.mode == TimerMode.FOCUS
+                    it == cycleCount - 1 -> state.mode == TimerMode.LONG_BREAK
+                    else -> state.mode == TimerMode.SHORT_BREAK
+                }
+            } ?: (cycleCount - 1) // a session of one focus interval has no short breaks
+
+            _timerState.update {
+                intervalStateOf(
+                    it.copy(
+                        timerRunning = running,
+                        infiniteFocus = if (state.mode == TimerMode.FOCUS) infinite else it.infiniteFocus
+                    ),
+                    topic,
+                    infiniteLabel
+                ).copy(
+                    timerMode = state.mode,
+                    currentFocusCount = cycles / 2 + 1,
+                    totalFocusCount = topic.sessionLength
+                ).withRemoteDuration()
+            }
+            val remaining = remainingInInterval()
+            time = remaining
+            _timerState.update { it.copy(timeStr = remainingStr(it, remaining)) }
+
+            updateExpiryAlarm()
+            persist()
+        }
+    }
+
+    private fun TimerState.withRemoteDuration() =
+        if (remoteDuration == 0L) this else copy(totalTime = remoteDuration)
+
     private companion object {
+        /** Foco: what an infinite focus lasts for the other devices, which do not have them */
+        const val INFINITE_DURATION = 24 * 60 * 60 * 1000L
         const val SAVE_INTERVAL = 60000L
         const val MAX_SAVED_DURATION = 24 * 60 * 60 * 1000L
     }
