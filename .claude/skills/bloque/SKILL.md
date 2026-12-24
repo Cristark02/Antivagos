@@ -15,3 +15,17 @@ Trabajas sin supervisión: nadie va a responder preguntas.
 7. Para cerrar: `scripts/test.sh todo` en verde y «Hecho cuando» cumplido. Marca `[x]`, REESCRIBE «Traspaso», haz commit y para. No empieces otro bloque.
 
 No declares cerrado un bloque con tests fallando, saltados o vaciados.
+
+## Informe (obligatorio antes de marcar `[x]` o `[!]`)
+
+Añade al final de `INFORME.md` una sección del bloque, clara para alguien que no ha visto el código. Nunca borres ni reescribas las anteriores, y no leas el fichero entero: solo añade. Apartados:
+
+- **Hecho**: qué funciona ahora y en qué ficheros
+- **Comprobado**: qué demuestran los tests y qué NO demuestran
+- **Pendiente que puede hacer Claude**: tarea y en qué bloque conviene
+- **Pendiente que necesita al usuario**: qué y por qué
+- **Revisar en el futuro**: atajos, dudas, riesgos y piezas frágiles
+- **Cambios respecto al plan**: qué se hizo distinto y por qué
+
+Sé honesto: si algo está a medias o sin probar, dilo. Escribe «nada» solo si es verdad.
+Si falta la sección de algún bloque ya cerrado, reconstrúyela antes con `git log` y sus cambios, y márcala como «reconstruida».
