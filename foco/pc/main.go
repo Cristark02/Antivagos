@@ -71,9 +71,10 @@ func sincronizar() error {
 		}
 		return red, nil
 	}, 5*time.Second)
+	enlace.Huella = sincro.Huella(sincro.Reloj)
 
 	puente := focustimer.NuevoPuente(bus)
-	nodo := sincro.NuevoNodo(equipo(string(id)), codigo, enlace, time.Now, puente.Aplicar)
+	nodo := sincro.NuevoNodo(equipo(string(id)), codigo, enlace, sincro.Reloj, puente.Aplicar)
 	nodo.Restaurar(leerRev(ficheroRev))
 	ctx, parar := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer parar()

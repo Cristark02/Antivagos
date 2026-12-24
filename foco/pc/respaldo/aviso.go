@@ -3,6 +3,8 @@ package respaldo
 import (
 	"context"
 	"log"
+	"os"
+	"path/filepath"
 	"time"
 
 	"foco/sincro"
@@ -16,6 +18,8 @@ const (
 
 	cadaRevision = 500 * time.Millisecond
 	plazo        = 5 * time.Second
+
+	nunca = "nunca" // la acción de no volver a avisar
 )
 
 // Servir ofrece el QR hasta que acabe ctx. Va en su propia conexión para no
@@ -29,13 +33,18 @@ func Servir(ctx context.Context, n *sincro.Nodo, codigo string) error {
 	if err := publicar(conn, n, codigo); err != nil {
 		return err
 	}
-	return nuevoAviso(conn, abrirVentana).servir(ctx, n)
+	a := nuevoAviso(conn, abrirVentana)
+	if dir, err := os.UserConfigDir(); err == nil {
+		a.sinAviso = filepath.Join(dir, "foco", "sin-aviso")
+	}
+	return a.servir(ctx, n)
 }
 
 // aviso es la notificación «Mostrar QR». Solo hay una a la vez.
 type aviso struct {
-	conn  *dbus.Conn
-	abrir func(ficha string)
+	conn     *dbus.Conn
+	abrir    func(ficha string)
+	sinAviso string // si existe este fichero, no se avisa
 
 	id    uint32 // la que está a la vista, o 0
 	rev   int64  // el cambio por el que se avisó, para no repetirlo
@@ -81,9 +90,12 @@ func (a *aviso) revisar(n *sincro.Nodo) {
 		return
 	}
 	a.rev = rev // aunque falle: sin escritorio que avise, insistir no sirve
+	if _, err := os.Stat(a.sinAviso); err == nil {
+		return
+	}
 	err := a.llamar("Notify", "Foco", a.id, "phone", "El móvil no contesta",
 		"Puedes pasarle el temporizador con un QR.",
-		[]string{"default", "Mostrar QR", "qr", "Mostrar QR"}, map[string]dbus.Variant{}, int32(-1)).Store(&a.id)
+		[]string{"default", "Mostrar QR", "qr", "Mostrar QR", nunca, "No volver a avisar"}, map[string]dbus.Variant{}, int32(-1)).Store(&a.id)
 	if err != nil {
 		log.Print("No se pudo avisar: ", err)
 	}
@@ -104,11 +116,27 @@ func (a *aviso) señal(s *dbus.Signal) {
 	case avisos + ".ActivationToken": // llega justo antes que ActionInvoked
 		a.ficha, _ = s.Body[1].(string)
 	case avisos + ".ActionInvoked":
+		if s.Body[1] == nunca {
+			a.callar()
+			return
+		}
 		a.abrir(a.ficha)
 		a.ficha = ""
 	case avisos + ".NotificationClosed":
 		a.id = 0
 	}
+}
+
+func (a *aviso) callar() {
+	err := os.MkdirAll(filepath.Dir(a.sinAviso), 0o700)
+	if err == nil {
+		err = os.WriteFile(a.sinAviso, nil, 0o600)
+	}
+	if err != nil {
+		log.Print("No se pudo guardar que no se avise: ", err)
+		return
+	}
+	log.Print("No se avisará más. Para que vuelva, borra ", a.sinAviso)
 }
 
 func (a *aviso) llamar(metodo string, args ...any) *dbus.Call {

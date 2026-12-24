@@ -208,4 +208,27 @@ class NodoTest {
         n.nodo.cambio(Estado(TimerMode.LONG_BREAK, STOPPED, MINUTO, 25 * MINUTO))
         assertEquals(3, n.nodo.rev())
     }
+
+    /** En pausa no se repite: si se pausó sin red, lo tiene que volver a enviar el saludo. */
+    @Test
+    fun `al volver la red llega el cambio sin confirmar`() {
+        val a = w.equipo("a")
+        val b = w.equipo("b")
+        a.nodo.cambio(foco(RUNNING, 0))
+        w.pasa(SEGUNDO)
+
+        b.conectado = false
+        a.nodo.cambio(foco(PAUSED, SEGUNDO))
+        w.pasa(MINUTO)
+        b.conectado = true
+        a.nodo.hola()
+        w.pasa(SEGUNDO)
+        w.igual(foco(PAUSED, SEGUNDO), b)
+
+        // Ya confirmado, saludar no lo repite
+        val antes = w.enviados(a, Mensaje.STATE)
+        a.nodo.hola()
+        w.pasa(SEGUNDO)
+        assertEquals(antes, w.enviados(a, Mensaje.STATE))
+    }
 }

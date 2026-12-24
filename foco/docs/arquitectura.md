@@ -32,7 +32,9 @@ Cada app lleva su propia cuenta. Foco solo transmite los cambios.
 - Contra el eco, un «cambio» con el mismo `mode`, `status`, duración y menos de 2 s de diferencia no cuenta
 - Solo repite el autor. Con el mismo `rev` y `device`, la diferencia de 2 s se mide también a través del cambio de fase
 - A un `hello` se responde si `rev > 0`; el `ack` se envía por cada `state` ajeno aceptado o repetido
-- Al arrancar, encender la pantalla o cambiar de red: `hello`
+- Al arrancar, encender la pantalla, despertar el PC o cambiar de red: `hello`. Si el último cambio propio sigue sin `ack`, antes se vuelve a enviar 3 veces
+- El tiempo se mide con un reloj que cuenta la suspensión (`CLOCK_BOOTTIME`, `elapsedRealtime`)
+- El multicast solo se oye en la interfaz que había al abrirlo: al cambiar de red se vuelve a abrir
 - Se bloquea con `mode == focus` y `status` distinto de `stopped`
 
 ## QR

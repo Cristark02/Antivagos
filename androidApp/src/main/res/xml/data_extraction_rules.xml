@@ -12,10 +12,8 @@
         <exclude .../>
         -->
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <!-- Foco: dos móviles con el mismo id se tomarían por uno solo -->
+        <exclude domain="sharedpref" path="foco.xml" />
     </device-transfer>
-    -->
 </data-extraction-rules>

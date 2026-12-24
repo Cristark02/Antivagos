@@ -74,9 +74,15 @@ func (n *Nodo) Local(e Estado) {
 }
 
 // Hola pide el estado a los demás: al arrancar, encender la pantalla o cambiar de red.
+// Antes repite el cambio hecho aquí que nadie haya confirmado: pudo ser sin red.
 func (n *Nodo) Hola() {
 	n.mu.Lock()
 	defer n.mu.Unlock()
+	if n.sinAck || n.callado {
+		n.quedan = reenvios
+		n.proximo = n.ahora().Add(entreReenvios)
+		n.enviarEstado()
+	}
 	n.enviar(Mensaje{Type: TipoHello, Device: n.id})
 }
 

@@ -14,7 +14,7 @@
 | Notificaciones | Al empezar el primer pomodoro | Para ver la cuenta atrás | También te avisa cuando toca descansar. | Temporizador sin avisos |
 
 ## Permisos que Android no pregunta
-Internet, estado de la red y multicast: solo para hablar con el ordenador emparejado por la red local. Foco no envía nada a internet.
+Internet, estado de la red y multicast: para hablar con el ordenador emparejado por la red local y, con el bloqueo activo, reenviar las consultas DNS permitidas al DNS de tu red. Foco no envía nada más.
 
 ## Reglas para el código
 - Los dominios consultados no se escriben en disco, registros ni informes de error, y no salen del móvil salvo la consulta DNS normal.

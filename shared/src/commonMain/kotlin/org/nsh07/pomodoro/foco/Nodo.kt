@@ -42,6 +42,7 @@ class Nodo(
     private var proximo = Long.MIN_VALUE
     private var limiteAck: Long? = null
     private var peerVisto = false
+    private var sinConfirmar = false // el último cambio hecho aquí no ha tenido ack
 
     /**
      * Anota un cambio hecho por el usuario y lo envía. Si coincide con lo que ya se sabe (el eco de
@@ -55,6 +56,7 @@ class Nodo(
         quedan = REENVIOS
         proximo = ahora() + ENTRE_REENVIOS
         limiteAck = ahora() + PLAZO_ACK
+        sinConfirmar = true
         enviarEstado()
     }
 
@@ -64,8 +66,18 @@ class Nodo(
      */
     fun local(e: Estado) = cerrojo.withLock { guardar(e) }
 
-    /** Pide el estado a los demás: al arrancar, encender la pantalla o cambiar de red. */
-    fun hola() = cerrojo.withLock { enviar(Mensaje(Mensaje.HELLO, device = id).firmar(clave)) }
+    /**
+     * Pide el estado a los demás: al arrancar, encender la pantalla o cambiar de red. Antes repite
+     * el cambio hecho aquí que nadie haya confirmado: pudo ser sin red.
+     */
+    fun hola() = cerrojo.withLock {
+        if (sinConfirmar) {
+            quedan = REENVIOS
+            proximo = ahora() + ENTRE_REENVIOS
+            enviarEstado()
+        }
+        enviar(Mensaje(Mensaje.HELLO, device = id).firmar(clave))
+    }
 
     /** La cuenta ahora mismo. */
     fun estado(): Estado = cerrojo.withLock { actual() }
@@ -121,7 +133,11 @@ class Nodo(
 
         when (m.type) {
             Mensaje.HELLO -> if (!propio && autor.isNotEmpty()) enviarEstado()
-            Mensaje.ACK -> if (!propio && m.rev!! >= rev) limiteAck = null
+            Mensaje.ACK -> if (!propio && m.rev!! >= rev) {
+                limiteAck = null
+                sinConfirmar = false
+            }
+
             Mensaje.STATE -> return procesarEstado(m, propio)
         }
         return null
@@ -140,6 +156,7 @@ class Nodo(
                 autor = m.device
                 quedan = 0
                 limiteAck = null
+                sinConfirmar = false
                 true
             }
 

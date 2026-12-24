@@ -10,7 +10,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 05 Android: red local y permisos
 - [x] 06 Android: bloqueo por DNS
 - [x] 07 QR de respaldo
-- [ ] 08 Cierre: revisión y lista de pruebas
+- [~] 08 Cierre: revisión y lista de pruebas
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
@@ -81,3 +81,7 @@ Una línea por decisión, con el motivo.
 - Por QR, un estado del mismo `rev` que retrase la fase en curso se da por antiguo: puede ser una foto. Por la red se sigue aceptando.
 - Un QR no cuenta como haber visto al ordenador en la red.
 - `MainActivity` es `singleTask`: si no, la cámara abriría una segunda copia de la app.
+- El PC detecta el cambio de red preguntando cada 5 s desde qué dirección saldría el multicast: sin netlink ni NetworkManager, y es justo lo que decide dónde se escucha.
+- Un cambio sin confirmar se repite con cada `hello`, no cada pocos segundos: basta y no gasta batería.
+- «No volver a avisar» en el aviso del QR crea `~/.config/foco/sin-aviso`; se borra para recuperarlo. Sin pantalla de ajustes en el PC.
+- El código y el id tampoco pasan al móvil nuevo al cambiar de teléfono: dos móviles con el mismo id se tomarían por uno. Hay que emparejar otra vez.

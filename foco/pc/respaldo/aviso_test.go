@@ -310,3 +310,35 @@ func TestLaVentanaEsPythonValidoYCorto(t *testing.T) {
 		}
 	}
 }
+
+// Quien use el PC sin móvil no puede recibir el aviso en cada cambio para siempre.
+func TestNoVolverAAvisar(t *testing.T) {
+	e, p := abrirEscritorio(t), nuevaPareja(false)
+	fichero := filepath.Join(t.TempDir(), "foco", "sin-aviso")
+	a := nuevoAviso(conectar(t), func(string) { t.Error("abre la ventana") })
+	a.sinAviso = fichero
+	p.pc.Cambio(enFoco(0))
+	p.pasa(3 * time.Second)
+	a.revisar(p.pc)
+	if got := e.avisos(); len(got) != 1 || !slices.Contains(got[0], "No volver a avisar") {
+		t.Fatalf("avisos = %v", got)
+	}
+	a.señal(&dbus.Signal{Name: avisos + ".ActionInvoked", Body: []any{a.id, "nunca"}})
+	if _, err := os.Stat(fichero); err != nil {
+		t.Fatal(err)
+	}
+	cambio := func(elapsed time.Duration) {
+		p.pc.Cambio(enFoco(elapsed))
+		p.pasa(3 * time.Second)
+		a.revisar(p.pc)
+	}
+	cambio(10 * time.Minute)
+	if n := len(e.avisos()); n != 1 {
+		t.Fatalf("%d avisos tras pedir que no", n)
+	}
+	os.Remove(fichero) // así se recupera
+	cambio(20 * time.Minute)
+	if n := len(e.avisos()); n != 2 {
+		t.Fatalf("%d avisos tras borrar el fichero", n)
+	}
+}

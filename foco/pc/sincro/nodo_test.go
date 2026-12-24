@@ -263,3 +263,31 @@ func TestSinAckEn2sNoHayPar(t *testing.T) {
 		t.Fatal("al reaparecer, peer_seen debería ser true")
 	}
 }
+
+// Pausar sin red y volver a ella: en pausa no se repite, así que lo tiene que
+// volver a enviar el saludo.
+func TestAlVolverLaRedLlegaElCambioSinConfirmar(t *testing.T) {
+	w := nuevoMundo(t)
+	a, b := w.equipo("a", 0), w.equipo("b", 0)
+	a.Cambio(foco(Running, 0))
+	w.pasa(time.Second)
+
+	b.puerto.Oir(nil)
+	a.Cambio(foco(Paused, time.Second))
+	w.pasa(time.Minute)
+	b.puerto.Oir(b.Recibir)
+	a.Hola()
+	w.pasa(time.Second)
+	w.igual(b, foco(Paused, time.Second))
+	if _, si := a.SinRespuesta(); si {
+		t.Fatal("sigue sin respuesta tras el ack")
+	}
+
+	// Ya confirmado, saludar no lo repite.
+	antes := w.enviados(a, TipoState)
+	a.Hola()
+	w.pasa(time.Second)
+	if n := w.enviados(a, TipoState); n != antes {
+		t.Fatalf("%d envíos de más", n-antes)
+	}
+}
