@@ -1,0 +1,18 @@
+# Permisos y privacidad
+
+## Principios
+- Cada permiso se pide al usar su función, nunca al abrir la app, y antes sale una pantalla propia que explica para qué es, qué no hace y qué pasa si se rechaza.
+- Todos son opcionales: rechazarlos solo desactiva su función. No se insiste; se puede activar después en Ajustes.
+- Sin permiso de cámara: el QR es un enlace que se lee con la cámara del móvil.
+- Los textos son promesas. Si el código cambia y deja de cumplirlos, se corrige el código.
+
+## Textos
+| Permiso | Cuándo | Título | Texto | Si dice que no |
+|---|---|---|---|---|
+| VPN | Al activar el bloqueo | Para bloquear Instagram y TikTok, Foco usa una VPN local | Android te avisará de que una VPN puede supervisar tu tráfico. Foco solo mira el nombre de las webs y servicios que se abren (por ejemplo, tiktok.com) para decidir si los bloquea. No ve tus mensajes ni contraseñas, no guarda nada y se apaga al acabar el foco. Mientras esté activa verás una llave en la barra de estado. | Temporizador sin bloqueo |
+| Red local | Al emparejar el PC | Para hablar con tu ordenador | Android lo llama «dispositivos cercanos». Solo sirve para sincronizar el pomodoro por tu wifi. | Sincronizar con QR |
+| Notificaciones | Al empezar el primer pomodoro | Para ver la cuenta atrás | También te avisa cuando toca descansar. | Temporizador sin avisos |
+
+## Reglas para el código
+- Los dominios consultados no se escriben en disco, registros ni informes de error, y no salen del móvil salvo la consulta DNS normal.
+- Sin analíticas ni bibliotecas de seguimiento.

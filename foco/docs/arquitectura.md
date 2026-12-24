@@ -1,0 +1,42 @@
+# Arquitectura
+
+```
+Focus Timer <--D-Bus--> foco (usuario) <--UDP o QR--> Tomato modificado
+                          |                             |
+                    foco-helper (root)             VpnService (DNS)
+                      /etc/hosts
+```
+
+Cada app lleva su propia cuenta. Foco solo transmite los cambios.
+
+## Mensaje
+```json
+{"type": "state", "rev": 7, "device": "pc-a1b2", "mode": "focus", "status": "running",
+ "elapsed_ms": 754000, "duration_ms": 1500000, "mac": "..."}
+```
+- `mode`: `focus | short_break | long_break`; `status`: `stopped | running | paused`
+- `type`: `state`, `hello` (pide el estado) o `ack` (confirma un `rev`)
+- `mac`: HMAC-SHA256 en hexadecimal, con el código de emparejamiento, sobre los campos unidos con `|` en este orden: `type|rev|device|mode|status|elapsed_ms|duration_ms`. Campo ausente: cadena vacía
+
+## Reglas
+- Multicast `239.255.70.67:53570`, TTL 1
+- Cambio hecho por el usuario: `rev + 1`, enviar 3 veces cada 100 ms. Mientras corre, repetir cada 5 s
+- Cambio automático de fase: no sube `rev`; cada app lo hace sola. La repetición corrige diferencias de más de 2 s
+- Gana el `rev` mayor; a igual `rev`, el `device` mayor. Repetidos y antiguos se ignoran
+- Aplicar un cambio remoto NO genera otro envío (evita el eco)
+- Al arrancar, encender la pantalla o cambiar de red: `hello`
+- Se bloquea con `mode == focus` y `status` distinto de `stopped`
+
+## QR
+Si tras un cambio en el PC no llega un `ack` en 2 s, se ofrece un QR con el mismo `state` firmado, regenerado cada segundo. Solo de PC a móvil.
+Es un enlace `foco://sync?m=<mensaje en base64url>` (o `foco://pair?...` para emparejar) que se abre con la cámara del móvil; la app no pide permiso de cámara.
+Cualquier web puede abrir estos enlaces: `sync` exige un MAC válido y `pair` siempre pide confirmación.
+Para que un escaneo cubra toda la sesión, las dos apps necesitan las mismas duraciones y el avance automático activado.
+
+## Bloqueo
+- Linux: `foco-helper` edita `/etc/hosts` y cierra procesos. Solo acepta `block`, `unblock` y `status` por un socket Unix; la lista la lee él de un fichero de root. Si `foco` desaparece 30 s, desbloquea
+- Android: `VpnService` cuya única ruta es su DNS virtual; dominio bloqueado, NXDOMAIN
+
+## Límites aceptados
+- Sincroniza en la misma red o por QR
+- Un DNS cifrado puesto a mano, un proxy u otra VPN pueden saltarse el bloqueo

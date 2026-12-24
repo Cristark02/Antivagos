@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "id": "instagram",
+      "domains": ["instagram.com", "www.instagram.com", "i.instagram.com", "graph.instagram.com", "cdninstagram.com"],
+      "android": ["com.instagram.android"],
+      "windows_exe": [],
+      "linux_proc": []
+    },
+    {
+      "id": "tiktok",
+      "domains": ["tiktok.com", "www.tiktok.com", "m.tiktok.com", "vm.tiktok.com", "tiktokv.com", "tiktokcdn.com"],
+      "android": ["com.zhiliaoapp.musically"],
+      "windows_exe": [],
+      "linux_proc": []
+    },
+    {
+      "id": "x",
+      "domains": ["x.com", "www.x.com", "api.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com", "api.twitter.com", "twimg.com"],
+      "android": ["com.twitter.android"],
+      "windows_exe": [],
+      "linux_proc": []
+    },
+    {
+      "id": "facebook",
+      "domains": ["facebook.com", "www.facebook.com", "m.facebook.com", "web.facebook.com"],
+      "android": ["com.facebook.katana"],
+      "windows_exe": [],
+      "linux_proc": []
+    },
+    {
+      "id": "reddit",
+      "domains": ["reddit.com", "www.reddit.com", "old.reddit.com", "oauth.reddit.com", "gql.reddit.com", "redd.it", "i.redd.it", "v.redd.it"],
+      "android": ["com.reddit.frontpage"],
+      "windows_exe": [],
+      "linux_proc": []
+    },
+    {
+      "id": "discord",
+      "enabled": false,
+      "domains": ["discord.com", "www.discord.com", "gateway.discord.gg", "discord.gg", "discordapp.com", "cdn.discordapp.com"],
+      "android": ["com.discord"],
+      "windows_exe": ["Discord.exe"],
+      "linux_proc": ["Discord"]
+    },
+    {
+      "id": "youtube",
+      "enabled": false,
+      "domains": ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "youtubei.googleapis.com"],
+      "android": ["com.google.android.youtube"],
+      "windows_exe": [],
+      "linux_proc": []
+    }
+  ]
+}
