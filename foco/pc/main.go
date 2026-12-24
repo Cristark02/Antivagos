@@ -12,6 +12,7 @@ import (
 	"syscall"
 	"time"
 
+	"foco/bloqueo"
 	"foco/focustimer"
 	"foco/sincro"
 )
@@ -20,7 +21,16 @@ const nombre = "foco"
 
 func main() {
 	log.SetFlags(log.Ltime)
-	if err := sincronizar(); err != nil {
+	var err error
+	switch args := os.Args[1:]; {
+	case len(args) == 0:
+		err = sincronizar()
+	case args[0] == "helper":
+		err = ayudar(args[1:])
+	default:
+		err = fmt.Errorf("uso: %s [helper]", nombre)
+	}
+	if err != nil {
 		fmt.Fprintf(os.Stderr, "%s: %v\n", nombre, err)
 		os.Exit(1)
 	}
@@ -60,6 +70,30 @@ func sincronizar() error {
 	fin := make(chan error, 2)
 	go func() { fin <- red.Servir(nodo) }()
 	go func() { fin <- puente.Servir(ctx, nodo) }()
+	go vigilar(ctx, nodo, bloqueo.NuevaGuardia(socketAyudante, time.Now))
 	nodo.Hola()
 	return <-fin
+}
+
+// vigilar pide bloquear o desbloquear según la cuenta del nodo, que sigue aunque
+// Focus Timer esté cerrado.
+func vigilar(ctx context.Context, nodo *sincro.Nodo, guardia *bloqueo.Guardia) {
+	reloj := time.NewTicker(500 * time.Millisecond)
+	defer reloj.Stop()
+	ultimo := ""
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-reloj.C:
+		}
+		fallo := ""
+		if err := guardia.Revisar(nodo.Estado()); err != nil {
+			fallo = err.Error()
+		}
+		if fallo != ultimo && fallo != "" {
+			log.Print("Sin bloqueo: ", fallo)
+		}
+		ultimo = fallo
+	}
 }
