@@ -393,13 +393,15 @@ class TimerManager(
 
     /**
      * See [saveTimeToDb]. Must only be called while holding [saveLock].
+     *
+     * @param limit Foco: the elapsed time according to another device, past which nothing counts
      */
-    private suspend fun saveElapsedTime() {
+    private suspend fun saveElapsedTime(limit: Long = Long.MAX_VALUE) {
         val timerState = _timerState.value
         val currentTopic = stateRepository.currentTopic.value
 
         // An interval cannot contribute more time than its own length
-        val elapsed = elapsedInInterval().coerceAtMost(intervalDuration())
+        val elapsed = elapsedInInterval().coerceAtMost(minOf(intervalDuration(), limit))
         val duration = (elapsed - lastSavedDuration).coerceIn(0L, MAX_SAVED_DURATION)
 
         if (duration > 0L) {
@@ -410,7 +412,8 @@ class TimerManager(
             }
         }
 
-        lastSavedDuration = elapsed
+        // Foco: another device may have moved the interval back, over time that is already saved
+        lastSavedDuration = maxOf(lastSavedDuration, elapsed)
     }
 
     /**
@@ -619,7 +622,14 @@ class TimerManager(
             val running = state.status == Status.RUNNING
 
             saveLock.withLock {
-                saveElapsedTime()
+                // Only time measured here counts, and only once. If in doubt, it is still the same
+                // interval: the other device may have paused it long before this one found out
+                val before = syncState()
+                val sameInterval =
+                    before.status != Status.STOPPED && before.mode == state.mode
+                saveElapsedTime(limit = if (sameInterval) state.elapsed else Long.MAX_VALUE)
+                val alreadySaved = if (sameInterval) lastSavedDuration else 0L
+
                 beginInterval(startNow = true)
                 remoteDuration = if (infinite) 0L else state.duration.coerceAtMost(INFINITE_DURATION)
                 // The time already elapsed is a negative pause, since the device may have been up
@@ -627,7 +637,7 @@ class TimerManager(
                 pauseDuration =
                     -if (infinite) state.elapsed else state.elapsed.coerceIn(0L, remoteDuration)
                 if (!running) pauseTime = startTime
-                lastSavedDuration = -pauseDuration
+                lastSavedDuration = maxOf(alreadySaved, -pauseDuration)
             }
 
             // Stays in the current cycle if it can, else moves on to the next one in that mode
