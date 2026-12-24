@@ -21,3 +21,20 @@
 Aún no sincroniza (llega en el 05): solo se comprueba que el temporizador sigue como antes.
 - [ ] En el móvil, empezar un foco, pausar, reanudar, saltar y reiniciar → se comporta como en Tomato y las estadísticas suman el tiempo hecho.
 - [ ] Con un foco pausado, quitar la app de recientes y abrirla otra vez → conserva la fase y el tiempo.
+
+## 05 Android: red local y permisos
+Hace falta el PC con `install.sh` hecho (paso del 03), Focus Timer abierto y los dos en la misma wifi, con las mismas duraciones y avance automático.
+- [ ] Instalar el APK y abrirlo → no pide ningún permiso nuevo al abrir.
+- [ ] Ajustes → «Sincronizar con tu ordenador», escribir `abc` → dice que el código tiene 16 caracteres y no lo guarda.
+- [ ] Escribir el código en minúsculas y sin guiones → sale «Para hablar con tu ordenador»; «Continuar» → pregunta de Android (Android 17; en versiones anteriores no sale nada). Permitir → en unos 5 s «Conectado con tu ordenador».
+- [ ] Repetir desemparejando y eligiendo «No permitir» → la fila dice «Falta el permiso de red local», el temporizador funciona igual y no vuelve a preguntar solo. Tocar la fila del permiso → vuelve a explicar y preguntar, o abre los ajustes de la app si Android ya no pregunta.
+- [ ] Primer pomodoro con los avisos sin conceder → sale «Para ver la cuenta atrás» una sola vez; el tiempo corre aunque digas «Ahora no».
+- [ ] En el PC: empezar, pausar, reanudar, saltar y parar → el móvil hace lo mismo en menos de 2 s, con la notificación, el widget y el botón rápido al día. Lo mismo del móvil al PC.
+- [ ] Emparejado y con todo parado, salir de la app → notificación «Esperando a tu ordenador». Empezar en el PC → el móvil empieza.
+- [ ] Móvil con la pantalla apagada 30 min en reposo y empezar en el PC → apuntar cuánto tarda; al encender la pantalla se pone al día en menos de 2 s.
+- [ ] Apagar la wifi del móvil, empezar un foco en el PC y encenderla → se pone al día en menos de 5 s.
+- [ ] En el PC, una duración de foco distinta (p. ej. 40 min) y empezar → la app y la barra de la notificación muestran 40 min y el progreso va bien, también con barra por intervalos.
+- [ ] Con la alarma sonando en el móvil, empezar la fase siguiente en el PC → la alarma se calla y el móvil sigue la fase sin pausarse.
+- [ ] Con No molestar activado en el tema: empezar un foco en el PC lo activa y el descanso lo quita.
+- [ ] «Desemparejar» → la notificación de espera desaparece y el PC deja de afectar al móvil.
+- [ ] Reiniciar el móvil → no escucha hasta abrir la app una vez.

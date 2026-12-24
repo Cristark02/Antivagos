@@ -19,6 +19,7 @@ package org.nsh07.pomodoro.service
 
 import android.annotation.SuppressLint
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.ComponentName
 import android.content.Intent
@@ -49,6 +50,9 @@ import org.koin.core.component.KoinComponent
 import org.nsh07.pomodoro.R
 import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.di.ActivityCallbacks
+import org.nsh07.pomodoro.foco.Control
+import org.nsh07.pomodoro.foco.Status
+import org.nsh07.pomodoro.foco.escuchar
 import org.nsh07.pomodoro.qsTile.TomatoQSTileService
 import org.nsh07.pomodoro.ui.timerScreen.viewModel.TimerMode
 import org.nsh07.pomodoro.utils.millisecondsToStr
@@ -92,6 +96,11 @@ class TimerService : Service(), KoinComponent {
 
     private var foreground = false
 
+    /** Foco: la red, mientras haya un ordenador emparejado */
+    private val foco: Control by inject()
+    private var escucha: Job? = null
+    private var dndPuesto = false
+
     override fun onBind(intent: Intent?): IBinder? {
         return null
     }
@@ -101,6 +110,7 @@ class TimerService : Service(), KoinComponent {
         updateProgressSegments()
         isRunning = true
         alarm = initializeMediaPlayer()
+        if (foco.debeEscuchar) empezarEscucha()
     }
 
     override fun onDestroy() {
@@ -131,8 +141,9 @@ class TimerService : Service(), KoinComponent {
         val wasForeground = foreground
 
         // RESUME arrives through plain startService(), and promotes only if a session needs it
-        if (action != Actions.RESUME.toString() && action != Actions.UPDATE_ALARM_TONE.toString())
-            startForegroundService()
+        if (action != Actions.RESUME.toString() && action != Actions.UPDATE_ALARM_TONE.toString() &&
+            action != Actions.FOCO_DEJAR.toString()
+        ) startForegroundService()
 
         // Every action below changes the timer, so none may run before the stored session is back
         when (action) {
@@ -186,6 +197,34 @@ class TimerService : Service(), KoinComponent {
             Actions.STOP_ALARM.toString() -> stopAlarm()
 
             Actions.UPDATE_ALARM_TONE.toString() -> updateAlarmTone()
+
+            Actions.FOCO_ESCUCHAR.toString() -> {
+                empezarEscucha()
+                skipScope.launch {
+                    timerManager.awaitRestore()
+                    mostrarSesion()
+                }
+            }
+
+            Actions.FOCO_DEJAR.toString() -> skipScope.launch {
+                escucha?.cancel()
+                escucha = null
+                timerManager.awaitRestore()
+                mostrarSesion()
+            }
+
+            Actions.FOCO_APLICAR.toString() -> skipScope.launch {
+                timerManager.awaitRestore()
+                // El otro equipo ya ha seguido adelante: lo que sonaba aquí sobra
+                if (_timerState.value.alarmRinging) silenciarAlarma()
+                val concentrando = _timerState.value.timerRunning &&
+                        _timerState.value.timerMode == TimerMode.FOCUS
+                // Solo se quita el No molestar que se haya puesto aquí, no el del usuario
+                if (concentrando || dndPuesto) setDoNotDisturb(concentrando)
+                mostrarSesion()
+                updateWidget()
+                updateQSTile()
+            }
         }
         return START_NOT_STICKY
     }
@@ -207,6 +246,40 @@ class TimerService : Service(), KoinComponent {
         updateQSTile()
 
         return true
+    }
+
+    private fun empezarEscucha() {
+        if (escucha?.isActive == true) return
+        escucha = timerScope.launch { escuchar(this@TimerService, foco) }
+    }
+
+    /** Foco: pone el servicio y la notificación como esté la sesión, venga de donde venga. */
+    private fun mostrarSesion() {
+        if (resumeRestoredTimer()) return
+        updateProgressSegments()
+        notificationBuilder.clearActions().addTimerActions(this, getString(R.string.start))
+        if (timerManager.syncState().status == Status.STOPPED) stopForegroundService()
+        else showTimerNotification(stateRepository.time.value.toInt(), paused = true)
+    }
+
+    /** Foco: con el temporizador parado, el servicio sigue esperando al ordenador. */
+    @SuppressLint("MissingPermission") // sin permiso no se muestra, y el servicio sigue
+    private fun mostrarEspera() {
+        notificationManager.notify(
+            1,
+            NotificationCompat.Builder(this, "timer")
+                .setSmallIcon(R.drawable.tomato_logo_notification)
+                .setContentTitle("Esperando a tu ordenador")
+                .setContentIntent(
+                    PendingIntent.getActivity(
+                        this, 0, packageManager.getLaunchIntentForPackage(packageName),
+                        PendingIntent.FLAG_IMMUTABLE
+                    )
+                )
+                .setSilent(true)
+                .setOngoing(true)
+                .build()
+        )
     }
 
     private suspend fun onTimerTick(
@@ -259,7 +332,9 @@ class TimerService : Service(), KoinComponent {
 
         if (complete) notificationBuilder.clearActions().addStopAlarmAction(this)
 
-        val totalTime = when (timerState.timerMode) {
+        // Foco: la fase puede durar lo que diga el otro equipo, no lo que diga el tema
+        val totalTime = timerState.totalTime.toInt()
+        val topicTime = when (timerState.timerMode) {
             TimerMode.FOCUS -> currentTopic.focusTime.toInt()
             TimerMode.SHORT_BREAK -> currentTopic.shortBreakTime.toInt()
             else -> currentTopic.longBreakTime.toInt()
@@ -307,7 +382,7 @@ class TimerService : Service(), KoinComponent {
                                 if (timerState.timerMode == TimerMode.FOCUS) (Long.MAX_VALUE - remainingTime).toInt()
                                 else (totalTime - remainingTime)
                             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA && !settingsState.singleProgressBar) {
-                                (totalTime - remainingTime) + ((timerManager.cycles + 1) / 2) * currentTopic.focusTime.toInt() + (timerManager.cycles / 2) * currentTopic.shortBreakTime.toInt()
+                                (totalTime - remainingTime).coerceAtMost(topicTime) + ((timerManager.cycles + 1) / 2) * currentTopic.focusTime.toInt() + (timerManager.cycles / 2) * currentTopic.shortBreakTime.toInt()
                             } else (totalTime - remainingTime)
                         )
                 )
@@ -366,11 +441,10 @@ class TimerService : Service(), KoinComponent {
                 } else {
                     it.addProgressSegment(
                         NotificationCompat.ProgressStyle.Segment(
-                            when (_timerState.value.timerMode) {
-                                TimerMode.FOCUS -> currentTopic.focusTime.toInt()
-                                TimerMode.SHORT_BREAK -> currentTopic.shortBreakTime.toInt()
-                                else -> currentTopic.longBreakTime.toInt()
-                            }
+                            // Foco: ver showTimerNotification
+                            if (_timerState.value.infiniteFocus && _timerState.value.timerMode == TimerMode.FOCUS)
+                                currentTopic.focusTime.toInt()
+                            else _timerState.value.totalTime.toInt()
                         )
                     )
                 }
@@ -425,8 +499,32 @@ class TimerService : Service(), KoinComponent {
     fun stopAlarm(fromAutoStop: Boolean = false) {
         updateProgressSegments() // Make sure notification style is initialized
 
-        val settingsState = _settingsState.value
         val currentTopic = stateRepository.currentTopic.value
+        silenciarAlarma()
+        notificationBuilder.clearActions().addTimerActions(
+            this,
+            getString(R.string.start_next)
+        )
+        showTimerNotification(
+            when (_timerState.value.timerMode) {
+                TimerMode.FOCUS -> currentTopic.focusTime.toInt()
+                TimerMode.SHORT_BREAK -> currentTopic.shortBreakTime.toInt()
+                else -> currentTopic.longBreakTime.toInt()
+            }, paused = true, complete = false
+        )
+
+        // Off the main thread like every other action, since starting writes the session out
+        if (currentTopic.autostartNextSession && !fromAutoStop)  // auto start next session
+            // Foco: si ya la ha empezado el ordenador, alternar la pausaría
+            skipScope.launch { if (!_timerState.value.timerRunning) toggleTimer() }
+
+        CoroutineScope(Dispatchers.IO).launch {
+            updateWidget()
+        }
+    }
+
+    private fun silenciarAlarma() {
+        val settingsState = _settingsState.value
         autoAlarmStopScope?.cancel()
 
         if (settingsState.alarmEnabled) {
@@ -448,25 +546,6 @@ class TimerService : Service(), KoinComponent {
 
         _timerState.update { currentState ->
             currentState.copy(alarmRinging = false)
-        }
-        notificationBuilder.clearActions().addTimerActions(
-            this,
-            getString(R.string.start_next)
-        )
-        showTimerNotification(
-            when (_timerState.value.timerMode) {
-                TimerMode.FOCUS -> currentTopic.focusTime.toInt()
-                TimerMode.SHORT_BREAK -> currentTopic.shortBreakTime.toInt()
-                else -> currentTopic.longBreakTime.toInt()
-            }, paused = true, complete = false
-        )
-
-        // Off the main thread like every other action, since starting writes the session out
-        if (currentTopic.autostartNextSession && !fromAutoStop)  // auto start next session
-            skipScope.launch { toggleTimer() }
-
-        CoroutineScope(Dispatchers.IO).launch {
-            updateWidget()
         }
     }
 
@@ -508,6 +587,7 @@ class TimerService : Service(), KoinComponent {
     }
 
     private fun setDoNotDisturb(doNotDisturb: Boolean) {
+        dndPuesto = doNotDisturb
         if (stateRepository.currentTopic.value.dndEnabled && notificationManagerService.isNotificationPolicyAccessGranted()) {
             if (doNotDisturb) {
                 notificationManagerService.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_PRIORITY)
@@ -535,6 +615,11 @@ class TimerService : Service(), KoinComponent {
     }
 
     private fun stopForegroundService() {
+        // Foco: emparejado, hay que seguir escuchando aunque el temporizador esté parado
+        if (escucha?.isActive == true && foco.debeEscuchar) {
+            mostrarEspera()
+            return
+        }
         foreground = false
         notificationManager.cancel(1)
         stopForeground(STOP_FOREGROUND_REMOVE)
@@ -547,7 +632,8 @@ class TimerService : Service(), KoinComponent {
     }
 
     enum class Actions {
-        TOGGLE, SKIP, RESET, UNDO_RESET, EXPIRE, RESUME, STOP_ALARM, UPDATE_ALARM_TONE
+        TOGGLE, SKIP, RESET, UNDO_RESET, EXPIRE, RESUME, STOP_ALARM, UPDATE_ALARM_TONE,
+        FOCO_ESCUCHAR, FOCO_DEJAR, FOCO_APLICAR
     }
 
     companion object {

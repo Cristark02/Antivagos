@@ -17,6 +17,7 @@
 
 package org.nsh07.pomodoro.ui.settingsScreen.screens
 
+import org.nsh07.pomodoro.foco.FocoAjustes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -59,6 +60,9 @@ actual fun PlatformSettings() {
         LocaleBottomSheet({ showLocaleSheet = it })
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        FocoAjustes()
+        Spacer(Modifier.height(12.dp))
+
         if (currentLocale != null)
             SegmentedListItem(
                 leadingContent = {

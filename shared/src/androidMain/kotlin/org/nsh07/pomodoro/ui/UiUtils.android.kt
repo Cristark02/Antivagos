@@ -17,7 +17,6 @@
 
 package org.nsh07.pomodoro.ui
 
-import android.Manifest
 import android.app.Activity
 import android.app.NotificationManager
 import android.content.Context
@@ -60,6 +59,10 @@ import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.alarm_sound
 import tomato.shared.generated.resources.app_name
 import tomato.shared.generated.resources.dnd_permission_message
+import org.koin.compose.koinInject
+import org.nsh07.pomodoro.foco.Control
+import org.nsh07.pomodoro.foco.PantallaPrevia
+import org.nsh07.pomodoro.foco.Permiso
 
 @Composable
 actual fun AodSystemBarsHandler(
@@ -143,11 +146,11 @@ actual fun rememberRequestDndPermissionCallback(): (Boolean) -> Unit {
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 actual fun rememberRequestNotificationPermissionCallback(): () -> Unit {
-    val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission(),
-        onResult = {}
-    )
-    return { permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }
+    if (LocalInspectionMode.current) return {}
+    // Foco: antes del permiso, una explicación, y solo la primera vez
+    val foco = koinInject<Control>()
+    PantallaPrevia(Permiso.AVISOS)
+    return { foco.alEmpezarPomodoro() }
 }
 
 @Composable

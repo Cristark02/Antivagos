@@ -59,3 +59,28 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - Las estadísticas prefieren contar de menos: el tiempo que el móvil no ha medido no aparece, y si se encadenan dos fases del mismo modo sin que se entere, puede faltar parte de la segunda.
   - `TimerManager.kt` es donde más probable es un conflicto al traer novedades de Tomato.
 - **Cambios respecto al plan**: el cambio en `TimerManager.kt` (141 líneas añadidas y 25 quitadas) es mayor de lo deseable, pero está en un solo fichero; el resto de Tomato apenas cambia. Se añade kotlinx.serialization para leer JSON y un tope de 1024 bytes por mensaje, porque uno muy anidado, enviado por cualquiera en la red, podía cerrar la app.
+
+## 05 Android: red local y permisos
+
+- **Hecho**: el móvil ya tiene todo lo necesario para sincronizar con el ordenador, aunque **no se ha probado en ningún dispositivo**.
+  - Ajustes: escribir o borrar el código de emparejamiento, estado de la conexión y permisos que faltan (`shared/src/androidMain/.../foco/`).
+  - Explicación previa antes de pedir el permiso de red local y el de avisos.
+  - Red multicast, saludo al volver la red o encender la pantalla y escucha con el temporizador parado (`androidApp/.../foco/`, `TimerService.kt`).
+  - Al llegar un cambio del ordenador se actualizan servicio, notificación, widget, botón rápido, No molestar y alarma.
+  - Corregidos los dos choques anotados en el 04 (alarma con avance automático y progreso con duraciones remotas).
+  - La lógica que no depende de Android está en `shared/src/commonMain/.../foco/` (`Control.kt`, `Enlace.kt`, `Codigo.kt`, `Permiso.kt`).
+- **Comprobado**: `scripts/test.sh todo` en verde y los permisos nuevos aparecen en el manifiesto final. Los tests, con red y almacenamiento falsos, demuestran la comprobación del código, que la red se abre, se cierra y se recupera, que sin permiso no rompe nada, que las pantallas previas salen cuando toca y que los cambios viajan en los dos sentidos entre temporizador y red. **NO demuestran nada de la capa de Android**: socket, multicast, servicio, notificaciones, diálogos ni Ajustes solo compilan. No se ha modificado ningún test existente.
+- **Pendiente que puede hacer Claude**:
+  - Que el PC salude al cambiar de red o despertar (bloque 08).
+  - Reenviar al reconectar un cambio hecho en el móvil sin red y en pausa; hoy se pierde hasta el siguiente cambio (bloque 08, toca el protocolo).
+  - Ofrecer el QR: al rechazar la red local, Ajustes ya dice «Sincronizar con QR» y todavía no existe (bloque 07).
+- **Pendiente que necesita al usuario**: seguir `PRUEBAS.md`, 05, con el móvil y el PC instalado, porque no hay dispositivo en el que probar.
+- **Revisar en el futuro**:
+  - Con la pantalla apagada y en reposo (Doze), Android puede retrasar o descartar el multicast. No hay forma de saberlo sin probar; el móvil debería ponerse al día al encender la pantalla.
+  - El comportamiento del permiso de red local en Android 17 sale de la documentación, no de una prueba.
+  - El punto de acceso propio está contemplado, pero Android no avisa de que aparece: solo se reintenta al encender la pantalla o cambiar de wifi.
+  - Si Android mata el servicio, o se reinicia el móvil, no se escucha hasta abrir la app.
+  - Emparejado, hay una notificación fija y la wifi recibe multicast todo el tiempo: conviene medir la batería.
+  - `TimerService.kt` es de Tomato y ha crecido: posible conflicto al traer novedades. `stopAlarm` se ha partido en dos.
+- **Cambios respecto al plan**: se reutiliza `TimerService` en vez de crear otro servicio. La notificación de avisos ya no se pide en cada arranque, solo tras su explicación la primera vez (después, desde Ajustes). Se añade a `permisos.md` una nota sobre los permisos que Android no pregunta. Los textos nuevos están solo en castellano.
+

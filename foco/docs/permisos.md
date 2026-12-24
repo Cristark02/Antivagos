@@ -13,6 +13,9 @@
 | Red local | Al emparejar el PC | Para hablar con tu ordenador | Android lo llama «dispositivos cercanos». Solo sirve para sincronizar el pomodoro por tu wifi. | Sincronizar con QR |
 | Notificaciones | Al empezar el primer pomodoro | Para ver la cuenta atrás | También te avisa cuando toca descansar. | Temporizador sin avisos |
 
+## Permisos que Android no pregunta
+Internet, estado de la red y multicast: solo para hablar con el ordenador emparejado por la red local. Foco no envía nada a internet.
+
 ## Reglas para el código
 - Los dominios consultados no se escriben en disco, registros ni informes de error, y no salen del móvil salvo la consulta DNS normal.
 - Sin analíticas ni bibliotecas de seguimiento.

@@ -34,6 +34,7 @@ import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.di.ActivityCallbacks
+import org.nsh07.pomodoro.foco.Control
 import org.nsh07.pomodoro.service.TimerManager
 import org.nsh07.pomodoro.service.TimerService
 import org.nsh07.pomodoro.ui.AppScreen
@@ -47,6 +48,7 @@ class MainActivity : ComponentActivity() {
     private val activityCallbacks: ActivityCallbacks by inject()
 
     private val timerManager: TimerManager by inject()
+    private val foco: Control by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,6 +90,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        foco.alAbrir()
         resumeStoredTimer()
     }
 

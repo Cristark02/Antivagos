@@ -7,7 +7,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 02 PC: conexión con Focus Timer
 - [x] 03 PC: bloqueo e instalador
 - [x] 04 Android: sincronización en el temporizador
-- [~] 05 Android: red local y permisos
+- [x] 05 Android: red local y permisos
 - [ ] 06 Android: bloqueo por DNS
 - [ ] 07 QR de respaldo
 - [ ] 08 Cierre: revisión y lista de pruebas
@@ -15,15 +15,12 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- Bloques 00 a 04 cerrados: `scripts/test.sh todo` en verde. El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
-- `install.sh` no se ha ejecutado nunca de verdad. Pasos reales en `PRUEBAS.md`.
-- El código de emparejamiento son 16 letras base32 en grupos (`XXXX-XXXX-XXXX-XXXX`) y la clave del HMAC es ese texto tal cual. El 05 y el 07 deben pasar lo tecleado a mayúsculas y con guiones.
-- Bloque 05: nadie crea aún `Sincronizador`. Hay que llamar a `servir()`, pasar lo recibido a `nodo.recibir` y llamar a `nodo.tick()` (sin despertar el móvil de más). Reloj `elapsedRealtime`; `enviar` no debe bloquear ni lanzar excepciones.
-- Bloque 05: `alAplicar` debe arrancar o parar el servicio y su bucle, y actualizar notificación, widget, No molestar y la alarma que esté sonando.
-- Bloque 05: `TimerService`, al parar la alarma con avance automático, llama a `toggleTimer`: hacerlo solo si `!timerRunning`, o pausaría lo que ya empezó el PC. Su notificación usa las duraciones del tema: con una remota mayor, el progreso saldría mal.
-- Bloque 06: la regla de bloqueo en Go es `bloqueo.DebeBloquear`.
-- Bloque 07: `PeerVisto()` es false también antes de oír a nadie; el QR se ofrece tras un cambio, pasados los 2 s.
-- Bloque 08: el PC solo reintenta abrir la red si falla al arrancar; no manda `hello` al cambiar de red ni al despertar.
+- Bloques 00 a 05 cerrados: `scripts/test.sh todo` en verde. El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
+- Ni `install.sh` ni nada del móvil se ha ejecutado de verdad (no hay dispositivo). Pasos en `PRUEBAS.md`.
+- Bloque 06: añadir `Permiso.VPN` (textos en `permisos.md`); `PantallaPrevia` y la fila de permisos que faltan en `FocoAjustes` asumen permisos de Android: la VPN se pide con `VpnService.prepare`.
+- Bloque 06: la regla de bloqueo en Go es `bloqueo.DebeBloquear`. El estado llega al móvil por `alAplicar`, pero los cambios hechos en el móvil no pasan por ahí.
+- Bloque 07: pasar el enlace `foco://` al nodo a través de `Control` y reutilizar `leerCodigo`. `pcVisto()` es false también antes de oír a nadie; el QR se ofrece tras un cambio, pasados los 2 s. «Sincronizar con QR» ya se muestra al rechazar la red local.
+- Bloque 08: el PC solo reintenta abrir la red si falla al arrancar y no manda `hello` al cambiar de red ni al despertar. Un cambio hecho en el móvil sin red y en pausa no se reenvía al volver.
 - Para probar con el Focus Timer real sin tocar el del usuario: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas.
 - Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`. `SettingsViewModelTest` (de Tomato) falló una vez por tiempo con el equipo cargado.
 
@@ -59,3 +56,9 @@ Una línea por decisión, con el motivo.
 - Al llegar otro modo, el ciclo avanza hasta el siguiente que lo tenga: el PC no envía el número de ciclo.
 - El primer ciclo sin empezar equivale a `stopped`.
 - El móvil solo cuenta en estadísticas el tiempo que ha medido él, y ante la duda cuenta de menos: así nada se repite.
+- El móvil escucha desde `TimerService`: ya en primer plano, lo remoto puede empezar el temporizador sin las restricciones de arranque en segundo plano, y hay una sola notificación.
+- No arranca al encender el móvil: hay que abrir la app una vez. Evita otro permiso y receptor.
+- Sin reintentos periódicos de red: se reintenta al cambiar de red, al encender la pantalla y al dar el permiso.
+- Solo wifi, cable o el punto de acceso propio; nunca datos móviles.
+- El código se guarda en `foco.xml`, fuera de las copias de seguridad.
+- Los textos de Foco van en castellano dentro del código: así no se tocan las traducciones de Tomato.
