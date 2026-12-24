@@ -1,0 +1,148 @@
+{
+ "key": "K7QX-2M9P",
+ "cases": [
+  {
+   "name": "state corriendo",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"d6e5b80e8bff5b5bd767221afab453ad9684149cc33bdaf71b92e8d8835ef135\"}",
+   "valid": true,
+   "canonical": "state|7|pc-a1b2|focus|running|754000|1500000"
+  },
+  {
+   "name": "state en pausa, descanso corto",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"short_break\",\"status\":\"paused\",\"elapsed_ms\":1,\"duration_ms\":300000,\"mac\":\"2d4816a830cad963ab45fcdfdb4ae1c8161f18b7cff380a8ebf863fb5fd8882e\"}",
+   "valid": true,
+   "canonical": "state|7|pc-a1b2|short_break|paused|1|300000"
+  },
+  {
+   "name": "state parado con elapsed 0",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"long_break\",\"status\":\"stopped\",\"elapsed_ms\":0,\"duration_ms\":900000,\"mac\":\"9e2f1a68607b26f519f667ccff82043b55427103e661aa63df8010095f4b8658\"}",
+   "valid": true,
+   "canonical": "state|7|pc-a1b2|long_break|stopped|0|900000"
+  },
+  {
+   "name": "hello",
+   "message": "{\"type\":\"hello\",\"device\":\"android-9f3c\",\"mac\":\"350d5da31d7a9cb06f08f0eef0b289b81e984af29efa51fc8b51874cecc89bdc\"}",
+   "valid": true,
+   "canonical": "hello||android-9f3c||||"
+  },
+  {
+   "name": "ack",
+   "message": "{\"type\":\"ack\",\"rev\":7,\"device\":\"android-9f3c\",\"mac\":\"46916324e2ef2f77917ae4b16d3df5713d8799a4fb77a4a30671515a48778087\"}",
+   "valid": true,
+   "canonical": "ack|7|android-9f3c||||"
+  },
+  {
+   "name": "device con caracteres no ASCII",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"móvil-ñ\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"d84dd312f28a2a9cc374af804e1429fe8037ce733466bbf02c7f7c9b80638018\"}",
+   "valid": true,
+   "canonical": "state|7|móvil-ñ|focus|running|754000|1500000"
+  },
+  {
+   "name": "orden de campos distinto",
+   "message": "{\"mac\":\"d6e5b80e8bff5b5bd767221afab453ad9684149cc33bdaf71b92e8d8835ef135\",\"duration_ms\":1500000,\"elapsed_ms\":754000,\"status\":\"running\",\"mode\":\"focus\",\"device\":\"pc-a1b2\",\"rev\":7,\"type\":\"state\"}",
+   "valid": true,
+   "canonical": "state|7|pc-a1b2|focus|running|754000|1500000"
+  },
+  {
+   "name": "campo desconocido se ignora",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"d6e5b80e8bff5b5bd767221afab453ad9684149cc33bdaf71b92e8d8835ef135\",\"extra\":\"x\"}",
+   "valid": true,
+   "canonical": "state|7|pc-a1b2|focus|running|754000|1500000"
+  },
+  {
+   "name": "MAC incorrecto",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"0000000000000000000000000000000000000000000000000000000000000000\"}",
+   "valid": false
+  },
+  {
+   "name": "MAC de otro código",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"fa5f8f1c839debff775f0ac122afca5104782792367b224fec72b0ef814d1e7a\"}",
+   "valid": false
+  },
+  {
+   "name": "sin MAC",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000}",
+   "valid": false
+  },
+  {
+   "name": "MAC en mayúsculas",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"D6E5B80E8BFF5B5BD767221AFAB453AD9684149CC33BDAF71B92E8D8835EF135\"}",
+   "valid": false
+  },
+  {
+   "name": "campo alterado tras firmar",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":1,\"duration_ms\":1500000,\"mac\":\"d6e5b80e8bff5b5bd767221afab453ad9684149cc33bdaf71b92e8d8835ef135\"}",
+   "valid": false
+  },
+  {
+   "name": "JSON cortado",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"d6e5b80e8bff5b5bd767221afab453ad9684149cc33bdaf71b92e8d8835ef",
+   "valid": false
+  },
+  {
+   "name": "no es un objeto",
+   "message": "[1,2,3]",
+   "valid": false
+  },
+  {
+   "name": "vacío",
+   "message": "",
+   "valid": false
+  },
+  {
+   "name": "rev como texto",
+   "message": "{\"type\":\"state\",\"rev\":\"7\",\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"d6e5b80e8bff5b5bd767221afab453ad9684149cc33bdaf71b92e8d8835ef135\"}",
+   "valid": false
+  },
+  {
+   "name": "elapsed_ms con decimales",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":1.5,\"duration_ms\":1500000,\"mac\":\"e53d859e1cb7503a7b3e124663b561bb5f9a586d94ecc898e9da4f30fa7276ac\"}",
+   "valid": false
+  },
+  {
+   "name": "tipo desconocido",
+   "message": "{\"type\":\"reset\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"75378eea62393f04b1407bf6bf0c9b9cc98b609acbc2c8946b1ec4ce17ac03e7\"}",
+   "valid": false
+  },
+  {
+   "name": "mode desconocido",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"nap\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"6f389e9dd21b6f265d12447f563f44c66175699a969030bf6f2d4a6c52419ac0\"}",
+   "valid": false
+  },
+  {
+   "name": "status desconocido",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"done\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"bd9cb3c4145d9b17806ad7052e09dd981078da04f9769daf20e2291fff94a278\"}",
+   "valid": false
+  },
+  {
+   "name": "elapsed_ms negativo",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":-1,\"duration_ms\":1500000,\"mac\":\"cbc376120acb646c1881f6123356bdffaadee49636d0f207004f30d164144f75\"}",
+   "valid": false
+  },
+  {
+   "name": "rev negativo",
+   "message": "{\"type\":\"state\",\"rev\":-1,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"5f080cbe40d5a61f28587a881abb61e7c4dc8158da13cf45b72ae68e27fb4786\"}",
+   "valid": false
+  },
+  {
+   "name": "device vacío",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"c0ac58434eaf392558f669e131b5bd8383cfcf13c85a1ef7a9de86153729fae4\"}",
+   "valid": false
+  },
+  {
+   "name": "device con barra vertical",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc|1\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"duration_ms\":1500000,\"mac\":\"1dc7308c046007dda8dbbf8e8de338dcc9d898f239d52cf24c2bf515887bbaa4\"}",
+   "valid": false
+  },
+  {
+   "name": "state sin duration_ms",
+   "message": "{\"type\":\"state\",\"rev\":7,\"device\":\"pc-a1b2\",\"mode\":\"focus\",\"status\":\"running\",\"elapsed_ms\":754000,\"mac\":\"c8eda501c3aa9a80e2633da8be852c99c3e7c752067c193fd68ecdc3ec8ee96b\"}",
+   "valid": false
+  },
+  {
+   "name": "ack sin rev",
+   "message": "{\"type\":\"ack\",\"device\":\"android-9f3c\",\"mac\":\"48f8b7179eb0677c4f236ba996f4200ad7a6ef9a711600aa22f015a7b06bdcaa\"}",
+   "valid": false
+  }
+ ]
+}

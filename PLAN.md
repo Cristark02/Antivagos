@@ -3,7 +3,7 @@
 Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesita al usuario). Detalle en `foco/docs/bloques/NN.md`.
 
 - [x] 00 Base: compilar Tomato y darle identidad propia
-- [ ] 01 PC: mensajes y reglas de sincronización
+- [~] 01 PC: mensajes y reglas de sincronización
 - [ ] 02 PC: conexión con Focus Timer
 - [ ] 03 PC: bloqueo e instalador
 - [ ] 04 Android: sincronización en el temporizador
