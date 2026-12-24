@@ -10,18 +10,18 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 05 Android: red local y permisos
 - [x] 06 Android: bloqueo por DNS
 - [x] 07 QR de respaldo
-- [~] 08 Cierre: revisión y lista de pruebas
+- [x] 08 Cierre: revisión y lista de pruebas
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- Bloques 00 a 07 cerrados: `scripts/test.sh todo` en verde. El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
-- Ni `install.sh` ni nada del móvil se ha ejecutado de verdad (no hay dispositivo). Pasos en `PRUEBAS.md`. Lo más dudoso del 07: que la cámara ofrezca abrir `foco://`; la alternativa está en `foco/docs/bloques/07.md`.
-- La variante `foss` de Tomato quitaba `ACCESS_NETWORK_STATE`; ya no. `scripts/test.sh apk` revisa el manifiesto final: mirar siempre ese, no el de `main`.
-- Bloque 08: el PC solo reintenta abrir la red si falla al arrancar y no manda `hello` al cambiar de red ni al despertar. Un cambio hecho en el móvil sin red y en pausa no se reenvía al volver.
-- Bloque 08: `PRIVACY.md` debe contar que las consultas DNS permitidas salen en claro hacia el DNS de la red durante el foco, aunque Android las cifrase en modo «Automático».
-- Bloque 08: `README.md` debe contar `foco qr`, `foco emparejar` y los paquetes de GTK 4 para Python. Valorar cómo apagar el aviso del QR a quien no use el móvil.
-- Un test revisa el código fuente de `ConsultaDns`, `FiltroDns` y `BloqueoVpnService`: si se renombran o se les añade un registro, falla.
+- Todos los bloques cerrados. `scripts/test.sh todo` en verde desde un clon limpio. Lo siguiente es del usuario: instalar y seguir `PRUEBAS.md`. Resumen al principio de `INFORME.md`.
+- Nada se ha ejecutado en un móvil ni con root, y nada se ha subido ni enviado.
+- El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
+- Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → ampliar `foco/blocklist.json` (la ya instalada en `/etc/foco/` no se actualiza sola).
+- Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez.
+- `scripts/test.sh apk` revisa el manifiesto final y las dependencias de `foss`, no el manifiesto de `main`.
+- Un test revisa el código fuente de `ConsultaDns`, `FiltroDns` y `BloqueoVpnService`: si se renombran o se les añade un registro, falla. Otro, los enlaces de «Acerca de» y la ficha de `fastlane/`.
 - Para probar con el Focus Timer real, o la ventana del QR, sin tocar la sesión del usuario: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas.
 - Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`. `SettingsViewModelTest` (de Tomato) falló una vez por tiempo con el equipo cargado.
 

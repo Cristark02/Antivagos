@@ -1,3 +1,21 @@
+# Resumen (24 de diciembre de 2026)
+
+**Los nueve bloques están escritos y pasan sus tests, pero nada se ha usado aún de verdad**: ni en un móvil, ni con el instalador, ni entre dos equipos. Lo siguiente es instalar y seguir `PRUEBAS.md` (18 pasos; lo que más puede fallar, al principio).
+
+- **Qué funciona, según los tests**: la sincronización entre Focus Timer y el móvil en los dos sentidos, el bloqueo por `/etc/hosts` en Linux y por DNS en Android, el QR de respaldo, el instalador en simulacro y la app, que compila también en su versión de publicación.
+- **Qué falta**: un APK publicado, capturas para F-Droid, un icono propio (hoy es el de Tomato) y traducir las pantallas de Foco, que están solo en español.
+- **Qué te necesita**:
+  1. Seguir `PRUEBAS.md` con el móvil y el PC.
+  2. Subir la rama a GitHub: hasta entonces, los enlaces de «Acerca de» no llevan a los ficheros nuevos.
+  3. Decidir si se publica: `foco/docs/fdroid.md` tiene los pasos y `foco/docs/aviso.md` el mensaje a los autores, que conviene leer antes de enviarlo porque habla en tu nombre.
+- **Qué vigilar**:
+  - Que la cámara del móvil abra enlaces `foco://`. Si no, hay alternativa en `foco/docs/bloques/07.md`.
+  - Apps o navegadores con DNS propio, que se saltan el bloqueo.
+  - El móvil en reposo, que puede tardar en enterarse de un cambio.
+  - Las versiones nuevas de Focus Timer: fijar el tiempo usa algo que no está documentado.
+
+Lo que sigue es el informe de cada bloque en el momento de cerrarlo. Los números de `PRUEBAS.md` que citan son los de entonces: después se ha reordenado.
+
 # Informe por bloques
 
 ## 00 Base (reconstruida)
@@ -135,3 +153,37 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - El QR de emparejar lleva el código secreto: no conviene enseñarlo en una pantalla compartida.
   - `MainActivity` es ahora `singleTask`, para no abrir dos veces la app desde la cámara. Es un cambio en un fichero de Tomato.
 - **Cambios respecto al plan**: la ventana va dentro del programa `foco` en vez de instalarse aparte. Se añaden dos bibliotecas de Go: `rsc.io/qr` y, solo para tests, `gozxing` (en `CREDITS.md`). El arreglo del permiso no estaba en el plan.
+
+## 08 Cierre
+
+- **Hecho**:
+  - Revisión de todo lo cambiado respecto a Tomato. Fallos corregidos:
+    - El PC dejaba de oír al móvil al cambiar de red, y no preguntaba al despertar. Ahora mira cada 5 s por dónde saldría el multicast y, si cambia o ha estado suspendido, vuelve a abrir la red y saluda (`foco/pc/sincro/enlace.go`, `reloj.go`).
+    - El reloj del PC se paraba durante la suspensión: al despertar podía atrasar al móvil. Ahora usa uno que la cuenta.
+    - Un cambio hecho sin red y en pausa se perdía. Ahora se repite al volver la red, en el PC y en el móvil (`nodo.go`, `Nodo.kt`).
+    - Al pasar los datos a un móvil nuevo se copiaban el código y el identificador, y los dos móviles parecerían uno. Ya no se copian: hay que emparejar otra vez.
+    - El aviso «El móvil no contesta» no se podía apagar. Ahora tiene «No volver a avisar».
+    - La app decía «Tomato+» en la pantalla principal y en «Acerca de». Ahora dice «Foco».
+  - `README.md` y `PRIVACY.md` nuevos, y «Acerca de» con código, privacidad y créditos.
+  - F-Droid: ficha propia en inglés y español, pasos en `foco/docs/fdroid.md` y una comprobación en `scripts/test.sh apk` de que `foss` no lleva nada propietario.
+  - `PRUEBAS.md` en 18 pasos y borrador del mensaje a los autores. No se ha enviado ni subido nada.
+- **Comprobado**:
+  - `scripts/test.sh todo` pasa desde un clon limpio (con `local.properties` apuntando al SDK; las bibliotecas ya descargadas se reutilizan).
+  - Los tests demuestran, con redes simuladas, que se reabre al cambiar de red, que se nota la suspensión, que el cambio sin confirmar llega y que no se avisa más si se pide.
+  - La versión de publicación compila con el código reducido.
+  - NO demuestran que funcione con una wifi o una suspensión reales, ni con `install.sh` ejecutado. «Acerca de» compila y sus enlaces apuntan a ficheros que existen, pero no se ha visto en pantalla. La versión reducida no se ha ejecutado. La receta de F-Droid no se ha pasado por sus herramientas.
+- **Pendiente que puede hacer Claude** (ya sin bloque; según lo que digan las pruebas):
+  - Si la cámara no abre `foco://`: enlace `https` a una página que abra la app.
+  - Si alguna app se salta el DNS: ampliar la lista o bloquearla aparte.
+  - Traducir las pantallas de Foco.
+- **Pendiente que necesita al usuario**: lo del resumen de arriba.
+- **Revisar en el futuro**:
+  - Seguridad del ayudante root: no se han encontrado formas de que otro usuario lo use ni de hacerle escribir algo que no sea la lista. Si su socket falla (por ejemplo, sin descriptores libres), termina, desbloquea y systemd lo reinicia.
+  - Alguien en la misma wifi puede leer los mensajes y repetir uno reciente, lo que movería la cuenta de la fase en curso. No puede inventar cambios.
+  - Un cambio sin confirmar se olvida si antes de volver la red se reinicia el programa o la app.
+  - Si Android cerrase la VPN sin avisar, la app seguiría diciendo que bloquea. Se ve porque falta la llave.
+  - Una VPN en el PC que se lleve todo el tráfico impide la sincronización por red.
+  - `Hosts.Bloqueado` y `PeerVisto` (en Go) solo los usan los tests.
+  - La variante `play` conserva la clave de RevenueCat de Tomato: no hay que publicarla.
+  - Al traer cambios de Tomato habrá conflictos en `README.md` y `fastlane/`: se conservan los de Foco.
+- **Cambios respecto al plan**: la ficha no lleva imágenes, porque las de Tomato no enseñan Foco y para hacer otras hace falta un móvil. Lo demás, como estaba previsto.
