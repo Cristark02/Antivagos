@@ -39,6 +39,7 @@ import org.nsh07.pomodoro.ui.timerScreen.viewModel.TimerState
 import org.nsh07.pomodoro.utils.millisecondsToStr
 import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.infinite
+import kotlin.concurrent.Volatile
 import kotlin.time.Duration.Companion.milliseconds
 
 class TimerManager(
@@ -72,6 +73,13 @@ class TimerManager(
     /** Foco: length of the current interval as set by another device, 0 to use the topic's */
     private var remoteDuration = 0L
     private var snapshotRemoteDuration = 0L
+
+    /**
+     * Foco: called after the session changes here, but not in [applyRemote]. `automatic` is whether
+     * an interval ran out, instead of the user doing something.
+     */
+    @Volatile
+    var onSessionChange: (automatic: Boolean) -> Unit = {}
 
     private val timerStateSnapshot by lazy { stateRepository.timerStateSnapshot }
     private var hasSnapshot = false
@@ -264,6 +272,7 @@ class TimerManager(
             startTimerLoop(scope, onTick, onTimerExpired, onSkipComplete, setDoNotDisturb)
         }
 
+        onSessionChange(false)
         onStateChanged()
     }
 
@@ -369,6 +378,7 @@ class TimerManager(
         }
         updateExpiryAlarm()
         persist()
+        onSessionChange(true)
 
         true
     }
@@ -418,6 +428,7 @@ class TimerManager(
             startNextInterval = _timerState.value.timerRunning
         )
         updateExpiryAlarm()
+        onSessionChange(false)
     }
 
     /**
@@ -502,6 +513,11 @@ class TimerManager(
      * Stops the timer and puts it back at the start of the first focus interval.
      */
     suspend fun resetTimer(onCompletion: () -> Unit) {
+        resetSession(onCompletion)
+        onSessionChange(false)
+    }
+
+    private suspend fun resetSession(onCompletion: () -> Unit) {
         val currentTopic = stateRepository.currentTopic.value
 
         timerJob?.cancel()
@@ -564,6 +580,7 @@ class TimerManager(
         _timerState.update { timerStateSnapshot.timerState }
         updateExpiryAlarm()
         persist()
+        onSessionChange(false)
     }
 
     /** Foco: the session as it is told to other devices */
@@ -593,7 +610,7 @@ class TimerManager(
         expiryLock.withLock {
             val state = remote()
             if (state.status == Status.STOPPED) {
-                if (syncState().status != Status.STOPPED) resetTimer {}
+                if (syncState().status != Status.STOPPED) resetSession {}
                 return
             }
 
