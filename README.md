@@ -1,3 +1,5 @@
+**Foco** es un fork de [Tomato](https://github.com/nsh07/Tomato) que se sincroniza con Focus Timer y bloquea redes sociales durante el foco. Proyectos en los que se apoya y licencias: [CREDITS.md](CREDITS.md). Lo que sigue es el README original de Tomato.
+
 <div align="center">
   <img src="fastlane/metadata/android/en-US/images/featureGraphic.png">
 

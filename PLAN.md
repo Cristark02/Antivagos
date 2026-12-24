@@ -2,7 +2,7 @@
 
 Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesita al usuario). Detalle en `foco/docs/bloques/NN.md`.
 
-- [~] 00 Base: compilar Tomato y darle identidad propia
+- [x] 00 Base: compilar Tomato y darle identidad propia
 - [ ] 01 PC: mensajes y reglas de sincronización
 - [ ] 02 PC: conexión con Focus Timer
 - [ ] 03 PC: bloqueo e instalador
@@ -15,7 +15,9 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- (vacío)
+- Bloque 00 cerrado: `scripts/test.sh todo` en verde. El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git).
+- La compilación de depuración lleva sufijo: el id instalado es `app.foco.pomodoro.debug`.
+- `PRUEBAS.md` ya existe; añade cada bloque en su propia sección.
 
 ## Decisiones tomadas
 Una línea por decisión, con el motivo.
