@@ -38,6 +38,8 @@ tasks.withType(Test::class) {
     systemProperty("room.schemaDir", "$projectDir/schemas")
     inputs.dir("$rootDir/foco/vectors") // casos de Foco comunes con Go
     inputs.file("$rootDir/foco/docs/permisos.md") // los textos se comprueban contra él
+    inputs.file("$rootDir/foco/blocklist.json")
+    inputs.dir("$rootDir/androidApp/src/main/java/org/nsh07/pomodoro/foco") // un test revisa el código
     testLogging {
         exceptionFormat = TestExceptionFormat.FULL
         events = setOf(TestLogEvent.PASSED, TestLogEvent.SKIPPED, TestLogEvent.FAILED)

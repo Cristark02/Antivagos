@@ -22,6 +22,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -81,6 +83,10 @@ class TimerManager(
     @Volatile
     var onSessionChange: (automatic: Boolean) -> Unit = {}
 
+    /** Foco: changes once the timer is done changing, wherever that came from */
+    val guardados: StateFlow<Long> get() = _guardados
+    private val _guardados = MutableStateFlow(0L)
+
     private val timerStateSnapshot by lazy { stateRepository.timerStateSnapshot }
     private var hasSnapshot = false
     private val saveLock = Mutex()
@@ -103,6 +109,7 @@ class TimerManager(
 
     /** Writes the session out so that it outlives the process. */
     private fun persist() {
+        _guardados.update { it + 1 }
         // Until the stored session has been read back, writing would overwrite it
         if (!restoreJob.isCompleted) return
 
