@@ -17,6 +17,10 @@ Cada app lleva su propia cuenta. Foco solo transmite los cambios.
 - `mode`: `focus | short_break | long_break`; `status`: `stopped | running | paused`
 - `type`: `state`, `hello` (pide el estado) o `ack` (confirma un `rev`)
 - `mac`: HMAC-SHA256 en hexadecimal, con el código de emparejamiento, sobre los campos unidos con `|` en este orden: `type|rev|device|mode|status|elapsed_ms|duration_ms`. Campo ausente: cadena vacía
+- La clave del HMAC son los bytes UTF-8 del código; el MAC va en minúsculas
+- `state` lleva todos los campos; `ack`, solo `type`, `rev` y `device`; `hello`, solo `type` y `device`. Números enteros no negativos; `device` no vacío y sin `|`
+- `device`: en `state`, quién hizo ese `rev` (no quién envía); en `ack` y `hello`, quién envía
+- Casos comunes a Go y Kotlin en `foco/vectors/messages.json`
 
 ## Reglas
 - Multicast `239.255.70.67:53570`, TTL 1
@@ -24,6 +28,9 @@ Cada app lleva su propia cuenta. Foco solo transmite los cambios.
 - Cambio automático de fase: no sube `rev`; cada app lo hace sola. La repetición corrige diferencias de más de 2 s
 - Gana el `rev` mayor; a igual `rev`, el `device` mayor. Repetidos y antiguos se ignoran
 - Aplicar un cambio remoto NO genera otro envío (evita el eco)
+- Contra el eco, un «cambio» con el mismo `mode`, `status`, duración y menos de 2 s de diferencia no cuenta
+- Solo repite el autor. Con el mismo `rev` y `device`, la diferencia de 2 s se mide también a través del cambio de fase
+- A un `hello` se responde si `rev > 0`; el `ack` se envía por cada `state` ajeno aceptado o repetido
 - Al arrancar, encender la pantalla o cambiar de red: `hello`
 - Se bloquea con `mode == focus` y `status` distinto de `stopped`
 
