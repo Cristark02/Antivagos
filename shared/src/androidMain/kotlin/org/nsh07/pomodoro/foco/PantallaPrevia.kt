@@ -3,6 +3,7 @@ package org.nsh07.pomodoro.foco
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.net.VpnService
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -18,19 +19,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.koinInject
 
 private fun nombre(permiso: Permiso) = when (permiso) {
+    Permiso.VPN -> error("se pide con VpnService.prepare")
     Permiso.RED_LOCAL -> @SuppressLint("InlinedApi") Manifest.permission.ACCESS_LOCAL_NETWORK
     Permiso.AVISOS -> @SuppressLint("InlinedApi") Manifest.permission.POST_NOTIFICATIONS
 }
 
 /**
- * La explicación previa a pedir [permiso], cuando toca enseñarla.
+ * La explicación previa a pedir [permiso], salvo el de VPN, cuando toca enseñarla.
  *
  * @param desdeAjustes si Android ya no deja preguntar, abre sus ajustes para la app
  */
 @Composable
 fun PantallaPrevia(permiso: Permiso, desdeAjustes: Boolean = false) {
     val foco = koinInject<Control>()
-    val pantalla by foco.pantalla.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val activity = LocalActivity.current
     val pedir = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { si ->
@@ -45,6 +46,28 @@ fun PantallaPrevia(permiso: Permiso, desdeAjustes: Boolean = false) {
         )
     }
 
+    Explicacion(permiso, foco) { pedir.launch(nombre(permiso)) }
+}
+
+/** Como [PantallaPrevia], para la VPN: Android la pide con su propia pantalla. */
+@Composable
+fun PantallaPreviaVpn() {
+    val foco = koinInject<Control>()
+    val bloqueo = koinInject<Bloqueo>()
+    val context = LocalContext.current
+    val pedir = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { bloqueo.respuesta() }
+
+    Explicacion(Permiso.VPN, foco) {
+        val intent = VpnService.prepare(context)
+        if (intent != null) pedir.launch(intent) else bloqueo.respuesta()
+    }
+}
+
+@Composable
+private fun Explicacion(permiso: Permiso, foco: Control, pedir: () -> Unit) {
+    val pantalla by foco.pantalla.collectAsStateWithLifecycle()
     if (pantalla != permiso) return
     AlertDialog(
         onDismissRequest = foco::rechazar,
@@ -54,7 +77,7 @@ fun PantallaPrevia(permiso: Permiso, desdeAjustes: Boolean = false) {
             Text("${permiso.texto}\n\nSi dices que no: $siNo.")
         },
         confirmButton = {
-            TextButton(onClick = { if (foco.aceptar() != null) pedir.launch(nombre(permiso)) }) {
+            TextButton(onClick = { if (foco.aceptar() != null) pedir() }) {
                 Text("Continuar")
             }
         },

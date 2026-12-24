@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.VpnService
 import android.os.Build
 import android.os.SystemClock
 import android.util.Log
@@ -37,8 +38,21 @@ private class AlmacenAndroid(context: Context) : Almacen {
         set(value) = prefs.edit { putBoolean("avisos_explicados", value) }
 }
 
+private class AlmacenBloqueoAndroid(context: Context) : AlmacenBloqueo {
+    private val prefs = context.getSharedPreferences("foco", Context.MODE_PRIVATE)
+
+    override var activado: Boolean
+        get() = prefs.getBoolean("bloqueo", false)
+        set(value) = prefs.edit { putBoolean("bloqueo", value) }
+
+    override var servicios: Set<String>?
+        get() = prefs.getStringSet("servicios", null)?.toSet()
+        set(value) = prefs.edit { putStringSet("servicios", value) }
+}
+
 private fun concedido(context: Context, permiso: Permiso): Boolean {
     val (nombre, desde) = when (permiso) {
+        Permiso.VPN -> return VpnService.prepare(context) == null
         Permiso.RED_LOCAL -> Manifest.permission.ACCESS_LOCAL_NETWORK to 37
         Permiso.AVISOS -> Manifest.permission.POST_NOTIFICATIONS to 33
     }
@@ -57,7 +71,34 @@ private fun servicio(context: Context, accion: TimerService.Actions) {
     }
 }
 
+private fun encenderVpn(context: Context): Boolean {
+    val intent = Intent(context, BloqueoVpnService::class.java)
+    return try {
+        context.startForegroundService(intent)
+        true
+    } catch (_: Exception) {
+        // Desde segundo plano puede no dejar; con el temporizador en primer plano, así sí
+        try {
+            context.startService(intent) != null
+        } catch (e: Exception) {
+            Log.e("Foco", "No se puede arrancar el bloqueo: ${e.message}")
+            false
+        }
+    }
+}
+
 val focoModule = module {
+    single<Bloqueo> {
+        val context = get<Context>()
+        Bloqueo(
+            timer = get<TimerManager>(),
+            lista = leerLista(context.assets.open("blocklist.json").bufferedReader().use { it.readText() }),
+            almacen = AlmacenBloqueoAndroid(context),
+            otraVpn = { hayOtraVpn(context) },
+            permitido = { concedido(context, Permiso.VPN) },
+            encender = { encenderVpn(context) },
+        )
+    }
     single<Control> {
         val context = get<Context>()
         Control(

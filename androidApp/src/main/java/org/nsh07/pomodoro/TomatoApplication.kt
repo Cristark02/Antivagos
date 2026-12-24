@@ -25,6 +25,7 @@ import android.service.quicksettings.TileService
 import androidx.core.app.NotificationManagerCompat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
 import org.koin.android.ext.koin.androidContext
@@ -36,6 +37,7 @@ import org.nsh07.pomodoro.di.androidModule
 import org.nsh07.pomodoro.di.dbModule
 import org.nsh07.pomodoro.di.servicesModule
 import org.nsh07.pomodoro.di.viewModels
+import org.nsh07.pomodoro.foco.Bloqueo
 import org.nsh07.pomodoro.foco.Control
 import org.nsh07.pomodoro.foco.focoModule
 import org.nsh07.pomodoro.qsTile.TomatoQSTileService
@@ -74,6 +76,7 @@ class TomatoApplication : Application() {
         // created eagerly so that a stored session is restored however the process was started
         val timerManager = get<TimerManager>()
         get<Control>().arrancar()
+        get<Bloqueo>().arrancar(CoroutineScope(SupervisorJob() + Dispatchers.Default))
 
         // The tile keeps whatever it last showed, from before a reboot or a kill, until told to
         // ask again, and asking before the restore has run would only show it a fresh timer

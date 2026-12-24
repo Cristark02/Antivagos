@@ -51,6 +51,7 @@ fun FocoAjustes() {
         while (true) {
             value = foco.pcVisto() to Permiso.entries.filter { permiso ->
                 val (nombre, desde) = when (permiso) {
+                    Permiso.VPN -> return@filter false // en BloqueoAjustes
                     Permiso.RED_LOCAL -> Manifest.permission.ACCESS_LOCAL_NETWORK to 37
                     Permiso.AVISOS -> Manifest.permission.POST_NOTIFICATIONS to 33
                 }
