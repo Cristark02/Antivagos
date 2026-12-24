@@ -38,6 +38,7 @@ type Nodo struct {
 	sinAck    bool
 	limiteAck time.Time
 	peerVisto bool
+	callado   bool // el último cambio propio se quedó sin ack
 }
 
 func NuevoNodo(id, clave string, red Red, ahora func() time.Time, alCambiar func(Estado)) *Nodo {
@@ -59,7 +60,7 @@ func (n *Nodo) Cambio(e Estado) {
 	ahora := n.ahora()
 	n.quedan = reenvios
 	n.proximo = ahora.Add(entreReenvios)
-	n.sinAck = true
+	n.sinAck, n.callado = true, false
 	n.limiteAck = ahora.Add(plazoAck)
 	n.enviarEstado()
 }
@@ -119,6 +120,14 @@ func (n *Nodo) PeerVisto() bool {
 	return n.peerVisto
 }
 
+// SinRespuesta dice si el último cambio hecho aquí sigue sin ack pasado el plazo,
+// y cuál es. Si la respuesta llega tarde, deja de decirlo.
+func (n *Nodo) SinRespuesta() (rev int64, si bool) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	return n.rev, n.callado
+}
+
 // Recibir procesa un mensaje de la red. Lo que no esté bien firmado se ignora.
 func (n *Nodo) Recibir(datos []byte) {
 	m, err := Abrir(datos, n.clave)
@@ -147,7 +156,7 @@ func (n *Nodo) procesar(m Mensaje) (Estado, bool) {
 		}
 	case TipoAck:
 		if !propio && *m.Rev >= n.rev {
-			n.sinAck = false
+			n.sinAck, n.callado = false, false
 		}
 	case TipoState:
 		e := Estado{Mode: m.Mode, Status: m.Status,
@@ -158,7 +167,7 @@ func (n *Nodo) procesar(m Mensaje) (Estado, bool) {
 		case *m.Rev > n.rev || (*m.Rev == n.rev && m.Device > n.autor):
 			// Si es propio, este equipo se ha reiniciado y recupera su cambio.
 			n.rev, n.autor = *m.Rev, m.Device
-			n.quedan, n.sinAck = 0, false
+			n.quedan, n.sinAck, n.callado = 0, false, false
 			aplicar = true
 		case *m.Rev == n.rev && m.Device == n.autor && !propio:
 			// Repetición: solo corrige derivas.
@@ -185,7 +194,7 @@ func (n *Nodo) Tick() {
 	ahora := n.ahora()
 
 	if n.sinAck && !ahora.Before(n.limiteAck) {
-		n.sinAck = false
+		n.sinAck, n.callado = false, true
 		n.peerVisto = false
 	}
 

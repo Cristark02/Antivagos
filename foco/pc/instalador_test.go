@@ -87,3 +87,11 @@ func TestUnaOpcionDesconocidaNoHaceNada(t *testing.T) {
 		}
 	}
 }
+
+func TestInstallExplicaElQR(t *testing.T) {
+	salida, err := simular(t, "install.sh", "--dry-run")
+	if err != nil {
+		t.Fatal(err, salida)
+	}
+	contiene(t, salida, "== QR de respaldo", "foco emparejar")
+}

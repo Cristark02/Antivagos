@@ -13,6 +13,7 @@ import (
 
 	"foco/bloqueo"
 	"foco/focustimer"
+	"foco/respaldo"
 	"foco/sincro"
 )
 
@@ -26,8 +27,12 @@ func main() {
 		err = sincronizar()
 	case args[0] == "helper":
 		err = ayudar(args[1:])
+	case args[0] == "qr" && len(args) == 1:
+		err = respaldo.Ventana(respaldo.Sync)
+	case args[0] == "emparejar" && len(args) == 1:
+		err = respaldo.Ventana(respaldo.Pair)
 	default:
-		err = fmt.Errorf("uso: %s [helper]", nombre)
+		err = fmt.Errorf("uso: %s [qr|emparejar|helper]", nombre)
 	}
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "%s: %v\n", nombre, err)
@@ -77,6 +82,11 @@ func sincronizar() error {
 	go func() { fin <- enlace.Servir(ctx, nodo) }()
 	go func() { fin <- puente.Servir(ctx, nodo) }()
 	go vigilar(ctx, nodo, bloqueo.NuevaGuardia(socketAyudante, time.Now), ficheroRev)
+	go func() {
+		if err := respaldo.Servir(ctx, nodo, codigo); err != nil {
+			log.Print("Sin QR de respaldo: ", err)
+		}
+	}()
 	return <-fin
 }
 

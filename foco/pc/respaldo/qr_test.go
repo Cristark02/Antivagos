@@ -114,3 +114,14 @@ func TestElQRDeEmparejarLlevaElCodigo(t *testing.T) {
 		t.Fatalf("enlace = %q", s)
 	}
 }
+
+func TestLosQRLlenanLaVentana(t *testing.T) {
+	n := nodoDe((&sincro.Bus{}).Conectar(), &reloj{time.Unix(1_000_000, 0)}, "pc-a1b2c3d4")
+	n.Cambio(enFoco(time.Minute))
+	for _, tipo := range []string{Sync, Pair} {
+		imagen, _ := QR(tipo, n, clave)
+		if c, err := png.DecodeConfig(bytes.NewReader(imagen)); err != nil || c.Width < 300 || c.Width > 380 {
+			t.Errorf("%s mide %d, %v", tipo, c.Width, err)
+		}
+	}
+}

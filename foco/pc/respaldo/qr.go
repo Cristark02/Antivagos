@@ -17,8 +17,8 @@ const (
 	Pair = "pair"
 )
 
-// puntos por cuadro: con el QR de sync, unos 400 de lado.
-const puntos = 5
+// lado máximo de la imagen en puntos: lo que reserva la ventana.
+const lado = 380
 
 // QR da en PNG el QR de ahora mismo; el de Sync caduca enseguida.
 func QR(tipo string, n *sincro.Nodo, codigo string) ([]byte, error) {
@@ -39,6 +39,6 @@ func QR(tipo string, n *sincro.Nodo, codigo string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	q.Scale = puntos
+	q.Scale = max(lado/(q.Size+8), 1) // con 4 cuadros de margen a cada lado
 	return q.PNG(), nil
 }
