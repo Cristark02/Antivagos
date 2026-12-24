@@ -8,19 +8,19 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 03 PC: bloqueo e instalador
 - [x] 04 Android: sincronización en el temporizador
 - [x] 05 Android: red local y permisos
-- [~] 06 Android: bloqueo por DNS
+- [x] 06 Android: bloqueo por DNS
 - [ ] 07 QR de respaldo
 - [ ] 08 Cierre: revisión y lista de pruebas
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- Bloques 00 a 05 cerrados: `scripts/test.sh todo` en verde. El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
+- Bloques 00 a 06 cerrados: `scripts/test.sh todo` en verde. El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
 - Ni `install.sh` ni nada del móvil se ha ejecutado de verdad (no hay dispositivo). Pasos en `PRUEBAS.md`.
-- Bloque 06: añadir `Permiso.VPN` (textos en `permisos.md`); `PantallaPrevia` y la fila de permisos que faltan en `FocoAjustes` asumen permisos de Android: la VPN se pide con `VpnService.prepare`.
-- Bloque 06: la regla de bloqueo en Go es `bloqueo.DebeBloquear`. El estado llega al móvil por `alAplicar`, pero los cambios hechos en el móvil no pasan por ahí.
 - Bloque 07: pasar el enlace `foco://` al nodo a través de `Control` y reutilizar `leerCodigo`. `pcVisto()` es false también antes de oír a nadie; el QR se ofrece tras un cambio, pasados los 2 s. «Sincronizar con QR» ya se muestra al rechazar la red local.
 - Bloque 08: el PC solo reintenta abrir la red si falla al arrancar y no manda `hello` al cambiar de red ni al despertar. Un cambio hecho en el móvil sin red y en pausa no se reenvía al volver.
+- Bloque 08: `PRIVACY.md` debe contar que las consultas DNS permitidas salen en claro hacia el DNS de la red durante el foco, aunque Android las cifrase en modo «Automático».
+- Un test revisa el código fuente de `ConsultaDns`, `FiltroDns` y `BloqueoVpnService`: si se renombran o se les añade un registro, falla.
 - Para probar con el Focus Timer real sin tocar el del usuario: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas.
 - Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`. `SettingsViewModelTest` (de Tomato) falló una vez por tiempo con el equipo cargado.
 
@@ -62,3 +62,13 @@ Una línea por decisión, con el motivo.
 - Solo wifi, cable o el punto de acceso propio; nunca datos móviles.
 - El código se guarda en `foco.xml`, fuera de las copias de seguridad.
 - Los textos de Foco van en castellano dentro del código: así no se tocan las traducciones de Tomato.
+- Por la VPN solo pasa el DNS (su única ruta es un DNS virtual IPv4); lo demás sigue por la red de siempre: menos batería y menos que romper.
+- La VPN no permite saltársela (`allowBypass`): así Android debería cortar lo que las apps ya tengan abierto al empezar el foco.
+- Foco queda fuera de su propia VPN: necesita ver la red de verdad para sincronizar y reenviar.
+- Con otra VPN activa no se bloquea, solo se avisa: preguntar por el permiso podría desconectarla.
+- Si quitan la VPN a medio foco, no se insiste hasta el siguiente: pelearse con el usuario o con otra VPN es peor.
+- Durante el foco no se puede apagar el bloqueo ni cambiar los servicios; encenderlo, sí.
+- Con DNS privado manual solo se avisa y se enciende igual: no está documentado qué hace Android en ese caso.
+- El bloqueo viene apagado: hace falta un permiso y se pide solo a quien lo quiere.
+- La regla sigue a `TimerManager.guardados`, un contador que sube al guardar el temporizador: `timerState` puede no avisar si se reinicia en el primer instante.
+- La lista del APK es un enlace simbólico a `foco/blocklist.json`: una sola lista para PC y móvil.

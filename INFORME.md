@@ -84,3 +84,27 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - `TimerService.kt` es de Tomato y ha crecido: posible conflicto al traer novedades. `stopAlarm` se ha partido en dos.
 - **Cambios respecto al plan**: se reutiliza `TimerService` en vez de crear otro servicio. La notificación de avisos ya no se pide en cada arranque, solo tras su explicación la primera vez (después, desde Ajustes). Se añade a `permisos.md` una nota sobre los permisos que Android no pregunta. Los textos nuevos están solo en castellano.
 
+
+## 06 Android: bloqueo por DNS
+
+- **Hecho**: el móvil puede bloquear redes sociales durante el foco (y en pausa), aunque **no se ha probado en ningún dispositivo**. Abre una VPN local por la que solo pasan las consultas DNS: a los dominios bloqueados responde que no existen y el resto lo pregunta al DNS de la red.
+  - Lectura y respuesta de consultas: `ConsultaDns.kt` y `FiltroDns.kt`, en `shared/src/commonMain/.../foco/`. Cuándo bloquear y qué hacer si algo falta: `Bloqueo.kt`. Lista compartida con el PC: `Lista.kt`.
+  - Servicio VPN: `androidApp/.../foco/BloqueoVpnService.kt`.
+  - Ajustes → «Bloquear redes sociales»: interruptor, servicios, explicación previa al permiso y avisos si falta el permiso, hay otra VPN, un DNS privado manual o se ha desconectado la VPN. Viene apagado.
+- **Comprobado**: 221 tests de Kotlin sin fallos ni saltados, los de Go en verde y el APK compila con la lista, el servicio y su permiso dentro. No se ha modificado ningún test existente.
+  - Demuestran que se entienden las consultas IPv4 e IPv6, que 1000 paquetes rotos no hacen fallar nada, que se bloquea por sufijo, que lo permitido vuelve intacto desde un servidor DNS local, que se enciende y apaga cuando toca, y que sin permiso o sin VPN el temporizador sigue igual.
+  - Que no quede rastro de los dominios se comprueba con 100 consultas y buscando en el código llamadas que registren o escriban; no se ha mirado en un móvil.
+  - **NO demuestran nada de la capa de Android**: `BloqueoVpnService.kt` y la pantalla de Ajustes solo compilan. `protect()` se sustituye en los tests por una función falsa. No se sabe aún si Instagram o TikTok quedan bloqueados de verdad.
+- **Pendiente que puede hacer Claude**:
+  - Bloquear aparte las apps que se salten el DNS, o ampliar la lista, según lo que digan las pruebas (bloque 08).
+  - Explicar en `PRIVACY.md` el DNS en claro (bloque 08).
+- **Pendiente que necesita al usuario**: seguir `PRUEBAS.md`, 06, porque hace falta un móvil. Lo más importante: Instagram y TikTok por app y por navegador, con wifi y con datos, y con la app ya abierta.
+- **Revisar en el futuro**:
+  - Una app o navegador con DNS cifrado propio, o que recuerde direcciones, se salta el bloqueo. A la lista también le pueden faltar dominios: no se ha contrastado con el tráfico real de las apps.
+  - Durante el foco, las consultas permitidas salen en claro hacia el DNS de la red aunque Android las cifrase en modo «Automático». Alternativa: `DnsResolver.rawQuery`, desde Android 10.
+  - No hay DNS por TCP: una respuesta demasiado grande para UDP puede fallar. Es raro en uso normal.
+  - Las apps que se atan a una red concreta pueden fallar durante el foco, porque la VPN no se puede saltar.
+  - Tres cosas se dan por ciertas sin confirmarlas en la documentación: que Android corta las conexiones ya abiertas al encender la VPN, que pedir el permiso puede desconectar otra VPN y que con el permiso dado se puede arrancar en segundo plano.
+  - Si Android rechazase el servicio en primer plano justo al arrancar, podría cerrar la app. Se considera muy improbable y no está probado.
+  - Si Android mata la app a medio foco, el bloqueo se pierde hasta que la app vuelva a arrancar.
+- **Cambios respecto al plan**: el análisis de IPv6 está hecho y probado, pero la VPN solo ofrece un DNS IPv4, que debería bastar para ver todas las consultas. `TimerManager.kt`, de Tomato, tiene unas líneas más para avisar de cada cambio guardado. Los textos nuevos están solo en castellano.

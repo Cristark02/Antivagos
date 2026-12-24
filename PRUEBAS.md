@@ -38,3 +38,19 @@ Hace falta el PC con `install.sh` hecho (paso del 03), Focus Timer abierto y los
 - [ ] Con No molestar activado en el tema: empezar un foco en el PC lo activa y el descanso lo quita.
 - [ ] «Desemparejar» → la notificación de espera desaparece y el PC deja de afectar al móvil.
 - [ ] Reiniciar el móvil → no escucha hasta abrir la app una vez.
+
+## 06 Android: bloqueo por DNS
+Se puede probar sin el PC. Usa focos cortos y, entre prueba y prueba, para el temporizador.
+- [ ] Ajustes → «Bloquear redes sociales» → sale «Para bloquear Instagram y TikTok…»; «Continuar» → pregunta de Android. Rechazar → la fila dice «Falta el permiso de VPN» y un foco funciona igual, sin bloquear. Tocar la fila y aceptar → «Se activa solo durante el foco».
+- [ ] Empezar un foco → llave en la barra de estado y notificación «Bloqueo activo». Pausar la mantiene; saltar al descanso o reiniciar la quita en unos 2 s.
+- [ ] Con wifi, en foco: abrir Instagram y TikTok (cerradas antes) y deslizar → no llega contenido nuevo; puede verse lo ya descargado. Si llega, apuntar qué app: se salta el DNS o le faltan dominios en la lista, y habría que bloquearla aparte.
+- [ ] Lo mismo en el navegador con `instagram.com` y `tiktok.com` → no cargan. Si cargan, mirar si el navegador usa «DNS seguro» y apuntarlo.
+- [ ] Repetir los dos pasos anteriores con datos móviles, sin wifi → igual.
+- [ ] Con Instagram abierto y cargando vídeos, empezar un foco y volver a la app → deja de cargar. Lo mismo con TikTok. Apuntar cuánto tarda.
+- [ ] En foco, abrir otra web, WhatsApp, el correo y la app del banco → todo va normal. Apuntar lo que falle.
+- [ ] En foco, pasar de wifi a datos y volver → las webs permitidas siguen abriendo en unos segundos y las bloqueadas siguen sin abrir.
+- [ ] En foco, Ajustes → el interruptor y la lista de servicios no se pueden tocar. Al acabar, sí.
+- [ ] En foco, desconectar la VPN desde los ajustes de Android → el tiempo sigue, Ajustes dice «Se ha desconectado la VPN» y no vuelve sola hasta el foco siguiente.
+- [ ] Con otra VPN conectada, empezar un foco → la otra VPN sigue conectada y Ajustes dice «Hay otra VPN activa».
+- [ ] Con un DNS privado escrito a mano en Android (p. ej. `dns.google`) → Ajustes avisa «Tienes un DNS privado». Empezar un foco y apuntar si bloquea y si las demás webs abren.
+- [ ] Emparejado con el PC y el móvil con la pantalla apagada, empezar un foco en el PC → al encender la pantalla ya bloquea.
