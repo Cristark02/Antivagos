@@ -7,6 +7,8 @@ Foco se distribuye bajo GPL-3.0, como los proyectos en los que se apoya.
 | [Tomato](https://github.com/nsh07/Tomato) | nsh07 y colaboradores | GPL-3.0 | Base de la app Android (fork, con su historial) |
 | [Focus Timer](https://github.com/focustimerhq/FocusTimer) | Kamil Prusko y colaboradores | GPL-3.0 | App de GNOME, sin modificar; se controla por D-Bus |
 | [godbus](https://github.com/godbus/dbus) | Georg Reinke y colaboradores | BSD-2-Clause | Biblioteca de D-Bus del programa de PC, sin modificar |
+| [rsc.io/qr](https://github.com/rsc/qr) | Russ Cox | BSD-3-Clause | Biblioteca que dibuja los QR en el programa de PC, sin modificar |
+| [gozxing](https://github.com/makiuchi-d/gozxing) | Daisuke Makiuchi | MIT y Apache-2.0 | Lector de QR, solo en los tests del PC, sin modificar |
 | [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) | JetBrains | Apache-2.0 | Biblioteca de JSON de los mensajes en Android, sin modificar |
 | [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro DNS en Android |
 

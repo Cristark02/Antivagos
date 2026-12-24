@@ -101,6 +101,17 @@ func (n *Nodo) Rev() int64 {
 	return n.rev
 }
 
+// Firmado es el mensaje state de ahora mismo, para el QR. Da false si aún no se
+// conoce ningún cambio: sin autor, el mensaje no valdría.
+func (n *Nodo) Firmado() ([]byte, bool) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	if n.autor == "" {
+		return nil, false
+	}
+	return n.mensaje().Firmar(n.clave), true
+}
+
 // PeerVisto es false si aún no se ha oído a nadie o el último cambio no tuvo ack.
 func (n *Nodo) PeerVisto() bool {
 	n.mu.Lock()
@@ -207,9 +218,13 @@ func (n *Nodo) actual() Estado {
 }
 
 func (n *Nodo) enviarEstado() {
+	n.enviar(n.mensaje())
+}
+
+func (n *Nodo) mensaje() Mensaje {
 	e := n.actual()
-	n.enviar(Mensaje{Type: TipoState, Rev: num(n.rev), Device: n.autor, Mode: e.Mode, Status: e.Status,
-		ElapsedMs: num(e.Elapsed.Milliseconds()), DurationMs: num(e.Duration.Milliseconds())})
+	return Mensaje{Type: TipoState, Rev: num(n.rev), Device: n.autor, Mode: e.Mode, Status: e.Status,
+		ElapsedMs: num(e.Elapsed.Milliseconds()), DurationMs: num(e.Duration.Milliseconds())}
 }
 
 func (n *Nodo) enviar(m Mensaje) {

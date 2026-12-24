@@ -9,7 +9,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 04 Android: sincronización en el temporizador
 - [x] 05 Android: red local y permisos
 - [x] 06 Android: bloqueo por DNS
-- [ ] 07 QR de respaldo
+- [~] 07 QR de respaldo
 - [ ] 08 Cierre: revisión y lista de pruebas
 
 ## Traspaso
