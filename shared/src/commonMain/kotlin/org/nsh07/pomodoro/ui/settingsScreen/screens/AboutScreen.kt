@@ -68,6 +68,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.nsh07.pomodoro.BuildKonfig
 import org.nsh07.pomodoro.di.FlavorUI
+import org.nsh07.pomodoro.foco.CODIGO_FUENTE
+import org.nsh07.pomodoro.foco.CREDITOS
+import org.nsh07.pomodoro.foco.PRIVACIDAD
 import org.nsh07.pomodoro.ui.LocalIsPlus
 import org.nsh07.pomodoro.ui.mergePaddingValues
 import org.nsh07.pomodoro.ui.settingsScreen.components.LicenseBottomSheet
@@ -87,13 +90,15 @@ import tomato.shared.generated.resources.app_name
 import tomato.shared.generated.resources.app_name_plus
 import tomato.shared.generated.resources.arrow_back
 import tomato.shared.generated.resources.back
-import tomato.shared.generated.resources.discord
 import tomato.shared.generated.resources.email
 import tomato.shared.generated.resources.gavel
 import tomato.shared.generated.resources.github
 import tomato.shared.generated.resources.globe
 import tomato.shared.generated.resources.ic_launcher_monochrome
+import tomato.shared.generated.resources.info
+import tomato.shared.generated.resources.label
 import tomato.shared.generated.resources.license
+import tomato.shared.generated.resources.open_in_browser
 import tomato.shared.generated.resources.pfp
 import tomato.shared.generated.resources.x
 
@@ -214,20 +219,7 @@ fun AboutScreen(
                             Spacer(Modifier.weight(1f))
                             Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                                 FilledTonalIconButton(
-                                    onClick = {
-                                        uriHandler.openUri("https://discord.gg/MHhBQcxHu6")
-                                    },
-                                    shapes = IconButtonDefaults.shapes()
-                                ) {
-                                    Icon(
-                                        painterResource(Res.drawable.discord),
-                                        contentDescription = "Discord",
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
-
-                                FilledTonalIconButton(
-                                    onClick = { uriHandler.openUri("https://github.com/nsh07/Tomato") },
+                                    onClick = { uriHandler.openUri(CODIGO_FUENTE) },
                                     shapes = IconButtonDefaults.shapes()
                                 ) {
                                     Icon(
@@ -265,7 +257,7 @@ fun AboutScreen(
                                         fontFamily = typography.bodyLarge.fontFamily
                                     )
                                     Text(
-                                        "Developer",
+                                        "Tomato, la app original",
                                         style = typography.labelLarge,
                                         color = colorScheme.secondary
                                     )
@@ -303,12 +295,45 @@ fun AboutScreen(
 
                 item {
                     SegmentedListItem(
+                        onClick = { uriHandler.openUri(CODIGO_FUENTE) },
+                        leadingContent = { Icon(painterResource(Res.drawable.github), null) },
+                        content = { Text("Código") },
+                        supportingContent = { Text("Instrucciones, errores y programa para el ordenador") },
+                        trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
+                        shapes = segmentedListItemShapes(0, 4),
+                        colors = listItemColors
+                    )
+                }
+                item {
+                    SegmentedListItem(
+                        onClick = { uriHandler.openUri(PRIVACIDAD) },
+                        leadingContent = { Icon(painterResource(Res.drawable.info), null) },
+                        content = { Text("Privacidad") },
+                        supportingContent = { Text("Qué ve Foco, qué guarda y para qué es cada permiso") },
+                        trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
+                        shapes = segmentedListItemShapes(1, 4),
+                        colors = listItemColors
+                    )
+                }
+                item {
+                    SegmentedListItem(
+                        onClick = { uriHandler.openUri(CREDITOS) },
+                        leadingContent = { Icon(painterResource(Res.drawable.label), null) },
+                        content = { Text("Créditos") },
+                        supportingContent = { Text("Basado en Tomato. Proyectos y licencias") },
+                        trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
+                        shapes = segmentedListItemShapes(2, 4),
+                        colors = listItemColors
+                    )
+                }
+                item {
+                    SegmentedListItem(
                         onClick = { showLicense = true },
                         leadingContent = { Icon(painterResource(Res.drawable.gavel), null) },
                         content = { Text(stringResource(Res.string.license)) },
                         supportingContent = { Text("GNU General Public License Version 3") },
                         selected = showLicense,
-                        shapes = segmentedListItemShapes(0, 1),
+                        shapes = segmentedListItemShapes(3, 4),
                         colors = listItemColors
                     )
                 }

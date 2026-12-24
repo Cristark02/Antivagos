@@ -23,7 +23,17 @@ correr() {
 
 go_()     { [[ -d foco/pc ]] || { echo "falta foco/pc"; return 1; }; (cd foco/pc && go vet ./... && go test -race ./...); }
 kotlin_() { ./gradlew :shared:jvmTest -q --console=plain; }
-apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain && manifiesto_; }
+apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain && manifiesto_ && libres_; }
+
+# La variante de F-Droid no puede llevar nada propietario.
+libres_() {
+  local lista
+  lista="$(./gradlew :androidApp:dependencies --configuration fossReleaseRuntimeClasspath -q --console=plain)" || return 1
+  grep -q 'org\.jetbrains' <<<"$lista" || { echo "no se ven las dependencias de foss"; return 1; }
+  if grep -iE 'revenuecat|com\.google\.(android\.(gms|play)|firebase)|com\.android\.billingclient|crashlytics' <<<"$lista"; then
+    echo "la variante foss lleva algo propietario (foco/docs/fdroid.md)"; return 1
+  fi
+}
 
 # El manifiesto que va en el APK, con lo que añadan las bibliotecas.
 manifiesto_() {

@@ -76,7 +76,7 @@
     <string name="sound">聲音</string>
     <string name="dnd">請勿打擾</string>
     <string name="dnd_desc">執行專注計時器時自動開啟請勿打擾模式</string>
-    <string name="app_name_plus" translatable="false">Tomato+</string>
+    <string name="app_name_plus" translatable="false">Foco</string>
     <string name="get_plus">取得 Tomato+</string>
     <string name="dynamic_color">動態配色</string>
     <string name="dynamic_color_desc">根據桌布自動調整主題顏色</string>
