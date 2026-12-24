@@ -16,3 +16,8 @@
 - [ ] Sin wifi ni cable, reiniciar sesión y empezar un foco → bloquea igual; al volver la red, `journalctl --user -u foco` no muestra reinicios.
 - [ ] En `/etc/foco/blocklist.json`, poner `"enabled": true` en Discord y empezar un foco con Discord abierto → se cierra.
 - [ ] `foco/pc/uninstall.sh` → `/etc/hosts` queda como antes de instalar y no quedan `/usr/local/bin/foco` ni `/etc/foco`.
+
+## 04 Android: sincronización en el temporizador
+Aún no sincroniza (llega en el 05): solo se comprueba que el temporizador sigue como antes.
+- [ ] En el móvil, empezar un foco, pausar, reanudar, saltar y reiniciar → se comporta como en Tomato y las estadísticas suman el tiempo hecho.
+- [ ] Con un foco pausado, quitar la app de recientes y abrirla otra vez → conserva la fase y el tiempo.
