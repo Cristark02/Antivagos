@@ -54,3 +54,17 @@ Se puede probar sin el PC. Usa focos cortos y, entre prueba y prueba, para el te
 - [ ] Con otra VPN conectada, empezar un foco → la otra VPN sigue conectada y Ajustes dice «Hay otra VPN activa».
 - [ ] Con un DNS privado escrito a mano en Android (p. ej. `dns.google`) → Ajustes avisa «Tienes un DNS privado». Empezar un foco y apuntar si bloquea y si las demás webs abren.
 - [ ] Emparejado con el PC y el móvil con la pantalla apagada, empezar un foco en el PC → al encender la pantalla ya bloquea.
+
+## 07 QR de respaldo
+Hace falta repetir `foco/pc/install.sh` (añade la ventana) e instalar el APK nuevo.
+- [ ] Al acabar, `install.sh` dice «Listo. Para emparejar con la cámara del móvil: foco emparejar». Si dice que falta GTK 4, instalar los paquetes que indica.
+- [ ] Móvil sin emparejar: `foco emparejar` en el PC y apuntar con la cámara del móvil → ofrece abrir Foco. **Si la cámara no ofrece nada, apuntarlo: es lo más importante de esta lista** (hay alternativa con un enlace `https`).
+- [ ] Al abrirlo sale «¿Emparejar con este ordenador?» con el mismo código que `~/.config/foco/codigo`. «Cancelar» → Ajustes sigue «Sin emparejar». Repetir con «Emparejar» → sale la explicación de la red local.
+- [ ] **Con la wifi del móvil apagada**, empezar un foco en Focus Timer → a los 2 o 3 s sale en el PC «El móvil no contesta» con el botón «Mostrar QR».
+- [ ] Pulsar «Mostrar QR» → se abre la ventana, delante de las demás, con el dibujo cambiando cada segundo. Escanearlo → el móvil empieza el foco con el mismo tiempo (diferencia de 2 s como mucho) y, si el bloqueo está activado, bloquea.
+- [ ] Sin encender la wifi, pausar en el PC y escanear el QR nuevo → el móvil se pausa.
+- [ ] Hacer una foto del QR, saltar de fase en el PC, escanear el QR nuevo y después la foto → «Este QR es antiguo» y el móvil no cambia.
+- [ ] Tras escanear, girar el móvil, y también cerrar Foco y volver desde recientes → no sale ningún aviso ni cambia el tiempo.
+- [ ] Encender la wifi del móvil con el aviso a la vista → en unos segundos el aviso desaparece solo.
+- [ ] Con los dos en la misma wifi y la pantalla del móvil encendida, empezar y pausar varias veces → no sale el aviso. Repetir con el móvil en reposo y apuntar si sale.
+- [ ] Reiniciar la sesión del PC y repetir «Mostrar QR» → la ventana se abre igual. Si no, mirar `journalctl --user -u foco`.

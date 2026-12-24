@@ -9,19 +9,20 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 04 Android: sincronización en el temporizador
 - [x] 05 Android: red local y permisos
 - [x] 06 Android: bloqueo por DNS
-- [~] 07 QR de respaldo
+- [x] 07 QR de respaldo
 - [ ] 08 Cierre: revisión y lista de pruebas
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- Bloques 00 a 06 cerrados: `scripts/test.sh todo` en verde. El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
-- Ni `install.sh` ni nada del móvil se ha ejecutado de verdad (no hay dispositivo). Pasos en `PRUEBAS.md`.
-- Bloque 07: pasar el enlace `foco://` al nodo a través de `Control` y reutilizar `leerCodigo`. `pcVisto()` es false también antes de oír a nadie; el QR se ofrece tras un cambio, pasados los 2 s. «Sincronizar con QR» ya se muestra al rechazar la red local.
+- Bloques 00 a 07 cerrados: `scripts/test.sh todo` en verde. El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
+- Ni `install.sh` ni nada del móvil se ha ejecutado de verdad (no hay dispositivo). Pasos en `PRUEBAS.md`. Lo más dudoso del 07: que la cámara ofrezca abrir `foco://`; la alternativa está en `foco/docs/bloques/07.md`.
+- La variante `foss` de Tomato quitaba `ACCESS_NETWORK_STATE`; ya no. `scripts/test.sh apk` revisa el manifiesto final: mirar siempre ese, no el de `main`.
 - Bloque 08: el PC solo reintenta abrir la red si falla al arrancar y no manda `hello` al cambiar de red ni al despertar. Un cambio hecho en el móvil sin red y en pausa no se reenvía al volver.
 - Bloque 08: `PRIVACY.md` debe contar que las consultas DNS permitidas salen en claro hacia el DNS de la red durante el foco, aunque Android las cifrase en modo «Automático».
+- Bloque 08: `README.md` debe contar `foco qr`, `foco emparejar` y los paquetes de GTK 4 para Python. Valorar cómo apagar el aviso del QR a quien no use el móvil.
 - Un test revisa el código fuente de `ConsultaDns`, `FiltroDns` y `BloqueoVpnService`: si se renombran o se les añade un registro, falla.
-- Para probar con el Focus Timer real sin tocar el del usuario: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas.
+- Para probar con el Focus Timer real, o la ventana del QR, sin tocar la sesión del usuario: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas.
 - Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`. `SettingsViewModelTest` (de Tomato) falló una vez por tiempo con el equipo cargado.
 
 ## Decisiones tomadas
@@ -72,3 +73,11 @@ Una línea por decisión, con el motivo.
 - El bloqueo viene apagado: hace falta un permiso y se pide solo a quien lo quiere.
 - La regla sigue a `TimerManager.guardados`, un contador que sube al guardar el temporizador: `timerState` puede no avisar si se reinicia en el primer instante.
 - La lista del APK es un enlace simbólico a `foco/blocklist.json`: una sola lista para PC y móvil.
+- El QR se ofrece en una sola notificación que se sustituye, y se quita si el móvil contesta tarde.
+- La ventana va dentro del binario y se ejecuta con `/usr/bin/python3`: nada más que instalar ni desinstalar.
+- Se abre con `systemd-run --user`: `foco.service` puede haber arrancado antes que el escritorio y no tener su entorno.
+- El QR se pide por D-Bus: ya se usa y da nombre único. Quien puede llamarlo también puede leer el fichero del código.
+- Sin un cambio conocido no hay QR de sincronizar: sin autor, el mensaje no valdría.
+- Por QR, un estado del mismo `rev` que retrase la fase en curso se da por antiguo: puede ser una foto. Por la red se sigue aceptando.
+- Un QR no cuenta como haber visto al ordenador en la red.
+- `MainActivity` es `singleTask`: si no, la cámara abriría una segunda copia de la app.

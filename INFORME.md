@@ -108,3 +108,30 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - Si Android rechazase el servicio en primer plano justo al arrancar, podría cerrar la app. Se considera muy improbable y no está probado.
   - Si Android mata la app a medio foco, el bloqueo se pierde hasta que la app vuelva a arrancar.
 - **Cambios respecto al plan**: el análisis de IPv6 está hecho y probado, pero la VPN solo ofrece un DNS IPv4, que debería bastar para ver todas las consultas. `TimerManager.kt`, de Tomato, tiene unas líneas más para avisar de cada cambio guardado. Los textos nuevos están solo en castellano.
+
+
+## 07 QR de respaldo
+
+- **Hecho**: si el móvil no contesta por la red, el PC ofrece un QR que se lee con la cámara del móvil. **No se ha probado con un móvil ni en un escritorio real.**
+  - PC: a los 2 s de un cambio sin respuesta sale la notificación «El móvil no contesta», con «Mostrar QR». Si el móvil contesta tarde, se quita sola. Está en `foco/pc/respaldo/` (`aviso.go`, `qr.go`, `ventana.go`).
+  - PC: la ventana (`ventana.py`, GTK 4 y libadwaita, 80 líneas) renueva el QR cada segundo. También se abre a mano con `foco qr`, y `foco emparejar` enseña el código de emparejamiento en un QR.
+  - Android: la app abre los enlaces `foco://`. Un QR de sincronizar pone el temporizador igual, sin red ni permisos. Uno ajeno, dañado o antiguo se explica y no hace nada. El de emparejar siempre pregunta antes. Está en `Qr.kt`, `Control.kt` y `Nodo.kt` (`shared/src/commonMain/.../foco/`), `PantallaQr.kt` y `MainActivity.kt`.
+  - **Corregido un fallo de los bloques 05 y 06**: la variante `foss` de Tomato quitaba el permiso `ACCESS_NETWORK_STATE` del APK. Sin él, lo previsible es que la app se cerrase al empezar a escuchar la red. Ese permiso no se pregunta al usuario y ya estaba en `permisos.md`.
+- **Comprobado**: `scripts/test.sh todo` en verde. No se ha modificado ningún test existente.
+  - Los tests leen el QR con una biblioteca distinta de la que lo dibuja y comprueban el mensaje, su firma y que el tiempo avanza. Un caso común asegura que Go y Kotlin entienden el mismo enlace.
+  - También demuestran que con respuesta no hay aviso, que sin ella sale uno solo, y que rechazar el emparejamiento no cambia nada. Usan un bus privado y un servicio de notificaciones falso.
+  - `scripts/test.sh apk` revisa ahora el manifiesto final: sin `CAMERA`, con `foco://` y con los cuatro permisos de red.
+  - La ventana se abrió a mano en una pantalla virtual: enseña los dos QR, los errores, y el de sincronizar cambia. No se ha visto su aspecto.
+  - **NO demuestran** que la cámara del móvil ofrezca abrir `foco://`, ni que la notificación, su botón y `systemd-run` funcionen en GNOME. `PantallaQr.kt` y `MainActivity.kt` solo compilan.
+- **Pendiente que puede hacer Claude**:
+  - Si la cámara no abre `foco://`: enlace `https` a una página que abra la app, con los datos tras `#` (bloque 08, según la prueba).
+  - Contar en `README.md` las órdenes `foco qr` y `foco emparejar`, y los paquetes de GTK para Python (bloque 08).
+- **Pendiente que necesita al usuario**: seguir `PRUEBAS.md`, 07, con la wifi del móvil apagada. Lo primero es ver si la cámara ofrece abrir Foco, porque de eso depende todo lo demás. Hay que repetir `install.sh`.
+- **Revisar en el futuro**:
+  - Quien use el PC sin móvil, o con el móvil en reposo, verá el aviso en cada cambio. Si molesta, hace falta una forma de apagarlo; hoy no la hay.
+  - Un QR viejo del mismo cambio se detecta si retrasa el reloj de la fase en curso. No se detecta si es de otra fase o si el móvil está en pausa: el mensaje no lleva la hora.
+  - Tras escanear, el PC no se entera: el aviso sigue ahí hasta que se cierre o vuelva la red.
+  - Justo después de arrancar `foco` no hay QR de sincronizar hasta el primer cambio; la ventana lo dice.
+  - El QR de emparejar lleva el código secreto: no conviene enseñarlo en una pantalla compartida.
+  - `MainActivity` es ahora `singleTask`, para no abrir dos veces la app desde la cámara. Es un cambio en un fichero de Tomato.
+- **Cambios respecto al plan**: la ventana va dentro del programa `foco` en vez de instalarse aparte. Se añaden dos bibliotecas de Go: `rsc.io/qr` y, solo para tests, `gozxing` (en `CREDITS.md`). El arreglo del permiso no estaba en el plan.

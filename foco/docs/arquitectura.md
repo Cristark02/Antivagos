@@ -37,7 +37,8 @@ Cada app lleva su propia cuenta. Foco solo transmite los cambios.
 
 ## QR
 Si tras un cambio en el PC no llega un `ack` en 2 s, se ofrece un QR con el mismo `state` firmado, regenerado cada segundo. Solo de PC a móvil.
-Es un enlace `foco://sync?m=<mensaje en base64url>` (o `foco://pair?...` para emparejar) que se abre con la cámara del móvil; la app no pide permiso de cámara.
+Es un enlace `foco://sync?m=<mensaje en base64url>` (o `foco://pair?c=<código>` para emparejar) que se abre con la cámara del móvil; la app no pide permiso de cámara.
+La ventana (`foco qr` o `foco emparejar`) pide la imagen por D-Bus al `foco` en marcha: `app.foco.Pomodoro`, método `QR(tipo)`. Caso común a Go y Kotlin en `foco/vectors/qr.json`.
 Cualquier web puede abrir estos enlaces: `sync` exige un MAC válido y `pair` siempre pide confirmación.
 Para que un escaneo cubra toda la sesión, las dos apps necesitan las mismas duraciones y el avance automático activado.
 
