@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.material3.rememberDynamicColorScheme
+import org.nsh07.pomodoro.foco.esquemaDeMarca
 
 @Composable
 actual fun TomatoTheme(
@@ -73,8 +74,8 @@ actual fun TomatoTheme(
         isAmoled = blackTheme && darkTheme
     )
 
-    val scheme =
-        if (seedColor == Color.White && !(blackTheme && darkTheme)) colorScheme
+    val scheme = esquemaDeMarca(seedColor, darkTheme, blackTheme)
+        ?: if (seedColor == Color.White && !(blackTheme && darkTheme)) colorScheme
         else dynamicColorScheme
 
     CompositionLocalProvider(

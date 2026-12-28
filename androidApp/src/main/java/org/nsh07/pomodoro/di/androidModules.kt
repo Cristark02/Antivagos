@@ -22,7 +22,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Context.NOTIFICATION_SERVICE
 import android.os.SystemClock
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationCompat.VISIBILITY_PUBLIC
@@ -33,6 +32,7 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 import org.koin.plugin.module.dsl.create
 import org.koin.plugin.module.dsl.single
+import org.nsh07.pomodoro.foco.Marca
 import org.nsh07.pomodoro.BuildConfig
 import org.nsh07.pomodoro.R
 import org.nsh07.pomodoro.data.AppPreferenceRepository
@@ -87,7 +87,7 @@ private fun createNotificationManager(context: Context): NotificationManager {
 private fun createNotificationCompatBuilder(context: Context): NotificationCompat.Builder {
     return NotificationCompat.Builder(context, "timer")
         .setSmallIcon(R.drawable.tomato_logo_notification)
-        .setColor(Color.Red.toArgb())
+        .setColor(Marca.VERDE.toArgb())
         .setContentIntent(
             PendingIntent.getActivity(
                 context,

@@ -47,6 +47,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.koin.android.ext.android.inject
 import org.koin.core.component.KoinComponent
+import org.nsh07.pomodoro.foco.aMedias
 import org.nsh07.pomodoro.R
 import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.di.ActivityCallbacks
@@ -235,7 +236,7 @@ class TimerService : Service(), KoinComponent {
 
         startForegroundService()
         updateProgressSegments()
-        notificationBuilder.clearActions().addTimerActions(this, getString(R.string.stop))
+        notificationBuilder.clearActions().addTimerActions(this, getString(R.string.pause))
         timerManager.startLoopIfRunning(
             scope = timerScope,
             onTick = ::onTimerTick,
@@ -257,7 +258,7 @@ class TimerService : Service(), KoinComponent {
     private fun mostrarSesion() {
         if (resumeRestoredTimer()) return
         updateProgressSegments()
-        notificationBuilder.clearActions().addTimerActions(this, getString(R.string.start))
+        notificationBuilder.clearActions().addTimerActions(this, textoDeArranque())
         if (timerManager.syncState().status == Status.STOPPED) stopForegroundService()
         else showTimerNotification(stateRepository.time.value.toInt(), paused = true)
     }
@@ -296,19 +297,23 @@ class TimerService : Service(), KoinComponent {
         updateWidget()
     }
 
+    /** Foco: las mismas palabras que en la pantalla y en el ordenador. */
+    private fun textoDeArranque() =
+        getString(if (_timerState.value.aMedias) R.string.foco_seguir else R.string.start)
+
     private fun toggleTimer() {
         updateProgressSegments()
         timerManager.toggleTimer(
             scope = timerScope,
             onPause = { remainingTime ->
                 notificationBuilder.clearActions().addTimerActions(
-                    this, getString(R.string.start)
+                    this, getString(R.string.foco_seguir)
                 )
                 showTimerNotification(remainingTime.toInt(), paused = true)
             },
             onStart = {
                 notificationBuilder.clearActions().addTimerActions(
-                    this, getString(R.string.stop)
+                    this, getString(R.string.pause)
                 )
             },
             onTick = ::onTimerTick,

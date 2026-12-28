@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Genera todos los iconos de Antivagos a partir de antivagos.svg. Solo usa la biblioteca estándar.
+"""Genera los iconos de Antivagos a partir de antivagos.svg, y los colores y las caras para las dos aplicaciones. Solo usa la biblioteca estándar.
 
 Uso: generar.py               escribe los ficheros
      generar.py --comprobar   no escribe nada; falla si alguno no es el que saldría
      generar.py --muestra F   guarda en F un PNG con la marca a varios tamaños
 """
+import json
 import math
 import re
 import struct
@@ -18,6 +19,8 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
 SVG = "{http://www.w3.org/2000/svg}"
 AVISO = "Generado por foco/marca/generar.py a partir de antivagos.svg: no lo edites a mano."
+COLORES = json.loads((AQUI / "colores.json").read_text("utf-8"))
+CARAS = ("foco", "pausa", "descanso")
 
 
 # --- El maestro ---------------------------------------------------------------
@@ -78,6 +81,8 @@ def capas(nombre):
             forma = None
         if forma:
             relleno, borde = (None if estilo[k] in (None, "none") else estilo[k] for k in ("fill", "stroke"))
+            sueltos = {relleno, borde} - {None, *COLORES["marca"].values()}
+            assert not sueltos, f"{nombre}.svg: {sueltos} no está en colores.json"
             salida.append((forma, relleno, borde, float(estilo["stroke-width"] or 0) if borde else 0))
         for hijo in nodo:
             baja(hijo, estilo)
@@ -331,6 +336,41 @@ def color_fondo():
 """
 
 
+# --- Los colores y las caras, en el idioma de cada aplicación -------------------
+
+def marca_kotlin():
+    color = lambda c: f"Color(0xFF{c[1:]})"
+    esquema = lambda tema, crea: f"    val {tema} = {crea}(\n" + "".join(
+        f"        {papel} = {color(c)},\n" for papel, c in COLORES[tema].items()) + "    )\n"
+    return f"""package org.nsh07.pomodoro.foco
+
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
+
+/** Los colores de Antivagos. Generado por foco/marca/generar.py a partir de colores.json: no lo edites a mano. */
+object Marca {{
+""" + "".join(f"    val {n.upper()} = {color(c)}\n" for n, c in COLORES["marca"].items()) + f"""
+{esquema("claro", "lightColorScheme")}
+{esquema("oscuro", "darkColorScheme")}}}
+"""
+
+
+def marca_python():
+    acento = {tema == "oscuro": {"accent_bg_color": c["primary"], "accent_fg_color": c["onPrimary"],
+                                 "accent_color": c["primary"]} for tema, c in COLORES.items() if tema != "marca"}
+    caras = "".join(f"    {cara!r}: [\n" + "".join(f"        {capa!r},\n" for capa in capas(f"cara-{cara}")) + "    ],\n"
+                    for cara in CARAS)
+    return f"""# Generado por foco/marca/generar.py a partir de colores.json y las caras: no lo edites a mano.
+
+MARCA = {COLORES["marca"]!r}
+ACENTO = {{  # con el tema oscuro o no
+""" + "".join(f"    {oscuro}: {c!r},\n" for oscuro, c in acento.items()) + f"""}}
+CARAS = {{  # sobre 100 x 100, de atrás adelante: (órdenes, relleno, borde, grosor)
+{caras}}}
+"""
+
+
 # --- Qué va en cada sitio -------------------------------------------------------
 
 def ficheros():
@@ -354,6 +394,10 @@ def ficheros():
         "desktopApp/src/main/logo.ico": ico([16, 24, 32, 48, 64, 128, 256]),
         "desktopApp/src/main/logo.icns": icns([(b"ic07", 128), (b"ic08", 256), (b"ic09", 512)]),
     }
+    salida["shared/src/commonMain/kotlin/org/nsh07/pomodoro/foco/Marca.kt"] = marca_kotlin()
+    salida["foco/pc/respaldo/marca.py"] = marca_python()
+    for cara in CARAS:
+        salida[comun + f"foco_cara_{cara}.xml"] = vector(100, 100, (1, 0, 0), en_color(capas(f"cara-{cara}")))
     for idioma in ("en-US", "es-ES"):
         salida[f"fastlane/metadata/android/{idioma}/images/icon.png"] = icono(512)
     return {ruta: d.encode() if isinstance(d, str) else d for ruta, d in salida.items()}

@@ -20,15 +20,19 @@ const (
 // El del sistema: es el que tiene GTK, no el de pyenv y similares.
 const python = "/usr/bin/python3"
 
-// Los tres trozos de un mismo programa, en este orden.
+// Los trozos de un mismo programa, en este orden.
 var (
 	//go:embed ventana.py
 	ventana string
 	//go:embed textos.py
 	textos string
+	//go:embed marca.py
+	marca string
 	//go:embed principal.py
 	principal string
 )
+
+func init() { principal = marca + principal }
 
 // Ventana se convierte en la principal o en la de un QR: si todo va bien, no vuelve.
 func Ventana(tipo string) error {

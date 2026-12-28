@@ -137,7 +137,7 @@ private fun CuentaAtras(estado: StateRepository) {
                 if (sesion.totalTime <= 0) 0f
                 else (1f - quedan.toFloat() / sesion.totalTime).coerceIn(0f, 1f)
             },
-            color = colorScheme.primary,
+            color = colorDelAnillo,
             trackColor = colorScheme.secondaryContainer,
             stroke = trazo,
             trackStroke = trazo,

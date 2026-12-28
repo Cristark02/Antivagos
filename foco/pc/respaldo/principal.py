@@ -14,20 +14,54 @@ CADA_SALUDO = 10  # segundos: así se sabe si el móvil sigue ahí
 ESTILO = """
 .esfera-hora { font-size: 44pt; font-weight: 400; }
 .mando { min-width: 56px; min-height: 56px; padding: 0; -gtk-icon-size: 24px; }
-.mando-principal { min-width: 76px; min-height: 76px; color: @window_bg_color; background: @window_fg_color; }
+.mando-principal { min-width: 76px; min-height: 76px; color: @accent_fg_color; background: @accent_bg_color; }
+.anillo { color: @coral; }
+switch:checked > slider { background: @accent_fg_color; }
 """
 
 
-def estilo():
-    hoja = Gtk.CssProvider()
-    if hasattr(hoja, "load_from_string"):  # GTK 4.12
-        hoja.load_from_string(ESTILO)
-        return hoja
-    try:
-        hoja.load_from_data(ESTILO, -1)
-    except TypeError:  # antes de GTK 4.10
-        hoja.load_from_data(ESTILO.encode())
-    return hoja
+class Estilo(Gtk.CssProvider):
+    """Los colores de Antivagos en los nombres de libadwaita: todo lo demás es de GNOME."""
+
+    def __init__(self):
+        super().__init__()
+        temas = Adw.StyleManager.get_default()
+        temas.connect("notify::dark", self.poner)
+        self.poner(temas)
+
+    def poner(self, temas, *_):
+        colores = {**ACENTO[temas.get_dark()], "coral": MARCA["coral"]}
+        css = "".join(f"@define-color {nombre} {color};\n" for nombre, color in colores.items()) + ESTILO
+        if hasattr(self, "load_from_string"):  # GTK 4.12
+            self.load_from_string(css)
+            return
+        try:
+            self.load_from_data(css, -1)
+        except TypeError:  # antes de GTK 4.10
+            self.load_from_data(css.encode())
+
+
+def personaje(lienzo, cara, x, y, lado, alfa=1.0):
+    """Una de las caras de foco/marca, con su esquina en (x, y)."""
+    lienzo.save()
+    lienzo.translate(x, y)
+    lienzo.scale(lado / 100, lado / 100)
+    lienzo.push_group()
+    lienzo.set_line_cap(1)
+    lienzo.set_line_join(1)
+    pasos = {"M": lienzo.move_to, "L": lienzo.line_to, "C": lienzo.curve_to, "Z": lienzo.close_path}
+    for ordenes, relleno, borde, grosor in CARAS[cara]:
+        lienzo.new_path()
+        for orden, *puntos in ordenes:
+            pasos[orden](*puntos)
+        for color, pintar in ((relleno, lienzo.fill_preserve), (borde, lienzo.stroke_preserve)):
+            if color:
+                lienzo.set_source_rgb(*(int(color[n:n + 2], 16) / 255 for n in (1, 3, 5)))
+                lienzo.set_line_width(grosor)
+                pintar()
+    lienzo.pop_group_to_source()
+    lienzo.paint_with_alpha(alfa)
+    lienzo.restore()
 
 
 def sin_emparejar(al_pulsar):
@@ -141,7 +175,7 @@ class Animacion(Gtk.DrawingArea):
         colores = {"tinta": estilo_.get_color(), "acento": acento if hay else estilo_.get_color()}
         for tipo, a, b, c, d, color, alfa in escena(self.hoja, self.t):
             if tipo == "logo":
-                self.logo(lienzo, a, b, c, alfa)
+                personaje(lienzo, "foco", a - c / 2, b - c / 2, c, alfa)
                 continue
             color = colores[color]
             lienzo.set_source_rgba(color.red, color.green, color.blue, color.alpha * alfa)
@@ -169,30 +203,6 @@ class Animacion(Gtk.DrawingArea):
                                       (x + radio, y + alto - radio), (x + radio, y + radio))):
             lienzo.arc(cx, cy, radio, (n - 1) * math.pi / 2, n * math.pi / 2)
         lienzo.close_path()
-
-    def logo(self, lienzo, x, y, lado, alfa):
-        """El de foco/marca/antivagos.svg, en trazos."""
-        lienzo.save()
-        lienzo.translate(x - lado / 2, y - lado / 2)
-        lienzo.scale(lado / 100, lado / 100)
-        lienzo.push_group()
-        lienzo.set_source_rgb(0x1F / 255, 0x4A / 255, 0x73 / 255)
-        self.redondeada(lienzo, 2, 2, 96, 96, 22)
-        lienzo.fill()
-        lienzo.translate(10.22, 11)
-        lienzo.scale(0.78, 0.78)
-        lienzo.set_source_rgb(1, 0xC8 / 255, 0x57 / 255)
-        lienzo.set_line_width(18)
-        lienzo.move_to(29, 82)
-        lienzo.line_to(29, 42)
-        lienzo.arc(53, 42, 24, math.pi, 1.5 * math.pi)
-        lienzo.line_to(73, 18)
-        lienzo.stroke()
-        lienzo.arc(63, 54, 13, 0, 2 * math.pi)
-        lienzo.fill()
-        lienzo.pop_group_to_source()
-        lienzo.paint_with_alpha(alfa)
-        lienzo.restore()
 
 
 class Hoja(Gtk.ScrolledWindow):
@@ -303,7 +313,7 @@ class Principal(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Antivagos", default_width=440, default_height=780)
         self.set_size_request(340, 360)
-        Gtk.StyleContext.add_provider_for_display(self.get_display(), estilo(), Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        Gtk.StyleContext.add_provider_for_display(self.get_display(), Estilo(), Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.bus = Gio.bus_get_sync(Gio.BusType.SESSION)
         self.version = ""
         self.por_activar = False
@@ -378,7 +388,7 @@ class Principal(Adw.ApplicationWindow):
         self.tiempo = Gtk.Label(css_classes=["numeric", "esfera-hora"])
         self.nota = Gtk.Label(css_classes=["dim-label"], wrap=True, justify=Gtk.Justification.CENTER)
         self.ciclo = Etapas(150, 14)
-        self.anillo = Anillo(270, 270)
+        self.anillo = Anillo(270, 270, css_classes=["anillo"])
         dentro = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
         dentro.append(self.tiempo)
         dentro.append(self.ciclo)

@@ -94,7 +94,7 @@ XML = """<node><interface name="app.foco.Pomodoro">
 
 def dentro(carpeta, n):
     v = {"__name__": "foco"}
-    for trozo in ("ventana", "textos", "principal"):
+    for trozo in ("ventana", "textos", "marca", "principal"):
         exec(compile((PC / "respaldo" / (trozo + ".py")).read_text(), trozo, "exec"), v)
     Gio, GLib, Gtk, Adw, Gdk = (v[n] for n in ("Gio", "GLib", "Gtk", "Adw", "Gdk"))
     P = ctypes.c_void_p

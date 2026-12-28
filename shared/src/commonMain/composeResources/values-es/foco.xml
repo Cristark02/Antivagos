@@ -142,4 +142,5 @@
     <string name="foco_tapada_quedan">para acabar</string>
     <string name="foco_tapada_pausa">En pausa</string>
     <string name="foco_tapada_boton">Ir al inicio</string>
+    <string name="foco_seguir">Seguir</string>
 </resources>

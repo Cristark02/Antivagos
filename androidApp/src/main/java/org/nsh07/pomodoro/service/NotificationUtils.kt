@@ -42,7 +42,7 @@ fun NotificationCompat.Builder.addTimerActions(
     )
     .addAction(
         R.drawable.restart,
-        context.getString(R.string.exit),
+        context.getString(R.string.restart),
         PendingIntent.getService(
             context,
             0,

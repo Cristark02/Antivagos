@@ -29,7 +29,7 @@ var visibles = []string{
 var (
 	comentario = regexp.MustCompile(`^\s*(#|//|/\*|\*|<!--)`)
 	// «Foco» sigue siendo la fase; en los registros de Android es una etiqueta interna.
-	esLaFase = regexp.MustCompile(`"focus": "Foco"|\bFoco (en pausa|acabado|por empezar|sin límite)|Log\.\w\("Foco"`)
+	esLaFase = regexp.MustCompile(`"(focus|foco)": "Foco"|\bFoco (en pausa|acabado|por empezar|sin límite)|name="focus">Foco<|Log\.\w\("Foco"`)
 	palabra  = regexp.MustCompile(`\bFoco\b`)
 )
 

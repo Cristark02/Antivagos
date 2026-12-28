@@ -1,0 +1,25 @@
+{
+  "marca": {"verde": "#17423A", "coral": "#FF6B57", "crema": "#F6E9D2"},
+  "claro": {
+    "primary": "#17423A", "onPrimary": "#F6E9D2", "primaryContainer": "#CFE6DD", "onPrimaryContainer": "#0B2F28", "inversePrimary": "#F6E9D2",
+    "secondary": "#4A635C", "onSecondary": "#FFFFFF", "secondaryContainer": "#DCE8E1", "onSecondaryContainer": "#1D352F",
+    "tertiary": "#6B5A2E", "onTertiary": "#FFFFFF", "tertiaryContainer": "#F3E2B8", "onTertiaryContainer": "#2F2508",
+    "error": "#B3261E", "onError": "#FFFFFF", "errorContainer": "#F9DEDC", "onErrorContainer": "#410E0B",
+    "background": "#FCF7EE", "onBackground": "#1B1F1D", "surface": "#FCF7EE", "onSurface": "#1B1F1D",
+    "surfaceVariant": "#E4E2D6", "onSurfaceVariant": "#434B47", "outline": "#5F6963", "outlineVariant": "#C6CBC4",
+    "inverseSurface": "#2F3432", "inverseOnSurface": "#F3EFE6",
+    "surfaceDim": "#DDD6C9", "surfaceBright": "#FCF7EE", "surfaceContainerLowest": "#FFFFFF", "surfaceContainerLow": "#F7F1E6",
+    "surfaceContainer": "#F2EBDF", "surfaceContainerHigh": "#ECE5D8", "surfaceContainerHighest": "#E6DFD1"
+  },
+  "oscuro": {
+    "primary": "#F6E9D2", "onPrimary": "#17423A", "primaryContainer": "#245A50", "onPrimaryContainer": "#F6E9D2", "inversePrimary": "#17423A",
+    "secondary": "#B5CCC4", "onSecondary": "#20352F", "secondaryContainer": "#2C443D", "onSecondaryContainer": "#D3E6DE",
+    "tertiary": "#E6CD8C", "onTertiary": "#3A2F0B", "tertiaryContainer": "#51451F", "onTertiaryContainer": "#F6E3AE",
+    "error": "#F2B8B5", "onError": "#601410", "errorContainer": "#8C1D18", "onErrorContainer": "#F9DEDC",
+    "background": "#101614", "onBackground": "#E3E6E1", "surface": "#101614", "onSurface": "#E3E6E1",
+    "surfaceVariant": "#3F4945", "onSurfaceVariant": "#C0C9C3", "outline": "#A3ACA7", "outlineVariant": "#3F4945",
+    "inverseSurface": "#E3E6E1", "inverseOnSurface": "#2C322F",
+    "surfaceDim": "#101614", "surfaceBright": "#353D39", "surfaceContainerLowest": "#0B110F", "surfaceContainerLow": "#171E1B",
+    "surfaceContainer": "#1B2320", "surfaceContainerHigh": "#252D2A", "surfaceContainerHighest": "#303835"
+  }
+}

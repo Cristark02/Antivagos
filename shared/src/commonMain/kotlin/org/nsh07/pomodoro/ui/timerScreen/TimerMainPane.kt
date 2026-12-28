@@ -101,6 +101,9 @@ import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_EXPANDED_L
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.nsh07.pomodoro.foco.aMedias
+import org.nsh07.pomodoro.foco.colorDelAnillo
+import org.nsh07.pomodoro.foco.esDeMarca
 import org.nsh07.pomodoro.data.Topic
 import org.nsh07.pomodoro.foco.EstadoBloqueo
 import org.nsh07.pomodoro.ui.LocalIsPlus
@@ -122,6 +125,7 @@ import tomato.shared.generated.resources.app_name
 import tomato.shared.generated.resources.app_name_plus
 import tomato.shared.generated.resources.create_new_topic
 import tomato.shared.generated.resources.focus
+import tomato.shared.generated.resources.foco_seguir
 import tomato.shared.generated.resources.goto_settings
 import tomato.shared.generated.resources.infinite_focus
 import tomato.shared.generated.resources.label
@@ -171,8 +175,13 @@ fun SharedTransitionScope.TimerMainPane(
         animationSpec = motionScheme.slowEffectsSpec()
     )
 
-    val color = lerp(colorScheme.tertiary, colorScheme.primary, fraction)
-    val onColor = lerp(colorScheme.onTertiary, colorScheme.onPrimary, fraction)
+    // Foco: con los colores de Antivagos, el botón es siempre verde y el anillo, coral
+    val deMarca = colorScheme.esDeMarca
+    val color = if (deMarca) colorScheme.primary
+    else lerp(colorScheme.tertiary, colorScheme.primary, fraction)
+    val onColor = if (deMarca) colorScheme.onPrimary
+    else lerp(colorScheme.onTertiary, colorScheme.onPrimary, fraction)
+    val seguirOEmpezar = if (timerState.aMedias) Res.string.foco_seguir else Res.string.play
     val colorContainer =
         lerp(colorScheme.tertiaryContainer, colorScheme.secondaryContainer, fraction)
     val onColorContainer =
@@ -263,7 +272,7 @@ fun SharedTransitionScope.TimerMainPane(
                                     fontFamily = LocalAppFonts.current.topBarTitle,
                                     fontSize = 32.sp,
                                     lineHeight = 32.sp,
-                                    color = colorScheme.tertiary
+                                    color = color
                                 ),
                                 textAlign = TextAlign.Center
                             )
@@ -375,7 +384,7 @@ fun SharedTransitionScope.TimerMainPane(
                             TimerProgressIndicator(
                                 timerState = timerState,
                                 progress = progress,
-                                color = color,
+                                color = if (deMarca) colorDelAnillo else color,
                                 trackColor = colorContainer,
                                 modifier = Modifier
                                     .fillMaxWidth(0.9f)
@@ -506,7 +515,7 @@ fun SharedTransitionScope.TimerMainPane(
                                     } else {
                                         Icon(
                                             painterResource(Res.drawable.play_large),
-                                            contentDescription = stringResource(Res.string.play),
+                                            contentDescription = stringResource(seguirOEmpezar),
                                             modifier = Modifier.size(32.dp)
                                         )
                                     }
@@ -523,7 +532,7 @@ fun SharedTransitionScope.TimerMainPane(
                                         } else {
                                             Icon(
                                                 painterResource(Res.drawable.play),
-                                                contentDescription = stringResource(Res.string.play)
+                                                contentDescription = stringResource(seguirOEmpezar)
                                             )
                                         }
                                     },
@@ -532,7 +541,7 @@ fun SharedTransitionScope.TimerMainPane(
                                             if (timerState.timerRunning) stringResource(
                                                 Res.string.pause
                                             ) else stringResource(
-                                                Res.string.play
+                                                seguirOEmpezar
                                             )
                                         )
                                     },

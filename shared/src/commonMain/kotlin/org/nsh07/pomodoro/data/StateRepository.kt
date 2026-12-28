@@ -18,7 +18,7 @@
 package org.nsh07.pomodoro.data
 
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,6 +30,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.nsh07.pomodoro.foco.Marca
 import org.nsh07.pomodoro.data.Topic.Companion.defaultTopic
 import org.nsh07.pomodoro.service.TimerStateSnapshot
 import org.nsh07.pomodoro.ui.settingsScreen.viewModel.SettingsState
@@ -56,7 +57,7 @@ class StateRepository(
 
     val time = MutableStateFlow(25 * 60 * 1000L)
 
-    var colorScheme: ColorScheme = lightColorScheme()
+    var colorScheme: ColorScheme = Marca.claro
     var timerStateSnapshot: TimerStateSnapshot =
         TimerStateSnapshot(time = 0, timerState = TimerState())
 
@@ -115,8 +116,7 @@ class StateRepository(
 
         val theme = preferenceRepository.getStringPreference("theme")
             ?: preferenceRepository.saveStringPreference("theme", defaults.theme)
-        val colorScheme = preferenceRepository.getColorPreference("color_scheme")
-            ?: preferenceRepository.saveColorPreference("color_scheme", defaults.colorScheme)
+        val colorScheme = estrenarColores()
         val blackTheme = preferenceRepository.getBooleanPreference("black_theme")
             ?: preferenceRepository.saveBooleanPreference("black_theme", defaults.blackTheme)
         val aodEnabled = preferenceRepository.getBooleanPreference("aod_enabled")
@@ -193,6 +193,19 @@ class StateRepository(
             isFirstLoad = false
             restoreCurrentTopic()
         }
+    }
+
+    /**
+     * Foco: los colores de Antivagos son los de partida. El blanco (los del fondo de pantalla) se
+     * guardaba solo, sin elegirlo: la primera vez no cuenta. Cualquier otro color se respeta.
+     */
+    private suspend fun estrenarColores(): Color {
+        val guardado = preferenceRepository.getColorPreference("color_scheme")
+        val estrenados = preferenceRepository.getBooleanPreference("foco_colores") == true
+        if (!estrenados) preferenceRepository.saveBooleanPreference("foco_colores", true)
+        return if (guardado == null || !estrenados && guardado == Color.White)
+            preferenceRepository.saveColorPreference("color_scheme", Marca.VERDE)
+        else guardado
     }
 
     suspend fun setTopic(topic: Topic) {

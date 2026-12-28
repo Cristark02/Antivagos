@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.nsh07.pomodoro.foco.Marca
 import org.nsh07.pomodoro.ui.LocalIsPlus
 import org.nsh07.pomodoro.ui.performSegmentTick
 import org.nsh07.pomodoro.ui.performToggle
@@ -74,6 +75,7 @@ import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
 import org.nsh07.pomodoro.ui.theme.TomatoTheme
 import org.nsh07.pomodoro.utils.androidSdkVersionAtLeast
 import tomato.shared.generated.resources.Res
+import tomato.shared.generated.resources.app_name
 import tomato.shared.generated.resources.blue
 import tomato.shared.generated.resources.chartreuse
 import tomato.shared.generated.resources.check
@@ -103,6 +105,7 @@ data class ColorSchemeItem(
 )
 
 val colorSchemes = listOf(
+    ColorSchemeItem(Marca.VERDE, Res.string.app_name),
     ColorSchemeItem(Color(0xffffa79b), Res.string.red),
     ColorSchemeItem(Color(0xffffb2bd), Res.string.rose),
     ColorSchemeItem(Color(0xffd7bbfc), Res.string.purple),
