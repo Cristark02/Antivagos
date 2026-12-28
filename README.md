@@ -2,61 +2,149 @@
 
 # Foco
 
-Un pomodoro para Android que va al paso de tu ordenador y aparta las redes sociales mientras te concentras.
+**In English.** Foco keeps a Pomodoro timer in step between an Android phone and a Linux computer, and blocks social media on both while you focus. No server, no account. The Android app is a fork of [Tomato](https://github.com/nsh07/Tomato); on Linux it drives an unmodified [Focus Timer](https://github.com/focustimerhq/FocusTimer). The Android app is in Spanish and English; the Linux window and these pages are in Spanish only. **Notice of non-authorship and liability — read this before evaluating or using this repository.** *No authorship:* I do not present myself as the author of Foco’s code, technical architecture or design; I provided the idea, the requirements and the testing. *AI experiment:* what Foco adds was generated with Claude Code, a coding agent that worked in a highly automated way. The base of the Android app is neither the AI’s nor mine: it is Tomato, by nsh07 and its contributors; see `CREDITS.md`. *Not a professional sample:* this code does not reflect my experience or technical skills; it is the result of delegating a task to an AI. *No warranty or support:* it is provided “as is”. I do not promise maintenance, or that it is secure, efficient or free of errors. It edits `/etc/hosts` with administrator rights and uses a local VPN on Android: use it at your own risk. To the extent permitted by law, I am not liable for data loss or any other damage. *License:* GPL-3.0, like Tomato. You may use, modify and share it under its terms, which include the absence of warranty.
 
-Es un fork de [Tomato](https://github.com/nsh07/Tomato), con su interfaz, estadísticas y widgets. Foco añade:
+## Qué es
 
-- **Sincronización** con [Focus Timer](https://github.com/focustimerhq/FocusTimer) de GNOME por la red local, en los dos sentidos, sin servidor ni cuenta.
-- **Bloqueo** de Instagram, TikTok, X, Facebook y Reddit (Discord y YouTube, si quieres) durante el foco, en el móvil y en el ordenador.
-- **QR de respaldo** para redes que no dejan que los equipos se vean, como eduroam.
+Un pomodoro que va a la vez en tu móvil Android y en tu ordenador Linux, y que bloquea las redes sociales en los dos mientras te concentras.
 
-[Privacidad](PRIVACY.md) · [Créditos y licencias](CREDITS.md) · [Cómo funciona](foco/docs/arquitectura.md) · [Pruebas a mano](PRUEBAS.md)
+<p>
+  <img src="foco/marca/capturas/foco.png" alt="Ventana de Foco en Linux durante un foco: quedan 18:24, redes bloqueadas y móvil conectado" width="260">
+  <img src="foco/marca/capturas/foco-oscuro.png" alt="La misma ventana en modo oscuro" width="260">
+</p>
 
-> Versión inicial: pasa sus pruebas automáticas, pero aún no se ha probado en un móvil de verdad.
+La ventana de Linux, con datos de ejemplo. Faltan las capturas del móvil.
 
-## Instalar
+### Aviso de no autoría y responsabilidad
 
-### En el ordenador (Linux con systemd)
-Necesitas [Focus Timer](https://flathub.org/apps/io.github.focustimerhq.FocusTimer) y Go 1.21 o posterior (si no es el 1.27, se lo baja él solo). Para la ventana, además, GTK 4 para Python (en Debian y Ubuntu, `sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1`).
+Lee esto antes de evaluar o usar este repositorio.
 
-```sh
-foco/pc/install.sh --dry-run   # enseña cada cambio sin hacer nada
-foco/pc/install.sh             # como tu usuario; pide sudo cuando hace falta
+- **No autoría:** no me presento como autor del código, la arquitectura técnica ni el diseño de Foco. Yo puse la idea, los requisitos y las pruebas.
+- **Experimento con IA:** lo que Foco añade se ha generado con Claude Code, un agente de programación que ha trabajado de forma muy automatizada. La base de la app Android no es de la IA ni mía: es Tomato, de nsh07 y sus colaboradores. Ver `CREDITS.md`.
+- **No es una muestra profesional:** este código no refleja mi experiencia ni mis habilidades técnicas. Es el resultado de delegar una tarea en una IA.
+- **Sin garantía ni soporte:** se ofrece «tal cual». No prometo mantenimiento ni que sea seguro, eficiente o libre de errores. Edita `/etc/hosts` con permisos de administrador y usa una VPN local en Android: úsalo bajo tu responsabilidad. En la medida que permita la ley, no respondo de pérdidas de datos ni de otros daños.
+- **Licencia:** GPL-3.0, como Tomato. Puedes usarlo, modificarlo y compartirlo según sus condiciones, que incluyen la ausencia de garantía.
+
+## Por qué existe
+
+Hay muchos pomodoros, pero casi siempre queda una vía para entrar en Instagram o TikTok: si se bloquean en el ordenador, está el móvil, y al revés. Foco los bloquea en los dos a la vez, en la app y en el navegador, sin extensiones, sin cuentas y sin servidor. No es infalible: mira sus [límites](#límites-y-privacidad).
+
+## Qué hace
+
+- **Sincroniza**: empieza, pausa, salta o para en un equipo y el otro lo sigue, por tu red local.
+- **Bloquea durante el foco**, también en pausa: Instagram, TikTok, X, Facebook y Reddit. Discord y YouTube, si los activas; en el ordenador, el de Discord también cierra su app. En los descansos vuelven.
+- **Ofrece un QR** si la red no deja que los equipos se vean: lo lees con la cámara del móvil y se pone al día.
+
+Cada parte es opcional. Sin ordenador, la app del móvil funciona sola.
+
+## Cómo funciona
+
+```
+      ORDENADOR                                   MÓVIL
+Focus Timer <--> Foco  <--- red local o QR --->  Foco
+                  |                               |
+        bloquea en /etc/hosts          bloquea con una VPN local
 ```
 
-Instala el programa, un servicio de tu usuario y un ayudante con permisos de administrador que edita `/etc/hosts` durante el foco. Abre el puerto UDP 53570 si usas `ufw` o `firewalld`. Al acabar enseña el código para el móvil y deja «Foco» en el menú de aplicaciones. Para actualizar, ejecútalo otra vez.
+- Cada equipo lleva su propia cuenta. Solo se envían los cambios, firmados con el código que compartes al emparejar.
+- En el ordenador, un ayudante con permisos de administrador apunta las webs bloqueadas en `/etc/hosts` y las quita al acabar.
+- En el móvil, una VPN que no sale del teléfono mira qué nombre se busca (por ejemplo, `tiktok.com`) y, si está bloqueado, responde que no existe. El resto del tráfico no pasa por ella.
 
-### En el móvil (Android 8 o posterior)
-Todavía no hay APK publicado. Con el SDK de Android y un JDK:
+Los detalles están en [arquitectura](foco/docs/arquitectura.md).
+
+## De dónde sale
+
+| Proyecto | De quién | Licencia | Qué aporta |
+|---|---|---|---|
+| [Tomato](https://github.com/nsh07/Tomato) | nsh07 y colaboradores | GPL-3.0 | La base de la app Android: temporizador, interfaz, estadísticas y widgets |
+| [Focus Timer](https://github.com/focustimerhq/FocusTimer) | Kamil Prusko y colaboradores | GPL-3.0 | El temporizador en Linux. Se usa sin modificar |
+| [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro del móvil |
+
+Foco añade la sincronización, el bloqueo en los dos equipos, los QR, la ventana de Linux y su paquete, y los primeros pasos y ajustes propios en el móvil.
+
+Foco no está afiliado a estos proyectos ni avalado por ellos. Sus fallos se cuentan aquí, no allí. La lista completa está en [créditos](CREDITS.md).
+
+## Instalar, emparejar y desinstalar
+
+Los ficheros para instalar se publicarán en [Releases](https://github.com/Cristark02/Tomato/releases). Si aún no hay ninguno, tendrás que [compilarlos](#compilar-y-contribuir).
+
+### En el ordenador
+Hace falta un Linux con systemd y paquetes `.deb`, y libadwaita 1.2 o posterior: Debian 12 la trae; Ubuntu 22.04, no.
+
+1. Instala [Focus Timer](https://flathub.org/apps/io.github.focustimerhq.FocusTimer) desde Flathub.
+2. Haz doble clic en `foco_2.0.1_amd64.deb` e instálalo.
+3. Abre «Foco» desde el menú de aplicaciones y pulsa «Activar». Pide la contraseña solo esa vez.
+
+Con terminal, el paso 2 es `sudo apt install ./foco_2.0.1_amd64.deb`.
+
+### En el móvil
+Android 8 o posterior.
+
+1. Abre el APK en el móvil e instálalo. Convive con Tomato: es otra app.
+2. Sigue los primeros pasos: emparejar, bloquear y avisos. Puedes saltarlos y repetirlos desde Configuración.
+
+### Emparejar
+1. Con los dos en la misma wifi, en el móvil: Configuración → «Sincronizar con tu ordenador».
+2. En el ordenador, abre Foco y pulsa «Emparejar móvil».
+3. Lee el QR con la cámara del móvil, o pulsa «Mostrar el código» y escríbelo en el móvil.
+
+Pon las mismas duraciones en Focus Timer y en el móvil, y activa en los dos que la fase siguiente empiece sola.
+
+### Desinstalar
+- **Ordenador**: desde el centro de software o con `sudo apt remove foco`. Antes quita el bloqueo de `/etc/hosts`. Conserva el emparejamiento; `sudo apt purge foco` lo borra también.
+- **Móvil**: como cualquier app.
+
+## Límites y privacidad
+
+**Qué no hace**
+- Solo funciona en Linux y Android. No hay versión para Windows, Mac ni iPhone.
+- No bloquea lo que no está en su lista, ni a quien quiera saltárselo: un DNS cifrado puesto a mano, un proxy u otra VPN pueden evitar el bloqueo.
+- En el ordenador bloquea para un solo usuario: el último que pulse «Activar».
+- Android solo permite una VPN a la vez: con otra activa, Foco no bloquea en el móvil.
+- Los mensajes entre equipos van firmados, pero no cifrados: alguien en tu wifi podría ver en qué fase estás.
+
+**Qué se ha probado**
+- En un Pixel 7a con Android 17 y un ordenador, en la misma wifi: emparejar, empezar, pausar, seguir y parar en los dos sentidos, en menos de 2 s, y que `instagram.com` y `tiktok.com` dejan de resolverse en el móvil durante el foco.
+- Solo con pruebas automáticas o simuladas: la ventana de Linux, el paquete `.deb`, los primeros pasos del móvil y seguir tras reiniciarlo.
+- Sin comprobar: las apps de Instagram y TikTok ya abiertas, el bloqueo con datos móviles, el de los navegadores del ordenador, saltar de fase y varias horas en segundo plano. La lista está en [pruebas a mano](PRUEBAS.md).
+
+**Permisos**
+
+| Permiso | Para qué |
+|---|---|
+| Administrador, en el ordenador | Instalar y activar el ayudante que edita `/etc/hosts` |
+| VPN, en el móvil | Bloquear durante el foco. No hay ningún servidor detrás |
+| Red local, en el móvil (Android 17) | Hablar con tu ordenador |
+| Notificaciones, en el móvil (Android 13 o posterior) | La cuenta atrás y el aviso de fin de fase |
+
+Los del móvil son opcionales: sin uno, solo se pierde su función. Foco no pide la cámara. No hay anuncios ni analíticas, y los nombres de las webs no se guardan. El resto de permisos y qué guarda cada equipo, en [privacidad](PRIVACY.md).
+
+## Problemas frecuentes
+
+- **El móvil no encuentra el ordenador.** Comprueba que están en la misma wifi y que el ordenador no usa una VPN. Hay redes, como las de muchas universidades, que aíslan los equipos: usa el QR de «Emparejar móvil».
+- **«El móvil no contesta».** Pulsa «Mostrar QR de sincronización» y léelo con la cámara. Si no usas el móvil, apaga ese aviso en la ventana.
+- **Encendiste el cortafuegos después de instalar Foco.** Abre el puerto UDP 53570 o vuelve a instalar el paquete.
+- **Una red sigue cargando.** Recarga la página. En el ordenador, apaga el «DNS seguro» del navegador. En el móvil, pon el DNS privado de Android en «Automático».
+- **«El bloqueo no funciona» en el ordenador.** Pulsa «Reiniciar» en la ventana.
+- **Los tiempos no coinciden al cambiar de fase.** Revisa que las duraciones sean las mismas en los dos.
+- **Empiezas en el móvil y el ordenador no se mueve.** Focus Timer tiene que estar abierto. Foco no lo abre solo.
+- **Sigue fallando.** En el ordenador, mira `journalctl --user -u foco` y `journalctl -u foco-helper`.
+
+## Compilar y contribuir
+
+**Paquete de Linux**: con Go 1.21 o posterior y `dpkg-deb`, `scripts/paquete.sh` lo deja en `build/`.
+
+**App de Android**: con el SDK de Android y un JDK. Esta es la versión de pruebas; `scripts/publicar-apk.sh` crea la de publicación, firmada con tu clave.
 
 ```sh
 ./gradlew :androidApp:assembleFossDebug
 adb install androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk
 ```
 
-Convive con Tomato: es otra app.
+**Linux sin paquetes `.deb`**: `foco/pc/install.sh` compila e instala, y `foco/pc/uninstall.sh` lo quita todo. Con `--dry-run` solo enseñan lo que harían. La ventana necesita Python con GTK 4 y libadwaita.
 
-### Emparejar
-En el móvil, Ajustes → «Sincronizar con tu ordenador» lo busca por la wifi. Al encontrarlo, copia el código que enseña Foco en el ordenador: «Emparejar móvil» → «Mostrar el código». Si no aparece, lee el QR de esa misma ventana con la cámara del móvil. El bloqueo se activa aparte, en Ajustes → «Bloquear redes sociales».
+**Contribuir**: lo de Foco está en `foco/` y en las carpetas `foco` de `shared` y `androidApp`. El resto es Tomato y se toca lo mínimo, para poder traer sus novedades. Antes de proponer un cambio, añade su prueba y pasa `scripts/test.sh todo`.
 
-Usa las mismas duraciones en los dos y activa el avance automático.
+## Licencia
 
-## Usar
-- Empieza, pausa o salta donde quieras: el otro equipo lo sigue.
-- Si el móvil no contesta, el ordenador avisa y ofrece un QR, que también está siempre en la ventana de Foco. ¿No usas el móvil? Apaga ahí «Avisar si el móvil no contesta».
-- Qué se bloquea en el ordenador: elígelo en la ventana de Foco. Durante un foco puedes añadir, pero no quitar.
-- Si algo falla, la ventana dice qué hacer. Para más detalle: `journalctl --user -u foco` y `journalctl -u foco-helper`.
-
-## Límites
-- Solo sincroniza en la misma red o por QR. Una VPN en el ordenador puede impedirlo.
-- Un DNS cifrado puesto a mano, un proxy u otra VPN pueden saltarse el bloqueo. En el navegador, apaga el «DNS seguro».
-- Tras reiniciar el móvil hay que abrir Foco una vez.
-
-## Desinstalar
-`foco/pc/uninstall.sh` quita todo del ordenador, incluidos el código y las líneas de `/etc/hosts` (con `--dry-run`, solo lo enseña). En el móvil, desinstala la app.
-
-## Desarrollo
-`scripts/test.sh todo` pasa todas las pruebas. El código propio está en `foco/` y en las carpetas `foco` de `shared` y `androidApp`; lo demás es Tomato, con los cambios mínimos.
-
-## Créditos y licencia
-GPL-3.0, como Tomato y Focus Timer. La app es obra de [nsh07](https://github.com/nsh07) y quienes contribuyen a Tomato; aquí se ha modificado desde diciembre de 2026. Todos los proyectos, en [CREDITS.md](CREDITS.md). Foco no está afiliado a ninguno de ellos: los fallos de Foco se cuentan aquí, no allí.
+[GPL-3.0](LICENSE), como Tomato y Focus Timer. La app de Tomato se ha modificado aquí desde diciembre de 2026.
