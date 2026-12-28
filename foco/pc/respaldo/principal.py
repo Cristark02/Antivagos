@@ -112,9 +112,10 @@ class Principal(Adw.ApplicationWindow):
     def acerca(self):
         ventana = Adw.AboutWindow(
             transient_for=self, application_name="Foco", application_icon=NOMBRE, version=self.version,
-            developer_name="Cristark02", website=CODIGO_FUENTE, issue_url=CODIGO_FUENTE + "/issues",
+            website=CODIGO_FUENTE, issue_url=CODIGO_FUENTE + "/issues",
             license_type=Gtk.License.GPL_3_0_ONLY,
             comments="Un pomodoro que va al paso de tu móvil y aparta las redes sociales mientras te concentras.\n\n"
+                     "Lo que Foco añade se ha generado con Claude Code, un agente de IA. Se ofrece sin garantía.\n\n"
                      "No está afiliado a los proyectos en los que se apoya ni avalado por ellos.")
         ventana.add_credit_section("Se apoya en", [
             "Tomato, de nsh07 https://github.com/nsh07/Tomato",

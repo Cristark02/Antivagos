@@ -175,3 +175,42 @@ func TestElIconoSeInstalaYSeQuita(t *testing.T) {
 		}
 	}
 }
+
+// Con el .deb puesto, install.sh taparía sus unidades y uninstall.sh borraría
+// la configuración que necesita. Solo se carga comun.sh, que no ejecuta nada.
+func TestConElPaquetePuestoLosGuionesNoSiguen(t *testing.T) {
+	cargar := func(paquete string, args ...string) (string, error) {
+		cmd := exec.Command("bash", append([]string{"-c", "source ./comun.sh; echo sigue", "guion"}, args...)...)
+		cmd.Env = []string{"HOME=" + t.TempDir(), "PATH=/usr/bin:/bin", "FOCO_PAQUETE=" + paquete}
+		salida, err := cmd.CombinedOutput()
+		return string(salida), err
+	}
+	puesto := filepath.Join(t.TempDir(), "foco-helper.service")
+	if salida, err := cargar(puesto); err != nil || salida != "sigue\n" {
+		t.Errorf("sin el paquete no sigue: %v\n%s", err, salida)
+	}
+	if err := os.WriteFile(puesto, nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	salida, err := cargar(puesto)
+	if err == nil || strings.Contains(salida, "sigue") {
+		t.Errorf("con el paquete sigue:\n%s", salida)
+	}
+	contiene(t, salida, "paquete", "apt remove foco")
+	if salida, err = cargar(puesto, "--dry-run"); err != nil {
+		t.Errorf("el simulacro no sigue: %v", err)
+	}
+	contiene(t, salida, "paquete", "sigue")
+}
+
+// Foco no se presenta como obra de quien lo publica: lo dice el README.
+func TestAcercaDeNoAtribuyeLaAutoria(t *testing.T) {
+	codigo, err := os.ReadFile("respaldo/principal.py")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(codigo), "developer_name") {
+		t.Error("«Acerca de» presenta a alguien como autor de Foco")
+	}
+	contiene(t, string(codigo), "generado con Claude Code")
+}
