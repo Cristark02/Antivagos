@@ -18,14 +18,14 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 13 README y cierre
 - [x] 14 Android: bloqueo por app
 - [x] 15 Linux: una sola ventana
-- [~] 16 Guía rápida animada en los dos
+- [x] 16 Guía rápida animada en los dos
 - [ ] 18 Antivagos: nombre, logo y estética común
 - [ ] 17 Cierre de la versión 2.1
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 3 (bloques 14 a 18; el 18 va antes que el 17). Cerrados el 14 y el 15, confirmados por el usuario. Su Pixel y su PC llevan lo último del 15. El `.deb` sigue siendo 2.0.1: para actualizar sin subir la versión, `sudo apt install --reinstall`.
+- FASE 3 (bloques 14 a 18; el 18 va antes que el 17). Cerrados el 14, el 15 y el 16, confirmados por el usuario. Toca el 18. Su Pixel y su PC llevan lo último del 16. El `.deb` sigue siendo 2.0.1: para actualizar sin subir la versión, `sudo apt install --reinstall`.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
 - Sin el usuario delante, no uses su móvil ni su sesión de escritorio. Empezar un foco en el móvil también lo empieza en su PC y le cierra apps. No crees su clave de firma.
@@ -34,8 +34,8 @@ Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce
 - Los tests del paquete usan `fakeroot` y `dpkg --root`: nunca contra la raíz de verdad. El de `lintian` se salta porque no está instalado.
 - El SDK va en `local.properties`, fuera de git: cópialo si compilas en otro clon. Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`.
 - Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → «Bloquear apps».
-- Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez.
-- `ventana.py` no puede pasar de 100 líneas (lo mira un test): lo nuevo va en `principal.py`. Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y mira las capturas: el README usa dos.
+- Están dos veces y se cambian a la vez: las reglas del nodo (`nodo.go` y `Nodo.kt`) y los dibujos de la guía (`textos.py` y `Guia.kt`, con `foco/vectors/guia.json`). El logo de la guía está copiado a mano en `principal.py` y `DibujoGuia.kt`: si el 18 lo cambia, también ahí.
+- `ventana.py` no puede pasar de 100 líneas (lo mira un test): lo nuevo va en `principal.py`. Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y mira las capturas: el README usa dos. Con `FOTOGRAMAS=1` y otra carpeta, saca los fotogramas de la guía.
 - Para probar con el Focus Timer real sin tocar la sesión: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas. Con `unshare -rn`, también la red.
 
 ## Decisiones tomadas

@@ -407,3 +407,24 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
 - **Cambios respecto al plan**:
   - El aspecto imita el de Focus Timer, a petición del usuario. El paquete pide por eso `python3-gi-cairo`.
   - El arreglo del emparejado no estaba en el plan. Incluye un cambio de texto previsto para el bloque 17, con su test, que el plan permitía cambiar.
+
+## 16 Guía rápida animada en los dos
+
+- **Hecho**:
+  - Una guía de cuatro pantallas, con los mismos textos y dibujos en el PC y en el móvil: qué hace, emparejar (o «Ya están emparejados»), empezar un foco, y qué se bloquea y cómo parar.
+  - Cada dibujo se mueve una vez, unos 3 segundos, y se queda en la imagen final. Con las animaciones quitadas sale ya terminado.
+  - Linux: sale sola una vez dentro de la ventana y se repite desde Ajustes.
+  - Android: sustituye a los tres primeros pasos. Los permisos se piden en su pantalla, al pulsar cada botón, y ahora incluye también «Bloquear apps». En español e inglés.
+  - Arreglada la captura del final de Ajustes, que nunca bajaba hasta el final.
+- **Comprobado**:
+  - El usuario, en su Pixel y su PC, con una lista de pasos: «Todo perfe». No contestó punto por punto, y quitar las animaciones era opcional: no consta que lo probara.
+  - Claude revisó 24 fotogramas y las capturas de la guía en Linux. No ha visto la del móvil en marcha.
+  - `scripts/test.sh` pasa entero. Demuestra que sale una vez, se salta y se repite, el texto según esté emparejado, que con las animaciones quitadas no se mueve nada, que se detiene al salir y que textos y dibujos coinciden en los dos equipos.
+  - NO demuestran: cómo se ven los dibujos en el móvil, porque los tests miran los datos y no la pantalla. Ni la guía en un móvil recién instalado: el usuario la abrió desde Configuración.
+- **Pendiente que puede hacer Claude**: la causa de los dos tests de Kotlin que fallan a veces, anotados en el bloque 14. Sigue sin buscarse.
+- **Pendiente que necesita al usuario**: ver la guía salir sola en una instalación nueva del móvil. Está en el paso 2 de `PRUEBAS.md`.
+- **Revisar en el futuro**:
+  - El inglés de la guía lo ha escrito Claude y no lo ha revisado nadie.
+  - El logo de los dibujos está copiado a mano en dos ficheros. Si cambia el logo, hay que cambiarlo también ahí.
+- **Cambios respecto al plan**:
+  - Con permiso del usuario, se cambió en los tests de «Primeros pasos» la lista de pantallas esperada. Siguen comprobando lo mismo: saltar, repetir, volver atrás y que no se pide nada sin pulsar.
