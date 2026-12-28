@@ -68,6 +68,9 @@ Para que un escaneo cubra toda la sesión, las dos apps necesitan las mismas dur
 
 ## Ventana de Linux
 - `foco ventana`, `foco qr` y `foco emparejar` abren la misma aplicación (`app.foco.Ventana`): un programa de Python que va dentro del binario, en tres trozos de `foco/pc/respaldo/`: `ventana.py` (QR), `textos.py` (qué se dice de cada estado, sin GTK) y `principal.py`
+- Dos pestañas: «Temporizador», para llevar el pomodoro sin abrir Focus Timer, y «Ajustes». Cerrarla no para nada: `foco.service` va aparte
+- `Temporizador(accion)` acepta `empezar`, `pausar`, `seguir`, `saltar` y `parar`, y rechaza lo que no toca (`focustimer/ordenes.go`). `foco` se lo pide a Focus Timer, y el cambio vuelve por las señales de este como cualquier otro: así sale por la red una sola vez
+- Solo una de esas acciones arranca Focus Timer si está cerrado, con `StartServiceByName`: queda en marcha sin ventana. Al acabar un descanso, Focus Timer espera confirmación: «seguir» llama entonces a `Session.Advance`, porque `Start` y `Resume` no hacen nada
 - No decide nada: pregunta cada segundo a `foco` por D-Bus (`Estado`) y le pide los cambios: `Elegir(id, activo)`, `Avisar(activo)` y `Buscar()`, que saluda al móvil. Las claves de `Estado` están en `respaldo/estado.go`
 - El código de emparejamiento solo sale por `QR("pair")`
 - `foco/marca/capturar.py CARPETA` la retrata con datos inventados, sin tocar la sesión

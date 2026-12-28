@@ -55,7 +55,7 @@ Una línea por decisión, con el motivo.
 - Focus Timer se adelanta con `Rewind` y un intervalo negativo: no está documentado, pero es la única forma de fijar el tiempo transcurrido. Comprobado con la 1.1.7 real. Redondea a segundos.
 - Fin de fase automático: `FinishedTime` y la siguiente empieza a esa misma hora (o se queda esperando actividad). Lo demás cuenta como del usuario, incluida la pausa al bloquear la pantalla o al cerrar la app.
 - Una fase sin empezar o acabada sin confirmar se cuenta como `paused`: su tiempo no avanza y mantiene el bloqueo.
-- `foco` no arranca Focus Timer si está cerrado: abrir una app que el usuario ha cerrado molesta. Al abrirla, se pone como el estado compartido.
+- `foco` no arranca Focus Timer si está cerrado: abrir una app que el usuario ha cerrado molesta. Excepción, desde el bloque 15: pulsar un botón del temporizador en la ventana de Foco. Al abrirla, se pone como el estado compartido.
 - El `device` del PC es un resumen de `/etc/machine-id`: estable y sin nada que guardar.
 - El bloque de `hosts` va al final: así un corte al escribir no puede dañar lo del usuario.
 - El ayudante cierra con SIGTERM los procesos de `linux_proc` del usuario instalado, también los que se abran durante el foco.
@@ -140,3 +140,7 @@ Una línea por decisión, con el motivo.
 - Con el inicio o las recientes delante no se tapa nada: con gestos, la app de debajo puede seguir contando como abierta.
 - La pantalla que tapa usa Compose y el tema de Foco, a petición del usuario. Por eso `TomatoTheme` ya no exige estar en una actividad.
 - El test de `install.sh` usa una ruta de paquete falsa: con el `.deb` puesto en el equipo fallaba. Lo autorizó el usuario y no cambia lo que comprueba.
+- Los botones de la ventana no tocan el nodo: ordenan a Focus Timer y el cambio vuelve por sus señales. Un solo camino, sin eco.
+- Una orden que tarda más de 15 s se da por perdida y no se hace después: empezar un foco por sorpresa sería peor.
+- Las pestañas van en su propia fila: en la barra del título la ventana no bajaba de 439 de ancho, y antes cabía en 340.
+- Los ciclos saltados no cuentan en «Ciclo 2 de 4»: Focus Timer pone otro en su lugar.

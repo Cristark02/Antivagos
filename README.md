@@ -9,7 +9,7 @@
 Un pomodoro que va a la vez en tu móvil Android y en tu ordenador Linux, y que bloquea las redes sociales en los dos mientras te concentras.
 
 <p>
-  <img src="foco/marca/capturas/foco.png" alt="Ventana de Foco en Linux durante un foco: quedan 18:24, redes bloqueadas y móvil conectado" width="260">
+  <img src="foco/marca/capturas/foco.png" alt="Ventana de Foco en Linux durante un foco: quedan 18:24, ciclo 2 de 4, botones de pausar, saltar y parar, redes bloqueadas y móvil conectado" width="260">
   <img src="foco/marca/capturas/foco-oscuro.png" alt="La misma ventana en modo oscuro" width="260">
 </p>
 
@@ -90,7 +90,7 @@ Android 8 o posterior.
 2. En el ordenador, abre Foco y pulsa «Emparejar móvil».
 3. Lee el QR con la cámara del móvil, o pulsa «Mostrar el código» y escríbelo en el móvil.
 
-Pon las mismas duraciones en Focus Timer y en el móvil, y activa en los dos que la fase siguiente empiece sola.
+Pon las mismas duraciones en el ordenador (en Foco, «Ajustes» → «Cambiar») y en el móvil, y activa en los dos que la fase siguiente empiece sola.
 
 ### Desinstalar
 - **Ordenador**: desde el centro de software o con `sudo apt remove foco`. Antes quita el bloqueo de `/etc/hosts`. Conserva el emparejamiento; `sudo apt purge foco` lo borra también.
@@ -130,7 +130,7 @@ Los del móvil son opcionales: sin uno, solo se pierde su función. Foco no pide
 - **Una red sigue cargando.** Recarga la página. En el ordenador, apaga el «DNS seguro» del navegador. En el móvil, pon el DNS privado de Android en «Automático».
 - **«El bloqueo no funciona» en el ordenador.** Pulsa «Reiniciar» en la ventana.
 - **Los tiempos no coinciden al cambiar de fase.** Revisa que las duraciones sean las mismas en los dos.
-- **Empiezas en el móvil y el ordenador no se mueve.** Focus Timer tiene que estar abierto. Foco no lo abre solo.
+- **Empiezas en el móvil y el ordenador no se mueve.** Focus Timer tiene que estar en marcha, y desde el móvil no se arranca. Pulsa «Empezar» en la ventana de Foco del ordenador y él lo pone en marcha por detrás.
 - **Sigue fallando.** En el ordenador, mira `journalctl --user -u foco` y `journalctl -u foco-helper`.
 
 ## Compilar y contribuir
