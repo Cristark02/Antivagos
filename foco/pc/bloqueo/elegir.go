@@ -43,16 +43,15 @@ func rutaElegidos(lista string) string {
 }
 
 func leerElegidos(lista string) map[string]bool {
-	elegidos := map[string]bool{}
+	var elegidos map[string]bool
 	datos, err := os.ReadFile(rutaElegidos(lista))
-	if errors.Is(err, os.ErrNotExist) {
-		return elegidos
-	}
 	if err == nil {
 		err = json.Unmarshal(datos, &elegidos)
 	}
-	if err != nil { // mejor bloquear lo de serie que nada
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
 		log.Print("No se puede leer lo elegido: ", err)
+	}
+	if err != nil || elegidos == nil { // mejor bloquear lo de serie que nada
 		return map[string]bool{}
 	}
 	return elegidos

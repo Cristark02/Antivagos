@@ -156,16 +156,18 @@ func TestLoElegidoSeConserva(t *testing.T) {
 
 // Un fichero estropeado no puede dejar sin bloqueo.
 func TestLoElegidoRotoVuelveALoDeSerie(t *testing.T) {
-	a, _, _ := ayudanteParaElegir(t)
-	if err := os.WriteFile(rutaElegidos(a.lista), []byte(`{"a":fal`), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	orden(t, a, "block", "ok")
-	if got := activos(t, a); got != "a" {
-		t.Fatalf("activos = %q", got)
-	}
-	orden(t, a, "service b on", "ok")
-	if got := activos(t, a); got != "a b" {
-		t.Fatalf("activos = %q", got)
+	for _, roto := range []string{`{"a":fal`, "null", ""} {
+		a, _, _ := ayudanteParaElegir(t)
+		if err := os.WriteFile(rutaElegidos(a.lista), []byte(roto), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		orden(t, a, "block", "ok")
+		if got := activos(t, a); got != "a" {
+			t.Fatalf("activos = %q", got)
+		}
+		orden(t, a, "service b on", "ok")
+		if got := activos(t, a); got != "a b" {
+			t.Fatalf("activos = %q", got)
+		}
 	}
 }
