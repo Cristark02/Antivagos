@@ -27,12 +27,13 @@ func TestLosTextosDeLaVentana(t *testing.T) {
 			[]string{"Parado", "Empieza un foco"}, []string{"00:00"}},
 		{"infinito", map[string]any{"transcurrido_ms": 3_661_000, "duracion_ms": 86_400_000}, true, []string{"Foco sin límite", "1:01:01"}, nil},
 		{"sin ayudante", map[string]any{"bloqueo": "fallo", "bloqueo_motivo": "roto"}, true, []string{"El bloqueo no funciona", "roto", "Reiniciar"}, nil},
+		{"por activar", map[string]any{"bloqueo": "por_activar"}, true, []string{"Falta activar el bloqueo", "contraseña", "Activar|"}, []string{"Reiniciar"}},
 		{"no contesta", map[string]any{"movil": "no_contesta"}, true, []string{"El móvil no contesta", "QR"}, nil},
 		{"nunca", map[string]any{"movil": "nunca"}, true, []string{"Sin noticias del móvil", "Emparejar"}, nil},
 		{"ausente", map[string]any{"movil": "ausente", "movil_hace_s": 200}, true, []string{"hace 3 min"}, nil},
 		{"sin red", map[string]any{"red": false}, true, []string{"El ordenador no tiene red", "QR"}, []string{"Móvil conectado"}},
 		{"cerrado", map[string]any{"focus_timer": false}, true, []string{"Focus Timer está cerrado", "Abrir"}, nil},
-		{"sin instalar", map[string]any{"focus_timer": false}, false, []string{"Focus Timer no está instalado", "Ver página"}, nil},
+		{"sin instalar", map[string]any{"focus_timer": false}, false, []string{"Focus Timer no está instalado", "Flathub", "Ver página"}, nil},
 	}
 	fuente, err := os.ReadFile("textos.py")
 	if err != nil {

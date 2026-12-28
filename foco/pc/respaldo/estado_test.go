@@ -208,3 +208,17 @@ func TestElAvisoSeQuitaYSeRecuperaDesdeLaVentana(t *testing.T) {
 		}
 	}
 }
+
+// Recién instalado el paquete, el ayudante no sabe a quién atender: no es un fallo.
+func TestElEstadoCuentaQueFaltaActivar(t *testing.T) {
+	panel, _ := abrirPanel(t, nuevaPareja(true))
+	falta := true
+	panel.PorActivar = func() bool { return falta }
+	if b, _ := panel.bloqueo(); b != "por_activar" {
+		t.Fatal(b)
+	}
+	falta = false
+	if b, _ := panel.bloqueo(); b != "no" {
+		t.Fatal(b)
+	}
+}

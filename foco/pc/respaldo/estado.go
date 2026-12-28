@@ -25,6 +25,7 @@ type Panel struct {
 	SinAviso     string        // si existe este fichero, no se avisa
 	FalloBloqueo func() string // lo último que falló al bloquear, o nada
 	HayRed       func() bool
+	PorActivar   func() bool // si el ayudante aún no atiende a este usuario
 }
 
 // Con la ventana abierta se saluda cada 10 s: esto permite perder una respuesta.
@@ -108,8 +109,11 @@ func fallo(err error) *dbus.Error {
 	return dbus.MakeFailedError(err)
 }
 
-// bloqueo dice si las redes están cortadas ahora: si, no o fallo, con su motivo.
+// bloqueo dice si las redes están cortadas ahora: si, no, por_activar o fallo, con su motivo.
 func (p Panel) bloqueo() (corta, motivo string) {
+	if p.PorActivar != nil && p.PorActivar() {
+		return "por_activar", ""
+	}
 	respuesta, err := bloqueo.Pedir(p.Socket, bloqueo.OrdenEstado)
 	switch {
 	case err != nil:

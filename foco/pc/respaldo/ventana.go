@@ -36,6 +36,12 @@ func Ventana(tipo string) error {
 		syscall.Exec(python, []string{python, "-I", "-c", ventana + textos + principal, tipo}, os.Environ()))
 }
 
+// ArrancarServicio deja foco en marcha, ahora y en cada sesión: con el paquete,
+// abrir la ventana es lo primero que se hace. Si falla, lo cuenta la ventana.
+func ArrancarServicio() {
+	exec.Command("systemctl", "--user", "enable", "--now", "foco.service").Run()
+}
+
 func abrirVentana(ficha string) {
 	foco, err := os.Executable()
 	if err == nil {

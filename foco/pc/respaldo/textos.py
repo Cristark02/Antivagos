@@ -44,6 +44,9 @@ def cabecera(e):
 def fila_bloqueo(e):
     if e["bloqueo"] == "fallo":
         return "dialog-warning-symbolic", "El bloqueo no funciona", e["bloqueo_motivo"], "Reiniciar"
+    if e["bloqueo"] == "por_activar":
+        return ("dialog-warning-symbolic", "Falta activar el bloqueo",
+                "Pide la contraseña solo esta vez. Bloquea para un único usuario del ordenador: el último que lo activa.", "Activar")
     if e["bloqueo"] == "si":
         return "changes-prevent-symbolic", "Redes bloqueadas", "Hasta que acabe el foco, también en pausa.", ""
     return "changes-allow-symbolic", "Sin bloqueo", "Se activa solo al empezar un foco.", ""
@@ -71,4 +74,4 @@ def fila_focus_timer(e, instalado):
     if instalado:
         return "alarm-symbolic", "Focus Timer está cerrado", "Ábrelo para usar el temporizador aquí.", "Abrir"
     return ("dialog-warning-symbolic", "Focus Timer no está instalado",
-            "Foco lo necesita para tener temporizador en este ordenador.", "Ver página")
+            "Es el temporizador de este ordenador. Se instala gratis desde Flathub: pulsa «Install» en su página.", "Ver página")

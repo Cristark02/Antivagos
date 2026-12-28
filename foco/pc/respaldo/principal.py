@@ -32,6 +32,7 @@ class Principal(Adw.ApplicationWindow):
         self.set_size_request(340, 360)
         self.bus = Gio.bus_get_sync(Gio.BusType.SESSION)
         self.version = ""
+        self.por_activar = False
         self.interruptores = {}
         self.cambiando = False  # lo cambia el programa, no el usuario
         self.vueltas = 0
@@ -68,7 +69,7 @@ class Principal(Adw.ApplicationWindow):
         for etiqueta in (self.fase, self.tiempo, self.nota):
             arriba.append(etiqueta)
 
-        self.bloqueo = Fila(lambda: self.reiniciar("foco-helper.service"))
+        self.bloqueo = Fila(self.arreglar_bloqueo)
         self.movil = Fila(lambda: None)
         self.focus_timer = Fila(self.abrir_focus_timer)
         estado = Adw.PreferencesGroup()
@@ -151,6 +152,7 @@ class Principal(Adw.ApplicationWindow):
         for etiqueta, texto in zip((self.fase, self.tiempo, self.nota), cabecera(e)):
             etiqueta.set_label(texto)
             etiqueta.set_visible(bool(texto))
+        self.por_activar = e["bloqueo"] == "por_activar"
         self.bloqueo.poner(*fila_bloqueo(e))
         self.movil.poner(*fila_movil(e))
         self.focus_timer.poner(*fila_focus_timer(e, lanzador_focus_timer() is not None))
@@ -197,15 +199,25 @@ class Principal(Adw.ApplicationWindow):
     def decir(self, texto):
         self.avisos.add_toast(Adw.Toast(title=GLib.markup_escape_text(texto)))
 
+    def arreglar_bloqueo(self):
+        """En los dos casos GNOME pide la contraseña en su propia ventana."""
+        if self.por_activar:
+            self.ejecutar("pkexec", "/usr/bin/foco", "activar")
+        else:
+            self.reiniciar("foco-helper.service")
+
     def reiniciar(self, *servicio):
-        """Para el del sistema, GNOME pide la contraseña en su propia ventana."""
+        self.ejecutar("systemctl", "restart", *servicio)
+
+    def ejecutar(self, *orden):
         def hecho(proceso, resultado):
             _, _, fallo = proceso.communicate_utf8_finish(resultado)
-            if not proceso.get_successful():
+            cancelado = orden[0] == "pkexec" and proceso.get_if_exited() and proceso.get_exit_status() == 126
+            if not proceso.get_successful() and not cancelado:
                 self.decir("No se ha podido arrancar: " + (fallo or "").strip())
             self.renovar()
         try:
-            Gio.Subprocess.new(["systemctl", "restart", *servicio], Gio.SubprocessFlags.STDERR_PIPE).communicate_utf8_async(None, None, hecho)
+            Gio.Subprocess.new(orden, Gio.SubprocessFlags.STDERR_PIPE).communicate_utf8_async(None, None, hecho)
         except GLib.Error as error:
             self.decir(error.message)
 

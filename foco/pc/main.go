@@ -36,14 +36,17 @@ func main() {
 		err = ayudar(args[1:])
 	case args[0] == "version" && len(args) == 1:
 		fmt.Println(version)
+	case args[0] == "activar" && len(args) == 1:
+		err = activar(os.Getenv("PKEXEC_UID"), usuarioAyudante, reiniciarAyudante)
 	case args[0] == "ventana" && len(args) == 1:
+		respaldo.ArrancarServicio()
 		err = respaldo.Ventana(respaldo.Principal)
 	case args[0] == "qr" && len(args) == 1:
 		err = respaldo.Ventana(respaldo.Sync)
 	case args[0] == "emparejar" && len(args) == 1:
 		err = respaldo.Ventana(respaldo.Pair)
 	default:
-		err = fmt.Errorf("uso: %s [ventana|qr|emparejar|version|helper]", nombre)
+		err = fmt.Errorf("uso: %s [ventana|qr|emparejar|activar|version|helper]", nombre)
 	}
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "%s: %v\n", nombre, err)
@@ -58,7 +61,7 @@ func equipo(idMaquina string) string {
 }
 
 func sincronizar() error {
-	codigo, err := leerCodigo()
+	codigo, err := codigoDeSiempre()
 	if err != nil {
 		return err
 	}
@@ -114,7 +117,8 @@ func servir(ctx context.Context, bus *dbus.Conn, a ajustes) error {
 	go vigilar(ctx, nodo, bloqueo.NuevaGuardia(a.socket, time.Now), a.rev, &sinBloqueo)
 	go func() {
 		panel := respaldo.Panel{Nodo: nodo, Codigo: a.codigo, Version: version, Socket: a.socket, Lista: a.lista,
-			SinAviso: a.sinAviso, HayRed: sincro.HayRed, FalloBloqueo: func() string { return sinBloqueo.Load().(string) }}
+			SinAviso: a.sinAviso, HayRed: sincro.HayRed, FalloBloqueo: func() string { return sinBloqueo.Load().(string) },
+			PorActivar: func() bool { return porActivar(unidadPaquete, unidadAMano, usuarioAyudante, os.Getuid()) }}
 		if err := respaldo.Servir(ctx, panel); err != nil {
 			log.Print("Sin ventana ni QR de respaldo: ", err)
 		}
