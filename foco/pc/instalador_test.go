@@ -121,7 +121,8 @@ func instalar(t *testing.T, enCasa, enSistema string) (salida, llamadas string) 
 		orden(filepath.Join(casa, ".local/bin/go"), enCasa)
 	}
 	cmd := exec.Command("bash", "install.sh")
-	cmd.Env = []string{"HOME=" + casa, "PATH=" + falsas + ":/usr/bin:/bin"}
+	// FOCO_PAQUETE: que no mire si este equipo tiene puesto el .deb
+	cmd.Env = []string{"HOME=" + casa, "PATH=" + falsas + ":/usr/bin:/bin", "FOCO_PAQUETE=" + filepath.Join(casa, "no-hay")}
 	datos, err := cmd.CombinedOutput()
 	if err == nil {
 		t.Fatalf("con un go falso no puede acabar bien:\n%s", datos)
