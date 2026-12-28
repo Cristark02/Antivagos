@@ -65,7 +65,7 @@ private fun concedido(context: Context, permiso: Permiso): Boolean {
             ContextCompat.checkSelfPermission(context, nombre) == PackageManager.PERMISSION_GRANTED
 }
 
-private fun servicio(context: Context, accion: TimerService.Actions) {
+internal fun servicio(context: Context, accion: TimerService.Actions) {
     val intent = Intent(context, TimerService::class.java).setAction(accion.toString())
     try {
         if (accion == TimerService.Actions.FOCO_DEJAR) context.startService(intent)

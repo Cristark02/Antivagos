@@ -68,11 +68,16 @@ Una línea por decisión, con el motivo.
 - El primer ciclo sin empezar equivale a `stopped`.
 - El móvil solo cuenta en estadísticas el tiempo que ha medido él, y ante la duda cuenta de menos: así nada se repite.
 - El móvil escucha desde `TimerService`: ya en primer plano, lo remoto puede empezar el temporizador sin las restricciones de arranque en segundo plano, y hay una sola notificación.
-- No arranca al encender el móvil: hay que abrir la app una vez. Evita otro permiso y receptor.
+- Al encender el móvil vuelve a escuchar, solo si está emparejado (hasta el bloque 12 había que abrir la app). Cuesta un permiso que Android no pregunta y que los widgets ya añadían.
+- Un foco a medias sigue tras reiniciar, contando el tiempo apagado: si no, reiniciar sería la forma de saltárselo. Lo distingue de un cambio de hora el contador de encendidos de Android.
+- La sesión en marcha queda fuera de las copias de seguridad: en un móvil nuevo parecería un reinicio y bloquearía por un foco viejo.
+- Si el foco acabó con el móvil apagado, o era infinito, al encender se vuelve al principio y no se cuenta en estadísticas: no se sabe si alguien estaba trabajando.
 - Sin reintentos periódicos de red: se reintenta al cambiar de red, al encender la pantalla y al dar el permiso.
 - Solo wifi, cable o el punto de acceso propio; nunca datos móviles.
 - El código se guarda en `foco.xml`, fuera de las copias de seguridad.
-- Los textos de Foco van en castellano dentro del código: así no se tocan las traducciones de Tomato.
+- Los textos de Foco van en `foco.xml`, uno en inglés (el de los demás idiomas) y otro en español, con claves `foco_`: así no se tocan los de Tomato ni chocan con ellos.
+- Los primeros pasos salen una vez y nunca a quien ya tenía algo emparejado o el bloqueo encendido.
+- Android no distingue siempre entre rechazar y cerrar su diálogo de VPN: cancelar cuenta como cerrado y se ofrece repetir; solo es rechazo lo que se rechaza en la explicación de Foco.
 - Por la VPN solo pasa el DNS (su única ruta es un DNS virtual IPv4); lo demás sigue por la red de siempre: menos batería y menos que romper.
 - La VPN no permite saltársela (`allowBypass`): así Android debería cortar lo que las apps ya tengan abierto al empezar el foco.
 - Foco queda fuera de su propia VPN: necesita ver la red de verdad para sincronizar y reenviar.

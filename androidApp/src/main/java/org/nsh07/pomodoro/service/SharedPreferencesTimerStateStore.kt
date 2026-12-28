@@ -19,7 +19,9 @@ package org.nsh07.pomodoro.service
 
 import android.content.Context
 import android.os.SystemClock
+import android.provider.Settings
 import androidx.core.content.edit
+import org.nsh07.pomodoro.foco.trasReinicio
 import kotlin.math.abs
 
 /** Shared preferences impl of [TimerStateStore] for Android */
@@ -27,13 +29,18 @@ class SharedPreferencesTimerStateStore(context: Context) : TimerStateStore {
 
     private val prefs = context.getSharedPreferences("timer_session", Context.MODE_PRIVATE)
 
+    /** Tells a reboot apart from a clock change */
+    private val bootCount =
+        Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, 0)
+
     /** See [TimerStateStore.load] */
     override fun load(): PersistedTimerState? {
         val bootInstant = prefs.getLong(KEY_BOOT_INSTANT, NO_SESSION)
         if (bootInstant == NO_SESSION) return null
-        if (abs(bootInstant - bootInstant()) > BOOT_INSTANT_TOLERANCE) return null
+        val rebooted = prefs.getInt(KEY_BOOT_COUNT, bootCount) != bootCount
+        if (!rebooted && abs(bootInstant - bootInstant()) > BOOT_INSTANT_TOLERANCE) return null
 
-        return PersistedTimerState(
+        val state = PersistedTimerState(
             cycles = prefs.getInt(KEY_CYCLES, 0),
             startTime = prefs.getLong(KEY_START_TIME, 0L),
             pauseTime = prefs.getLong(KEY_PAUSE_TIME, 0L),
@@ -43,11 +50,14 @@ class SharedPreferencesTimerStateStore(context: Context) : TimerStateStore {
             infiniteFocus = prefs.getBoolean(KEY_INFINITE_FOCUS, false),
             remoteDuration = prefs.getLong(KEY_REMOTE_DURATION, 0L)
         )
+        // Foco: rebooting must not be a way out of a focus session
+        return if (rebooted) state.trasReinicio(bootInstant - bootInstant()) else state
     }
 
     override fun save(state: PersistedTimerState) {
         prefs.edit(commit = true) {
             putLong(KEY_BOOT_INSTANT, bootInstant())
+            putInt(KEY_BOOT_COUNT, bootCount)
             putInt(KEY_CYCLES, state.cycles)
             putLong(KEY_START_TIME, state.startTime)
             putLong(KEY_PAUSE_TIME, state.pauseTime)
@@ -64,6 +74,7 @@ class SharedPreferencesTimerStateStore(context: Context) : TimerStateStore {
 
     private companion object {
         const val KEY_BOOT_INSTANT = "boot_instant"
+        const val KEY_BOOT_COUNT = "boot_count"
         const val KEY_CYCLES = "cycles"
         const val KEY_START_TIME = "start_time"
         const val KEY_PAUSE_TIME = "pause_time"

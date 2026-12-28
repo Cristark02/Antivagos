@@ -15,7 +15,7 @@ Foco no tiene servidor, cuentas, anuncios, analíticas ni informes de error. Nad
 - **Consultas DNS del móvil durante el foco**: las permitidas se reenvían sin cambios al DNS de tu red, el mismo que ya usa Android, pero **sin cifrar**, aunque Android las cifrase con el DNS privado en «Automático». Las bloqueadas no salen del móvil.
 
 ## Qué guarda
-- **Móvil**: el código de emparejamiento, un identificador al azar, el número del último cambio, si ya se explicaron los avisos y qué has elegido bloquear. No entra en las copias de seguridad. Las estadísticas y ajustes del temporizador sí pueden entrar en la copia de Android, si la tienes activada.
+- **Móvil**: el código de emparejamiento, un identificador al azar, el número del último cambio, si ya se explicaron los avisos, si ya has visto los primeros pasos, qué has elegido bloquear y la sesión en marcha, para seguir con ella tras reiniciar. No entra en las copias de seguridad. Las estadísticas y ajustes del temporizador sí pueden entrar en la copia de Android, si la tienes activada.
 - **Ordenador**: el código (`~/.config/foco/codigo`, solo legible por ti), el número del último cambio (`~/.local/state/foco/rev`) y, si lo pides, que no se avise más (`~/.config/foco/sin-aviso`) y qué servicios has elegido bloquear (`/etc/foco/elegidos.json`, que pueden leer los demás usuarios del equipo). El registro del sistema (`journalctl`) anota los cambios de fase y los errores.
 - Los nombres de las webs no se guardan ni se registran.
 
@@ -34,7 +34,8 @@ Los que Android pregunta son opcionales: sin ellos solo se pierde su función.
 | Alarmas exactas | Avisar a la hora justa |
 | Servicio en primer plano (tres permisos) | Que el temporizador y el bloqueo sigan con la app cerrada |
 | Notificación destacada y vibración | La cuenta atrás en la barra de estado y vibrar al acabar |
-| Arranque y mantener despierto | Los añade la biblioteca de widgets de Android para actualizarlos |
+| Arrancar al encender el móvil | Volver a escuchar a tu ordenador, solo si está emparejado, y seguir con el foco y el bloqueo que quedaran a medias. También lo usan los widgets |
+| Mantener despierto | Lo añade la biblioteca de widgets de Android para actualizarlos |
 
 Foco no pide la cámara: el QR lo lee la cámara de tu móvil.
 

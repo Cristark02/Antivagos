@@ -13,8 +13,12 @@
 | Red local | Al emparejar el PC | Para hablar con tu ordenador | Android lo llama «dispositivos cercanos». Solo sirve para sincronizar el pomodoro por tu wifi. | Sincronizar con QR |
 | Notificaciones | Al empezar el primer pomodoro | Para ver la cuenta atrás | También te avisa cuando toca descansar. | Temporizador sin avisos |
 
+Los tres se piden también en los primeros pasos, cada uno al pulsar el suyo. Se pueden saltar y repetir desde Ajustes.
+
 ## Permisos que Android no pregunta
 Internet, estado de la red y multicast: para hablar con el ordenador emparejado por la red local y, con el bloqueo activo, reenviar las consultas DNS permitidas al DNS de tu red. Foco no envía nada más.
+
+Arrancar al encender el móvil: para volver a escuchar al ordenador, solo si está emparejado, y para seguir con un foco a medias y su bloqueo. Sin emparejar y sin foco a medias no hace nada. Funciona después del primer desbloqueo.
 
 ## Reglas para el código
 - Los dominios consultados no se escriben en disco, registros ni informes de error, y no salen del móvil salvo la consulta DNS normal.

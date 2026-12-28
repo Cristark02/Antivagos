@@ -142,6 +142,7 @@ class TimerManager(
         lastSavedDuration = stored.lastSavedDuration
         remoteDuration = stored.remoteDuration
 
+        val fresh = _timerState.value
         val infiniteLabel = getString(Res.string.infinite)
         _timerState.update {
             intervalStateOf(
@@ -152,6 +153,15 @@ class TimerManager(
         }
 
         val remaining = remainingInInterval()
+        // Foco: it ended while the device was off, or it never ends and would count all that time
+        if (stored.afterReboot && stored.timerRunning &&
+            (remaining <= 0 || intervalDuration() == Long.MAX_VALUE)
+        ) {
+            cycles = 0
+            beginInterval(startNow = false)
+            _timerState.value = fresh
+            return
+        }
         time = remaining
         _timerState.update { it.copy(timeStr = remainingStr(it, remaining)) }
 

@@ -8,6 +8,7 @@
 <full-backup-content>
     <!-- Foco: el código de emparejamiento -->
     <exclude domain="sharedpref" path="foco.xml" />
+    <exclude domain="sharedpref" path="timer_session.xml" />
     <!--
    <include domain="sharedpref" path="."/>
    <exclude domain="sharedpref" path="device.xml"/>

@@ -7,6 +7,7 @@
     <cloud-backup>
         <!-- Foco: el código de emparejamiento -->
         <exclude domain="sharedpref" path="foco.xml" />
+        <exclude domain="sharedpref" path="timer_session.xml" />
         <!-- TODO: Use <include> and <exclude> to control what is backed up.
         <include .../>
         <exclude .../>
@@ -15,5 +16,6 @@
     <device-transfer>
         <!-- Foco: dos móviles con el mismo id se tomarían por uno solo -->
         <exclude domain="sharedpref" path="foco.xml" />
+        <exclude domain="sharedpref" path="timer_session.xml" />
     </device-transfer>
 </data-extraction-rules>

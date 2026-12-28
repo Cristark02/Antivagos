@@ -44,7 +44,7 @@ manifiesto_() {
     echo "el manifiesto final pide la cámara (foco/docs/permisos.md)"; return 1
   fi
   local p
-  for p in INTERNET ACCESS_LOCAL_NETWORK ACCESS_NETWORK_STATE CHANGE_WIFI_MULTICAST_STATE; do
+  for p in INTERNET ACCESS_LOCAL_NETWORK ACCESS_NETWORK_STATE CHANGE_WIFI_MULTICAST_STATE RECEIVE_BOOT_COMPLETED; do
     grep -q "android.permission.$p\"" "$m" || { echo "al manifiesto final le falta $p"; return 1; }
   done
   grep -q 'android:scheme="foco"' "$m" || { echo "el manifiesto final no abre foco://"; return 1; }

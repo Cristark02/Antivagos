@@ -27,12 +27,17 @@ data class PersistedTimerState(
     val timerRunning: Boolean,
     val infiniteFocus: Boolean,
     /** Foco: see [TimerManager.applyRemote] */
-    val remoteDuration: Long = 0L
+    val remoteDuration: Long = 0L,
+    /** Foco: the device has been off since, see [trasReinicio] */
+    val afterReboot: Boolean = false
 )
 
 /** Keeps the running session across process death. Both operations must be synchronous. */
 interface TimerStateStore {
-    /** The stored session, or null if there is none, or it was written before the last reboot. */
+    /**
+     * The stored session, or null if there is none. Foco: one written before the last reboot comes
+     * with its timestamps moved to the current clock.
+     */
     fun load(): PersistedTimerState?
 
     fun save(state: PersistedTimerState)

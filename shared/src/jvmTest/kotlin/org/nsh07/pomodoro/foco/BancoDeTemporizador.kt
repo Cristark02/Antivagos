@@ -58,6 +58,16 @@ class BancoDeTemporizador(sessionLength: Int = 4) {
         withTimeout(5_000) { timer.awaitRestore() }
     }
 
+    /** Reinicia el móvil: su reloj vuelve a empezar, tras estar [apagado] ese tiempo. */
+    fun apagarYEncender(apagado: Long) {
+        val alEncender = MINUTO / 2
+        val sesion = guardado.load()
+        val desfase = alEncender - reloj - apagado
+        reloj = alEncender
+        if (sesion != null) guardado.save(sesion.trasReinicio(desfase))
+        reiniciar()
+    }
+
     fun pulsar() = timer.toggleTimer(
         sinBucle, onPause = {}, onStart = {}, onTick = { _, _, _ -> }, onTimerExpired = {},
         onSkipComplete = {}, setDoNotDisturb = {}, onStateChanged = {}
