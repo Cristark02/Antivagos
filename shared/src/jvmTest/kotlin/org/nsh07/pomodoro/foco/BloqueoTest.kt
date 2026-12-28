@@ -217,4 +217,54 @@ class BloqueoTest {
         assertEquals(Situacion.LISTO, bloqueo.situacion.value)
         assertEquals(0, arranques)
     }
+
+    private val mensaje
+        get() = texto(textoDelBloqueo(bloqueo.situacion.value, bloqueo.respuestaVpn.value))
+
+    @Test
+    fun `permiso de VPN rechazado, cerrado y concedido se dicen distinto`() = runBlocking {
+        permiso = false
+        almacen.activado = false
+        assertTrue(bloqueo.activar(true))
+        assertTrue("Falta el permiso" in mensaje)
+
+        bloqueo.rechazada() // «Ahora no» en la explicación de Foco
+        val rechazado = mensaje
+        assertTrue("ahora no" in rechazado && "el temporizador funciona" in rechazado)
+
+        bloqueo.respuesta() // el aviso de Android se cierra sin aceptar
+        val cerrado = mensaje
+        assertTrue("se ha cerrado" in cerrado && "repetirlo" in cerrado)
+        bloqueo.comprobar() // volver a Ajustes no borra la explicación
+        assertEquals(cerrado, mensaje)
+
+        permiso = true // se repite y se acepta
+        bloqueo.respuesta()
+        val concedido = mensaje
+        assertTrue("La llave aparecerá cuando empieces un foco" in concedido)
+        assertEquals(3, setOf(rechazado, cerrado, concedido).size)
+
+        banco.pulsar()
+        assertTrue(revisar())
+        assertTrue("Bloqueando" in mensaje)
+        banco.timer.resetTimer {}
+        revisar()
+        assertEquals("Se activa solo durante el foco", mensaje) // ya se ha visto la llave
+    }
+
+    @Test
+    fun `lo que se respondio no tapa otro problema`() {
+        permiso = false
+        bloqueo.respuesta()
+        otraVpn = true
+        bloqueo.comprobar()
+        assertTrue("otra VPN" in mensaje)
+        bloqueo.respuesta()
+        otraVpn = false
+        permiso = true
+        bloqueo.comprobar()
+        assertEquals("Se activa solo durante el foco", mensaje)
+        bloqueo.activar(false)
+        assertEquals("Apagado", mensaje)
+    }
 }

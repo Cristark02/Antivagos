@@ -67,6 +67,9 @@
     <string name="foco_bloqueo_otra_vpn">Another VPN is on and Android only allows one: Foco won’t block</string>
     <string name="foco_bloqueo_retirada">The VPN was disconnected: no blocking until the next focus</string>
     <string name="foco_bloqueo_fallo">Android didn’t allow the VPN to open: nothing is being blocked</string>
+    <string name="foco_vpn_concedida">Permission granted. The key will appear when you start a focus</string>
+    <string name="foco_vpn_rechazada">You said not now: the timer works, but doesn’t block. Tap if you change your mind</string>
+    <string name="foco_vpn_cerrada">Android’s prompt was closed without granting permission, so nothing is blocked yet. Tap to try again and accept the prompt</string>
     <string name="foco_dns_privado">You have a private DNS set</string>
     <string name="foco_dns_privado_texto">While it’s set, blocking may not work. Change it in Android Settings → Network → Private DNS → Automatic</string>
     <string name="foco_canal_bloqueo">Blocking</string>

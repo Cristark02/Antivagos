@@ -24,25 +24,8 @@ import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
 import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
 import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.foco_bloquear
-import tomato.shared.generated.resources.foco_bloqueo_apagado
-import tomato.shared.generated.resources.foco_bloqueo_bloqueando
-import tomato.shared.generated.resources.foco_bloqueo_fallo
-import tomato.shared.generated.resources.foco_bloqueo_listo
-import tomato.shared.generated.resources.foco_bloqueo_otra_vpn
-import tomato.shared.generated.resources.foco_bloqueo_retirada
-import tomato.shared.generated.resources.foco_bloqueo_sin_permiso
 import tomato.shared.generated.resources.foco_dns_privado
 import tomato.shared.generated.resources.foco_dns_privado_texto
-
-private fun textoDe(situacion: Situacion) = when (situacion) {
-    Situacion.APAGADO -> Res.string.foco_bloqueo_apagado
-    Situacion.LISTO -> Res.string.foco_bloqueo_listo
-    Situacion.BLOQUEANDO -> Res.string.foco_bloqueo_bloqueando
-    Situacion.SIN_PERMISO -> Res.string.foco_bloqueo_sin_permiso
-    Situacion.OTRA_VPN -> Res.string.foco_bloqueo_otra_vpn
-    Situacion.RETIRADA -> Res.string.foco_bloqueo_retirada
-    Situacion.FALLO -> Res.string.foco_bloqueo_fallo
-}
 
 /** Con un DNS privado puesto a mano, las consultas van cifradas y Foco no las ve. */
 private fun hayDnsPrivado(context: Context): Boolean {
@@ -59,6 +42,7 @@ fun BloqueoAjustes() {
     val bloqueo = koinInject<Bloqueo>()
     val context = LocalContext.current
     val situacion by bloqueo.situacion.collectAsStateWithLifecycle()
+    val respuesta by bloqueo.respuestaVpn.collectAsStateWithLifecycle()
     val elegidos by bloqueo.elegidos.collectAsStateWithLifecycle()
     val fijo by bloqueo.fijo.collectAsStateWithLifecycle()
     var dnsPrivado by remember { mutableStateOf(false) }
@@ -80,7 +64,7 @@ fun BloqueoAjustes() {
         val avisoDns = activado && dnsPrivado
         val total = 1 + (if (avisoDns) 1 else 0) + (if (activado) bloqueo.lista.size else 0)
         SegmentedListItem(
-            supportingContent = { Text(stringResource(textoDe(situacion))) },
+            supportingContent = { Text(stringResource(textoDelBloqueo(situacion, respuesta))) },
             trailingContent = {
                 Switch(checked = activado, enabled = !fijo, onCheckedChange = ::activar)
             },

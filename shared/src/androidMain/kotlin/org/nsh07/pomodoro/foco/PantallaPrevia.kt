@@ -64,18 +64,24 @@ fun PantallaPreviaVpn() {
         ActivityResultContracts.StartActivityForResult()
     ) { bloqueo.respuesta() }
 
-    Explicacion(Permiso.VPN, foco) {
+    Explicacion(Permiso.VPN, foco, alRechazar = bloqueo::rechazada) {
         val intent = VpnService.prepare(context)
         if (intent != null) pedir.launch(intent) else bloqueo.respuesta()
     }
 }
 
 @Composable
-private fun Explicacion(permiso: Permiso, foco: Control, pedir: () -> Unit) {
+private fun Explicacion(
+    permiso: Permiso, foco: Control, alRechazar: () -> Unit = {}, pedir: () -> Unit
+) {
     val pantalla by foco.pantalla.collectAsStateWithLifecycle()
     if (pantalla != permiso) return
+    val rechazar = {
+        foco.rechazar()
+        alRechazar()
+    }
     AlertDialog(
-        onDismissRequest = foco::rechazar,
+        onDismissRequest = rechazar,
         title = { Text(permiso.titulo) },
         text = {
             val siNo = permiso.siNo.replaceFirstChar { it.lowercase() }
@@ -87,7 +93,7 @@ private fun Explicacion(permiso: Permiso, foco: Control, pedir: () -> Unit) {
             }
         },
         dismissButton = {
-            TextButton(onClick = foco::rechazar) { Text(stringResource(Res.string.foco_ahora_no)) }
+            TextButton(onClick = rechazar) { Text(stringResource(Res.string.foco_ahora_no)) }
         }
     )
 }

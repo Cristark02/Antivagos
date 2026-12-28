@@ -67,6 +67,9 @@
     <string name="foco_bloqueo_otra_vpn">Hay otra VPN activa y Android solo permite una: Foco no bloqueará</string>
     <string name="foco_bloqueo_retirada">Se ha desconectado la VPN: sin bloqueo hasta el próximo foco</string>
     <string name="foco_bloqueo_fallo">Android no ha dejado abrir la VPN: ahora no se bloquea</string>
+    <string name="foco_vpn_concedida">Permiso concedido. La llave aparecerá cuando empieces un foco</string>
+    <string name="foco_vpn_rechazada">Has dicho que ahora no: el temporizador funciona, pero no bloquea. Toca si cambias de idea</string>
+    <string name="foco_vpn_cerrada">El aviso de Android se ha cerrado sin dar el permiso, así que aún no se bloquea nada. Toca para repetirlo y acepta el aviso</string>
     <string name="foco_dns_privado">Tienes un DNS privado</string>
     <string name="foco_dns_privado_texto">Mientras esté puesto, el bloqueo puede no funcionar. Se cambia en Ajustes de Android → Red → DNS privado → Automático</string>
     <string name="foco_canal_bloqueo">Bloqueo</string>
