@@ -52,7 +52,7 @@
     <string name="foco_qr_confirmar">Only accept if you have just scanned your computer’s QR code.</string>
     <string name="foco_qr_confirmar_cambio">Only accept if you have just scanned your computer’s QR code. The phone will stop syncing with the current one.</string>
     <string name="foco_qr_roto">This QR code isn’t from Foco or is damaged.</string>
-    <string name="foco_qr_sin_emparejar">You need to pair first: type your computer’s code in Settings, or run “foco emparejar” on it and scan the QR code.</string>
+    <string name="foco_qr_sin_emparejar">This QR code only works once your phone is paired. On your computer, press “Emparejar móvil” (pair phone), below this QR code and in Ajustes (settings), and scan the one that appears.</string>
     <string name="foco_qr_al_dia">Already in sync with your computer.</string>
     <string name="foco_qr_antiguo">This QR code is old. Scan the one your computer is showing now.</string>
     <string name="foco_qr_ajeno">This QR code isn’t from your computer, or the pairing code has changed.</string>

@@ -101,17 +101,17 @@ def fila_bloqueo(e):
 def fila_movil(e):
     if not e["red"]:
         return ("network-offline-symbolic", "El ordenador no tiene red",
-                "Conéctalo a la wifi del móvil o usa el QR de sincronización.", "")
+                "Conéctalo a la wifi del móvil o usa el QR de sincronización.", "Emparejar")
     if e["movil"] == "conectado":
         return "phone-symbolic", "Móvil conectado", "Los dos temporizadores van a la vez.", ""
     if e["movil"] == "no_contesta":
         return ("dialog-warning-symbolic", "El móvil no contesta",
-                "Comprueba que está en la misma wifi, o usa el QR de sincronización.", "")
+                "Comprueba que está en la misma wifi, o usa el QR de sincronización.", "Emparejar")
     if e["movil"] == "ausente":
         return ("phone-symbolic", "Móvil en reposo o sin conexión",
-                f"Última respuesta, {hace(e['movil_hace_s'])}. Se pondrá al día al encender su pantalla.", "")
+                f"Última respuesta, {hace(e['movil_hace_s'])}. Se pondrá al día al encender su pantalla.", "Emparejar")
     return ("phone-symbolic", "Sin noticias del móvil",
-            "Abre Foco en el móvil. Si es la primera vez, pulsa «Emparejar móvil» en Ajustes.", "")
+            "Abre Foco en el móvil. Si no está emparejado, pulsa «Emparejar».", "Emparejar")
 
 
 def fila_focus_timer(e, instalado):

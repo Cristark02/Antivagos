@@ -34,6 +34,17 @@ def pasa(segundos):
         time.sleep(0.002)
 
 
+def boton_con(w, texto):
+    if isinstance(w, Gtk.Button) and w.get_label() == texto:
+        return w
+    hijo = w.get_first_child()
+    while hijo:
+        if hay := boton_con(hijo, texto):
+            return hay
+        hijo = hijo.get_next_sibling()
+    return None
+
+
 def comprobar(app):
     globals()["lanzador_focus_timer"] = lambda: True
     v = Principal(app)
@@ -104,6 +115,22 @@ def comprobar(app):
     assert v.tiempo.get_label() == "24:00" and v.ciclo.get_tooltip_text() == "Ciclo 1 de 4"
     for boton, dice in ((v.principal, "Pausar"), (v.saltar, "Saltar"), (v.parar, "Parar")):
         assert boton.get_tooltip_text() == dice
+
+    # Emparejar está a mano: en la fila del móvil y debajo del QR de sincronizar, que sin emparejar no sirve
+    globals()["pedir_qr"] = lambda *_: (None, "de prueba")
+    estado(movil="nunca")
+    assert v.movil.boton.get_visible()
+    v.movil.boton.emit("clicked")
+    assert list(abiertas) == ["pair"], abiertas
+    abiertas["pair"].close()
+    abrir_qr(app, "sync", v)
+    boton_con(abiertas["sync"], "Emparejar móvil").emit("clicked")
+    pasa(0.2)
+    assert list(abiertas) == ["pair"], abiertas
+    assert boton_con(abiertas["pair"], "Emparejar móvil") is None
+    abiertas["pair"].close()
+    estado()
+    assert not v.movil.boton.get_visible()
 
     # Cabe en una ventana estrecha
     assert v.measure(Gtk.Orientation.HORIZONTAL, -1)[0] <= 340, v.measure(Gtk.Orientation.HORIZONTAL, -1)

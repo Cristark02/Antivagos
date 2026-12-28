@@ -141,7 +141,7 @@ class QrTest {
     @Test
     fun `sin emparejar, un QR de sincronizar dice que hacer`() {
         almacen.codigo = null
-        sinEfecto(enlace(5, foco(Status.RUNNING, 0)), "foco emparejar")
+        sinEfecto(enlace(5, foco(Status.RUNNING, 0)), "«Emparejar móvil»")
     }
 
     @Test

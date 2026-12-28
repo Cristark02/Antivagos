@@ -52,7 +52,7 @@
     <string name="foco_qr_confirmar">Acepta solo si acabas de escanear el QR de tu ordenador.</string>
     <string name="foco_qr_confirmar_cambio">Acepta solo si acabas de escanear el QR de tu ordenador. El móvil dejará de sincronizarse con el de ahora.</string>
     <string name="foco_qr_roto">Este QR no es de Foco o está dañado.</string>
-    <string name="foco_qr_sin_emparejar">Primero hay que emparejar: escribe el código de tu ordenador en Ajustes, o ejecuta en él «foco emparejar» y escanea el QR.</string>
+    <string name="foco_qr_sin_emparejar">Este QR solo sirve con el móvil ya emparejado. En el ordenador, pulsa «Emparejar móvil», que está debajo de este QR y en Ajustes, y escanea el QR que sale.</string>
     <string name="foco_qr_al_dia">Ya estaba sincronizado con tu ordenador.</string>
     <string name="foco_qr_antiguo">Este QR es antiguo. Escanea el que muestra ahora tu ordenador.</string>
     <string name="foco_qr_ajeno">Este QR no es de tu ordenador, o el código de emparejamiento ha cambiado.</string>

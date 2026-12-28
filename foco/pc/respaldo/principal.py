@@ -28,6 +28,17 @@ def estilo():
     return hoja
 
 
+def sin_emparejar(al_pulsar):
+    """Va debajo del QR de sincronizar: sin emparejar, el móvil no puede usarlo."""
+    caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+    caja.append(Gtk.Label(label="¿El móvil no está emparejado? Usa antes este otro QR:", wrap=True,
+                          justify=Gtk.Justification.CENTER, max_width_chars=40, css_classes=["dim-label"]))
+    boton = Gtk.Button(label="Emparejar móvil", halign=Gtk.Align.CENTER)
+    boton.connect("clicked", al_pulsar)
+    caja.append(boton)
+    return caja
+
+
 class Dibujo(Gtk.DrawingArea):
     """Trazos gruesos con el color del texto, como en Focus Timer: tenue el recorrido y encima lo que lleva."""
     GRUESO = 6
@@ -199,7 +210,7 @@ class Principal(Adw.ApplicationWindow):
             mandos.append(b)
 
         self.bloqueo = Fila(self.arreglar_bloqueo)
-        self.movil = Fila(lambda: None)
+        self.movil = Fila(lambda: abrir_qr(self.get_application(), "pair", self))
         self.falta = Fila(self.abrir_focus_timer)  # solo si no está instalado
         estado = Adw.PreferencesGroup()
         for fila in (self.falta, self.bloqueo, self.movil):

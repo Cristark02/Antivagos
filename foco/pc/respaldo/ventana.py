@@ -76,8 +76,8 @@ def abrir_qr(app, tipo, padre=None):
     caja.append(pila)
     pie = Gtk.Label(label=texto, wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=40)
     caja.append(pie)
-    if tipo == "pair":
-        caja.append(codigo_oculto())
+    otro = lambda _: (win.close(), abrir_qr(app, "pair", padre))
+    caja.append(codigo_oculto() if tipo == "pair" else sin_emparejar(otro))
     todo = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     todo.append(Adw.HeaderBar())
     todo.append(caja)
