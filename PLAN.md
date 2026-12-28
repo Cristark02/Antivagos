@@ -19,6 +19,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 14 Android: bloqueo por app
 - [~] 15 Linux: una sola ventana
 - [ ] 16 Guía rápida animada en los dos
+- [ ] 18 Antivagos: nombre, logo y estética común
 - [ ] 17 Cierre de la versión 2.1
 
 ## Traspaso
