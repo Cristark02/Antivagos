@@ -11,7 +11,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 06 Android: bloqueo por DNS
 - [x] 07 QR de respaldo
 - [x] 08 Cierre: revisión y lista de pruebas
-- [~] 09 Identidad: logo propio en todas partes
+- [x] 09 Identidad: logo propio en todas partes
 - [ ] 10 Aplicación de Linux: todo sin terminal
 - [ ] 11 Paquete .deb con doble clic
 - [ ] 12 Pulir el móvil
@@ -22,8 +22,10 @@ Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce
 
 - FASE 2 (bloques 09 a 13): convertirlo en un producto redondo. Ya funciona en un Pixel 7a y un PC reales: sincronización en los dos sentidos, bloqueo en ambos, búsqueda por wifi y QR. No lo rompas. Lee el primer apartado de `INFORME.md`.
 - El usuario no está: decide tú, también el logo. «PC» significa Linux. No uses su móvil, aunque esté conectado, ni su sesión de escritorio.
-- Todos los bloques cerrados. `scripts/test.sh todo` en verde desde un clon limpio. Lo siguiente es del usuario: instalar y seguir `PRUEBAS.md`. Resumen al principio de `INFORME.md`.
-- Nada se ha ejecutado en un móvil ni con root, y nada se ha subido ni enviado.
+- Bloque 09 cerrado; sigue el 10. En el equipo del usuario está instalada la versión anterior: el icono no está en `/usr/local/share/icons` hasta que repita `install.sh`.
+- El icono en Linux se llama `app.foco.Pomodoro` (y `-symbolic`), en `foco/pc/iconos/`. Falta el `.desktop`: la ventana del QR usa los ids `app.foco.QR.sync` y `.pair`, que en Wayland no casan con ningún lanzador.
+- Los iconos no se editan: `foco/marca/foco.svg` y `generar.py`. La vista previa del widget de historial es la excepción, retocada a mano.
+- Lo nuevo de la fase 2 no se ha ejecutado en un móvil ni con root, y nada se ha subido ni enviado.
 - El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
 - Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → ampliar `foco/blocklist.json` (la ya instalada en `/etc/foco/` no se actualiza sola).
 - Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez.

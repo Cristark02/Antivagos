@@ -202,3 +202,28 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - La variante `play` conserva la clave de RevenueCat de Tomato: no hay que publicarla.
   - Al traer cambios de Tomato habrá conflictos en `README.md` y `fastlane/`: se conservan los de Foco.
 - **Cambios respecto al plan**: la ficha no lleva imágenes, porque las de Tomato no enseñan Foco y para hacer otras hace falta un móvil. Lo demás, como estaba previsto.
+
+## 09 Identidad
+
+- **Hecho**:
+  - Logo propio: una «F» con forma de lámpara (un foco) sobre un punto, amarilla sobre azul. El original es `foco/marca/foco.svg`; `foco/marca/generar.py` saca de él todos los demás ficheros sin instalar nada.
+  - Android: icono adaptable y monocromo, notificaciones, botón rápido, widget de historial y su vista previa, y «Acerca de».
+  - Linux: icono en color y simbólico en `foco/pc/iconos/`. `install.sh` los pone en `/usr/local/share/icons/hicolor` y `uninstall.sh` los quita. Los usan el aviso «El móvil no contesta» y la ventana del QR.
+  - También la ficha de `fastlane/` y la cabecera del README.
+  - Textos: la copia de seguridad se llama `foco-backup-…`; «Acerca de» ya no pide traducir Tomato; las donaciones dicen que son para Nishant Mishra, autor de Tomato. Las plantillas de incidencias de GitHub ya no se asignan a esa persona.
+- **Comprobado**:
+  - `scripts/test.sh marca`: volver a generar no cambia ningún fichero. En los PNG compara los píxeles, no la compresión.
+  - `scripts/test.sh apk`: el icono del manifiesto del APK ya compilado lleva, en sus capas de color y monocroma, el trazo de `foco.svg`.
+  - Tests del nombre de la copia, los textos de donación, el icono del aviso y los dos guiones, en simulacro.
+  - Mirado a 16, 48 y 512 px sobre claro y oscuro. El primer diseño quedaba pequeño y apagado a 16 px, y se corrigió. La ventana del QR arranca con el cambio en una pantalla virtual, pero no se ha hecho captura.
+  - NO demuestra cómo se ve en un móvil o en GNOME de verdad.
+- **Pendiente que puede hacer Claude**:
+  - El lanzador `.desktop` (bloque 10). Hasta entonces, en Wayland la ventana del QR puede salir con un icono genérico en la barra.
+  - Los textos nuevos de donación están solo en español (bloque 12).
+- **Pendiente que necesita al usuario**: repetir `foco/pc/install.sh`, actualizar el APK y mirar los iconos (`PRUEBAS.md`, 3c). Hacen falta root, un móvil y una pantalla. Hasta repetir la instalación, el PC sigue con la versión anterior.
+- **Revisar en el futuro**:
+  - La vista previa del widget de historial es una imagen de Tomato retocada una vez: `generar.py` no la hace ni la vigila. Si cambia el logo, hay que retocarla.
+  - `generar.py` solo entiende los trazos que usa este logo (rectas y arcos cortos). Con otro tipo de curva se para con un error.
+  - No se ha buscado si ya existe una marca parecida. Conviene hacerlo antes de publicar.
+  - El botón de patrocinio de GitHub (`.github/FUNDING.yml`) sigue llevando a nsh07, a propósito.
+- **Cambios respecto al plan**: los ficheros `tomato_logo_*` conservan el nombre, aunque el dibujo es el de Foco, para que traer cambios de Tomato dé menos conflictos. La versión de escritorio de Tomato y la de Google Play, que Foco no publica, tienen el icono nuevo pero aún dicen «Tomato» en algunos textos.
