@@ -4,12 +4,13 @@ Lo que los tests no pueden ver. Primero la instalación y luego lo que más pued
 Los pasos 3 a 16 dan por hecho: Focus Timer abierto, las mismas duraciones y avance automático en los dos, y la misma wifi salvo que se diga otra cosa.
 
 ## Instalar
-- [ ] 1. PC: `foco/pc/install.sh --dry-run` y luego `foco/pc/install.sh` → acaba con «Instalado. Código para el móvil: …», y `systemctl --user status foco` y `systemctl status foco-helper` salen activos.
+- [x] 1. PC: `foco/pc/install.sh --dry-run` y luego `foco/pc/install.sh` → acaba con «Instalado. Código para el móvil: …», y `systemctl --user status foco` y `systemctl status foco-helper` salen activos.
 - [ ] 2. Móvil: `scripts/test.sh apk` y `adb install androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk` → aparece «Foco», no pide permisos al abrir y convive con Tomato.
-- [ ] 3. `foco emparejar` en el PC y leer el QR con la cámara del móvil → ofrece abrir Foco, pide confirmar y explica la red local; al permitirla, «Conectado con tu ordenador». Si la cámara no ofrece nada, apúntalo y escribe el código en Ajustes.
+- [x] 3. Móvil: Configuración → «Sincronizar con tu ordenador» → explica la red local, Android pide «dispositivos cercanos» y sale «Ordenador encontrado»; copiar el código que enseña `foco emparejar` en el PC → «Conectado con tu ordenador».
+- [ ] 3b. Desemparejar, apagar la wifi del móvil y repetir → «No encuentro tu ordenador» y ofrece el QR. Con la wifi encendida, leer el QR de `foco emparejar` con la cámara → pide confirmar y empareja.
 
 ## Lo que más puede fallar
-- [ ] 4. VPN: Ajustes → «Bloquear redes sociales», aceptar y empezar un foco con Instagram y TikTok ya abiertos → dejan de cargar, en la app y en el navegador; también con datos móviles. Apunta cuánto tardan o cuál se escapa.
+- [ ] 4. (El 28-dic, por la wifi: permiso, llave y nombres sin resolver, bien. Falta con las apps abiertas y con datos móviles.) VPN: Ajustes → «Bloquear redes sociales», aceptar y empezar un foco con Instagram y TikTok ya abiertos → dejan de cargar, en la app y en el navegador; también con datos móviles. Apunta cuánto tardan o cuál se escapa.
 - [ ] 5. VPN: en ese foco, usar otras webs, WhatsApp y el banco, y pasar de wifi a datos y volver → todo va normal; al pasar al descanso, la llave desaparece y las redes vuelven.
 - [ ] 6. Segundo plano: móvil bloqueado 30 min sin tocarlo y empezar un foco en el PC → apunta cuánto tarda; al encender la pantalla está al día en menos de 2 s y ya bloquea.
 - [ ] 7. `hosts` y DNS seguro: con un foco en marcha, `getent hosts tiktok.com` da `0.0.0.0` o `::` e Instagram no carga al recargar en tu navegador → si carga, apaga su «DNS seguro» y apunta cuál es.
@@ -17,7 +18,7 @@ Los pasos 3 a 16 dan por hecho: Focus Timer abierto, las mismas duraciones y ava
 - [ ] 9. QR: con la wifi del móvil apagada, empezar un foco en el PC, pulsar «Mostrar QR» y leerlo → el móvil empieza con el mismo tiempo (2 s como mucho) y bloquea; al encender la wifi, el aviso del PC se quita solo.
 
 ## Sincronización
-- [ ] 10. Empezar, pausar, reanudar, saltar y parar, primero en el PC y luego en el móvil → el otro lo hace en menos de 2 s, con la notificación, el widget y el botón rápido al día, y sin avisos de «no contesta».
+- [ ] 10. (El 28-dic: empezar, pausar, reanudar y parar, bien en los dos sentidos. Falta saltar, el widget y el botón rápido.) Empezar, pausar, reanudar, saltar y parar, primero en el PC y luego en el móvil → el otro lo hace en menos de 2 s, con la notificación, el widget y el botón rápido al día, y sin avisos de «no contesta».
 - [ ] 11. Pausar en el móvil sin wifi y encenderla → el PC se pausa en unos segundos.
 - [ ] 12. Con un foco en marcha, suspender el PC 5 min y despertarlo → en unos 10 s los dos marcan el mismo tiempo, el real.
 - [ ] 13. Cambiar el PC de red (cable, otra wifi) y volver a la del móvil → en unos 10 s vuelven a seguirse, sin reiniciar nada.

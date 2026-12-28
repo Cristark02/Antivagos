@@ -88,3 +88,5 @@ Una línea por decisión, con el motivo.
 - «Acerca de» conserva a la autoría de Tomato y su botón de apoyo, pero quita el chat de Tomato: los problemas de Foco no son suyos. Los enlaces usan `HEAD`, que vale con cualquier rama principal.
 - La ficha de Tomato se borra de `fastlane/` en vez de convivir: F-Droid publicaría sus traducciones. Al traer cambios del original, descartar los de esa carpeta.
 - Etiquetas `foco-X.Y.Z`, no `v…`: las `v…` son de Tomato y lanzan sus paquetes en GitHub Actions.
+- Para encontrar el PC antes de tener el código hay dos mensajes sin firma y sin datos (`find` y `here`). El código se sigue copiando a mano o por QR: por la red no viaja.
+- `install.sh` exige Go 1.21 y no el 1.27 de `go.mod`: desde 1.21 se baja solo la versión que haga falta.

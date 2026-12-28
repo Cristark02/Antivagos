@@ -1,6 +1,21 @@
+# Primera prueba real (28 de diciembre de 2026)
+
+Con un Pixel 7a (Android 17) y el PC en la misma wifi. Lo que falta está en `PRUEBAS.md`.
+
+- **VPN del móvil: no se ha reproducido el fallo, y no se ha cambiado código.** Con el APK del día 24 y el permiso retirado, «Continuar» abre el diálogo de Android. El registro del móvil dice que el 24 a las 16:35 también se abrió, unos 2 s, y volvió sin permiso; no se sabe por qué se cerró. La llave no sale al dar el permiso, sino durante el foco.
+- **Sincronización: tampoco se ha reproducido, y no se ha cambiado código.** Funciona en los dos sentidos, también con el móvil bloqueado. Dos situaciones del día 24 encajan con lo visto, sin prueba de que fueran la causa: el servicio del PC no arrancó hasta las 16:41, 6 minutos después de instalar la app; y a las 22:37 Focus Timer estaba cerrado. Con Focus Timer cerrado, `foco` guarda el cambio y bloquea, pero no lo abre: se ve al abrirlo.
+- **Orden al emparejar: cambiado.** Explicación y permiso de red local, búsqueda del ordenador por la wifi y, al encontrarlo, el código. El QR se ofrece si no aparece. Hacen falta dos mensajes sin firma y sin datos (`find` y `here`, en `foco/docs/arquitectura.md`): quien esté en la wifi puede saber que hay un PC con Foco. `foco emparejar` enseña ahora también el código escrito.
+- **`install.sh`: corregido.** `~/.local/bin` va delante en el PATH y con un Go anterior a 1.21 se para antes de pedir sudo y dice cuál ha encontrado. Desde 1.21, Go se baja solo la versión de `go.mod`.
+- **Comprobado en los equipos**:
+  - Empezar, pausar, seguir y parar, desde el móvil y desde el PC: el otro lo hace en menos de 2 s.
+  - Con el foco en marcha: llave y VPN activas; `instagram.com` y `tiktok.com` (con y sin `www`) no resuelven, `example.com` y `wikipedia.org` sí. Al parar, vuelven y la VPN se apaga.
+  - Emparejar desde cero en el orden nuevo, hecho por el usuario, y `install.sh` ejecutado por el usuario.
+- **NO comprobado**: las apps de Instagram y TikTok abiertas (solo la resolución de nombres), datos móviles, otra VPN activa, la pantalla «No encuentro tu ordenador» en el móvil (sí en tests), saltar fase, el paso al descanso, horas en segundo plano ni otras wifis.
+- **Propuesta sin programar: que el móvil inicie el emparejamiento.** El móvil encuentra el PC y los dos acuerdan una clave con X25519. Cada pantalla enseña las mismas 6 cifras, sacadas de las claves de ambos; el usuario confirma que coinciden en los dos equipos y solo entonces el PC envía el código, cifrado con esa clave. Antes de las claves va un compromiso (un resumen de la del PC), para que nadie en medio pueda buscar unas que den las mismas cifras. La petición caduca en un minuto y el PC solo admite una a la vez. Sustituiría a copiar el código; el QR seguiría para las redes que aíslan los equipos.
+
 # Resumen (24 de diciembre de 2026)
 
-**Los nueve bloques están escritos y pasan sus tests, pero nada se ha usado aún de verdad**: ni en un móvil, ni con el instalador, ni entre dos equipos. Lo siguiente es instalar y seguir `PRUEBAS.md` (18 pasos; lo que más puede fallar, al principio).
+**Los nueve bloques están escritos y pasan sus tests, pero ese día nada se había usado aún de verdad.** Lo probado después está arriba.
 
 - **Qué funciona, según los tests**: la sincronización entre Focus Timer y el móvil en los dos sentidos, el bloqueo por `/etc/hosts` en Linux y por DNS en Android, el QR de respaldo, el instalador en simulacro y la app, que compila también en su versión de publicación.
 - **Qué falta**: un APK publicado, capturas para F-Droid, un icono propio (hoy es el de Tomato) y traducir las pantallas de Foco, que están solo en español.
