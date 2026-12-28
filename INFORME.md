@@ -386,3 +386,24 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
 - **Cambios respecto al plan**:
   - El rediseño de la pantalla, a petición del usuario.
   - Con su permiso, un test de `install.sh` usa una ruta de paquete falsa: fallaba en equipos con el `.deb` puesto. No cambia lo que comprueba.
+
+## 15 Linux: una sola ventana
+
+- **Hecho**:
+  - La ventana de Foco tiene dos pestañas. «Temporizador»: anillo con la cuenta atrás, etapas del ciclo, botones de empezar, pausar, seguir, saltar y parar, y si bloquea y si el móvil está conectado. «Ajustes»: lo que ya había y un acceso a las duraciones de Focus Timer. Está en `foco/pc/respaldo/principal.py` y `textos.py`.
+  - Focus Timer sigue llevando la cuenta. Foco le da órdenes por D-Bus y lo arranca sin enseñar su ventana si está cerrado (`foco/pc/focustimer/ordenes.go`).
+  - Arreglado lo que encontró el usuario: con el móvil desemparejado, el QR de sincronizar no servía y el mensaje mandaba a la terminal. Ahora ese mensaje dice qué botón pulsar, debajo de ese QR está «Emparejar móvil», y la fila del móvil ofrece «Emparejar» si no está conectado.
+- **Comprobado**:
+  - El usuario, en su PC y su Pixel, siguiendo dos listas: el pomodoro entero desde Foco («todo perfe»), y emparejar por QR con y sin wifi («ahora funciona todo bien»). No contestó punto por punto.
+  - Los tests abren la ventana de verdad en una pantalla que no se ve, y demuestran que cada botón pide lo correcto, que no hay eco y que se recupera si Focus Timer se cierra.
+  - Capturas en claro, oscuro y estrecha en `foco/marca/capturas/`. Tras el último arreglo, Claude miró solo dos de las que cambiaron.
+  - NO demuestran: otras versiones de GNOME o de Focus Timer, ni cómo suena con un lector de pantalla: solo que los botones tienen nombre.
+- **Pendiente que puede hacer Claude**: la causa de los dos tests de Kotlin que fallan a veces, anotados en el bloque 14. Sigue sin buscarse.
+- **Pendiente que necesita al usuario**: nada de este bloque. Siguen los pasos de `PRUEBAS.md`.
+- **Revisar en el futuro**:
+  - Con Focus Timer cerrado, las duraciones se leen de su fichero de ajustes. Si cambia de formato, la hora mostrada en parado podría no ser la real.
+  - El adelanto de tiempo en Focus Timer usa algo sin documentar, como desde el bloque 02.
+  - La versión en inglés del móvil nombra los botones del PC en español, porque la ventana del PC solo está en español.
+- **Cambios respecto al plan**:
+  - El aspecto imita el de Focus Timer, a petición del usuario. El paquete pide por eso `python3-gi-cairo`.
+  - El arreglo del emparejado no estaba en el plan. Incluye un cambio de texto previsto para el bloque 17, con su test, que el plan permitía cambiar.

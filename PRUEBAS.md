@@ -10,6 +10,8 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [x] Empezar, pausar, seguir y parar, desde el móvil y desde el PC: el otro lo hace en menos de 2 s, también con el móvil bloqueado.
 - [x] Dar el permiso de VPN y empezar un foco: sale la llave, `instagram.com` y `tiktok.com` no resuelven en el móvil y otras webs sí. Al parar, vuelven.
 - [x] «Bloquear apps»: TikTok, X e Instagram se tapan al momento y vuelven al parar, y Foco se puede usar mientras tanto.
+- [x] Un pomodoro con su descanso desde la ventana de Foco del PC, sin abrir la de Focus Timer.
+- [x] Emparejar leyendo el QR con la cámara, con y sin wifi en el móvil. Sin wifi, el QR de sincronizar pone el móvil al mismo tiempo.
 
 ## Pendiente
 

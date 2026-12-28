@@ -17,7 +17,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 12 Pulir el móvil
 - [x] 13 README y cierre
 - [x] 14 Android: bloqueo por app
-- [~] 15 Linux: una sola ventana
+- [x] 15 Linux: una sola ventana
 - [ ] 16 Guía rápida animada en los dos
 - [ ] 18 Antivagos: nombre, logo y estética común
 - [ ] 17 Cierre de la versión 2.1
@@ -25,8 +25,8 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 3 (bloques 14 a 17). Cerrado el 14, confirmado por el usuario en su Pixel. Lleva puesto el APK de pruebas de este bloque; su PC sigue con el `.deb` 2.0.1.
-- Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo de este bloque.
+- FASE 3 (bloques 14 a 18; el 18 va antes que el 17). Cerrados el 14 y el 15, confirmados por el usuario. Su Pixel y su PC llevan lo último del 15. El `.deb` sigue siendo 2.0.1: para actualizar sin subir la versión, `sudo apt install --reinstall`.
+- Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
 - Sin el usuario delante, no uses su móvil ni su sesión de escritorio. Empezar un foco en el móvil también lo empieza en su PC y le cierra apps. No crees su clave de firma.
 - `install.sh` y `uninstall.sh` se paran si está el `.deb`. Al probarlos, nunca sin `--dry-run`: `FOCO_PAQUETE` cambia la ruta que miran.
@@ -35,7 +35,7 @@ Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce
 - El SDK va en `local.properties`, fuera de git: cópialo si compilas en otro clon. Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`.
 - Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → «Bloquear apps».
 - Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez.
-- Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y mira las capturas: el README usa dos.
+- `ventana.py` no puede pasar de 100 líneas (lo mira un test): lo nuevo va en `principal.py`. Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y mira las capturas: el README usa dos.
 - Para probar con el Focus Timer real sin tocar la sesión: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas. Con `unshare -rn`, también la red.
 
 ## Decisiones tomadas
@@ -146,3 +146,6 @@ Una línea por decisión, con el motivo.
 - Una orden que tarda más de 15 s se da por perdida y no se hace después: empezar un foco por sorpresa sería peor.
 - Las pestañas van en su propia fila: en la barra del título la ventana no bajaba de 439 de ancho, y antes cabía en 340.
 - Los ciclos saltados no cuentan en «Ciclo 2 de 4»: Focus Timer pone otro en su lugar.
+- El QR de sincronizar no lleva el código de emparejar: sale a menudo y a la vista. En su lugar, debajo hay un botón que abre el de emparejar.
+- El PC no puede saber si el móvil se ha desemparejado, solo que no contesta: por eso «Emparejar» sale siempre que no está conectado.
+- El texto del móvil que nombraba `foco emparejar` se cambió aquí, con su test, y no en el 17: es lo que confundió al usuario.
