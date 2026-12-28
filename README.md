@@ -17,14 +17,14 @@ Es un fork de [Tomato](https://github.com/nsh07/Tomato), con su interfaz, estad�
 ## Instalar
 
 ### En el ordenador (Linux con systemd)
-Necesitas [Focus Timer](https://flathub.org/apps/io.github.focustimerhq.FocusTimer) y Go 1.21 o posterior (si no es el 1.27, se lo baja él solo). Para la ventana del QR, además, GTK 4 para Python (en Debian y Ubuntu, `sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1`).
+Necesitas [Focus Timer](https://flathub.org/apps/io.github.focustimerhq.FocusTimer) y Go 1.21 o posterior (si no es el 1.27, se lo baja él solo). Para la ventana, además, GTK 4 para Python (en Debian y Ubuntu, `sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1`).
 
 ```sh
 foco/pc/install.sh --dry-run   # enseña cada cambio sin hacer nada
 foco/pc/install.sh             # como tu usuario; pide sudo cuando hace falta
 ```
 
-Instala el programa, un servicio de tu usuario y un ayudante con permisos de administrador que edita `/etc/hosts` durante el foco. Abre el puerto UDP 53570 si usas `ufw` o `firewalld`. Al acabar enseña el código para el móvil. Para actualizar, ejecútalo otra vez.
+Instala el programa, un servicio de tu usuario y un ayudante con permisos de administrador que edita `/etc/hosts` durante el foco. Abre el puerto UDP 53570 si usas `ufw` o `firewalld`. Al acabar enseña el código para el móvil y deja «Foco» en el menú de aplicaciones. Para actualizar, ejecútalo otra vez.
 
 ### En el móvil (Android 8 o posterior)
 Todavía no hay APK publicado. Con el SDK de Android y un JDK:
@@ -37,15 +37,15 @@ adb install androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk
 Convive con Tomato: es otra app.
 
 ### Emparejar
-En el móvil, Ajustes → «Sincronizar con tu ordenador» lo busca por la wifi. Al encontrarlo, copia el código que enseña `foco emparejar` en el ordenador. Si no aparece, lee el QR de esa misma ventana con la cámara del móvil. El bloqueo se activa aparte, en Ajustes → «Bloquear redes sociales».
+En el móvil, Ajustes → «Sincronizar con tu ordenador» lo busca por la wifi. Al encontrarlo, copia el código que enseña Foco en el ordenador: «Emparejar móvil» → «Mostrar el código». Si no aparece, lee el QR de esa misma ventana con la cámara del móvil. El bloqueo se activa aparte, en Ajustes → «Bloquear redes sociales».
 
 Usa las mismas duraciones en los dos y activa el avance automático.
 
 ## Usar
 - Empieza, pausa o salta donde quieras: el otro equipo lo sigue.
-- Si el móvil no contesta, el ordenador avisa y ofrece un QR. También sale con `foco qr`. ¿No usas el móvil? Pulsa «No volver a avisar»; para recuperarlo, borra `~/.config/foco/sin-aviso`.
-- Qué se bloquea en el ordenador: `/etc/foco/blocklist.json` (edítalo con `sudo`; vale desde el foco siguiente).
-- Si algo falla: `journalctl --user -u foco` y `journalctl -u foco-helper`.
+- Si el móvil no contesta, el ordenador avisa y ofrece un QR, que también está siempre en la ventana de Foco. ¿No usas el móvil? Apaga ahí «Avisar si el móvil no contesta».
+- Qué se bloquea en el ordenador: elígelo en la ventana de Foco. Durante un foco puedes añadir, pero no quitar.
+- Si algo falla, la ventana dice qué hacer. Para más detalle: `journalctl --user -u foco` y `journalctl -u foco-helper`.
 
 ## Límites
 - Solo sincroniza en la misma red o por QR. Una VPN en el ordenador puede impedirlo.

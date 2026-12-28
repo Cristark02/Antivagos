@@ -43,14 +43,20 @@ Antes de emparejar, el móvil no tiene el código y no puede firmar. Pregunta co
 ## QR
 Si tras un cambio en el PC no llega un `ack` en 2 s, se ofrece un QR con el mismo `state` firmado, regenerado cada segundo. Solo de PC a móvil.
 Es un enlace `foco://sync?m=<mensaje en base64url>` (o `foco://pair?c=<código>` para emparejar) que se abre con la cámara del móvil; la app no pide permiso de cámara.
-La ventana (`foco qr` o `foco emparejar`) pide la imagen por D-Bus al `foco` en marcha: `app.foco.Pomodoro`, método `QR(tipo)`. Caso común a Go y Kotlin en `foco/vectors/qr.json`.
+La ventana de Linux pide la imagen por D-Bus al `foco` en marcha: `app.foco.Pomodoro`, método `QR(tipo)`. Caso común a Go y Kotlin en `foco/vectors/qr.json`.
 Cualquier web puede abrir estos enlaces: `sync` exige un MAC válido y `pair` siempre pide confirmación.
 Para que un escaneo cubra toda la sesión, las dos apps necesitan las mismas duraciones y el avance automático activado.
 
 ## Bloqueo
-- Linux: `foco-helper` edita `/etc/hosts` y cierra procesos. Solo acepta `block`, `unblock` y `status` por un socket Unix; la lista la lee él de un fichero de root. Si `foco` desaparece 30 s, desbloquea
+- Linux: `foco-helper` edita `/etc/hosts` y cierra procesos. Solo acepta `block`, `unblock`, `status` y `service ID on|off` por un socket Unix, y solo del usuario instalado; la lista la lee él de un fichero de root. `service` cambia un servicio de esa lista (nunca dominios ni procesos), no deja quitar ninguno durante un foco y se guarda en `/etc/foco/elegidos.json`, que manda sobre el `enabled` de la lista. Si `foco` desaparece 30 s, desbloquea
 - Android: `VpnService` cuya única ruta es su DNS virtual; dominio bloqueado, NXDOMAIN
 
 ## Límites aceptados
 - Sincroniza en la misma red o por QR
 - Un DNS cifrado puesto a mano, un proxy u otra VPN pueden saltarse el bloqueo
+
+## Ventana de Linux
+- `foco ventana`, `foco qr` y `foco emparejar` abren la misma aplicación (`app.foco.Ventana`): un programa de Python que va dentro del binario, en tres trozos de `foco/pc/respaldo/`: `ventana.py` (QR), `textos.py` (qué se dice de cada estado, sin GTK) y `principal.py`
+- No decide nada: pregunta cada segundo a `foco` por D-Bus (`Estado`) y le pide los cambios: `Elegir(id, activo)`, `Avisar(activo)` y `Buscar()`, que saluda al móvil. Las claves de `Estado` están en `respaldo/estado.go`
+- El código de emparejamiento solo sale por `QR("pair")`
+- `foco/marca/capturar.py CARPETA` la retrata con datos inventados, sin tocar la sesión

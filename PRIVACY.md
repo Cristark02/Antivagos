@@ -16,7 +16,7 @@ Foco no tiene servidor, cuentas, anuncios, analíticas ni informes de error. Nad
 
 ## Qué guarda
 - **Móvil**: el código de emparejamiento, un identificador al azar, el número del último cambio, si ya se explicaron los avisos y qué has elegido bloquear. No entra en las copias de seguridad. Las estadísticas y ajustes del temporizador sí pueden entrar en la copia de Android, si la tienes activada.
-- **Ordenador**: el código (`~/.config/foco/codigo`, solo legible por ti), el número del último cambio (`~/.local/state/foco/rev`) y, si lo pides, que no se avise más (`~/.config/foco/sin-aviso`). El registro del sistema (`journalctl`) anota los cambios de fase y los errores.
+- **Ordenador**: el código (`~/.config/foco/codigo`, solo legible por ti), el número del último cambio (`~/.local/state/foco/rev`) y, si lo pides, que no se avise más (`~/.config/foco/sin-aviso`) y qué servicios has elegido bloquear (`/etc/foco/elegidos.json`, que pueden leer los demás usuarios del equipo). El registro del sistema (`journalctl`) anota los cambios de fase y los errores.
 - Los nombres de las webs no se guardan ni se registran.
 
 Al desinstalar se borra todo, salvo el registro del sistema, que caduca solo.
@@ -39,4 +39,4 @@ Los que Android pregunta son opcionales: sin ellos solo se pierde su función.
 Foco no pide la cámara: el QR lo lee la cámara de tu móvil.
 
 ## En el ordenador
-Un ayudante con permisos de administrador edita `/etc/hosts` y cierra las apps que hayas puesto en la lista. Solo acepta «bloquear», «desbloquear» y «estado», y solo de tu usuario. No usa la red.
+Un ayudante con permisos de administrador edita `/etc/hosts` y cierra las apps que hayas puesto en la lista. Solo acepta «bloquear», «desbloquear», «estado» y activar o quitar un servicio de su lista, y solo de tu usuario. No usa la red.

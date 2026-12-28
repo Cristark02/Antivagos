@@ -10,6 +10,11 @@ Los pasos 3 a 16 dan por hecho: Focus Timer abierto, las mismas duraciones y ava
 - [ ] 3b. Desemparejar, apagar la wifi del móvil y repetir → «No encuentro tu ordenador» y ofrece el QR. Con la wifi encendida, leer el QR de `foco emparejar` con la cámara → pide confirmar y empareja.
 
 - [ ] 3c. Icono, tras actualizar el móvil y repetir `foco/pc/install.sh` → la «F» con un punto, amarilla sobre azul, sale en el cajón de apps, los iconos temáticos, la notificación, el botón rápido, el widget de historial y «Acerca de»; en el PC, en el aviso «El móvil no contesta». Ningún tomate.
+- [ ] 3d. Ventana, tras repetir `foco/pc/install.sh`: abrir «Foco» desde el menú de aplicaciones → sale con el icono de la «F», también en la barra, y dice la fase, si bloquea y si el móvil está conectado. Abrirla otra vez desde el menú → aparece la misma, no otra.
+- [ ] 3e. En esa ventana, «Emparejar móvil» → sale el QR y el código no se ve hasta pulsar «Mostrar el código».
+- [ ] 3f. Parado, encender YouTube → no pide contraseña, y en el foco siguiente `getent hosts youtube.com` da `0.0.0.0` o `::`. Durante ese foco los servicios encendidos salen atenuados y no se pueden quitar. Repetir `foco/pc/install.sh` después → YouTube sigue encendido.
+- [ ] 3g. Cerrar Focus Timer del todo → la ventana dice «Focus Timer está cerrado» y «Abrir» lo abre.
+- [ ] 3h. `systemctl stop foco-helper` y empezar un foco → sale «El bloqueo no funciona» con «Reiniciar»; al pulsarlo, GNOME pide la contraseña y en unos 10 s vuelve a bloquear.
 
 ## Lo que más puede fallar
 - [ ] 4. (El 28-dic, por la wifi: permiso, llave y nombres sin resolver, bien. Falta con las apps abiertas y con datos móviles.) VPN: Ajustes → «Bloquear redes sociales», aceptar y empezar un foco con Instagram y TikTok ya abiertos → dejan de cargar, en la app y en el navegador; también con datos móviles. Apunta cuánto tardan o cuál se escapa.
