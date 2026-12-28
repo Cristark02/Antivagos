@@ -44,11 +44,13 @@ Cada parte es opcional. Sin ordenador, la app del móvil funciona sola.
 Focus Timer <--> Foco  <--- red local o QR --->  Foco
                   |                               |
         bloquea en /etc/hosts          bloquea con una VPN local
+                                       y tapando apps
 ```
 
 - Cada equipo lleva su propia cuenta. Solo se envían los cambios, firmados con el código que compartes al emparejar.
 - En el ordenador, un ayudante con permisos de administrador apunta las webs bloqueadas en `/etc/hosts` y las quita al acabar.
 - En el móvil, una VPN que no sale del teléfono mira qué nombre se busca (por ejemplo, `tiktok.com`) y, si está bloqueado, responde que no existe. El resto del tráfico no pasa por ella.
+- También en el móvil, y si lo activas, Foco mira qué app está delante durante el foco y tapa las que hayas elegido. No usa el servicio de accesibilidad.
 
 Los detalles están en [arquitectura](foco/docs/arquitectura.md).
 
@@ -114,10 +116,11 @@ Pon las mismas duraciones en Focus Timer y en el móvil, y activa en los dos que
 |---|---|
 | Administrador, en el ordenador | Instalar y activar el ayudante que edita `/etc/hosts` |
 | VPN, en el móvil | Bloquear durante el foco. No hay ningún servidor detrás |
+| Acceso a datos de uso y mostrar sobre otras apps, en el móvil | Saber si tienes delante una app elegida y taparla |
 | Red local, en el móvil (Android 17) | Hablar con tu ordenador |
 | Notificaciones, en el móvil (Android 13 o posterior) | La cuenta atrás y el aviso de fin de fase |
 
-Los del móvil son opcionales: sin uno, solo se pierde su función. Foco no pide la cámara. No hay anuncios ni analíticas, y los nombres de las webs no se guardan. El resto de permisos y qué guarda cada equipo, en [privacidad](PRIVACY.md).
+Los del móvil son opcionales: sin uno, solo se pierde su función. Foco no pide la cámara. No hay anuncios ni analíticas, y ni los nombres de las webs ni qué apps abres se guardan. El resto de permisos y qué guarda cada equipo, en [privacidad](PRIVACY.md).
 
 ## Problemas frecuentes
 

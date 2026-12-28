@@ -11,6 +11,8 @@ Foco se distribuye bajo GPL-3.0, como los proyectos en los que se apoya.
 | [gozxing](https://github.com/makiuchi-d/gozxing) | Daisuke Makiuchi | MIT y Apache-2.0 | Lector de QR, solo en los tests del PC, sin modificar |
 | [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) | JetBrains | Apache-2.0 | Biblioteca de JSON de los mensajes en Android, sin modificar |
 | [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro DNS en Android, sin copiar su código |
+| [Mindful](https://github.com/akaMrNagar/Mindful) | akaMrNagar y colaboradores | GPL-2.0 | Referencia para bloquear apps en Android: de él sale la idea de mirar cada poco qué app está delante y taparla. No se ha copiado código |
+| [Reef](https://github.com/aload0/Reef) | aload0 y colaboradores | MIT | Consultado para bloquear apps en Android. No se ha tomado nada: usa el servicio de accesibilidad y Foco no |
 
 La ventana de Linux usa el GTK 4, el libadwaita y el PyGObject del sistema: el paquete los pide, no los lleva dentro. Las demás bibliotecas de la app Android son las que ya usaba Tomato.
 

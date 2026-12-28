@@ -5,9 +5,11 @@ Foco no tiene servidor, cuentas, anuncios, analíticas ni informes de error. Nad
 ## Qué ve
 - **El temporizador**: fase, estado y tiempo. El móvil y el ordenador se lo cuentan por tu red local.
 - **Los nombres de las webs y servicios que se abren en el móvil** (por ejemplo, `tiktok.com`), solo si activas el bloqueo y solo durante el foco.
+- **Qué app del móvil está abierta**, solo si activas «Bloquear apps», durante el foco (también en pausa) y con la pantalla encendida. Al empezar repasa las últimas 24 horas de avisos de uso de Android, para saber cuál estaba ya abierta. Solo lo tiene en memoria: no lo guarda, no lo registra y no lo envía.
+- **La lista de apps instaladas**, solo si activas «Bloquear apps», para que elijas cuáles.
 
 ## Qué no ve
-- El contenido de lo que visitas, tus mensajes ni tus contraseñas: por la VPN del móvil solo pasan consultas DNS.
+- El contenido de lo que visitas, tus mensajes ni tus contraseñas: por la VPN del móvil solo pasan consultas DNS, y de las apps solo sabe cuál está abierta, no lo que haces dentro.
 - Qué webs abres en el ordenador: allí solo se cambia `/etc/hosts`.
 
 ## Qué sale de tus equipos
@@ -15,9 +17,9 @@ Foco no tiene servidor, cuentas, anuncios, analíticas ni informes de error. Nad
 - **Consultas DNS del móvil durante el foco**: las permitidas se reenvían sin cambios al DNS de tu red, el mismo que ya usa Android, pero **sin cifrar**, aunque Android las cifrase con el DNS privado en «Automático». Las bloqueadas no salen del móvil.
 
 ## Qué guarda
-- **Móvil**: el código de emparejamiento, un identificador al azar, el número del último cambio, si ya se explicaron los avisos, si ya has visto los primeros pasos, qué has elegido bloquear y la sesión en marcha, para seguir con ella tras reiniciar. No entra en las copias de seguridad. Las estadísticas y ajustes del temporizador sí pueden entrar en la copia de Android, si la tienes activada.
+- **Móvil**: el código de emparejamiento, un identificador al azar, el número del último cambio, si ya se explicaron los avisos, si ya has visto los primeros pasos, qué webs y apps has elegido bloquear y la sesión en marcha, para seguir con ella tras reiniciar. No entra en las copias de seguridad. Las estadísticas y ajustes del temporizador sí pueden entrar en la copia de Android, si la tienes activada.
 - **Ordenador**: el código (`~/.config/foco/codigo`, solo legible por ti), el número del último cambio (`~/.local/state/foco/rev`) y, si lo pides, que no se avise más (`~/.config/foco/sin-aviso`). En `/etc/foco/`, que pueden leer los demás usuarios del equipo: a qué usuario atiende el bloqueo, la lista y qué servicios has elegido. El registro del sistema (`journalctl`) anota los cambios de fase y los errores.
-- Los nombres de las webs no se guardan ni se registran.
+- Los nombres de las webs, y qué apps abres, no se guardan ni se registran.
 
 Al desinstalar la app se borra lo del móvil. En el ordenador, quitar el paquete `.deb` conserva el código, el número y lo de `/etc/foco/`, por si vuelves a instalarlo; `sudo apt purge foco` los borra, y `uninstall.sh` también. El registro del sistema caduca solo.
 
@@ -27,6 +29,8 @@ Los que Android pregunta son opcionales: sin ellos solo se pierde su función.
 | Permiso | Para qué |
 |---|---|
 | VPN (Android lo pregunta) | Bloquear durante el foco. Es local: no hay servidor al otro lado |
+| Acceso a datos de uso (en ajustes de Android) | Saber si tienes delante una app que has elegido bloquear |
+| Mostrar sobre otras apps (en ajustes de Android) | Taparla con la pantalla de Foco y llevarte al inicio |
 | Red local (Android 17 lo pregunta) | Hablar con tu ordenador |
 | Notificaciones (Android 13 o posterior lo pregunta) | Ver la cuenta atrás y el aviso de fin de fase |
 | Acceso a No molestar (en ajustes de Android) | Activarlo durante el foco, si lo eliges |
