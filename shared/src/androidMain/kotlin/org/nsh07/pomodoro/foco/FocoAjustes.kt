@@ -76,33 +76,21 @@ private fun textoDe(conexion: Conexion, pcVisto: Boolean) = when (conexion) {
 fun FocoAjustes() {
     if (LocalInspectionMode.current) return
     val foco = koinInject<Control>()
-    val context = LocalContext.current
     val codigo by foco.codigo.collectAsStateWithLifecycle()
     val conexion by foco.conexion.collectAsStateWithLifecycle()
 
-    // Ni los permisos ni el ordenador avisan de sus cambios: se miran cada segundo
-    val (pcVisto, faltan) = produceState(false to emptyList<Permiso>(), codigo) {
+    // El ordenador no avisa de sus cambios: se mira cada segundo
+    val pcVisto by produceState(false, codigo) {
         while (true) {
-            value = foco.pcVisto() to Permiso.entries.filter { permiso ->
-                val (nombre, desde) = when (permiso) {
-                    Permiso.VPN -> return@filter false // en BloqueoAjustes
-                    Permiso.RED_LOCAL -> Manifest.permission.ACCESS_LOCAL_NETWORK to 37
-                    Permiso.AVISOS -> Manifest.permission.POST_NOTIFICATIONS to 33
-                }
-                Build.VERSION.SDK_INT >= desde && (permiso != Permiso.RED_LOCAL || codigo != null) &&
-                        ContextCompat.checkSelfPermission(context, nombre) !=
-                        PackageManager.PERMISSION_GRANTED
-            }
+            value = foco.pcVisto()
             delay(1_000)
         }
-    }.value
+    }
+    val faltan = permisosQueFaltan(emparejado = codigo != null)
 
     var editando by rememberSaveable { mutableStateOf(false) }
     if (editando) DialogoCodigo(foco, codigo) { editando = false }
-    DialogoBuscar(foco) {
-        foco.dejarDeBuscar()
-        editando = true
-    }
+    DialogosEmparejar(foco)
     PantallaPrevia(Permiso.AVISOS, desdeAjustes = true)
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -127,6 +115,39 @@ fun FocoAjustes() {
                 onClick = { foco.pedir(permiso) }
             ) { Text(permiso.titulo) }
         }
+    }
+}
+
+/** Los permisos sin conceder, salvo el de VPN, que lleva [Bloqueo]. Android no avisa: se miran. */
+@Composable
+internal fun permisosQueFaltan(emparejado: Boolean): List<Permiso> {
+    val context = LocalContext.current
+    fun faltan() = Permiso.entries.filter { permiso ->
+        val (nombre, desde) = when (permiso) {
+            Permiso.VPN -> return@filter false
+            Permiso.RED_LOCAL -> Manifest.permission.ACCESS_LOCAL_NETWORK to 37
+            Permiso.AVISOS -> Manifest.permission.POST_NOTIFICATIONS to 33
+        }
+        Build.VERSION.SDK_INT >= desde && (permiso != Permiso.RED_LOCAL || emparejado) &&
+                ContextCompat.checkSelfPermission(context, nombre) !=
+                PackageManager.PERMISSION_GRANTED
+    }
+    return produceState(faltan(), emparejado) {
+        while (true) {
+            value = faltan()
+            delay(1_000)
+        }
+    }.value
+}
+
+/** Los que salen tras [Control.buscar], hasta quedar emparejado. */
+@Composable
+internal fun DialogosEmparejar(foco: Control) {
+    var escribiendo by rememberSaveable { mutableStateOf(false) }
+    if (escribiendo) DialogoCodigo(foco, null) { escribiendo = false }
+    DialogoBuscar(foco) {
+        foco.dejarDeBuscar()
+        escribiendo = true
     }
 }
 

@@ -36,7 +36,9 @@ import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.di.ActivityCallbacks
 import org.nsh07.pomodoro.foco.Bloqueo
 import org.nsh07.pomodoro.foco.Control
+import org.nsh07.pomodoro.foco.PantallaPrimerUso
 import org.nsh07.pomodoro.foco.PantallaQr
+import org.nsh07.pomodoro.foco.PrimerUso
 import org.nsh07.pomodoro.service.TimerManager
 import org.nsh07.pomodoro.service.TimerService
 import org.nsh07.pomodoro.ui.AppScreen
@@ -52,6 +54,7 @@ class MainActivity : ComponentActivity() {
     private val timerManager: TimerManager by inject()
     private val foco: Control by inject()
     private val bloqueo: Bloqueo by inject()
+    private val primerUso: PrimerUso by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,7 +93,9 @@ class MainActivity : ComponentActivity() {
                     stateRepository.colorScheme = colorScheme
                 }
 
-                AppScreen(isAODEnabled = settingsState.aodEnabled)
+                val paso by primerUso.paso.collectAsStateWithLifecycle()
+                paso?.let { PantallaPrimerUso(primerUso, it) }
+                    ?: AppScreen(isAODEnabled = settingsState.aodEnabled)
                 PantallaQr()
             }
         }

@@ -102,6 +102,7 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.nsh07.pomodoro.data.Topic
+import org.nsh07.pomodoro.foco.EstadoBloqueo
 import org.nsh07.pomodoro.ui.LocalIsPlus
 import org.nsh07.pomodoro.ui.performLongPress
 import org.nsh07.pomodoro.ui.performReject
@@ -153,7 +154,8 @@ fun SharedTransitionScope.TimerMainPane(
     onAction: (TimerAction) -> Unit,
     onAddTopic: () -> Unit,
     onOpenTopicSettings: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onAbrirAjustes: () -> Unit = {}
 ) {
     val isPlus = LocalIsPlus.current
 
@@ -643,6 +645,8 @@ fun SharedTransitionScope.TimerMainPane(
                     }
                 }
             }
+
+            item { EstadoBloqueo(onAbrirAjustes) } // Foco
 
             item { Spacer(Modifier.height(32.dp)) }
 

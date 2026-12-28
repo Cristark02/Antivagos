@@ -61,7 +61,8 @@ fun SharedTransitionScope.TimerScreen(
     onAction: (TimerAction) -> Unit,
     onAddTopic: () -> Unit,
     onOpenTopicSettings: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onAbrirAjustes: () -> Unit = {}
 ) {
     val directive = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2())
     val scaffoldValue = calculateThreePaneScaffoldValue(
@@ -89,6 +90,7 @@ fun SharedTransitionScope.TimerScreen(
                         onAction = onAction,
                         onAddTopic = onAddTopic,
                         onOpenTopicSettings = onOpenTopicSettings,
+                        onAbrirAjustes = onAbrirAjustes,
                         modifier = modifier
                     )
                 }

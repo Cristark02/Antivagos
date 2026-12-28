@@ -135,6 +135,7 @@ class Control(
             _codigo.value = codigo
             sincronizar()
         }
+        dejarDeBuscar() // con el QR, la búsqueda sigue abierta
         if (concedido(Permiso.RED_LOCAL)) escuchar(true) else pedir(Permiso.RED_LOCAL)
         return null
     }
@@ -182,13 +183,13 @@ class Control(
     }
 
     fun pedir(permiso: Permiso) {
+        if (permiso == Permiso.AVISOS) almacen.avisosExplicados = true
         _pantalla.value = permiso
     }
 
     /** Los avisos se explican al empezar el primer pomodoro, y no se insiste. */
     fun alEmpezarPomodoro() {
         if (almacen.avisosExplicados || concedido(Permiso.AVISOS)) return
-        almacen.avisosExplicados = true
         pedir(Permiso.AVISOS)
     }
 

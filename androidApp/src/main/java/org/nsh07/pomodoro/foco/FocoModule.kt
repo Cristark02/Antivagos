@@ -19,7 +19,7 @@ import org.nsh07.pomodoro.service.TimerService
 import kotlin.random.Random
 
 /** En su propio fichero, fuera de las copias de seguridad: el código es un secreto. */
-private class AlmacenAndroid(context: Context) : Almacen {
+private class AlmacenAndroid(context: Context) : Almacen, AlmacenPrimerUso {
     private val prefs = context.getSharedPreferences("foco", Context.MODE_PRIVATE)
 
     override var codigo: String?
@@ -36,6 +36,10 @@ private class AlmacenAndroid(context: Context) : Almacen {
     override var avisosExplicados: Boolean
         get() = prefs.getBoolean("avisos_explicados", false)
         set(value) = prefs.edit { putBoolean("avisos_explicados", value) }
+
+    override var primerUsoVisto: Boolean
+        get() = prefs.getBoolean("primer_uso", false)
+        set(value) = prefs.edit { putBoolean("primer_uso", value) }
 }
 
 private class AlmacenBloqueoAndroid(context: Context) : AlmacenBloqueo {
@@ -88,6 +92,12 @@ private fun encenderVpn(context: Context): Boolean {
 }
 
 val focoModule = module {
+    single<PrimerUso> {
+        PrimerUso(AlmacenAndroid(get())) {
+            get<Control>().codigo.value != null ||
+                    get<Bloqueo>().situacion.value != Situacion.APAGADO
+        }
+    }
     single<Bloqueo> {
         val context = get<Context>()
         Bloqueo(

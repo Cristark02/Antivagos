@@ -85,4 +85,29 @@
     <string name="foco_acerca_creditos_texto">Based on Tomato. Projects and licences</string>
     <string name="foco_apoyo">Support %1$s, the author of Tomato</string>
     <string name="foco_apoyo_texto">Everything is included. Foco is based on Tomato, by %1$s: if you find it useful, you can support their work on BuyMeACoffee.</string>
+
+    <!-- Timer screen -->
+    <string name="foco_estado_apagado">Blocking is off</string>
+    <string name="foco_estado_listo">Ready to block during focus</string>
+    <string name="foco_estado_bloqueando">Blocking social media</string>
+    <string name="foco_estado_sin_permiso">Not blocking: permission missing</string>
+    <string name="foco_estado_otra_vpn">Not blocking: another VPN is on</string>
+    <string name="foco_estado_parado">Not blocking: the VPN stopped</string>
+
+    <!-- First use -->
+    <string name="foco_paso">Step %1$d of %2$d · Optional</string>
+    <string name="foco_paso_saltar">Skip all</string>
+    <string name="foco_paso_siguiente">Next</string>
+    <string name="foco_paso_empezar">Start</string>
+    <string name="foco_paso_emparejar">One pomodoro for both</string>
+    <string name="foco_paso_emparejar_texto">Pair your phone with your Linux computer and the timer will run on both at once. If you only use the phone, go to the next step.</string>
+    <string name="foco_paso_emparejar_boton">Find my computer</string>
+    <string name="foco_paso_emparejar_hecho">Paired</string>
+    <string name="foco_paso_bloquear">No social media while you focus</string>
+    <string name="foco_paso_bloquear_texto">Foco blocks it only during focus and leaves it alone during breaks. Choose which apps in Settings.</string>
+    <string name="foco_paso_bloquear_boton">Turn on blocking</string>
+    <string name="foco_paso_avisos_boton">Allow notifications</string>
+    <string name="foco_paso_avisos_hecho">Notifications are allowed</string>
+    <string name="foco_repetir">Repeat the first steps</string>
+    <string name="foco_repetir_texto">Pairing, blocking and notifications</string>
 </resources>

@@ -85,4 +85,29 @@
     <string name="foco_acerca_creditos_texto">Basado en Tomato. Proyectos y licencias</string>
     <string name="foco_apoyo">Apoya a %1$s, autor de Tomato</string>
     <string name="foco_apoyo_texto">Todo está incluido. Foco se basa en Tomato, de %1$s: si te sirve, puedes apoyar su trabajo en BuyMeACoffee.</string>
+
+    <!-- Pantalla del temporizador -->
+    <string name="foco_estado_apagado">Bloqueo apagado</string>
+    <string name="foco_estado_listo">Bloqueo listo para el foco</string>
+    <string name="foco_estado_bloqueando">Bloqueando redes sociales</string>
+    <string name="foco_estado_sin_permiso">No bloquea: falta un permiso</string>
+    <string name="foco_estado_otra_vpn">No bloquea: hay otra VPN</string>
+    <string name="foco_estado_parado">No bloquea: la VPN se ha parado</string>
+
+    <!-- Primer uso -->
+    <string name="foco_paso">Paso %1$d de %2$d · Opcional</string>
+    <string name="foco_paso_saltar">Saltar todo</string>
+    <string name="foco_paso_siguiente">Siguiente</string>
+    <string name="foco_paso_empezar">Empezar</string>
+    <string name="foco_paso_emparejar">Un pomodoro para los dos</string>
+    <string name="foco_paso_emparejar_texto">Empareja el móvil con tu ordenador Linux y el temporizador irá a la vez en ambos. Si solo usas el móvil, pasa al siguiente.</string>
+    <string name="foco_paso_emparejar_boton">Buscar mi ordenador</string>
+    <string name="foco_paso_emparejar_hecho">Emparejado</string>
+    <string name="foco_paso_bloquear">Sin redes sociales mientras te concentras</string>
+    <string name="foco_paso_bloquear_texto">Foco las bloquea solo durante el foco, y en los descansos las deja. En Ajustes eliges cuáles.</string>
+    <string name="foco_paso_bloquear_boton">Activar el bloqueo</string>
+    <string name="foco_paso_avisos_boton">Permitir avisos</string>
+    <string name="foco_paso_avisos_hecho">Los avisos están permitidos</string>
+    <string name="foco_repetir">Repetir los primeros pasos</string>
+    <string name="foco_repetir_texto">Emparejar, bloquear y avisos</string>
 </resources>

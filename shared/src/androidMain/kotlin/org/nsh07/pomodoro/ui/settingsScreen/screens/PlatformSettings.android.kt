@@ -19,6 +19,7 @@ package org.nsh07.pomodoro.ui.settingsScreen.screens
 
 import org.nsh07.pomodoro.foco.BloqueoAjustes
 import org.nsh07.pomodoro.foco.FocoAjustes
+import org.nsh07.pomodoro.foco.RepetirPrimerUso
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -64,6 +65,8 @@ actual fun PlatformSettings() {
         FocoAjustes()
         Spacer(Modifier.height(12.dp))
         BloqueoAjustes()
+        Spacer(Modifier.height(12.dp))
+        RepetirPrimerUso()
         Spacer(Modifier.height(12.dp))
 
         if (currentLocale != null)
