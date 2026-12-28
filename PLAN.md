@@ -16,10 +16,15 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 11 Paquete .deb con doble clic
 - [x] 12 Pulir el móvil
 - [x] 13 README y cierre
+- [ ] 14 Android: bloqueo por app
+- [ ] 15 Linux: una sola ventana
+- [ ] 16 Guía rápida animada en los dos
+- [ ] 17 Cierre de la versión 2.1
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
+- FASE 3 (bloques 14 a 17). El `.deb` 2.0.1 y el APK ya están instalados en los equipos del usuario, emparejados y funcionando. Lo que falla: las apps del móvil no se bloquean, solo las webs. Es lo primero.
 - Plan terminado: no queda ningún bloque. Lo siguiente es del usuario, en orden, al principio de `INFORME.md`. Si vuelve con fallos de `PRUEBAS.md`, abre un bloque 14 con ellos.
 - Nada de los bloques 10 a 13 se ha visto en equipos reales. El usuario tenía aún lo que puso `install.sh` antes del bloque 10.
 - No uses su móvil, aunque esté conectado, ni su sesión de escritorio. No crees su clave de firma.
