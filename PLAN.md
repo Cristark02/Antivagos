@@ -14,7 +14,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 09 Identidad: logo propio en todas partes
 - [x] 10 Aplicación de Linux: todo sin terminal
 - [x] 11 Paquete .deb con doble clic
-- [~] 12 Pulir el móvil
+- [x] 12 Pulir el móvil
 - [ ] 13 README y cierre
 
 ## Traspaso
@@ -22,11 +22,11 @@ Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce
 
 - FASE 2 (bloques 09 a 13): convertirlo en un producto redondo. Ya funciona en un Pixel 7a y un PC reales: sincronización en los dos sentidos, bloqueo en ambos, búsqueda por wifi y QR. No lo rompas. Lee el primer apartado de `INFORME.md`.
 - El usuario no está: decide tú. «PC» significa Linux. No uses su móvil, aunque esté conectado, ni su sesión de escritorio.
-- Bloque 11 cerrado; sigue el 12. `scripts/paquete.sh` deja el `.deb` en `build/` (fuera de git). No se ha instalado de verdad: en el equipo del usuario sigue lo que puso `install.sh` antes del bloque 10.
+- Bloque 12 cerrado; sigue el 13. Nada del 12 se ha visto en un móvil: pasos 3m a 3t de `PRUEBAS.md`. El `.deb` de `scripts/paquete.sh` tampoco se ha instalado de verdad: el usuario sigue con lo que puso `install.sh` antes del bloque 10.
+- Los textos de Foco van en `foco.xml` (`values` en inglés, `values-es`): `IdiomasTest` falla si falta uno, sobra o hay texto suelto en el código. `scripts/publicar-apk.sh` necesita la clave del usuario: no la crees.
 - Para el README (bloque 13): la instalación principal pasa a ser el `.deb`, con «Activar» en la ventana la primera vez; `install.sh` queda para quien compile. Aún no lo cuenta, y dice que no se ha probado en un móvil, que ya no es cierto.
 - La versión del PC es una constante de `main.go`, de donde la lee el paquete; un test exige que sea la `app-versionName` del móvil.
 - Los tests del paquete usan `fakeroot` y `dpkg --root` con órdenes falsas: nunca lo lances contra la raíz de verdad. `lintian` no está instalado y su test se salta; se pasó una vez extraído en `/tmp`, sin errores.
-- La unidad del ayudante está dos veces, en `install.sh` y en `foco/pc/paquete/`: un test exige la misma protección.
 - El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
 - Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → ampliar `foco/blocklist.json`.
 - Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez. `Nodo.Oido()` solo es para la ventana.
@@ -124,4 +124,5 @@ Una línea por decisión, con el motivo.
 - `purge` borra también el código y el `rev` de la casa del usuario activado, como `uninstall.sh`. Debian lo desaconseja, pero lo pide el plan. Se hace como ese usuario, no como root.
 - La regla del cortafuegos solo se añade si está en uso al instalar o actualizar. Quien lo encienda después tendrá que actualizar o abrir el puerto.
 - El paquete lleva el correo `noreply` de GitHub, no el del usuario: el `.deb` es público.
+- El APK de publicación lo firma `apksigner` fuera de Gradle, que pide la contraseña él mismo: así no queda en ficheros ni en variables. Gradle solo firma si existe `androidApp/keystore.jks`, como en GitHub Actions.
 - El binario del paquete es estático y se comprime con xz: vale en más distribuciones.

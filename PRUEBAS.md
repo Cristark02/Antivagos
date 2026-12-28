@@ -5,7 +5,7 @@ Los pasos 3 a 16 dan por hecho: Focus Timer abierto, las mismas duraciones y ava
 
 ## Instalar
 - [x] 1. PC: `foco/pc/install.sh --dry-run` y luego `foco/pc/install.sh` → acaba con «Instalado. Código para el móvil: …», y `systemctl --user status foco` y `systemctl status foco-helper` salen activos.
-- [ ] 2. Móvil: `scripts/test.sh apk` y `adb install androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk` → aparece «Foco», no pide permisos al abrir y convive con Tomato.
+- [ ] 2. Móvil: `scripts/test.sh apk` y `adb install androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk` → aparece «Foco», salen los primeros pasos sin pedir permisos (solo si aún no estaba emparejado ni bloqueaba) y convive con Tomato.
 - [x] 3. Móvil: Configuración → «Sincronizar con tu ordenador» → explica la red local, Android pide «dispositivos cercanos» y sale «Ordenador encontrado»; copiar el código que enseña `foco emparejar` en el PC → «Conectado con tu ordenador».
 - [ ] 3b. Desemparejar, apagar la wifi del móvil y repetir → «No encuentro tu ordenador» y ofrece el QR. Con la wifi encendida, leer el QR de `foco emparejar` con la cámara → pide confirmar y empareja.
 
@@ -19,6 +19,17 @@ Los pasos 3 a 16 dan por hecho: Focus Timer abierto, las mismas duraciones y ava
 - [ ] 3j. Con el paquete puesto y un foco en marcha, desinstalar «Foco» desde Software → `/etc/hosts` queda sin el bloque de Foco y las redes cargan. Instalarlo otra vez y abrir «Foco» → sigue emparejado.
 - [ ] 3k. Con el paquete puesto, `sudo rm /etc/foco/usuario` y `sudo systemctl stop foco-helper`, para verlo como en un equipo nuevo. Abrir «Foco» → «Falta activar el bloqueo» con «Activar». Cancelar la contraseña → no sale ningún error. Repetir y escribirla → pasa a «Sin bloqueo», y en el foco siguiente bloquea.
 - [ ] 3l. Al final de todo, `sudo apt purge foco` → no quedan `/etc/foco`, `~/.config/foco` ni `~/.local/state/foco`.
+
+## Pulido del móvil
+- [ ] 3m. Primeros pasos: Ajustes → «Repetir los primeros pasos» → salen tres (emparejar, bloquear, avisos), cada permiso se pide solo al tocar su botón, y «Saltar todo» lleva al temporizador, que funciona.
+- [ ] 3n. Permiso de VPN (para volver a pedirlo: Ajustes de Android → VPN → Foco → olvidar). Decir que no en la explicación de Foco; repetir y cerrar el aviso de Android; repetir y aceptar → tres textos distintos: «Has dicho que ahora no…», «El aviso de Android se ha cerrado…» y «Permiso concedido. La llave aparecerá cuando empieces un foco».
+- [ ] 3ñ. Desemparejar y buscar el ordenador → al encontrarlo salen dos botones iguales, leer el QR y escribir el código. El del QR abre la cámara, y al leer el de `foco emparejar` empareja.
+- [ ] 3o. Emparejado, reiniciar el móvil, desbloquearlo y no abrir Foco. Esperar un minuto y empezar un foco en el PC → el móvil lo sigue y bloquea.
+- [ ] 3p. Sin emparejar y con el bloqueo encendido, empezar un foco de 25 min, reiniciar y desbloquear sin abrir Foco → vuelve la cuenta atrás, descontado el tiempo apagado, y la llave. Con el foco parado, reiniciar → no sale ninguna notificación de Foco.
+- [ ] 3q. Repetir el 3p con un foco de 1 min y el móvil apagado más tiempo → al encender está parado, no suena nada y las estadísticas no suman ese foco.
+- [ ] 3r. Durante un foco, mirar bajo el temporizador → dice si bloquea; quitando el permiso de VPN dice qué falta, y al tocarlo abre Ajustes.
+- [ ] 3s. Poner el móvil, o solo Foco, en inglés → las pantallas de Foco salen en inglés, sin nada en español ni textos cortados.
+- [ ] 3t. `scripts/publicar-apk.sh` sin clave → explica cómo crearla. Crearla con esa orden y repetir → pide la contraseña y deja `build/foco-2.0.1.apk`. Instalarlo con `adb install` → abre, empareja, bloquea y enseña los textos como la de depuración (es la versión reducida, que nunca se ha ejecutado).
 
 ## Lo que más puede fallar
 - [ ] 4. (El 28-dic, por la wifi: permiso, llave y nombres sin resolver, bien. Falta con las apps abiertas y con datos móviles.) VPN: Ajustes → «Bloquear redes sociales», aceptar y empezar un foco con Instagram y TikTok ya abiertos → dejan de cargar, en la app y en el navegador; también con datos móviles. Apunta cuánto tardan o cuál se escapa.

@@ -281,3 +281,35 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
 - **Cambios respecto al plan**:
   - El servicio de usuario lo activa la ventana, no el paquete: así no corre en cuentas que no usan Foco.
   - Para Focus Timer la ventana ya abría su página de Flathub; solo se ha añadido la explicación.
+
+## 12 Pulir el móvil
+
+- **Hecho**:
+  - Primeros pasos: emparejar, bloquear y avisos. Se pueden saltar y repetir desde Ajustes, y cada permiso se pide al tocar su botón (`PrimerUso.kt`, `PantallaPrimerUso.kt`). A quien ya tenía Foco configurado no le salen.
+  - Permiso de VPN: hay un texto distinto para «ahora no», para el aviso de Android cerrado y para el permiso concedido, que avisa de cuándo saldrá la llave (`Bloqueo.kt`).
+  - Al encontrar el ordenador salen dos botones iguales: leer el QR o escribir el código (`FocoAjustes.kt`).
+  - Bajo el temporizador se ve si bloquea o qué falta, y al tocarlo se abre Ajustes (`EstadoBloqueo.kt`).
+  - Al encender el móvil, tras el primer desbloqueo, o al actualizar la app: si está emparejado vuelve a escuchar, y un foco a medias sigue con su bloqueo, descontando el tiempo apagado (`AlEncender.kt`, `Arranque.kt` y cambios pequeños en `TimerManager.kt` y en el almacén de la sesión).
+  - Pantallas de Foco en español e inglés (`foco.xml`). El resto de idiomas ve Foco en inglés.
+  - `scripts/publicar-apk.sh` compila la versión de publicación y la firma con la clave del usuario. Si falta la clave o está dentro del repositorio, no sigue y explica qué hacer.
+- **Comprobado**:
+  - `scripts/test.sh todo` pasa. En Kotlin, 263 tests sin fallos ni saltados. En Go sigue saltándose uno, el de `lintian`, porque no está instalado, como en el bloque 11.
+  - Los tests demuestran, con un reloj y una red simulados: que saltarse los primeros pasos deja el temporizador funcionando; los tres textos de la VPN; que al arrancar solo escucha si está emparejado, que un foco a medias bloquea y que uno acabado con el móvil apagado no; y que ningún texto falta en un idioma ni está suelto en el código.
+  - El APK lleva el permiso de arranque, y las reglas de Android 17 para arrancar servicios al encender se leyeron en developer.android.com.
+  - `publicar-apk.sh` se ejecutó entero una vez, con la clave de depuración que ya había en el equipo: firma y la firma se verifica. Ese APK se borró.
+  - NO demuestran: nada de esto se ha visto en un móvil. En concreto, que Android entregue el aviso de arranque, que el servicio y la VPN se abran entonces, que el contador de encendidos distinga un reinicio (esa parte no tiene test), ni el aspecto de las pantallas nuevas. La versión reducida que se publica compila, pero nunca se ha ejecutado.
+- **Pendiente que puede hacer Claude**: contar en el README los primeros pasos y el arranque (bloque 13).
+- **Pendiente que necesita al usuario**:
+  - Los pasos 3m a 3t de `PRUEBAS.md`: hace falta su móvil.
+  - Crear su clave de firma, guardar una copia fuera del equipo y ejecutar `scripts/publicar-apk.sh`. Si la pierde, no podrá actualizar la app a quien la tenga instalada.
+- **Revisar en el futuro**:
+  - Sin emparejar, un foco en pausa sigue bloqueando tras reiniciar, como cualquier pausa, y no hay cuenta atrás que lo recuerde: se quita al abrir la app y parar.
+  - Entre encender el móvil y el primer desbloqueo no se escucha ni se bloquea.
+  - Android puede silenciar el sonido de una app arrancada al encender. Podría afectar a la alarma si se elige el volumen multimedia para ella.
+  - La primera vez que se actualice desde una versión anterior y se reinicie a la vez, la sesión a medias se pierde, como antes.
+  - Al traer novedades de Tomato, mirar `TimerManager.restoreSession` y `SharedPreferencesTimerStateStore`: Tomato descarta la sesión al reiniciar y Foco no.
+  - El inglés lo ha escrito Claude y no lo ha revisado nadie.
+- **Cambios respecto al plan**:
+  - Android no distingue entre cancelar y cerrar su aviso de VPN: los dos cuentan como «cerrado». «Rechazado» es decir que no en la explicación de Foco.
+  - Un foco infinito no se recupera al reiniciar: contaría como trabajo todo el tiempo apagado.
+  - La sesión en marcha ya no entra en las copias de seguridad: en un móvil nuevo parecería un reinicio y podría bloquear por un foco viejo.
