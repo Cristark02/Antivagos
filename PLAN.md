@@ -12,7 +12,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 07 QR de respaldo
 - [x] 08 Cierre: revisión y lista de pruebas
 - [x] 09 Identidad: logo propio en todas partes
-- [~] 10 Aplicación de Linux: todo sin terminal
+- [x] 10 Aplicación de Linux: todo sin terminal
 - [ ] 11 Paquete .deb con doble clic
 - [ ] 12 Pulir el móvil
 - [ ] 13 README y cierre
@@ -21,17 +21,17 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
 - FASE 2 (bloques 09 a 13): convertirlo en un producto redondo. Ya funciona en un Pixel 7a y un PC reales: sincronización en los dos sentidos, bloqueo en ambos, búsqueda por wifi y QR. No lo rompas. Lee el primer apartado de `INFORME.md`.
-- El usuario no está: decide tú, también el logo. «PC» significa Linux. No uses su móvil, aunque esté conectado, ni su sesión de escritorio.
-- Bloque 09 cerrado; sigue el 10. En el equipo del usuario está instalada la versión anterior: el icono no está en `/usr/local/share/icons` hasta que repita `install.sh`.
-- El icono en Linux se llama `app.foco.Pomodoro` (y `-symbolic`), en `foco/pc/iconos/`. Falta el `.desktop`: la ventana del QR usa los ids `app.foco.QR.sync` y `.pair`, que en Wayland no casan con ningún lanzador.
-- Los iconos no se editan: `foco/marca/foco.svg` y `generar.py`. La vista previa del widget de historial es la excepción, retocada a mano.
+- El usuario no está: decide tú. «PC» significa Linux. No uses su móvil, aunque esté conectado, ni su sesión de escritorio.
+- Bloque 10 cerrado; sigue el 11. En el equipo del usuario está instalada la versión anterior: ni ventana, ni icono, ni orden `service` hasta que repita `install.sh`.
+- Para el `.deb`: hay que llevar también `app.foco.Ventana.desktop`, los iconos y las dependencias de Python de la ventana (`python3-gi gir1.2-gtk-4.0 gir1.2-adw-1`), y conservar `/etc/foco/elegidos.json` al actualizar.
+- La versión del PC es una constante de `main.go`; un test exige que sea la `app-versionName` del móvil.
 - Lo nuevo de la fase 2 no se ha ejecutado en un móvil ni con root, y nada se ha subido ni enviado.
 - El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
 - Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → ampliar `foco/blocklist.json` (la ya instalada en `/etc/foco/` no se actualiza sola).
-- Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez.
-- `scripts/test.sh apk` revisa el manifiesto final y las dependencias de `foss`, no el manifiesto de `main`.
+- Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez. `Nodo.Oido()` solo es para la ventana.
+- Los iconos no se editan (`foco/marca/generar.py`). Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y míralas.
 - Un test revisa el código fuente de `ConsultaDns`, `FiltroDns` y `BloqueoVpnService`: si se renombran o se les añade un registro, falla. Otro, los enlaces de «Acerca de» y la ficha de `fastlane/`.
-- Para probar con el Focus Timer real, o la ventana del QR, sin tocar la sesión del usuario: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas.
+- Para probar con el Focus Timer real, o la ventana, sin tocar la sesión del usuario: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas. Con `unshare -rn` se puede además usar la red y el ayudante de verdad; ciérralo con KILL, que ignora TERM.
 - Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`. `SettingsViewModelTest` (de Tomato) falló una vez por tiempo con el equipo cargado.
 
 ## Decisiones tomadas
@@ -92,7 +92,7 @@ Una línea por decisión, con el motivo.
 - `MainActivity` es `singleTask`: si no, la cámara abriría una segunda copia de la app.
 - El PC detecta el cambio de red preguntando cada 5 s desde qué dirección saldría el multicast: sin netlink ni NetworkManager, y es justo lo que decide dónde se escucha.
 - Un cambio sin confirmar se repite con cada `hello`, no cada pocos segundos: basta y no gasta batería.
-- «No volver a avisar» en el aviso del QR crea `~/.config/foco/sin-aviso`; se borra para recuperarlo. Sin pantalla de ajustes en el PC.
+- «No volver a avisar» en el aviso del QR crea `~/.config/foco/sin-aviso`; se borra para recuperarlo. Desde el bloque 10 lo hace un interruptor de la ventana.
 - El código y el id tampoco pasan al móvil nuevo al cambiar de teléfono: dos móviles con el mismo id se tomarían por uno. Hay que emparejar otra vez.
 - «Acerca de» conserva a la autoría de Tomato y su botón de apoyo, pero quita el chat de Tomato: los problemas de Foco no son suyos. Los enlaces usan `HEAD`, que vale con cualquier rama principal.
 - La ficha de Tomato se borra de `fastlane/` en vez de convivir: F-Droid publicaría sus traducciones. Al traer cambios del original, descartar los de esa carpeta.
@@ -104,3 +104,11 @@ Una línea por decisión, con el motivo.
 - La versión de escritorio y la de Google Play de Tomato no se publican: cambian de icono, pero no de textos.
 - «Ayuda a traducir Tomato» se quita de la versión `foss`; la donación sigue y dice que es para el autor de Tomato.
 - `install.sh` exige Go 1.21 y no el 1.27 de `go.mod`: desde 1.21 se baja solo la versión que haga falta.
+- La orden del ayudante es `service ID on|off`, un servicio cada vez: cabe en el límite de línea que ya había y no puede quedar a medias.
+- Lo elegido va en `/etc/foco/elegidos.json`, aparte de la lista: una lista nueva no lo borra. Si está dañado, vale lo que diga la lista: mejor bloquear de más que nada.
+- Durante un foco se puede añadir un servicio, y vale al momento, pero no quitarlo. Lo miran `foco` y el ayudante, por si uno aún no sabe que ha empezado.
+- La ventana se identifica como `app.foco.Ventana`: `app.foco.Pomodoro` ya es en el bus el servicio `foco`. El icono sigue siendo `app.foco.Pomodoro`.
+- «Conectado» es que el móvil ha hablado en los últimos 25 s; con la ventana abierta se le saluda cada 10 s. Es solo para enseñarlo, no una regla.
+- `foco emparejar` también oculta el código hasta pulsar «Mostrar el código»: es la misma ventana.
+- Reiniciar el ayudante desde la ventana usa `systemctl` y GNOME pide la contraseña: así no hace falta dar otro permiso.
+- El botón del QR de sincronización va fijo abajo, fuera de lo que se desliza: es la única forma de que esté siempre a la vista.

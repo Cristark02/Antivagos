@@ -227,3 +227,28 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - No se ha buscado si ya existe una marca parecida. Conviene hacerlo antes de publicar.
   - El botón de patrocinio de GitHub (`.github/FUNDING.yml`) sigue llevando a nsh07, a propósito.
 - **Cambios respecto al plan**: los ficheros `tomato_logo_*` conservan el nombre, aunque el dibujo es el de Foco, para que traer cambios de Tomato dé menos conflictos. La versión de escritorio de Tomato y la de Google Play, que Foco no publica, tienen el icono nuevo pero aún dicen «Tomato» en algunos textos.
+
+## 10 Aplicación de Linux
+
+- **Hecho**:
+  - Ventana «Foco» (GTK 4 y libadwaita, sin usar nada posterior a la 1.3 de este equipo): dice la fase y el tiempo, si bloquea, cómo está el móvil y si Focus Timer está abierto. Cuando algo falla explica qué hacer y, si se puede, pone un botón: reiniciar el bloqueo, arrancar Foco, abrir Focus Timer o ir a su página.
+  - «Mostrar QR de sincronización» está fijo abajo. «Emparejar móvil» enseña el QR y esconde el código hasta que se pide.
+  - Se eligen los servicios bloqueados, también YouTube y Discord, sin contraseña. Durante un foco se puede añadir, no quitar.
+  - Interruptor para el aviso «El móvil no contesta», «Acerca de» y lanzador en el menú de aplicaciones. `foco qr` y `foco emparejar` siguen.
+  - Ficheros: la ventana, en `foco/pc/respaldo/` (`principal.py`, `textos.py`, `ventana.py`, `estado.go`); la orden nueva del ayudante, en `foco/pc/bloqueo/elegir.go`; el lanzador, `foco/pc/app.foco.Ventana.desktop`, que ponen y quitan los dos guiones. Capturas en `foco/marca/capturas/`.
+- **Comprobado**:
+  - `scripts/test.sh todo` pasa.
+  - Los tests demuestran: que el ayudante rechaza sin tocar nada un servicio desconocido, un dominio, una línea larga, otro usuario o quitar algo durante un foco; que lo elegido sobrevive a un reinicio y a una reinstalación; que el estado por D-Bus es correcto en cada situación del plan; y que el código no sale en registros ni órdenes. Con dos fugas puestas a propósito, los tests de fugas fallan, como deben.
+  - Probado una vez a mano, no con un test que quede: el programa y el ayudante reales, en una red y un bus aislados y con un `hosts` temporal. Desde la ventana se cambiaron servicios y el aviso; un móvil simulado empezó, pausó y pasó al descanso, y bloqueó y desbloqueó lo elegido; volver a abrirla mantuvo la primera abierta.
+  - Miradas 11 capturas, en claro, oscuro y a 340 px de ancho: sin textos cortados. Mirándolas se corrigió que el botón del QR se perdía al deslizar.
+  - NO demuestran: que `install.sh` funcione (solo se ha probado en simulacro), cómo se ve en GNOME de verdad, ni los botones «Reiniciar», «Arrancar Foco», «Abrir» y «Ver página», que no se han pulsado. Tampoco se ha visto la variante «Focus Timer está cerrado» con su botón, solo «no está instalado». Los tests no pulsan la ventana: comprueban sus textos y lo que hay detrás.
+- **Pendiente que puede hacer Claude**:
+  - Meter el lanzador, los iconos y las dependencias de la ventana en el paquete (bloque 11).
+  - Usar las capturas en el README (bloque 13).
+- **Pendiente que necesita al usuario**: repetir `foco/pc/install.sh` y hacer los pasos 3d a 3h de `PRUEBAS.md`. Hacen falta root y su pantalla. Hasta entonces sigue la versión anterior, sin ventana.
+- **Revisar en el futuro**:
+  - Si se instala a mano una lista nueva, un servicio ya elegido conserva su elección aunque la lista cambie su valor de partida.
+  - Cualquier programa del usuario puede cambiar los servicios fuera de un foco, igual que ya podía bloquear y desbloquear.
+  - La ventana está solo en español.
+  - `capturar.py` usa funciones internas de GTK porque PyGObject 3.42 no las ofrece: puede romperse con otra versión. Solo sirve para hacer capturas.
+- **Cambios respecto al plan**: `foco emparejar` ya no enseña el código al abrirse: hay que pulsar «Mostrar el código». Lo demás, como estaba previsto.
