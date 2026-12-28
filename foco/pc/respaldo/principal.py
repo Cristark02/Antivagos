@@ -162,7 +162,8 @@ class Principal(Adw.ApplicationWindow):
 
     def poner_servicios(self, e):
         foco = en_foco(e)
-        self.servicios.set_description("Durante un foco puedes añadir, pero no quitar." if foco else None)
+        self.servicios.set_description("Activa antes el bloqueo, arriba." if self.por_activar else
+                                       "Durante un foco puedes añadir, pero no quitar." if foco else None)
         for id_servicio, activo in e["servicios"]:
             if id_servicio not in self.interruptores:
                 interruptor = Gtk.Switch(valign=Gtk.Align.CENTER)
@@ -175,7 +176,7 @@ class Principal(Adw.ApplicationWindow):
                 self.servicios.add(fila)
                 self.interruptores[id_servicio] = interruptor
             self.poner(self.interruptores[id_servicio], activo)
-            self.interruptores[id_servicio].set_sensitive(not (foco and activo))
+            self.interruptores[id_servicio].set_sensitive(not self.por_activar and not (foco and activo))
 
     # --- Qué cambia ---
 

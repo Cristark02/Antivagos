@@ -1,0 +1,11 @@
+[Unit]
+Description=Foco: sincronización con el móvil y Focus Timer
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/foco
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

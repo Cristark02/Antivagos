@@ -1,0 +1,16 @@
+Package: foco
+Version: @VERSION@
+Architecture: @ARQUITECTURA@
+Installed-Size: @KIB@
+Maintainer: Cristark02 <Cristark02@users.noreply.github.com>
+Depends: systemd, python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.2), pkexec | policykit-1
+Suggests: flatpak
+Section: utils
+Priority: optional
+Homepage: https://github.com/Cristark02/Tomato
+Description: pomodoro que va al paso de tu móvil y aparta las redes sociales
+ Sincroniza Focus Timer, el pomodoro de GNOME, con la app Foco de Android por
+ la red local, sin servidor ni cuenta, y bloquea las redes sociales en los dos
+ durante el foco.
+ .
+ Focus Timer se instala aparte, desde Flathub.

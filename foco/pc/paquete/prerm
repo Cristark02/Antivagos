@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+R="$DPKG_ROOT" # vacío, salvo en las pruebas
+puerto=53570/udp
+
+case "$1" in
+  remove | deconfigure) ;;
+  *) exit 0 ;; # al actualizar sigue en marcha hasta que postinst lo reinicia
+esac
+
+# Primero lo que podría volver a bloquear. Que falle no impide quitar el bloqueo.
+for sesion in "$R"/run/user/[0-9]*; do
+  [ -d "$sesion" ] || continue
+  timeout 20 systemctl --user "--machine=${sesion##*/}@.host" stop foco.service 2>/dev/null || true
+done
+systemctl disable --now foco-helper.service || true
+
+# Lo único que detiene la desinstalación: sin el programa nadie lo quitaría.
+if ! "$R/usr/bin/foco" helper --limpiar --hosts "$R/etc/hosts"; then
+  echo "foco: no se puede quitar el bloqueo de $R/etc/hosts, así que no se desinstala." >&2
+  exit 1
+fi
+
+if command -v ufw >/dev/null; then
+  ufw delete allow "$puerto" || true
+fi
+if command -v firewall-cmd >/dev/null && firewall-cmd --state >/dev/null 2>&1; then
+  { firewall-cmd --permanent "--remove-port=$puerto" && firewall-cmd --reload; } || true
+fi

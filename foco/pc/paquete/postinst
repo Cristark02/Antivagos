@@ -1,0 +1,66 @@
+#!/bin/sh
+# También se ejecuta si se cancela una actualización o una desinstalación: lo
+# deja todo otra vez en marcha. Se puede repetir.
+set -e
+R="$DPKG_ROOT" # vacío, salvo en las pruebas
+etc="$R/etc/foco"
+vieja="$R/etc/systemd/system/foco-helper.service"
+puerto=53570/udp
+
+# Lo que dejó install.sh taparía a lo del paquete. Lo del usuario se conserva.
+migrar() {
+  uid="$(sed -n 's/^ExecStart=.* --uid \([0-9][0-9]*\)$/\1/p' "$vieja")"
+  if [ -n "$uid" ]; then
+    echo "FOCO_UID=$uid" >"$etc/usuario"
+  fi
+  systemctl disable --now foco-helper.service || true
+  "$R/usr/bin/foco" helper --limpiar --hosts "$R/etc/hosts" || true
+  rm -f "$R/usr/local/bin/foco" \
+    "$R/usr/local/share/applications/app.foco.Ventana.desktop" \
+    "$R/usr/local/share/icons/hicolor/scalable/apps/app.foco.Pomodoro.svg" \
+    "$R/usr/local/share/icons/hicolor/symbolic/apps/app.foco.Pomodoro-symbolic.svg"
+
+  # En su casa solo se entra como él: root seguiría enlaces a cualquier parte.
+  ficha="$(getent passwd "$uid" || true)"
+  if [ -n "$uid" ] && [ -n "$ficha" ]; then
+    runuser -u "${ficha%%:*}" -- sh -c '
+      cd "$1/.config/systemd/user" 2>/dev/null || exit 0
+      grep -qx "ExecStart=/usr/local/bin/foco" foco.service 2>/dev/null || exit 0
+      rm -f foco.service
+      if [ -L default.target.wants/foco.service ]; then
+        ln -sfn /usr/lib/systemd/user/foco.service default.target.wants/foco.service
+      fi' sh "$(echo "$ficha" | cut -d: -f6)" ||
+      echo "foco: borra a mano ~/.config/systemd/user/foco.service" >&2
+  fi
+  # Lo último: si algo se corta antes, al repetir se vuelve a migrar.
+  rm -f "$vieja"
+}
+
+mkdir -p "$etc"
+if [ ! -e "$etc/blocklist.json" ]; then
+  install -m644 "$R/usr/share/foco/blocklist.json" "$etc/blocklist.json"
+fi
+if grep -qs '^ExecStart=/usr/local/bin/foco helper ' "$vieja"; then
+  migrar
+fi
+
+# Sin systemd en marcha (un contenedor) basta con dejarlo activado.
+systemctl enable foco-helper.service || true
+if [ -d "$R/run/systemd/system" ]; then
+  systemctl daemon-reload || true
+  systemctl restart foco-helper.service || echo "foco: el bloqueo no arranca; mira journalctl -u foco-helper" >&2
+  # Solo se reinicia donde ya estuviera en marcha. Lo arranca la ventana.
+  for sesion in "$R"/run/user/[0-9]*; do
+    [ -d "$sesion" ] || continue
+    suya="--user --machine=${sesion##*/}@.host"
+    # shellcheck disable=SC2086
+    { timeout 20 systemctl $suya daemon-reload && timeout 20 systemctl $suya try-restart foco.service; } 2>/dev/null || true
+  done
+fi
+
+if command -v ufw >/dev/null && LC_ALL=C ufw status 2>/dev/null | grep -q '^Status: active'; then
+  ufw allow "$puerto" comment Foco || true
+fi
+if command -v firewall-cmd >/dev/null && firewall-cmd --state >/dev/null 2>&1; then
+  { firewall-cmd --permanent "--add-port=$puerto" && firewall-cmd --reload; } || true
+fi

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+serie="$DPKG_ROOT/usr/share/foco/blocklist.json"
+lista="$DPKG_ROOT/etc/foco/blocklist.json"
+
+# Si nadie ha tocado la lista, que postinst ponga la nueva.
+if [ "$1" = upgrade ] && cmp -s "$serie" "$lista"; then
+  rm -f "$lista"
+fi

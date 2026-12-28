@@ -1,0 +1,2 @@
+# A propósito: así no depende de la libc de cada distribución. Es lo normal en Go.
+foco: statically-linked-binary usr/bin/foco

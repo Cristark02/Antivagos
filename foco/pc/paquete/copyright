@@ -1,0 +1,10 @@
+Foco: https://github.com/Cristark02/Tomato
+
+Foco es un fork de Tomato (https://github.com/nsh07/Tomato), de nsh07 y
+colaboradores, modificado desde diciembre de 2026. Se distribuye bajo la GNU
+General Public License, versión 3, sin ninguna garantía. En Debian y derivados
+el texto completo está en /usr/share/common-licenses/GPL-3.
+
+El programa lleva dentro estas bibliotecas, sin modificar, con sus licencias:
+godbus (Georg Reinke y colaboradores), rsc.io/qr (Russ Cox) y la biblioteca
+estándar de Go.

@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+R="$DPKG_ROOT" # vacío, salvo en las pruebas
+
+if [ "$1" = purge ]; then
+  # Del usuario al que atendía, su código y su estado. En su casa, solo como él.
+  uid="$(sed -n 's/^FOCO_UID=\([0-9][0-9]*\)$/\1/p' "$R/etc/foco/usuario" 2>/dev/null || true)"
+  ficha=""
+  [ -z "$uid" ] || ficha="$(getent passwd "$uid" || true)"
+  if [ -n "$ficha" ]; then
+    runuser -u "${ficha%%:*}" -- sh -c '
+      cd "$1" || exit 0
+      rm -rf .config/foco .local/state/foco
+      rm -f .config/systemd/user/default.target.wants/foco.service' sh "$(echo "$ficha" | cut -d: -f6)" ||
+      echo "foco: quedan ~/.config/foco y ~/.local/state/foco" >&2
+  fi
+  rm -rf "$R/etc/foco"
+fi
+
+if [ -d "$R/run/systemd/system" ]; then
+  systemctl daemon-reload || true
+fi
