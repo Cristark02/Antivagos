@@ -10,6 +10,8 @@ It is a fork of Tomato, with its Material 3 Expressive interface, statistics, wi
 
 Sync needs a small companion program on a Linux computer running Focus Timer; it is in the same repository. Without it, the timer and the blocking work on their own.
 
-Every permission is optional and is explained before Android asks for it. No ads, analytics or tracking. The screens Foco adds are in Spanish only for now.
+Every permission is optional and is explained before Android asks for it. No ads, analytics or tracking. The computer program is in Spanish only for now.
+
+What Foco adds was generated with Claude Code, an AI coding agent, and comes with no warranty or promise of support.
 
 Foco is not affiliated with Tomato or Focus Timer.

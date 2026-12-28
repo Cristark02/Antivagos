@@ -1,7 +1,7 @@
 # Arquitectura
 
 ```
-Focus Timer <--D-Bus--> foco (usuario) <--UDP o QR--> Tomato modificado
+Focus Timer <--D-Bus--> foco (usuario) <--UDP o QR--> Foco para Android
                           |                             |
                     foco-helper (root)             VpnService (DNS)
                       /etc/hosts
@@ -50,6 +50,7 @@ Para que un escaneo cubra toda la sesión, las dos apps necesitan las mismas dur
 ## Bloqueo
 - Linux: `foco-helper` edita `/etc/hosts` y cierra procesos. Solo acepta `block`, `unblock`, `status` y `service ID on|off` por un socket Unix, y solo del usuario instalado; la lista la lee él de un fichero de root. `service` cambia un servicio de esa lista (nunca dominios ni procesos), no deja quitar ninguno durante un foco y se guarda en `/etc/foco/elegidos.json`, que manda sobre el `enabled` de la lista. Si `foco` desaparece 30 s, desbloquea
 - Android: `VpnService` cuya única ruta es su DNS virtual; dominio bloqueado, NXDOMAIN
+- Al encender el móvil o actualizar la app, `AlEncender` arranca `TimerService` solo si está emparejado o quedaba un foco a medias; el foco sigue con el tiempo apagado descontado y recupera el bloqueo. Los focos infinitos o ya acabados no se recuperan
 
 ## Límites aceptados
 - Sincroniza en la misma red o por QR

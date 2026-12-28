@@ -16,10 +16,10 @@ Foco no tiene servidor, cuentas, anuncios, analíticas ni informes de error. Nad
 
 ## Qué guarda
 - **Móvil**: el código de emparejamiento, un identificador al azar, el número del último cambio, si ya se explicaron los avisos, si ya has visto los primeros pasos, qué has elegido bloquear y la sesión en marcha, para seguir con ella tras reiniciar. No entra en las copias de seguridad. Las estadísticas y ajustes del temporizador sí pueden entrar en la copia de Android, si la tienes activada.
-- **Ordenador**: el código (`~/.config/foco/codigo`, solo legible por ti), el número del último cambio (`~/.local/state/foco/rev`) y, si lo pides, que no se avise más (`~/.config/foco/sin-aviso`) y qué servicios has elegido bloquear (`/etc/foco/elegidos.json`, que pueden leer los demás usuarios del equipo). El registro del sistema (`journalctl`) anota los cambios de fase y los errores.
+- **Ordenador**: el código (`~/.config/foco/codigo`, solo legible por ti), el número del último cambio (`~/.local/state/foco/rev`) y, si lo pides, que no se avise más (`~/.config/foco/sin-aviso`). En `/etc/foco/`, que pueden leer los demás usuarios del equipo: a qué usuario atiende el bloqueo, la lista y qué servicios has elegido. El registro del sistema (`journalctl`) anota los cambios de fase y los errores.
 - Los nombres de las webs no se guardan ni se registran.
 
-Al desinstalar se borra todo, salvo el registro del sistema, que caduca solo.
+Al desinstalar la app se borra lo del móvil. En el ordenador, quitar el paquete `.deb` conserva el código, el número y lo de `/etc/foco/`, por si vuelves a instalarlo; `sudo apt purge foco` los borra, y `uninstall.sh` también. El registro del sistema caduca solo.
 
 ## Permisos de Android
 Los que Android pregunta son opcionales: sin ellos solo se pierde su función.

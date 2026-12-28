@@ -10,7 +10,11 @@ Foco se distribuye bajo GPL-3.0, como los proyectos en los que se apoya.
 | [rsc.io/qr](https://github.com/rsc/qr) | Russ Cox | BSD-3-Clause | Biblioteca que dibuja los QR en el programa de PC, sin modificar |
 | [gozxing](https://github.com/makiuchi-d/gozxing) | Daisuke Makiuchi | MIT y Apache-2.0 | Lector de QR, solo en los tests del PC, sin modificar |
 | [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) | JetBrains | Apache-2.0 | Biblioteca de JSON de los mensajes en Android, sin modificar |
-| [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro DNS en Android |
+| [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro DNS en Android, sin copiar su código |
+
+La ventana de Linux usa el GTK 4, el libadwaita y el PyGObject del sistema: el paquete los pide, no los lleva dentro. Las demás bibliotecas de la app Android son las que ya usaba Tomato.
+
+Lo que Foco añade se ha generado con Claude Code, un agente de programación con IA. La idea, los requisitos y las pruebas en equipos reales son de quien publica este repositorio, que no se presenta como autor del código.
 
 Foco no está afiliado a estos proyectos ni avalado por ellos.
 

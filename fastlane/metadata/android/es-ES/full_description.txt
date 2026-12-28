@@ -12,4 +12,6 @@ La sincronización necesita un programa en un ordenador Linux con Focus Timer; e
 
 Cada permiso es opcional y se explica antes de que Android lo pida. Sin anuncios, analíticas ni seguimiento.
 
+Lo que Foco añade se ha generado con Claude Code, un agente de IA, y se ofrece sin garantía ni promesa de soporte.
+
 Foco no está afiliado a Tomato ni a Focus Timer.
