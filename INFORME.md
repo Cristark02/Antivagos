@@ -1,3 +1,28 @@
+# Resumen (28 de diciembre de 2026, al cerrar el bloque 13)
+
+**Los catorce bloques están escritos. La sincronización y el bloqueo por nombres del móvil funcionan en equipos reales; la ventana de Linux, el `.deb` y lo nuevo del móvil solo han pasado tests.**
+
+- **Funciona de verdad** (Pixel 7a con Android 17 y el PC, en la misma wifi):
+  - Emparejar desde cero, y empezar, pausar, seguir y parar en los dos sentidos, en menos de 2 s.
+  - Durante el foco, `instagram.com` y `tiktok.com` no resuelven en el móvil y otras webs sí. Al parar, vuelven.
+- **Solo pasa tests**:
+  - La ventana de Linux, elegir servicios y «Activar».
+  - El paquete `.deb`: instalar, actualizar, venir de `install.sh`, desinstalar y purgar, con `dpkg` de verdad pero sobre una carpeta temporal.
+  - Los primeros pasos del móvil, seguir tras reiniciarlo, el inglés y la versión de publicación del APK.
+  - El QR de sincronización, saltar de fase, los cortes de red y la suspensión.
+- **No se sabe**: si las apps de Instagram y TikTok ya abiertas dejan de cargar, si bloquea con datos móviles, si los navegadores del PC respetan `/etc/hosts` con su «DNS seguro» y cómo aguanta horas en segundo plano.
+- **Falta**: publicar el `.deb` y el APK, y las capturas del móvil.
+- **Qué tienes que hacer tú, en orden**:
+  1. Instalar el `.deb` (`PRUEBAS.md`, paso 1). Sustituye a lo de `install.sh` sin emparejar otra vez.
+  2. Crear tu clave de firma, guardar una copia fuera del equipo y crear e instalar el APK (paso 2).
+  3. Seguir el resto de `PRUEBAS.md`. Los pasos 3 a 6 son los que más dicen.
+  4. Hacer las capturas del móvil (paso 13).
+  5. Leer el `README.md`: habla en tu nombre.
+  6. Subir la rama a GitHub y, si quieres, publicar el `.deb` y el APK en Releases con la etiqueta `foco-2.0.1`. Hasta entonces no funcionan los enlaces de «Acerca de».
+  7. Opcional: avisar a los autores (`foco/docs/aviso.md`) y F-Droid (`foco/docs/fdroid.md`).
+
+Los números de `PRUEBAS.md` que citan los informes de abajo son los de cuando se escribieron.
+
 # Primera prueba real (28 de diciembre de 2026)
 
 Con un Pixel 7a (Android 17) y el PC en la misma wifi. Lo que falta está en `PRUEBAS.md`.
@@ -313,3 +338,28 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - Android no distingue entre cancelar y cerrar su aviso de VPN: los dos cuentan como «cerrado». «Rechazado» es decir que no en la explicación de Foco.
   - Un foco infinito no se recupera al reiniciar: contaría como trabajo todo el tiempo apagado.
   - La sesión en marcha ya no entra en las copias de seguridad: en un móvil nuevo parecería un reinicio y podría bloquear por un foco viejo.
+
+## 13 README y cierre
+
+- **Hecho**:
+  - `README.md` nuevo, para quien llega sin saber nada: qué es, por qué, cómo funciona, de dónde sale, instalar sin terminal, límites y problemas. Lleva el aviso de no autoría tal cual y traducido al inglés.
+  - Revisado lo cambiado desde el bloque 09. Dos arreglos, cada uno con su test:
+    - `install.sh` y `uninstall.sh` se paran si está puesto el `.deb` (`foco/pc/comun.sh`). Antes, el segundo borraba la configuración que el paquete necesita. En simulacro solo avisan.
+    - «Acerca de», en Linux, ya no presenta a nadie como autor de Foco y dice que se ha generado con IA.
+  - Al día `PRIVACY.md` (decía que al desinstalar se borra todo, y el `.deb` conserva el emparejamiento), `CREDITS.md`, `foco/docs/arquitectura.md`, `foco/docs/aviso.md` y la ficha de `fastlane/`.
+  - `PRUEBAS.md` pasa a 14 pasos pendientes, agrupados y con lo más arriesgado primero.
+- **Comprobado**:
+  - Desde un clon limpio pasa `scripts/test.sh todo` y se crea el `.deb`. Al clon solo se le añadió `local.properties`, que dice dónde está el SDK. Usó las descargas de Go y Gradle que ya había en este equipo: no demuestra que compile en uno recién instalado.
+  - Un test nuevo (`foco/pc/leeme_test.go`) falla si se rompe un enlace interno de `README.md`, `PRIVACY.md`, `CREDITS.md` o `PRUEBAS.md`, o si el aviso cambia una palabra o se mueve.
+  - En la revisión del ayudante root, los guiones del `.deb` y el arranque de Android no se vio otro fallo importante. Es una lectura del código, no una auditoría de seguridad.
+  - Las capturas se rehicieron y se miró la de «Acerca de». Solo cambió esa.
+  - NO demuestran: nada nuevo en equipos reales. Los enlaces a otras webs no se han abierto, y el README no se ha visto en GitHub.
+  - `lintian` sigue sin instalar: su test se salta, como en los bloques 11 y 12.
+- **Pendiente que puede hacer Claude**: arreglar lo que salga de `PRUEBAS.md`. No queda ningún bloque en el plan.
+- **Pendiente que necesita al usuario**: la lista del principio de este fichero. Hacen falta su contraseña, su móvil, su clave y su cuenta de GitHub.
+- **Revisar en el futuro**:
+  - Tras reiniciar a medio foco, las estadísticas suman también el tiempo con el móvil apagado: un foco de 25 min cuenta 25. Es lo que comprueba `ArranqueTest`, aunque una decisión del plan dice que solo cuenta lo que ha medido el móvil. No se ha tocado.
+  - Al leer un QR sin estar emparejado, el móvil aún habla de «foco emparejar», que funciona pero es una orden de terminal. Un test exige ese texto y la regla es no cambiar tests.
+  - El README dice qué está probado y qué no: hay que cambiarlo según salga `PRUEBAS.md`. También nombra la versión 2.0.1 en el fichero del paquete.
+  - El inglés del README y de la ficha lo ha escrito Claude y no lo ha revisado nadie.
+- **Cambios respecto al plan**: donde el plan pedía decir que se programó «con ayuda de Claude Code», va el aviso obligatorio, que es más claro. El README enlaza a Releases aunque aún no haya nada publicado, y lo dice.

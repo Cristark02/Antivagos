@@ -15,25 +15,23 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 10 Aplicación de Linux: todo sin terminal
 - [x] 11 Paquete .deb con doble clic
 - [x] 12 Pulir el móvil
-- [ ] 13 README y cierre
+- [x] 13 README y cierre
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 2 (bloques 09 a 13): convertirlo en un producto redondo. Ya funciona en un Pixel 7a y un PC reales: sincronización en los dos sentidos, bloqueo en ambos, búsqueda por wifi y QR. No lo rompas. Lee el primer apartado de `INFORME.md`.
-- El usuario no está: decide tú. «PC» significa Linux. No uses su móvil, aunque esté conectado, ni su sesión de escritorio.
-- Bloque 12 cerrado; sigue el 13. Nada del 12 se ha visto en un móvil: pasos 3m a 3t de `PRUEBAS.md`. El `.deb` de `scripts/paquete.sh` tampoco se ha instalado de verdad: el usuario sigue con lo que puso `install.sh` antes del bloque 10.
-- Los textos de Foco van en `foco.xml` (`values` en inglés, `values-es`): `IdiomasTest` falla si falta uno, sobra o hay texto suelto en el código. `scripts/publicar-apk.sh` necesita la clave del usuario: no la crees.
-- Para el README (bloque 13): la instalación principal pasa a ser el `.deb`, con «Activar» en la ventana la primera vez; `install.sh` queda para quien compile. Aún no lo cuenta, y dice que no se ha probado en un móvil, que ya no es cierto.
-- La versión del PC es una constante de `main.go`, de donde la lee el paquete; un test exige que sea la `app-versionName` del móvil.
-- Los tests del paquete usan `fakeroot` y `dpkg --root` con órdenes falsas: nunca lo lances contra la raíz de verdad. `lintian` no está instalado y su test se salta; se pasó una vez extraído en `/tmp`, sin errores.
-- El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
+- Plan terminado: no queda ningún bloque. Lo siguiente es del usuario, en orden, al principio de `INFORME.md`. Si vuelve con fallos de `PRUEBAS.md`, abre un bloque 14 con ellos.
+- Nada de los bloques 10 a 13 se ha visto en equipos reales. El usuario tenía aún lo que puso `install.sh` antes del bloque 10.
+- No uses su móvil, aunque esté conectado, ni su sesión de escritorio. No crees su clave de firma.
+- `install.sh` y `uninstall.sh` se paran si está el `.deb`. Al probarlos, nunca sin `--dry-run`: `FOCO_PAQUETE` cambia la ruta que miran.
+- El aviso del README se compara palabra por palabra con el de `foco/docs/bloques/13.md`: se cambian los dos a la vez.
+- El README dice qué está probado: actualízalo con lo que salga de `PRUEBAS.md`.
+- Los tests del paquete usan `fakeroot` y `dpkg --root`: nunca contra la raíz de verdad. El de `lintian` se salta porque no está instalado.
+- El SDK va en `local.properties`, fuera de git: cópialo si compilas en otro clon. Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`.
 - Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → ampliar `foco/blocklist.json`.
-- Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez. `Nodo.Oido()` solo es para la ventana.
-- Los iconos no se editan (`foco/marca/generar.py`). Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y míralas.
-- Un test revisa el código fuente de `ConsultaDns`, `FiltroDns` y `BloqueoVpnService`: si se renombran o se les añade un registro, falla. Otro, los enlaces de «Acerca de» y la ficha de `fastlane/`.
-- Para probar con el Focus Timer real, o la ventana, sin tocar la sesión del usuario: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas. Con `unshare -rn`, también la red y el ayudante; ciérralo con KILL.
-- Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`. `SettingsViewModelTest` (de Tomato) falló una vez por tiempo con el equipo cargado.
+- Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez.
+- Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y mira las capturas: el README usa dos.
+- Para probar con el Focus Timer real sin tocar la sesión: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas. Con `unshare -rn`, también la red.
 
 ## Decisiones tomadas
 Una línea por decisión, con el motivo.
@@ -126,3 +124,7 @@ Una línea por decisión, con el motivo.
 - El paquete lleva el correo `noreply` de GitHub, no el del usuario: el `.deb` es público.
 - El APK de publicación lo firma `apksigner` fuera de Gradle, que pide la contraseña él mismo: así no queda en ficheros ni en variables. Gradle solo firma si existe `androidApp/keystore.jks`, como en GitHub Actions.
 - El binario del paquete es estático y se comprime con xz: vale en más distribuciones.
+- `install.sh` y `uninstall.sh` no siguen con el `.deb` puesto, en vez de intentar convivir: es una comprobación, y quien los necesite puede quitar antes el paquete.
+- «Acerca de», en Linux, no nombra autor: el README dice que nadie se presenta como tal. El mantenedor del paquete sí va, porque Debian lo exige.
+- El tiempo apagado de un foco a medias sigue contando en estadísticas, como ya comprobaba su test: es la excepción a «solo lo que ha medido él».
+- El test de los enlaces y el aviso del README va con los de Go: son los más rápidos y ya leen ficheros del repositorio.
