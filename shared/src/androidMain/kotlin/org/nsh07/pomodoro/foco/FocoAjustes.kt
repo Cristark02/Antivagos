@@ -65,6 +65,10 @@ fun FocoAjustes() {
 
     var editando by rememberSaveable { mutableStateOf(false) }
     if (editando) DialogoCodigo(foco, codigo) { editando = false }
+    DialogoBuscar(foco) {
+        foco.dejarDeBuscar()
+        editando = true
+    }
     PantallaPrevia(Permiso.AVISOS, desdeAjustes = true)
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -73,12 +77,12 @@ fun FocoAjustes() {
             supportingContent = {
                 Text(
                     codigo?.let { "${textoDe(conexion, pcVisto)} · $it" }
-                        ?: "Sin emparejar. Toca para escribir su código, o escanea el QR de «foco emparejar»"
+                        ?: "Sin emparejar. Toca para buscarlo por la wifi"
                 )
             },
             shapes = segmentedListItemShapes(0, total),
             colors = listItemColors,
-            onClick = { editando = true }
+            onClick = { if (codigo == null) foco.buscar() else editando = true }
         ) { Text("Sincronizar con tu ordenador") }
 
         faltan.forEachIndexed { i, permiso ->
@@ -90,6 +94,35 @@ fun FocoAjustes() {
             ) { Text(permiso.titulo) }
         }
     }
+}
+
+/** Busca el ordenador por la wifi. El QR solo sale si no aparece. */
+@Composable
+private fun DialogoBuscar(foco: Control, escribir: () -> Unit) {
+    val busqueda by foco.busqueda.collectAsStateWithLifecycle()
+    val (titulo, texto) = when (busqueda ?: return) {
+        Busqueda.BUSCANDO -> "Buscando tu ordenador…" to "Tiene que estar en la misma wifi."
+        Busqueda.ENCONTRADO -> "Ordenador encontrado" to
+                "Falta el código, para que nadie más pueda emparejarse. En tu ordenador, ejecuta «foco emparejar» y cópialo aquí."
+
+        Busqueda.NO_ENCONTRADO -> "No encuentro tu ordenador" to
+                "Comprueba que está encendido, con Foco instalado y en la misma wifi. " +
+                "Algunas redes no dejan que los equipos se vean: ejecuta «foco emparejar» en él y escanea el QR con la cámara del móvil."
+    }
+    AlertDialog(
+        onDismissRequest = foco::dejarDeBuscar,
+        title = { Text(titulo) },
+        text = { Text(texto) },
+        confirmButton = {
+            if (busqueda == Busqueda.ENCONTRADO)
+                TextButton(onClick = escribir) { Text("Escribir el código") }
+            if (busqueda == Busqueda.NO_ENCONTRADO)
+                TextButton(onClick = foco::buscar) { Text("Volver a buscar") }
+        },
+        dismissButton = {
+            TextButton(onClick = foco::dejarDeBuscar) { Text("Cancelar") }
+        }
+    )
 }
 
 @Composable
@@ -108,7 +141,7 @@ private fun DialogoCodigo(foco: Control, actual: String?, cerrar: () -> Unit) {
                     error = null
                 },
                 placeholder = { Text("XXXX-XXXX-XXXX-XXXX") },
-                supportingText = { Text(error ?: "Lo muestra el instalador de tu ordenador.") },
+                supportingText = { Text(error ?: "En tu ordenador, ejecuta «foco emparejar» y cópialo.") },
                 isError = error != null,
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(

@@ -11,7 +11,7 @@ Foco no tiene servidor, cuentas, anuncios, analíticas ni informes de error. Nad
 - Qué webs abres en el ordenador: allí solo se cambia `/etc/hosts`.
 
 ## Qué sale de tus equipos
-- **Por la red local**, mensajes con el estado del temporizador y un identificador del equipo (`movil-` o `pc-` y unas letras y números). Van firmados con tu código, así que nadie sin él puede falsificarlos, pero **no van cifrados**: alguien en la misma wifi podría leerlos.
+- **Por la red local**, mensajes con el estado del temporizador y un identificador del equipo (`movil-` o `pc-` y unas letras y números). Van firmados con tu código, así que nadie sin él puede falsificarlos, pero **no van cifrados**: alguien en la misma wifi podría leerlos. Al emparejar, el móvil pregunta sin firmar si hay algún ordenador con Foco, y este contesta solo que sí: quien esté en tu wifi puede saber que lo usas, pero no el código.
 - **Consultas DNS del móvil durante el foco**: las permitidas se reenvían sin cambios al DNS de tu red, el mismo que ya usa Android, pero **sin cifrar**, aunque Android las cifrase con el DNS privado en «Automático». Las bloqueadas no salen del móvil.
 
 ## Qué guarda

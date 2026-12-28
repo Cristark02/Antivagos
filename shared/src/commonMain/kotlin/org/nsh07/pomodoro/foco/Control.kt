@@ -5,6 +5,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,11 +38,12 @@ class Control(
     private val timer: TimerManager,
     private val almacen: Almacen,
     private val concedido: (Permiso) -> Boolean,
-    abrir: () -> Red,
+    private val abrir: () -> Red,
     private val escuchar: (Boolean) -> Unit,
     private val alAplicar: suspend () -> Unit,
     private val ahora: () -> Long,
     private val ambito: CoroutineScope,
+    private val plazoBusqueda: Long = 4_000,
 ) {
     private val enlace = Enlace(abrir) { concedido(Permiso.RED_LOCAL) }
     val conexion: StateFlow<Conexion> get() = enlace.conexion
@@ -59,6 +61,13 @@ class Control(
     /** Lo que hay que enseñar tras abrir un QR */
     val avisoQr: StateFlow<AvisoQr?> = _avisoQr.asStateFlow()
 
+    private val _busqueda = MutableStateFlow<Busqueda?>(null)
+
+    /** Cómo va la búsqueda del ordenador, o null si no se está emparejando así */
+    val busqueda: StateFlow<Busqueda?> = _busqueda.asStateFlow()
+    private var buscando: Job? = null
+    private var buscarDespues = false // falta que respondan a la red local
+
     @Volatile
     private var sincronizador: Sincronizador? = null
     private var trabajo: Job? = null
@@ -75,6 +84,37 @@ class Control(
     /** Al verse la app, que es cuando Android deja arrancar el servicio. */
     fun alAbrir() {
         if (debeEscuchar) escuchar(true)
+    }
+
+    /** Para emparejar: explica y pide la red local si falta, y busca el ordenador por la wifi. */
+    fun buscar() {
+        dejarDeBuscar()
+        if (!concedido(Permiso.RED_LOCAL)) {
+            buscarDespues = true
+            return pedir(Permiso.RED_LOCAL)
+        }
+        _busqueda.value = Busqueda.BUSCANDO
+        buscando = ambito.launch {
+            val hay = hayOrdenador(abrir, plazoBusqueda)
+            // Si se ha cancelado justo al acabar, ya no hay nada que enseñar
+            ensureActive()
+            _busqueda.compareAndSet(
+                Busqueda.BUSCANDO, if (hay) Busqueda.ENCONTRADO else Busqueda.NO_ENCONTRADO
+            )
+        }
+    }
+
+    fun dejarDeBuscar() {
+        buscarDespues = false
+        buscando?.cancel()
+        _busqueda.value = null
+    }
+
+    /** Sin red local no se puede buscar: queda el QR. */
+    private fun sinRedLocal() {
+        if (!buscarDespues) return
+        buscarDespues = false
+        _busqueda.value = Busqueda.NO_ENCONTRADO
     }
 
     /** Devuelve qué está mal en el código, o null si ha quedado emparejado. */
@@ -154,10 +194,14 @@ class Control(
     fun aceptar(): Permiso? = _pantalla.value.also { _pantalla.value = null }
 
     fun rechazar() {
+        if (_pantalla.value == Permiso.RED_LOCAL) sinRedLocal()
         _pantalla.value = null
     }
 
     fun respuesta(permiso: Permiso, si: Boolean) {
+        if (permiso == Permiso.RED_LOCAL && buscarDespues) {
+            if (si) buscar() else sinRedLocal()
+        }
         if (permiso != Permiso.RED_LOCAL || !si || !debeEscuchar) return
         escuchar(true)
         enlace.reintentar()

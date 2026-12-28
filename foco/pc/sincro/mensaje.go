@@ -26,6 +26,13 @@ const (
 	Paused  = "paused"
 )
 
+// Los dos únicos mensajes sin firma: los usa el móvil para encontrar el
+// ordenador antes de tener el código. No llevan ningún dato.
+const (
+	buscan = `{"type":"find"}`
+	aqui   = `{"type":"here"}`
+)
+
 // Mensaje es lo que viaja por la red. Los números son punteros porque
 // un campo ausente se firma distinto que un cero.
 type Mensaje struct {

@@ -35,7 +35,7 @@ adb install androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk
 Convive con Tomato: es otra app.
 
 ### Emparejar
-En el ordenador, `foco emparejar` enseña un QR: léelo con la cámara del móvil. O escribe el código en Ajustes → «Sincronizar con tu ordenador». El bloqueo se activa aparte, en Ajustes → «Bloquear redes sociales».
+En el móvil, Ajustes → «Sincronizar con tu ordenador» lo busca por la wifi. Al encontrarlo, copia el código que enseña `foco emparejar` en el ordenador. Si no aparece, lee el QR de esa misma ventana con la cámara del móvil. El bloqueo se activa aparte, en Ajustes → «Bloquear redes sociales».
 
 Usa las mismas duraciones en los dos y activa el avance automático.
 

@@ -43,7 +43,13 @@ def abrir(app, tipo):
     pila = Gtk.Stack()
     pila.add_named(imagen, "imagen")
     pila.add_named(fallo, "fallo")
-    pie = Gtk.Label(label=texto, wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=40)
+    if tipo == "pair":  # para escribirlo a mano, si el móvil ha encontrado el ordenador
+        try:
+            with open(GLib.get_user_config_dir() + "/foco/codigo", encoding="utf-8") as fichero:
+                texto += "\n\nO escribe este código en el móvil:\n" + fichero.read().strip()
+        except OSError:
+            pass  # ya lo dice el QR
+    pie = Gtk.Label(label=texto, selectable=tipo == "pair", wrap=True, justify=Gtk.Justification.CENTER, max_width_chars=40)
 
     caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
                    margin_start=24, margin_end=24, margin_bottom=24)

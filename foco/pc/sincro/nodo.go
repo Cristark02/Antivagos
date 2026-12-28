@@ -136,6 +136,10 @@ func (n *Nodo) SinRespuesta() (rev int64, si bool) {
 
 // Recibir procesa un mensaje de la red. Lo que no esté bien firmado se ignora.
 func (n *Nodo) Recibir(datos []byte) {
+	if string(datos) == buscan { // aún sin emparejar: solo se dice que hay un ordenador
+		n.red.Enviar([]byte(aqui))
+		return
+	}
 	m, err := Abrir(datos, n.clave)
 	if err != nil {
 		return

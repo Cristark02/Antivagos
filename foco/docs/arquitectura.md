@@ -23,6 +23,9 @@ Cada app lleva su propia cuenta. Foco solo transmite los cambios.
 - Con `stopped`, `mode`, `elapsed_ms` y `duration_ms` no significan nada: Focus Timer, parado, no los dice y el PC envía `focus`, 0 y 0
 - Casos comunes a Go y Kotlin en `foco/vectors/messages.json`
 
+### Buscar el ordenador
+Antes de emparejar, el móvil no tiene el código y no puede firmar. Pregunta con `{"type":"find"}` y el PC contesta `{"type":"here"}`, tal cual y sin más campos: son los dos únicos mensajes sin `mac`. Solo dicen que hay un ordenador con Foco en la red, no cuál ni qué hace, y no cambian nada. El código nunca viaja: se copia a mano o va en el QR. Casos comunes en `foco/vectors/find.json`.
+
 ## Reglas
 - Multicast `239.255.70.67:53570`, TTL 1
 - Cambio hecho por el usuario: `rev + 1`, enviar 3 veces cada 100 ms. Mientras corre, repetir cada 5 s
