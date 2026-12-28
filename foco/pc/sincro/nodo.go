@@ -38,7 +38,8 @@ type Nodo struct {
 	sinAck    bool
 	limiteAck time.Time
 	peerVisto bool
-	callado   bool // el último cambio propio se quedó sin ack
+	oido      time.Time // el último mensaje de otro equipo, o cero
+	callado   bool      // el último cambio propio se quedó sin ack
 }
 
 func NuevoNodo(id, clave string, red Red, ahora func() time.Time, alCambiar func(Estado)) *Nodo {
@@ -134,6 +135,17 @@ func (n *Nodo) SinRespuesta() (rev int64, si bool) {
 	return n.rev, n.callado
 }
 
+// Oido dice cuánto hace del último mensaje de otro equipo, si ha habido alguno.
+// Es solo para enseñarlo: no cambia ninguna regla.
+func (n *Nodo) Oido() (hace time.Duration, si bool) {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	if n.oido.IsZero() {
+		return 0, false
+	}
+	return n.ahora().Sub(n.oido), true
+}
+
 // Recibir procesa un mensaje de la red. Lo que no esté bien firmado se ignora.
 func (n *Nodo) Recibir(datos []byte) {
 	if string(datos) == buscan { // aún sin emparejar: solo se dice que hay un ordenador
@@ -156,7 +168,7 @@ func (n *Nodo) procesar(m Mensaje) (Estado, bool) {
 
 	propio := m.Device == n.id
 	if !propio {
-		n.peerVisto = true
+		n.peerVisto, n.oido = true, n.ahora()
 	}
 
 	switch m.Type {

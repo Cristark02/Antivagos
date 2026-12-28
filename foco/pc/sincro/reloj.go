@@ -40,6 +40,9 @@ func Huella(ahora func() time.Time) func() string {
 	}
 }
 
+// HayRed dice si el multicast tendría por dónde salir.
+func HayRed() bool { return origen() != "" }
+
 // origen es la dirección desde la que el sistema enviaría al grupo, o nada sin
 // red. Conectar un socket UDP no envía nada.
 func origen() string {

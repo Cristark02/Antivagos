@@ -12,6 +12,9 @@ import (
 	"github.com/godbus/dbus/v5"
 )
 
+// Nombre de Focus Timer en el bus: si alguien lo tiene, está abierto.
+const Nombre = nombre
+
 const (
 	nombre                      = "io.github.focustimerhq.FocusTimer"
 	ruta        dbus.ObjectPath = "/io/github/focustimerhq/FocusTimer"

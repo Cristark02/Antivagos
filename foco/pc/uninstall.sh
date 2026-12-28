@@ -17,7 +17,7 @@ hacer sudo rm -f "$UNIDAD_SISTEMA"
 hacer sudo systemctl daemon-reload
 
 echo "== Programa y lista"
-hacer sudo rm -f "$BINARIO" "${FICHEROS_ICONO[@]/#/$ICONOS/}"
+hacer sudo rm -f "$BINARIO" "$LANZADOR" "${FICHEROS_ICONO[@]/#/$ICONOS/}"
 hacer sudo rm -rf "$ETC"
 
 echo "== Cortafuegos"

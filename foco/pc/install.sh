@@ -47,10 +47,11 @@ echo "== Programa"
 (cd "$aqui" && hacer go build -trimpath -o "${tmp:-<temporal>}/foco" .)
 hacer sudo install -Dm755 "${tmp:-<temporal>}/foco" "$BINARIO"
 
-echo "== Icono"
+echo "== Icono y lanzador"
 for icono in "${FICHEROS_ICONO[@]}"; do
   hacer sudo install -Dm644 "$aqui/iconos/hicolor/$icono" "$ICONOS/$icono"
 done
+hacer sudo install -Dm644 "$aqui/$(basename "$LANZADOR")" "$LANZADOR"
 
 echo "== Lista de bloqueo"
 if [[ -e $ETC/blocklist.json ]]; then
@@ -129,13 +130,13 @@ hacer systemctl --user daemon-reload
 hacer systemctl --user enable foco.service
 hacer systemctl --user restart foco.service
 
-echo "== QR de respaldo"
-# Solo se avisa: lo demás funciona sin la ventana. No se importa GTK, que escribe en la casa.
+echo "== QR de respaldo y ventana"
+# Solo se avisa: lo demás funciona sin ella. No se importa GTK, que escribe en la casa.
 if /usr/bin/python3 -I -c 'import gi
 gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")' 2>/dev/null; then
-  echo "Listo. Para emparejar con la cámara del móvil: foco emparejar"
+  echo "Lista: abre «Foco» en el menú de aplicaciones. También: foco emparejar"
 else
-  echo "Para usar «foco emparejar» y «foco qr» faltan GTK 4 y libadwaita para Python."
+  echo "Para usar la ventana y los QR faltan GTK 4 y libadwaita para Python."
   echo "En Debian o Ubuntu: sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1"
 fi
 

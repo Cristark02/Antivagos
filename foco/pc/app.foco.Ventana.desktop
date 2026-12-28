@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Foco
+GenericName=Pomodoro
+Comment=Sincroniza Focus Timer con el móvil y bloquea las redes sociales durante el foco
+Exec=foco ventana
+Icon=app.foco.Pomodoro
+Terminal=false
+Categories=GNOME;GTK;Utility;
+Keywords=pomodoro;foco;móvil;bloqueo;QR;emparejar;
+StartupNotify=true
+StartupWMClass=app.foco.Ventana

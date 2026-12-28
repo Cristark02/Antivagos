@@ -8,8 +8,6 @@ import (
 	"os/exec"
 	"syscall"
 
-	"foco/sincro"
-
 	"github.com/godbus/dbus/v5"
 )
 
@@ -22,39 +20,20 @@ const (
 // El del sistema: es el que tiene GTK, no el de pyenv y similares.
 const python = "/usr/bin/python3"
 
-//go:embed ventana.py
-var ventana string
+// Los tres trozos de un mismo programa, en este orden.
+var (
+	//go:embed ventana.py
+	ventana string
+	//go:embed textos.py
+	textos string
+	//go:embed principal.py
+	principal string
+)
 
-type servicio struct {
-	nodo   *sincro.Nodo
-	codigo string
-}
-
-// QR es el método de D-Bus. Quien puede llamarlo, un programa del usuario en su
-// sesión, también puede leer el fichero del código: no revela nada nuevo.
-func (s servicio) QR(tipo string) ([]byte, *dbus.Error) {
-	imagen, err := QR(tipo, s.nodo, s.codigo)
-	if err != nil {
-		return nil, dbus.MakeFailedError(err)
-	}
-	return imagen, nil
-}
-
-func publicar(conn *dbus.Conn, n *sincro.Nodo, codigo string) error {
-	if err := conn.Export(servicio{n, codigo}, Ruta, Nombre); err != nil {
-		return err
-	}
-	r, err := conn.RequestName(Nombre, dbus.NameFlagDoNotQueue)
-	if err == nil && r != dbus.RequestNameReplyPrimaryOwner {
-		err = fmt.Errorf("ya hay otro %s en marcha", Nombre)
-	}
-	return err
-}
-
-// Ventana se convierte en la ventana del QR: si todo va bien, no vuelve.
+// Ventana se convierte en la principal o en la de un QR: si todo va bien, no vuelve.
 func Ventana(tipo string) error {
 	return fmt.Errorf("%s: %w", python,
-		syscall.Exec(python, []string{python, "-I", "-c", ventana, tipo}, os.Environ()))
+		syscall.Exec(python, []string{python, "-I", "-c", ventana + textos + principal, tipo}, os.Environ()))
 }
 
 func abrirVentana(ficha string) {

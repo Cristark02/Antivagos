@@ -4,6 +4,7 @@ BINARIO=/usr/local/bin/foco
 ETC=/etc/foco
 ICONOS=/usr/local/share/icons/hicolor
 FICHEROS_ICONO=(scalable/apps/app.foco.Pomodoro.svg symbolic/apps/app.foco.Pomodoro-symbolic.svg)
+LANZADOR=/usr/local/share/applications/app.foco.Ventana.desktop
 PUERTO=53570
 UNIDAD_SISTEMA=/etc/systemd/system/foco-helper.service
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"

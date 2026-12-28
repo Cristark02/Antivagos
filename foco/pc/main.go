@@ -8,6 +8,8 @@ import (
 	"log"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"sync/atomic"
 	"syscall"
 	"time"
 
@@ -15,9 +17,14 @@ import (
 	"foco/focustimer"
 	"foco/respaldo"
 	"foco/sincro"
+
+	"github.com/godbus/dbus/v5"
 )
 
-const nombre = "foco"
+const (
+	nombre  = "foco"
+	version = "2.0.1" // la misma que app-versionName, en gradle/libs.versions.toml
+)
 
 func main() {
 	log.SetFlags(log.Ltime)
@@ -27,12 +34,16 @@ func main() {
 		err = sincronizar()
 	case args[0] == "helper":
 		err = ayudar(args[1:])
+	case args[0] == "version" && len(args) == 1:
+		fmt.Println(version)
+	case args[0] == "ventana" && len(args) == 1:
+		err = respaldo.Ventana(respaldo.Principal)
 	case args[0] == "qr" && len(args) == 1:
 		err = respaldo.Ventana(respaldo.Sync)
 	case args[0] == "emparejar" && len(args) == 1:
 		err = respaldo.Ventana(respaldo.Pair)
 	default:
-		err = fmt.Errorf("uso: %s [qr|emparejar|helper]", nombre)
+		err = fmt.Errorf("uso: %s [ventana|qr|emparejar|version|helper]", nombre)
 	}
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "%s: %v\n", nombre, err)
@@ -59,33 +70,53 @@ func sincronizar() error {
 	if err != nil {
 		return err
 	}
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		return err
+	}
 	bus, err := focustimer.Conectar()
 	if err != nil {
 		return err
 	}
 	defer bus.Close()
-	enlace := sincro.NuevoEnlace(func() (sincro.Transporte, error) {
-		red, err := sincro.AbrirUDP(nil, sincro.PuertoMulticast)
-		if err != nil {
-			return nil, err // no un *UDP nil dentro de la interfaz
-		}
-		return red, nil
-	}, 5*time.Second)
-	enlace.Huella = sincro.Huella(sincro.Reloj)
-
-	puente := focustimer.NuevoPuente(bus)
-	nodo := sincro.NuevoNodo(equipo(string(id)), codigo, enlace, sincro.Reloj, puente.Aplicar)
-	nodo.Restaurar(leerRev(ficheroRev))
 	ctx, parar := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer parar()
+	return servir(ctx, bus, ajustes{codigo: codigo, equipo: equipo(string(id)), rev: ficheroRev,
+		sinAviso: filepath.Join(dir, nombre, "sin-aviso"), socket: socketAyudante, lista: listaBloqueo,
+		abrirRed: func() (sincro.Transporte, error) {
+			red, err := sincro.AbrirUDP(nil, sincro.PuertoMulticast)
+			if err != nil {
+				return nil, err // no un *UDP nil dentro de la interfaz
+			}
+			return red, nil
+		}})
+}
 
+// ajustes es lo que cambia entre el equipo de verdad y las pruebas.
+type ajustes struct {
+	codigo, equipo               string
+	rev, sinAviso, socket, lista string // rutas
+	abrirRed                     func() (sincro.Transporte, error)
+}
+
+func servir(ctx context.Context, bus *dbus.Conn, a ajustes) error {
+	enlace := sincro.NuevoEnlace(a.abrirRed, 5*time.Second)
+	enlace.Huella = sincro.Huella(sincro.Reloj)
+	puente := focustimer.NuevoPuente(bus)
+	nodo := sincro.NuevoNodo(a.equipo, a.codigo, enlace, sincro.Reloj, puente.Aplicar)
+	nodo.Restaurar(leerRev(a.rev))
+
+	var sinBloqueo atomic.Value // lo último que falló, para la ventana
+	sinBloqueo.Store("")
 	fin := make(chan error, 2)
 	go func() { fin <- enlace.Servir(ctx, nodo) }()
 	go func() { fin <- puente.Servir(ctx, nodo) }()
-	go vigilar(ctx, nodo, bloqueo.NuevaGuardia(socketAyudante, time.Now), ficheroRev)
+	go vigilar(ctx, nodo, bloqueo.NuevaGuardia(a.socket, time.Now), a.rev, &sinBloqueo)
 	go func() {
-		if err := respaldo.Servir(ctx, nodo, codigo); err != nil {
-			log.Print("Sin QR de respaldo: ", err)
+		panel := respaldo.Panel{Nodo: nodo, Codigo: a.codigo, Version: version, Socket: a.socket, Lista: a.lista,
+			SinAviso: a.sinAviso, HayRed: sincro.HayRed, FalloBloqueo: func() string { return sinBloqueo.Load().(string) }}
+		if err := respaldo.Servir(ctx, panel); err != nil {
+			log.Print("Sin ventana ni QR de respaldo: ", err)
 		}
 	}()
 	return <-fin
@@ -93,7 +124,7 @@ func sincronizar() error {
 
 // vigilar pide bloquear o desbloquear según la cuenta del nodo, que sigue aunque
 // Focus Timer esté cerrado. De paso guarda el rev cuando cambia.
-func vigilar(ctx context.Context, nodo *sincro.Nodo, guardia *bloqueo.Guardia, ficheroRev string) {
+func vigilar(ctx context.Context, nodo *sincro.Nodo, guardia *bloqueo.Guardia, ficheroRev string, sinBloqueo *atomic.Value) {
 	reloj := time.NewTicker(500 * time.Millisecond)
 	defer reloj.Stop()
 	ultimo, guardado := "", nodo.Rev()
@@ -118,5 +149,6 @@ func vigilar(ctx context.Context, nodo *sincro.Nodo, guardia *bloqueo.Guardia, f
 			log.Print("Sin bloqueo: ", fallo)
 		}
 		ultimo = fallo
+		sinBloqueo.Store(fallo)
 	}
 }

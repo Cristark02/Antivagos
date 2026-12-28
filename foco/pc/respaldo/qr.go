@@ -11,8 +11,11 @@ import (
 	"rsc.io/qr"
 )
 
-// Los dos QR que hay: el estado actual y el código de emparejamiento.
+// Los dos QR que hay, el estado actual y el código de emparejamiento, y la
+// ventana principal.
 const (
+	Principal = "principal"
+
 	Sync = "sync"
 	Pair = "pair"
 )

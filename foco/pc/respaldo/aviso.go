@@ -3,8 +3,6 @@ package respaldo
 import (
 	"context"
 	"log"
-	"os"
-	"path/filepath"
 	"time"
 
 	"foco/sincro"
@@ -22,22 +20,20 @@ const (
 	nunca = "nunca" // la acción de no volver a avisar
 )
 
-// Servir ofrece el QR hasta que acabe ctx. Va en su propia conexión para no
+// Servir atiende a la ventana y ofrece el QR hasta que acabe ctx. Va en su propia conexión para no
 // mezclar señales con las de Focus Timer.
-func Servir(ctx context.Context, n *sincro.Nodo, codigo string) error {
+func Servir(ctx context.Context, p Panel) error {
 	conn, err := dbus.ConnectSessionBus()
 	if err != nil {
 		return err
 	}
 	defer conn.Close()
-	if err := publicar(conn, n, codigo); err != nil {
+	if err := p.publicar(conn); err != nil {
 		return err
 	}
 	a := nuevoAviso(conn, abrirVentana)
-	if dir, err := os.UserConfigDir(); err == nil {
-		a.sinAviso = filepath.Join(dir, "foco", "sin-aviso")
-	}
-	return a.servir(ctx, n)
+	a.sinAviso = p.SinAviso
+	return a.servir(ctx, p.Nodo)
 }
 
 // aviso es la notificación «Mostrar QR». Solo hay una a la vez.
@@ -90,7 +86,7 @@ func (a *aviso) revisar(n *sincro.Nodo) {
 		return
 	}
 	a.rev = rev // aunque falle: sin escritorio que avise, insistir no sirve
-	if _, err := os.Stat(a.sinAviso); err == nil {
+	if !avisar(a.sinAviso) {
 		return
 	}
 	err := a.llamar("Notify", "Foco", a.id, Nombre, "El móvil no contesta",
@@ -128,15 +124,11 @@ func (a *aviso) señal(s *dbus.Signal) {
 }
 
 func (a *aviso) callar() {
-	err := os.MkdirAll(filepath.Dir(a.sinAviso), 0o700)
-	if err == nil {
-		err = os.WriteFile(a.sinAviso, nil, 0o600)
-	}
-	if err != nil {
+	if err := fijarAviso(a.sinAviso, false); err != nil {
 		log.Print("No se pudo guardar que no se avise: ", err)
 		return
 	}
-	log.Print("No se avisará más. Para que vuelva, borra ", a.sinAviso)
+	log.Print("No se avisará más. Se vuelve a encender en la ventana de Foco.")
 }
 
 func (a *aviso) llamar(metodo string, args ...any) *dbus.Call {

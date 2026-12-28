@@ -12,14 +12,17 @@ import (
 	"foco/bloqueo"
 )
 
-const socketAyudante = "/run/foco/helper.sock"
+const (
+	socketAyudante = "/run/foco/helper.sock"
+	listaBloqueo   = "/etc/foco/blocklist.json"
+)
 
 // ayudar es «foco helper», la parte que corre como root.
 func ayudar(args []string) error {
 	opciones := flag.NewFlagSet(nombre+" helper", flag.ContinueOnError)
 	uid := opciones.Int("uid", -1, "usuario al que se atiende")
 	hosts := opciones.String("hosts", "/etc/hosts", "fichero hosts")
-	lista := opciones.String("lista", "/etc/foco/blocklist.json", "lista de bloqueo")
+	lista := opciones.String("lista", listaBloqueo, "lista de bloqueo")
 	socket := opciones.String("socket", socketAyudante, "socket Unix")
 	limpiar := opciones.Bool("limpiar", false, "quita el bloqueo y sale")
 	if err := opciones.Parse(args); err != nil {
