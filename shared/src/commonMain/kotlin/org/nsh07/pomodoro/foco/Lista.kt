@@ -9,6 +9,7 @@ data class Servicio(
     val id: String,
     val enabled: Boolean = true,
     val domains: List<String> = emptyList(),
+    val android: List<String> = emptyList(),
 ) {
     val nombre: String
         get() = when (id) {

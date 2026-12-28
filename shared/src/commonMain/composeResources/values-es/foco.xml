@@ -110,4 +110,31 @@
     <string name="foco_paso_avisos_hecho">Los avisos están permitidos</string>
     <string name="foco_repetir">Repetir los primeros pasos</string>
     <string name="foco_repetir_texto">Emparejar, bloquear y avisos</string>
+
+    <!-- Bloqueo por app -->
+    <string name="foco_uso_titulo">Para saber si tienes delante una app bloqueada</string>
+    <string name="foco_uso_texto">Android lo llama «acceso a datos de uso». Durante el foco, y con la pantalla encendida, Foco mira qué app está abierta para tapar solo las que elijas. No ve lo que haces dentro, y no guarda ni envía qué apps usas.</string>
+    <string name="foco_uso_si_no">Las apps no se bloquean</string>
+    <string name="foco_encima_titulo">Para tapar las apps bloqueadas</string>
+    <string name="foco_encima_texto">Android lo llama «mostrar sobre otras apps». Durante el foco, Foco pone su pantalla delante de la app que hayas elegido y te lleva al inicio. No lee lo que hay debajo ni sale en ningún otro momento.</string>
+    <string name="foco_encima_si_no">Las apps se siguen pudiendo usar</string>
+    <string name="foco_apps_bloquear">Bloquear apps</string>
+    <string name="foco_apps_apagado">Apagado: las apps de redes sociales se pueden abrir</string>
+    <string name="foco_apps_listo">Se tapan solo durante el foco</string>
+    <string name="foco_apps_bloqueando">Bloqueando. Puedes añadir apps, pero no quitarlas hasta que acabe el foco</string>
+    <string name="foco_apps_sin_uso">Las apps no se bloquean: falta el permiso de acceso a datos de uso. Toca para darlo</string>
+    <string name="foco_apps_sin_encima">Las apps no se bloquean: falta el permiso de mostrar sobre otras apps. Toca para darlo</string>
+    <string name="foco_apps_restringido">¿Android no te deja activarlo?</string>
+    <string name="foco_apps_restringido_texto">Si dice que es un ajuste restringido, toca aquí para abrir la ficha de Foco. Arriba a la derecha, en los tres puntos, elige «Permitir ajustes restringidos» y vuelve a probar.</string>
+    <string name="foco_apps_elegir">Elegir apps</string>
+    <string name="foco_apps_ninguna">Ninguna: no se bloquea nada</string>
+    <string name="foco_apps_hecho">Hecho</string>
+    <string name="foco_estado_apps_listo">Bloqueo de apps listo para el foco</string>
+    <string name="foco_estado_apps_bloqueando">Bloqueando apps</string>
+    <string name="foco_estado_apps_falta">Las apps no se bloquean: falta un permiso</string>
+    <string name="foco_tapada_titulo">Estás en foco</string>
+    <string name="foco_tapada_texto">%1$s vuelve cuando acabe.</string>
+    <string name="foco_tapada_quedan">Quedan %1$s</string>
+    <string name="foco_tapada_pausa">En pausa. Quedan %1$s</string>
+    <string name="foco_tapada_boton">Ir al inicio</string>
 </resources>

@@ -118,13 +118,13 @@ fun FocoAjustes() {
     }
 }
 
-/** Los permisos sin conceder, salvo el de VPN, que lleva [Bloqueo]. Android no avisa: se miran. */
+/** Los permisos sin conceder, salvo los que llevan [Bloqueo] y [BloqueoApps]. Android no avisa: se miran. */
 @Composable
 internal fun permisosQueFaltan(emparejado: Boolean): List<Permiso> {
     val context = LocalContext.current
     fun faltan() = Permiso.entries.filter { permiso ->
         val (nombre, desde) = when (permiso) {
-            Permiso.VPN -> return@filter false
+            Permiso.VPN, Permiso.USO, Permiso.ENCIMA -> return@filter false
             Permiso.RED_LOCAL -> Manifest.permission.ACCESS_LOCAL_NETWORK to 37
             Permiso.AVISOS -> Manifest.permission.POST_NOTIFICATIONS to 33
         }

@@ -52,8 +52,12 @@ manifiesto_() {
   if grep -n 'permission\.CAMERA\|hardware\.camera' "$m"; then
     echo "el manifiesto final pide la cámara (foco/docs/permisos.md)"; return 1
   fi
+  # Ver todas las apps no hace falta, y leer la pantalla no se quiere
+  if grep -n 'QUERY_ALL_PACKAGES\|BIND_ACCESSIBILITY_SERVICE' "$m"; then
+    echo "el manifiesto final pide más de lo prometido (foco/docs/permisos.md)"; return 1
+  fi
   local p
-  for p in INTERNET ACCESS_LOCAL_NETWORK ACCESS_NETWORK_STATE CHANGE_WIFI_MULTICAST_STATE RECEIVE_BOOT_COMPLETED; do
+  for p in INTERNET ACCESS_LOCAL_NETWORK ACCESS_NETWORK_STATE CHANGE_WIFI_MULTICAST_STATE RECEIVE_BOOT_COMPLETED PACKAGE_USAGE_STATS SYSTEM_ALERT_WINDOW; do
     grep -q "android.permission.$p\"" "$m" || { echo "al manifiesto final le falta $p"; return 1; }
   done
   grep -q 'android:scheme="foco"' "$m" || { echo "el manifiesto final no abre foco://"; return 1; }

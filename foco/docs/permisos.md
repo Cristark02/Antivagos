@@ -12,8 +12,10 @@
 | VPN | Al activar el bloqueo | Para bloquear Instagram y TikTok, Foco usa una VPN local | Android te avisará de que una VPN puede supervisar tu tráfico. Foco solo mira el nombre de las webs y servicios que se abren (por ejemplo, tiktok.com) para decidir si los bloquea. No ve tus mensajes ni contraseñas, no guarda nada y se apaga al acabar el foco. Mientras esté activa verás una llave en la barra de estado. | Temporizador sin bloqueo |
 | Red local | Al emparejar el PC | Para hablar con tu ordenador | Android lo llama «dispositivos cercanos». Solo sirve para sincronizar el pomodoro por tu wifi. | Sincronizar con QR |
 | Notificaciones | Al empezar el primer pomodoro | Para ver la cuenta atrás | También te avisa cuando toca descansar. | Temporizador sin avisos |
+| Datos de uso | Al activar «Bloquear apps» | Para saber si tienes delante una app bloqueada | Android lo llama «acceso a datos de uso». Durante el foco, y con la pantalla encendida, Foco mira qué app está abierta para tapar solo las que elijas. No ve lo que haces dentro, y no guarda ni envía qué apps usas. | Las apps no se bloquean |
+| Mostrar sobre otras apps | Después del anterior | Para tapar las apps bloqueadas | Android lo llama «mostrar sobre otras apps». Durante el foco, Foco pone su pantalla delante de la app que hayas elegido y te lleva al inicio. No lee lo que hay debajo ni sale en ningún otro momento. | Las apps se siguen pudiendo usar |
 
-Los tres se piden también en los primeros pasos, cada uno al pulsar el suyo. Se pueden saltar y repetir desde Ajustes.
+Los tres primeros se piden también en los primeros pasos, cada uno al pulsar el suyo. Se pueden saltar y repetir desde Ajustes.
 
 ## Permisos que Android no pregunta
 Internet, estado de la red y multicast: para hablar con el ordenador emparejado por la red local y, con el bloqueo activo, reenviar las consultas DNS permitidas al DNS de tu red. Foco no envía nada más.
@@ -21,5 +23,6 @@ Internet, estado de la red y multicast: para hablar con el ordenador emparejado 
 Arrancar al encender el móvil: para volver a escuchar al ordenador, solo si está emparejado, y para seguir con un foco a medias y su bloqueo. Sin emparejar y sin foco a medias no hace nada. Funciona después del primer desbloqueo.
 
 ## Reglas para el código
+- Qué apps se abren no se escribe en disco, registros ni informes de error: solo está en memoria, durante el foco. Tampoco se registra cuál se ha tapado.
 - Los dominios consultados no se escriben en disco, registros ni informes de error, y no salen del móvil salvo la consulta DNS normal.
 - Sin analíticas ni bibliotecas de seguimiento.

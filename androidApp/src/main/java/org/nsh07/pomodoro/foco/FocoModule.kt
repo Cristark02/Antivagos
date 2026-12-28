@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.net.VpnService
 import android.os.Build
 import android.os.SystemClock
+import android.provider.Settings
 import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
@@ -42,7 +43,7 @@ private class AlmacenAndroid(context: Context) : Almacen, AlmacenPrimerUso {
         set(value) = prefs.edit { putBoolean("primer_uso", value) }
 }
 
-private class AlmacenBloqueoAndroid(context: Context) : AlmacenBloqueo {
+private class AlmacenBloqueoAndroid(context: Context) : AlmacenBloqueo, AlmacenApps {
     private val prefs = context.getSharedPreferences("foco", Context.MODE_PRIVATE)
 
     override var activado: Boolean
@@ -52,11 +53,21 @@ private class AlmacenBloqueoAndroid(context: Context) : AlmacenBloqueo {
     override var servicios: Set<String>?
         get() = prefs.getStringSet("servicios", null)?.toSet()
         set(value) = prefs.edit { putStringSet("servicios", value) }
+
+    override var appsActivado: Boolean
+        get() = prefs.getBoolean("bloqueo_apps", false)
+        set(value) = prefs.edit { putBoolean("bloqueo_apps", value) }
+
+    override var apps: Set<String>?
+        get() = prefs.getStringSet("apps", null)?.toSet()
+        set(value) = prefs.edit { putStringSet("apps", value) }
 }
 
 private fun concedido(context: Context, permiso: Permiso): Boolean {
     val (nombre, desde) = when (permiso) {
         Permiso.VPN -> return VpnService.prepare(context) == null
+        Permiso.USO -> return puedeVerElUso(context)
+        Permiso.ENCIMA -> return Settings.canDrawOverlays(context)
         Permiso.RED_LOCAL -> Manifest.permission.ACCESS_LOCAL_NETWORK to 37
         Permiso.AVISOS -> Manifest.permission.POST_NOTIFICATIONS to 33
     }
@@ -109,6 +120,18 @@ val focoModule = module {
             encender = { encenderVpn(context) },
         )
     }
+    single<BloqueoApps> {
+        val context = get<Context>()
+        BloqueoApps(
+            timer = get<TimerManager>(),
+            lista = get<Bloqueo>().lista,
+            almacen = AlmacenBloqueoAndroid(context),
+            instaladas = { appsInstaladas(context) },
+            protegidas = { appsProtegidas(context) },
+            concedido = { concedido(context, it) },
+        )
+    }
+    single<TapaApps> { TapaApps(get(), get(), get()) }
     single<Control> {
         val context = get<Context>()
         Control(

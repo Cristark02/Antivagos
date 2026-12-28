@@ -5,9 +5,15 @@ import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.foco_avisos_si_no
 import tomato.shared.generated.resources.foco_avisos_texto
 import tomato.shared.generated.resources.foco_avisos_titulo
+import tomato.shared.generated.resources.foco_encima_si_no
+import tomato.shared.generated.resources.foco_encima_texto
+import tomato.shared.generated.resources.foco_encima_titulo
 import tomato.shared.generated.resources.foco_red_si_no
 import tomato.shared.generated.resources.foco_red_texto
 import tomato.shared.generated.resources.foco_red_titulo
+import tomato.shared.generated.resources.foco_uso_si_no
+import tomato.shared.generated.resources.foco_uso_texto
+import tomato.shared.generated.resources.foco_uso_titulo
 import tomato.shared.generated.resources.foco_vpn_si_no
 import tomato.shared.generated.resources.foco_vpn_texto
 import tomato.shared.generated.resources.foco_vpn_titulo
@@ -25,6 +31,10 @@ enum class Permiso(
     RED_LOCAL(Res.string.foco_red_titulo, Res.string.foco_red_texto, Res.string.foco_red_si_no),
     AVISOS(
         Res.string.foco_avisos_titulo, Res.string.foco_avisos_texto, Res.string.foco_avisos_si_no
+    ),
+    USO(Res.string.foco_uso_titulo, Res.string.foco_uso_texto, Res.string.foco_uso_si_no),
+    ENCIMA(
+        Res.string.foco_encima_titulo, Res.string.foco_encima_texto, Res.string.foco_encima_si_no
     );
 
     // Se leen cada vez: el idioma puede cambiar con la app abierta

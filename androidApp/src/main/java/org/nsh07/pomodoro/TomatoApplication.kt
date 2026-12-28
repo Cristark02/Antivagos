@@ -38,7 +38,9 @@ import org.nsh07.pomodoro.di.dbModule
 import org.nsh07.pomodoro.di.servicesModule
 import org.nsh07.pomodoro.di.viewModels
 import org.nsh07.pomodoro.foco.Bloqueo
+import org.nsh07.pomodoro.foco.BloqueoApps
 import org.nsh07.pomodoro.foco.Control
+import org.nsh07.pomodoro.foco.TapaApps
 import org.nsh07.pomodoro.foco.focoModule
 import org.nsh07.pomodoro.qsTile.TomatoQSTileService
 import org.nsh07.pomodoro.service.TimerManager
@@ -77,6 +79,8 @@ class TomatoApplication : Application() {
         val timerManager = get<TimerManager>()
         get<Control>().arrancar()
         get<Bloqueo>().arrancar(CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        get<BloqueoApps>().arrancar(CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        get<TapaApps>().arrancar(CoroutineScope(SupervisorJob() + Dispatchers.Main))
 
         // The tile keeps whatever it last showed, from before a reboot or a kill, until told to
         // ask again, and asking before the restore has run would only show it a fresh timer

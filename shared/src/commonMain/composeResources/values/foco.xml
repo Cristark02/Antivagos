@@ -110,4 +110,31 @@
     <string name="foco_paso_avisos_hecho">Notifications are allowed</string>
     <string name="foco_repetir">Repeat the first steps</string>
     <string name="foco_repetir_texto">Pairing, blocking and notifications</string>
+
+    <!-- App blocking -->
+    <string name="foco_uso_titulo">To know when a blocked app is in front</string>
+    <string name="foco_uso_texto">Android calls it “usage access”. During focus, and while the screen is on, Foco checks which app is open so it can cover only the ones you choose. It can’t see what you do inside them, and it doesn’t store or send which apps you use.</string>
+    <string name="foco_uso_si_no">Apps won’t be blocked</string>
+    <string name="foco_encima_titulo">To cover blocked apps</string>
+    <string name="foco_encima_texto">Android calls it “display over other apps”. During focus, Foco puts its own screen in front of the app you chose and takes you to the home screen. It doesn’t read what’s underneath and never appears at any other time.</string>
+    <string name="foco_encima_si_no">Apps can still be used</string>
+    <string name="foco_apps_bloquear">Block apps</string>
+    <string name="foco_apps_apagado">Off: social media apps can be opened</string>
+    <string name="foco_apps_listo">They’re covered only during focus</string>
+    <string name="foco_apps_bloqueando">Blocking. You can add apps, but not remove them until the focus ends</string>
+    <string name="foco_apps_sin_uso">Apps aren’t being blocked: usage access is missing. Tap to grant it</string>
+    <string name="foco_apps_sin_encima">Apps aren’t being blocked: the display over other apps permission is missing. Tap to grant it</string>
+    <string name="foco_apps_restringido">Android won’t let you turn it on?</string>
+    <string name="foco_apps_restringido_texto">If it says the setting is restricted, tap here to open Foco’s app info. In the three-dot menu at the top right, choose “Allow restricted settings” and try again.</string>
+    <string name="foco_apps_elegir">Choose apps</string>
+    <string name="foco_apps_ninguna">None: nothing is blocked</string>
+    <string name="foco_apps_hecho">Done</string>
+    <string name="foco_estado_apps_listo">Ready to block apps during focus</string>
+    <string name="foco_estado_apps_bloqueando">Blocking apps</string>
+    <string name="foco_estado_apps_falta">Apps aren’t being blocked: permission missing</string>
+    <string name="foco_tapada_titulo">You’re in focus</string>
+    <string name="foco_tapada_texto">%1$s will be back when it ends.</string>
+    <string name="foco_tapada_quedan">%1$s left</string>
+    <string name="foco_tapada_pausa">Paused. %1$s left</string>
+    <string name="foco_tapada_boton">Go to home screen</string>
 </resources>

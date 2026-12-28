@@ -24,13 +24,13 @@ import tomato.shared.generated.resources.foco_continuar
 import tomato.shared.generated.resources.foco_si_dices_que_no
 
 private fun nombre(permiso: Permiso) = when (permiso) {
-    Permiso.VPN -> error("se pide con VpnService.prepare")
+    Permiso.VPN, Permiso.USO, Permiso.ENCIMA -> error("se pide con su propia pantalla de Android")
     Permiso.RED_LOCAL -> @SuppressLint("InlinedApi") Manifest.permission.ACCESS_LOCAL_NETWORK
     Permiso.AVISOS -> @SuppressLint("InlinedApi") Manifest.permission.POST_NOTIFICATIONS
 }
 
 /**
- * La explicación previa a pedir [permiso], salvo el de VPN, cuando toca enseñarla.
+ * La explicación previa a pedir [permiso], si Android lo pregunta en un aviso, cuando toca enseñarla.
  *
  * @param desdeAjustes si Android ya no deja preguntar, abre sus ajustes para la app
  */
@@ -71,7 +71,7 @@ fun PantallaPreviaVpn() {
 }
 
 @Composable
-private fun Explicacion(
+internal fun Explicacion(
     permiso: Permiso, foco: Control, alRechazar: () -> Unit = {}, pedir: () -> Unit
 ) {
     val pantalla by foco.pantalla.collectAsStateWithLifecycle()
