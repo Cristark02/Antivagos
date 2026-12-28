@@ -13,6 +13,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.nsh07.pomodoro.service.TimerManager
 import kotlin.concurrent.Volatile
+import tomato.shared.generated.resources.Res
+import tomato.shared.generated.resources.foco_qr_ajeno
+import tomato.shared.generated.resources.foco_qr_al_dia
+import tomato.shared.generated.resources.foco_qr_antiguo
+import tomato.shared.generated.resources.foco_qr_confirmar
+import tomato.shared.generated.resources.foco_qr_confirmar_cambio
+import tomato.shared.generated.resources.foco_qr_roto
+import tomato.shared.generated.resources.foco_qr_sin_emparejar
+import tomato.shared.generated.resources.foco_qr_ya_emparejado
 
 /** Lo que Foco guarda en el móvil. */
 interface Almacen {
@@ -143,29 +152,22 @@ class Control(
      */
     fun abrirEnlace(texto: String) {
         _avisoQr.value = when (val enlace = leerEnlace(texto)) {
-            null -> AvisoQr("Este QR no es de Foco o está dañado.")
+            null -> AvisoQr(texto(Res.string.foco_qr_roto))
             is EnlaceFoco.Pair -> confirmar(enlace.codigo)
             is EnlaceFoco.Sync -> when (sincronizador?.nodo?.recibirQr(enlace.datos)) {
-                null -> AvisoQr(
-                    "Primero hay que emparejar: escribe el código de tu ordenador en Ajustes, o " +
-                            "ejecuta en él «foco emparejar» y escanea el QR."
-                )
-
+                null -> AvisoQr(texto(Res.string.foco_qr_sin_emparejar))
                 Recibido.APLICADO -> null // ya se ve en el temporizador
-                Recibido.AL_DIA -> AvisoQr("Ya estaba sincronizado con tu ordenador.")
-                Recibido.ANTIGUO ->
-                    AvisoQr("Este QR es antiguo. Escanea el que muestra ahora tu ordenador.")
-
-                Recibido.NO_VALIDO ->
-                    AvisoQr("Este QR no es de tu ordenador, o el código de emparejamiento ha cambiado.")
+                Recibido.AL_DIA -> AvisoQr(texto(Res.string.foco_qr_al_dia))
+                Recibido.ANTIGUO -> AvisoQr(texto(Res.string.foco_qr_antiguo))
+                Recibido.NO_VALIDO -> AvisoQr(texto(Res.string.foco_qr_ajeno))
             }
         }
     }
 
     private fun confirmar(codigo: String) = when (almacen.codigo) {
-        codigo -> AvisoQr("Ya estabas emparejado con este ordenador.")
-        null -> AvisoQr(EMPAREJAR, codigo)
-        else -> AvisoQr("$EMPAREJAR El móvil dejará de sincronizarse con el de ahora.", codigo)
+        codigo -> AvisoQr(texto(Res.string.foco_qr_ya_emparejado))
+        null -> AvisoQr(texto(Res.string.foco_qr_confirmar), codigo)
+        else -> AvisoQr(texto(Res.string.foco_qr_confirmar_cambio), codigo)
     }
 
     /** El usuario acepta lo que dice [avisoQr]. */
@@ -260,9 +262,5 @@ class Control(
             anterior?.cancelAndJoin()
             nuevo?.servir()
         }
-    }
-
-    private companion object {
-        const val EMPAREJAR = "Acepta solo si acabas de escanear el QR de tu ordenador."
     }
 }

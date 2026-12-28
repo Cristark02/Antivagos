@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foco's own strings, apart from Tomato's. Android and Compose both read this file: use ’ and “”, not ' or ". -->
+<resources>
+    <!-- Permissions -->
+    <string name="foco_vpn_titulo">To block Instagram and TikTok, Foco uses a local VPN</string>
+    <string name="foco_vpn_texto">Android will warn you that a VPN can monitor your traffic. Foco only looks at the names of the websites and services being opened (for example, tiktok.com) to decide whether to block them. It can’t see your messages or passwords, stores nothing, and turns off when the focus ends. While it’s on, you’ll see a key in the status bar.</string>
+    <string name="foco_vpn_si_no">Timer without blocking</string>
+    <string name="foco_red_titulo">To talk to your computer</string>
+    <string name="foco_red_texto">Android calls it “nearby devices”. It’s only used to sync the pomodoro over your Wi-Fi.</string>
+    <string name="foco_red_si_no">Sync with a QR code</string>
+    <string name="foco_avisos_titulo">To see the countdown</string>
+    <string name="foco_avisos_texto">It also tells you when it’s time for a break.</string>
+    <string name="foco_avisos_si_no">Timer without notifications</string>
+    <string name="foco_si_dices_que_no">%1$s\n\nIf you say no: %2$s.</string>
+    <string name="foco_falta_permiso">Permission missing. %1$s</string>
+    <string name="foco_continuar">Continue</string>
+    <string name="foco_ahora_no">Not now</string>
+    <string name="foco_cancelar">Cancel</string>
+    <string name="foco_entendido">Got it</string>
+
+    <!-- Pairing -->
+    <string name="foco_sincronizar">Sync with your computer</string>
+    <string name="foco_sin_emparejar">Not paired. Tap to look for it on your Wi-Fi</string>
+    <string name="foco_sin_conexion">Not connected</string>
+    <string name="foco_sin_permiso_red">Local network permission missing</string>
+    <string name="foco_sin_wifi">No Wi-Fi</string>
+    <string name="foco_conectado">Connected to your computer</string>
+    <string name="foco_sin_noticias">On the network, no word from your computer</string>
+    <string name="foco_buscando">Looking for your computer…</string>
+    <string name="foco_buscando_texto">It has to be on the same Wi-Fi.</string>
+    <string name="foco_encontrado">Computer found</string>
+    <string name="foco_encontrado_texto">Now confirm it’s yours. On the computer, open Foco and press “Emparejar móvil” (pair phone). Then choose:\n\n• Scan the QR code with your phone’s camera and tap the link that appears.\n• Type the code here. Press “Mostrar el código” (show the code) to see it.</string>
+    <string name="foco_leer_qr">Scan the QR code</string>
+    <string name="foco_escribir_codigo">Type the code</string>
+    <string name="foco_sin_camara">The camera couldn’t be opened. Open it yourself and point it at the QR code, or type the code.</string>
+    <string name="foco_no_encontrado">Can’t find your computer</string>
+    <string name="foco_no_encontrado_texto">Check that it’s on, has Foco installed and is on the same Wi-Fi. Some networks don’t let devices see each other: open Foco on it, press “Emparejar móvil” (pair phone) and scan the QR code with your phone’s camera.</string>
+    <string name="foco_volver_a_buscar">Search again</string>
+    <string name="foco_codigo_titulo">Pairing code</string>
+    <string name="foco_codigo_ayuda">On your computer, open Foco, press “Emparejar móvil” and “Mostrar el código”, and copy it here.</string>
+    <string name="foco_guardar">Save</string>
+    <string name="foco_desemparejar">Unpair</string>
+    <string name="foco_codigo_vacio">Type the code shown on your computer.</string>
+    <string name="foco_codigo_raro">The code can’t contain “%1$s”: only unaccented letters and digits from 2 to 7 (it never uses 0, 1, 8 or 9).</string>
+    <string name="foco_codigo_largo">The code has 16 characters and you typed %1$s.</string>
+
+    <!-- QR -->
+    <string name="foco_qr_titulo">Sync with a QR code</string>
+    <string name="foco_qr_emparejar_titulo">Pair with this computer?</string>
+    <string name="foco_qr_emparejar">Pair</string>
+    <string name="foco_qr_codigo">Code: %1$s\n\n%2$s</string>
+    <string name="foco_qr_confirmar">Only accept if you have just scanned your computer’s QR code.</string>
+    <string name="foco_qr_confirmar_cambio">Only accept if you have just scanned your computer’s QR code. The phone will stop syncing with the current one.</string>
+    <string name="foco_qr_roto">This QR code isn’t from Foco or is damaged.</string>
+    <string name="foco_qr_sin_emparejar">You need to pair first: type your computer’s code in Settings, or run “foco emparejar” on it and scan the QR code.</string>
+    <string name="foco_qr_al_dia">Already in sync with your computer.</string>
+    <string name="foco_qr_antiguo">This QR code is old. Scan the one your computer is showing now.</string>
+    <string name="foco_qr_ajeno">This QR code isn’t from your computer, or the pairing code has changed.</string>
+    <string name="foco_qr_ya_emparejado">You were already paired with this computer.</string>
+
+    <!-- Blocking -->
+    <string name="foco_bloquear">Block social media</string>
+    <string name="foco_bloqueo_apagado">Off</string>
+    <string name="foco_bloqueo_listo">Turns on only during focus</string>
+    <string name="foco_bloqueo_bloqueando">Blocking. It can’t be changed until the focus ends</string>
+    <string name="foco_bloqueo_sin_permiso">VPN permission missing. Timer without blocking. Tap to grant it</string>
+    <string name="foco_bloqueo_otra_vpn">Another VPN is on and Android only allows one: Foco won’t block</string>
+    <string name="foco_bloqueo_retirada">The VPN was disconnected: no blocking until the next focus</string>
+    <string name="foco_bloqueo_fallo">Android didn’t allow the VPN to open: nothing is being blocked</string>
+    <string name="foco_dns_privado">You have a private DNS set</string>
+    <string name="foco_dns_privado_texto">While it’s set, blocking may not work. Change it in Android Settings → Network → Private DNS → Automatic</string>
+    <string name="foco_canal_bloqueo">Blocking</string>
+    <string name="foco_bloqueo_activo">Blocking is on</string>
+    <string name="foco_esperando">Waiting for your computer</string>
+
+    <!-- About and donations -->
+    <string name="foco_acerca_codigo">Source code</string>
+    <string name="foco_acerca_codigo_texto">Instructions, bugs and the computer program</string>
+    <string name="foco_acerca_privacidad">Privacy</string>
+    <string name="foco_acerca_privacidad_texto">What Foco sees, what it stores and what each permission is for</string>
+    <string name="foco_acerca_creditos">Credits</string>
+    <string name="foco_acerca_creditos_texto">Based on Tomato. Projects and licences</string>
+    <string name="foco_apoyo">Support %1$s, the author of Tomato</string>
+    <string name="foco_apoyo_texto">Everything is included. Foco is based on Tomato, by %1$s: if you find it useful, you can support their work on BuyMeACoffee.</string>
+</resources>

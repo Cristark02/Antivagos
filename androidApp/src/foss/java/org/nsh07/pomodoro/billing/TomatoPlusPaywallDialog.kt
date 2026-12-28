@@ -43,6 +43,7 @@ import org.nsh07.pomodoro.ui.theme.LocalAppFonts
 import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.app_name
 import tomato.shared.generated.resources.bmc
+import tomato.shared.generated.resources.foco_apoyo_texto
 
 @Composable
 fun TomatoPlusPaywallDialog(
@@ -74,8 +75,7 @@ fun TomatoPlusPaywallDialog(
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                "Todo está incluido. Foco se basa en Tomato, de Nishant Mishra: si te sirve, " +
-                        "puedes apoyar su trabajo en BuyMeACoffee.",
+                stringResource(Res.string.foco_apoyo_texto, "Nishant Mishra"),
                 textAlign = TextAlign.Center,
                 color = colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 24.dp)

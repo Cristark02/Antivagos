@@ -1,26 +1,34 @@
 package org.nsh07.pomodoro.foco
 
+import org.jetbrains.compose.resources.StringResource
+import tomato.shared.generated.resources.Res
+import tomato.shared.generated.resources.foco_avisos_si_no
+import tomato.shared.generated.resources.foco_avisos_texto
+import tomato.shared.generated.resources.foco_avisos_titulo
+import tomato.shared.generated.resources.foco_red_si_no
+import tomato.shared.generated.resources.foco_red_texto
+import tomato.shared.generated.resources.foco_red_titulo
+import tomato.shared.generated.resources.foco_vpn_si_no
+import tomato.shared.generated.resources.foco_vpn_texto
+import tomato.shared.generated.resources.foco_vpn_titulo
+
 /**
  * Los permisos que Foco explica antes de pedirlos. Los textos son los de foco/docs/permisos.md, y
  * un test lo comprueba.
  */
-enum class Permiso(val titulo: String, val texto: String, val siNo: String) {
-    VPN(
-        "Para bloquear Instagram y TikTok, Foco usa una VPN local",
-        "Android te avisará de que una VPN puede supervisar tu tráfico. Foco solo mira el nombre " +
-                "de las webs y servicios que se abren (por ejemplo, tiktok.com) para decidir si " +
-                "los bloquea. No ve tus mensajes ni contraseñas, no guarda nada y se apaga al " +
-                "acabar el foco. Mientras esté activa verás una llave en la barra de estado.",
-        "Temporizador sin bloqueo",
-    ),
-    RED_LOCAL(
-        "Para hablar con tu ordenador",
-        "Android lo llama «dispositivos cercanos». Solo sirve para sincronizar el pomodoro por tu wifi.",
-        "Sincronizar con QR",
-    ),
+enum class Permiso(
+    private val elTitulo: StringResource,
+    private val elTexto: StringResource,
+    private val elSiNo: StringResource,
+) {
+    VPN(Res.string.foco_vpn_titulo, Res.string.foco_vpn_texto, Res.string.foco_vpn_si_no),
+    RED_LOCAL(Res.string.foco_red_titulo, Res.string.foco_red_texto, Res.string.foco_red_si_no),
     AVISOS(
-        "Para ver la cuenta atrás",
-        "También te avisa cuando toca descansar.",
-        "Temporizador sin avisos",
-    ),
+        Res.string.foco_avisos_titulo, Res.string.foco_avisos_texto, Res.string.foco_avisos_si_no
+    );
+
+    // Se leen cada vez: el idioma puede cambiar con la app abierta
+    val titulo: String get() = texto(elTitulo)
+    val texto: String get() = texto(elTexto)
+    val siNo: String get() = texto(elSiNo)
 }

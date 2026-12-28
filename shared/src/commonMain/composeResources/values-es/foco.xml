@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Los textos de Foco, aparte de los de Tomato. Android y Compose leen este fichero: usa ’ y «», no ' ni ". -->
+<resources>
+    <!-- Permisos: los comprueba un test contra foco/docs/permisos.md -->
+    <string name="foco_vpn_titulo">Para bloquear Instagram y TikTok, Foco usa una VPN local</string>
+    <string name="foco_vpn_texto">Android te avisará de que una VPN puede supervisar tu tráfico. Foco solo mira el nombre de las webs y servicios que se abren (por ejemplo, tiktok.com) para decidir si los bloquea. No ve tus mensajes ni contraseñas, no guarda nada y se apaga al acabar el foco. Mientras esté activa verás una llave en la barra de estado.</string>
+    <string name="foco_vpn_si_no">Temporizador sin bloqueo</string>
+    <string name="foco_red_titulo">Para hablar con tu ordenador</string>
+    <string name="foco_red_texto">Android lo llama «dispositivos cercanos». Solo sirve para sincronizar el pomodoro por tu wifi.</string>
+    <string name="foco_red_si_no">Sincronizar con QR</string>
+    <string name="foco_avisos_titulo">Para ver la cuenta atrás</string>
+    <string name="foco_avisos_texto">También te avisa cuando toca descansar.</string>
+    <string name="foco_avisos_si_no">Temporizador sin avisos</string>
+    <string name="foco_si_dices_que_no">%1$s\n\nSi dices que no: %2$s.</string>
+    <string name="foco_falta_permiso">Falta el permiso. %1$s</string>
+    <string name="foco_continuar">Continuar</string>
+    <string name="foco_ahora_no">Ahora no</string>
+    <string name="foco_cancelar">Cancelar</string>
+    <string name="foco_entendido">Entendido</string>
+
+    <!-- Emparejar -->
+    <string name="foco_sincronizar">Sincronizar con tu ordenador</string>
+    <string name="foco_sin_emparejar">Sin emparejar. Toca para buscarlo por la wifi</string>
+    <string name="foco_sin_conexion">Sin conexión</string>
+    <string name="foco_sin_permiso_red">Falta el permiso de red local</string>
+    <string name="foco_sin_wifi">Sin wifi</string>
+    <string name="foco_conectado">Conectado con tu ordenador</string>
+    <string name="foco_sin_noticias">En la red, sin noticias del ordenador</string>
+    <string name="foco_buscando">Buscando tu ordenador…</string>
+    <string name="foco_buscando_texto">Tiene que estar en la misma wifi.</string>
+    <string name="foco_encontrado">Ordenador encontrado</string>
+    <string name="foco_encontrado_texto">Falta confirmar que es el tuyo. En el ordenador, abre Foco y pulsa «Emparejar móvil». Después, elige:\n\n• Leer el QR con la cámara del móvil y tocar el enlace que sale.\n• Escribir aquí el código, que se ve al pulsar «Mostrar el código».</string>
+    <string name="foco_leer_qr">Leer el QR</string>
+    <string name="foco_escribir_codigo">Escribir el código</string>
+    <string name="foco_sin_camara">No se ha podido abrir la cámara. Ábrela tú y apunta al QR, o escribe el código.</string>
+    <string name="foco_no_encontrado">No encuentro tu ordenador</string>
+    <string name="foco_no_encontrado_texto">Comprueba que está encendido, con Foco instalado y en la misma wifi. Algunas redes no dejan que los equipos se vean: abre Foco en él, pulsa «Emparejar móvil» y lee el QR con la cámara del móvil.</string>
+    <string name="foco_volver_a_buscar">Volver a buscar</string>
+    <string name="foco_codigo_titulo">Código de emparejamiento</string>
+    <string name="foco_codigo_ayuda">En tu ordenador, abre Foco, pulsa «Emparejar móvil» y «Mostrar el código», y cópialo.</string>
+    <string name="foco_guardar">Guardar</string>
+    <string name="foco_desemparejar">Desemparejar</string>
+    <string name="foco_codigo_vacio">Escribe el código que muestra tu ordenador.</string>
+    <string name="foco_codigo_raro">El código no puede llevar «%1$s»: solo letras sin tilde ni eñe y cifras del 2 al 7 (no usa 0, 1, 8 ni 9).</string>
+    <string name="foco_codigo_largo">El código tiene 16 caracteres y has escrito %1$s.</string>
+
+    <!-- QR -->
+    <string name="foco_qr_titulo">Sincronizar con QR</string>
+    <string name="foco_qr_emparejar_titulo">¿Emparejar con este ordenador?</string>
+    <string name="foco_qr_emparejar">Emparejar</string>
+    <string name="foco_qr_codigo">Código: %1$s\n\n%2$s</string>
+    <string name="foco_qr_confirmar">Acepta solo si acabas de escanear el QR de tu ordenador.</string>
+    <string name="foco_qr_confirmar_cambio">Acepta solo si acabas de escanear el QR de tu ordenador. El móvil dejará de sincronizarse con el de ahora.</string>
+    <string name="foco_qr_roto">Este QR no es de Foco o está dañado.</string>
+    <string name="foco_qr_sin_emparejar">Primero hay que emparejar: escribe el código de tu ordenador en Ajustes, o ejecuta en él «foco emparejar» y escanea el QR.</string>
+    <string name="foco_qr_al_dia">Ya estaba sincronizado con tu ordenador.</string>
+    <string name="foco_qr_antiguo">Este QR es antiguo. Escanea el que muestra ahora tu ordenador.</string>
+    <string name="foco_qr_ajeno">Este QR no es de tu ordenador, o el código de emparejamiento ha cambiado.</string>
+    <string name="foco_qr_ya_emparejado">Ya estabas emparejado con este ordenador.</string>
+
+    <!-- Bloqueo -->
+    <string name="foco_bloquear">Bloquear redes sociales</string>
+    <string name="foco_bloqueo_apagado">Apagado</string>
+    <string name="foco_bloqueo_listo">Se activa solo durante el foco</string>
+    <string name="foco_bloqueo_bloqueando">Bloqueando. No se puede cambiar hasta que acabe el foco</string>
+    <string name="foco_bloqueo_sin_permiso">Falta el permiso de VPN. Temporizador sin bloqueo. Toca para concederlo</string>
+    <string name="foco_bloqueo_otra_vpn">Hay otra VPN activa y Android solo permite una: Foco no bloqueará</string>
+    <string name="foco_bloqueo_retirada">Se ha desconectado la VPN: sin bloqueo hasta el próximo foco</string>
+    <string name="foco_bloqueo_fallo">Android no ha dejado abrir la VPN: ahora no se bloquea</string>
+    <string name="foco_dns_privado">Tienes un DNS privado</string>
+    <string name="foco_dns_privado_texto">Mientras esté puesto, el bloqueo puede no funcionar. Se cambia en Ajustes de Android → Red → DNS privado → Automático</string>
+    <string name="foco_canal_bloqueo">Bloqueo</string>
+    <string name="foco_bloqueo_activo">Bloqueo activo</string>
+    <string name="foco_esperando">Esperando a tu ordenador</string>
+
+    <!-- Acerca de y donaciones -->
+    <string name="foco_acerca_codigo">Código</string>
+    <string name="foco_acerca_codigo_texto">Instrucciones, errores y programa para el ordenador</string>
+    <string name="foco_acerca_privacidad">Privacidad</string>
+    <string name="foco_acerca_privacidad_texto">Qué ve Foco, qué guarda y para qué es cada permiso</string>
+    <string name="foco_acerca_creditos">Créditos</string>
+    <string name="foco_acerca_creditos_texto">Basado en Tomato. Proyectos y licencias</string>
+    <string name="foco_apoyo">Apoya a %1$s, autor de Tomato</string>
+    <string name="foco_apoyo_texto">Todo está incluido. Foco se basa en Tomato, de %1$s: si te sirve, puedes apoyar su trabajo en BuyMeACoffee.</string>
+</resources>

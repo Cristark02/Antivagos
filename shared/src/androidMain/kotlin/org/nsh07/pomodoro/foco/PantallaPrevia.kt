@@ -16,7 +16,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import tomato.shared.generated.resources.Res
+import tomato.shared.generated.resources.foco_ahora_no
+import tomato.shared.generated.resources.foco_continuar
+import tomato.shared.generated.resources.foco_si_dices_que_no
 
 private fun nombre(permiso: Permiso) = when (permiso) {
     Permiso.VPN -> error("se pide con VpnService.prepare")
@@ -74,13 +79,15 @@ private fun Explicacion(permiso: Permiso, foco: Control, pedir: () -> Unit) {
         title = { Text(permiso.titulo) },
         text = {
             val siNo = permiso.siNo.replaceFirstChar { it.lowercase() }
-            Text("${permiso.texto}\n\nSi dices que no: $siNo.")
+            Text(stringResource(Res.string.foco_si_dices_que_no, permiso.texto, siNo))
         },
         confirmButton = {
             TextButton(onClick = { if (foco.aceptar() != null) pedir() }) {
-                Text("Continuar")
+                Text(stringResource(Res.string.foco_continuar))
             }
         },
-        dismissButton = { TextButton(onClick = foco::rechazar) { Text("Ahora no") } }
+        dismissButton = {
+            TextButton(onClick = foco::rechazar) { Text(stringResource(Res.string.foco_ahora_no)) }
+        }
     )
 }

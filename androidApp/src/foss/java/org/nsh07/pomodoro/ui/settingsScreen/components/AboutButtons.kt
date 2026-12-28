@@ -32,6 +32,7 @@ import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
 import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
 import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.bmc
+import tomato.shared.generated.resources.foco_apoyo
 import tomato.shared.generated.resources.open_in_browser
 
 @Composable
@@ -48,7 +49,7 @@ fun TopButton(modifier: Modifier = Modifier) {
             )
         },
         content = { Text(stringResource(Res.string.bmc)) },
-        supportingContent = { Text("Apoya a Nishant Mishra, autor de Tomato") },
+        supportingContent = { Text(stringResource(Res.string.foco_apoyo, "Nishant Mishra")) },
         trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
         shapes = segmentedListItemShapes(0, 1),
         colors = listItemColors,

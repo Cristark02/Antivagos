@@ -6,7 +6,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import tomato.shared.generated.resources.Res
+import tomato.shared.generated.resources.foco_cancelar
+import tomato.shared.generated.resources.foco_entendido
+import tomato.shared.generated.resources.foco_qr_codigo
+import tomato.shared.generated.resources.foco_qr_emparejar
+import tomato.shared.generated.resources.foco_qr_emparejar_titulo
+import tomato.shared.generated.resources.foco_qr_titulo
 
 /**
  * Lo que sale tras abrir un QR, se esté en la pantalla que se esté: la explicación o la pregunta, y
@@ -22,16 +30,33 @@ fun PantallaQr() {
     AlertDialog(
         onDismissRequest = foco::cerrarQr,
         title = {
-            Text(if (codigo != null) "¿Emparejar con este ordenador?" else "Sincronizar con QR")
+            Text(
+                stringResource(
+                    if (codigo != null) Res.string.foco_qr_emparejar_titulo
+                    else Res.string.foco_qr_titulo
+                )
+            )
         },
-        text = { Text(if (codigo != null) "Código: $codigo\n\n$texto" else texto) },
+        text = {
+            Text(
+                if (codigo != null) stringResource(Res.string.foco_qr_codigo, codigo, texto)
+                else texto
+            )
+        },
         confirmButton = {
             TextButton(onClick = foco::aceptarQr) {
-                Text(if (codigo != null) "Emparejar" else "Entendido")
+                Text(
+                    stringResource(
+                        if (codigo != null) Res.string.foco_qr_emparejar
+                        else Res.string.foco_entendido
+                    )
+                )
             }
         },
         dismissButton = {
-            if (codigo != null) TextButton(onClick = foco::cerrarQr) { Text("Cancelar") }
+            if (codigo != null) TextButton(onClick = foco::cerrarQr) {
+                Text(stringResource(Res.string.foco_cancelar))
+            }
         }
     )
 }

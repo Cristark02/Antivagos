@@ -1,11 +1,19 @@
 package org.nsh07.pomodoro.foco
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.MediaStore
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
@@ -17,6 +25,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -25,16 +34,41 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
 import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
+import tomato.shared.generated.resources.Res
+import tomato.shared.generated.resources.foco_buscando
+import tomato.shared.generated.resources.foco_buscando_texto
+import tomato.shared.generated.resources.foco_cancelar
+import tomato.shared.generated.resources.foco_codigo_ayuda
+import tomato.shared.generated.resources.foco_codigo_titulo
+import tomato.shared.generated.resources.foco_conectado
+import tomato.shared.generated.resources.foco_desemparejar
+import tomato.shared.generated.resources.foco_encontrado
+import tomato.shared.generated.resources.foco_encontrado_texto
+import tomato.shared.generated.resources.foco_escribir_codigo
+import tomato.shared.generated.resources.foco_falta_permiso
+import tomato.shared.generated.resources.foco_guardar
+import tomato.shared.generated.resources.foco_leer_qr
+import tomato.shared.generated.resources.foco_no_encontrado
+import tomato.shared.generated.resources.foco_no_encontrado_texto
+import tomato.shared.generated.resources.foco_sin_camara
+import tomato.shared.generated.resources.foco_sin_conexion
+import tomato.shared.generated.resources.foco_sin_emparejar
+import tomato.shared.generated.resources.foco_sin_noticias
+import tomato.shared.generated.resources.foco_sin_permiso_red
+import tomato.shared.generated.resources.foco_sin_wifi
+import tomato.shared.generated.resources.foco_sincronizar
+import tomato.shared.generated.resources.foco_volver_a_buscar
 
 private fun textoDe(conexion: Conexion, pcVisto: Boolean) = when (conexion) {
-    Conexion.APAGADA -> "Sin conexión"
-    Conexion.SIN_PERMISO -> "Falta el permiso de red local"
-    Conexion.SIN_RED -> "Sin wifi"
+    Conexion.APAGADA -> Res.string.foco_sin_conexion
+    Conexion.SIN_PERMISO -> Res.string.foco_sin_permiso_red
+    Conexion.SIN_RED -> Res.string.foco_sin_wifi
     Conexion.CONECTADA ->
-        if (pcVisto) "Conectado con tu ordenador" else "En la red, sin noticias del ordenador"
+        if (pcVisto) Res.string.foco_conectado else Res.string.foco_sin_noticias
 }
 
 /** La parte de Foco en Ajustes: emparejar, estado de la conexión y permisos que faltan. */
@@ -76,18 +110,18 @@ fun FocoAjustes() {
         SegmentedListItem(
             supportingContent = {
                 Text(
-                    codigo?.let { "${textoDe(conexion, pcVisto)} · $it" }
-                        ?: "Sin emparejar. Toca para buscarlo por la wifi"
+                    codigo?.let { "${stringResource(textoDe(conexion, pcVisto))} · $it" }
+                        ?: stringResource(Res.string.foco_sin_emparejar)
                 )
             },
             shapes = segmentedListItemShapes(0, total),
             colors = listItemColors,
             onClick = { if (codigo == null) foco.buscar() else editando = true }
-        ) { Text("Sincronizar con tu ordenador") }
+        ) { Text(stringResource(Res.string.foco_sincronizar)) }
 
         faltan.forEachIndexed { i, permiso ->
             SegmentedListItem(
-                supportingContent = { Text("Falta el permiso. ${permiso.siNo}") },
+                supportingContent = { Text(stringResource(Res.string.foco_falta_permiso, permiso.siNo)) },
                 shapes = segmentedListItemShapes(i + 1, total),
                 colors = listItemColors,
                 onClick = { foco.pedir(permiso) }
@@ -96,33 +130,59 @@ fun FocoAjustes() {
     }
 }
 
-/** Busca el ordenador por la wifi. El QR solo sale si no aparece. */
+/** Busca el ordenador por la wifi. Si aparece, se confirma con el QR o con el código. */
 @Composable
 private fun DialogoBuscar(foco: Control, escribir: () -> Unit) {
     val busqueda by foco.busqueda.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    var sinCamara by remember(busqueda) { mutableStateOf(false) }
     val (titulo, texto) = when (busqueda ?: return) {
-        Busqueda.BUSCANDO -> "Buscando tu ordenador…" to "Tiene que estar en la misma wifi."
-        Busqueda.ENCONTRADO -> "Ordenador encontrado" to
-                "Falta el código, para que nadie más pueda emparejarse. En tu ordenador, ejecuta «foco emparejar» y cópialo aquí."
-
-        Busqueda.NO_ENCONTRADO -> "No encuentro tu ordenador" to
-                "Comprueba que está encendido, con Foco instalado y en la misma wifi. " +
-                "Algunas redes no dejan que los equipos se vean: ejecuta «foco emparejar» en él y escanea el QR con la cámara del móvil."
+        Busqueda.BUSCANDO -> Res.string.foco_buscando to Res.string.foco_buscando_texto
+        Busqueda.ENCONTRADO -> Res.string.foco_encontrado to Res.string.foco_encontrado_texto
+        Busqueda.NO_ENCONTRADO ->
+            Res.string.foco_no_encontrado to Res.string.foco_no_encontrado_texto
     }
     AlertDialog(
         onDismissRequest = foco::dejarDeBuscar,
-        title = { Text(titulo) },
-        text = { Text(texto) },
+        title = { Text(stringResource(titulo)) },
+        text = {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.verticalScroll(rememberScrollState())
+            ) {
+                Text(stringResource(texto))
+                if (busqueda == Busqueda.ENCONTRADO) {
+                    if (sinCamara) Text(stringResource(Res.string.foco_sin_camara))
+                    // Los dos iguales: vale tanto uno como otro
+                    FilledTonalButton(
+                        onClick = { sinCamara = !abrirCamara(context) },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text(stringResource(Res.string.foco_leer_qr)) }
+                    FilledTonalButton(onClick = escribir, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(Res.string.foco_escribir_codigo))
+                    }
+                }
+            }
+        },
         confirmButton = {
-            if (busqueda == Busqueda.ENCONTRADO)
-                TextButton(onClick = escribir) { Text("Escribir el código") }
-            if (busqueda == Busqueda.NO_ENCONTRADO)
-                TextButton(onClick = foco::buscar) { Text("Volver a buscar") }
+            if (busqueda == Busqueda.NO_ENCONTRADO) TextButton(onClick = foco::buscar) {
+                Text(stringResource(Res.string.foco_volver_a_buscar))
+            }
         },
         dismissButton = {
-            TextButton(onClick = foco::dejarDeBuscar) { Text("Cancelar") }
+            TextButton(onClick = foco::dejarDeBuscar) {
+                Text(stringResource(Res.string.foco_cancelar))
+            }
         }
     )
+}
+
+/** La cámara del móvil, que es quien lee el QR: Foco no pide ese permiso. */
+private fun abrirCamara(context: Context) = try {
+    context.startActivity(Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))
+    true
+} catch (_: ActivityNotFoundException) {
+    false
 }
 
 @Composable
@@ -132,7 +192,7 @@ private fun DialogoCodigo(foco: Control, actual: String?, cerrar: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = cerrar,
-        title = { Text("Código de emparejamiento") },
+        title = { Text(stringResource(Res.string.foco_codigo_titulo)) },
         text = {
             OutlinedTextField(
                 value = texto,
@@ -141,7 +201,7 @@ private fun DialogoCodigo(foco: Control, actual: String?, cerrar: () -> Unit) {
                     error = null
                 },
                 placeholder = { Text("XXXX-XXXX-XXXX-XXXX") },
-                supportingText = { Text(error ?: "En tu ordenador, ejecuta «foco emparejar» y cópialo.") },
+                supportingText = { Text(error ?: stringResource(Res.string.foco_codigo_ayuda)) },
                 isError = error != null,
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
@@ -154,14 +214,14 @@ private fun DialogoCodigo(foco: Control, actual: String?, cerrar: () -> Unit) {
             TextButton(onClick = {
                 error = foco.emparejar(texto)
                 if (error == null) cerrar()
-            }) { Text("Guardar") }
+            }) { Text(stringResource(Res.string.foco_guardar)) }
         },
         dismissButton = {
             if (actual != null) TextButton(onClick = {
                 foco.desemparejar()
                 cerrar()
-            }) { Text("Desemparejar") }
-            TextButton(onClick = cerrar) { Text("Cancelar") }
+            }) { Text(stringResource(Res.string.foco_desemparejar)) }
+            TextButton(onClick = cerrar) { Text(stringResource(Res.string.foco_cancelar)) }
         }
     )
 }

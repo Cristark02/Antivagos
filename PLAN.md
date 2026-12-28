@@ -14,7 +14,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 09 Identidad: logo propio en todas partes
 - [x] 10 Aplicación de Linux: todo sin terminal
 - [x] 11 Paquete .deb con doble clic
-- [ ] 12 Pulir el móvil
+- [~] 12 Pulir el móvil
 - [ ] 13 README y cierre
 
 ## Traspaso

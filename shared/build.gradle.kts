@@ -39,7 +39,11 @@ tasks.withType(Test::class) {
     inputs.dir("$rootDir/foco/vectors") // casos de Foco comunes con Go
     inputs.file("$rootDir/foco/docs/permisos.md") // los textos se comprueban contra él
     inputs.file("$rootDir/foco/blocklist.json")
-    inputs.dir("$rootDir/androidApp/src/main/java/org/nsh07/pomodoro/foco") // un test revisa el código
+    // Algunos tests revisan el código y el manifiesto
+    inputs.dir("$rootDir/androidApp/src")
+    inputs.dir("$projectDir/src/androidMain")
+    systemProperty("user.language", "es") // los tests de Foco esperan los textos en español
+    systemProperty("user.country", "ES")
     testLogging {
         exceptionFormat = TestExceptionFormat.FULL
         events = setOf(TestLogEvent.PASSED, TestLogEvent.SKIPPED, TestLogEvent.FAILED)

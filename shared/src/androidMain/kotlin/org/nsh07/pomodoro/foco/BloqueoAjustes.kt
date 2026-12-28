@@ -18,20 +18,30 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
 import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
+import tomato.shared.generated.resources.Res
+import tomato.shared.generated.resources.foco_bloquear
+import tomato.shared.generated.resources.foco_bloqueo_apagado
+import tomato.shared.generated.resources.foco_bloqueo_bloqueando
+import tomato.shared.generated.resources.foco_bloqueo_fallo
+import tomato.shared.generated.resources.foco_bloqueo_listo
+import tomato.shared.generated.resources.foco_bloqueo_otra_vpn
+import tomato.shared.generated.resources.foco_bloqueo_retirada
+import tomato.shared.generated.resources.foco_bloqueo_sin_permiso
+import tomato.shared.generated.resources.foco_dns_privado
+import tomato.shared.generated.resources.foco_dns_privado_texto
 
 private fun textoDe(situacion: Situacion) = when (situacion) {
-    Situacion.APAGADO -> "Apagado"
-    Situacion.LISTO -> "Se activa solo durante el foco"
-    Situacion.BLOQUEANDO -> "Bloqueando. No se puede cambiar hasta que acabe el foco"
-    Situacion.SIN_PERMISO ->
-        "Falta el permiso de VPN. ${Permiso.VPN.siNo}. Toca para concederlo"
-
-    Situacion.OTRA_VPN -> "Hay otra VPN activa y Android solo permite una: Foco no bloqueará"
-    Situacion.RETIRADA -> "Se ha desconectado la VPN: sin bloqueo hasta el próximo foco"
-    Situacion.FALLO -> "Android no ha dejado abrir la VPN: ahora no se bloquea"
+    Situacion.APAGADO -> Res.string.foco_bloqueo_apagado
+    Situacion.LISTO -> Res.string.foco_bloqueo_listo
+    Situacion.BLOQUEANDO -> Res.string.foco_bloqueo_bloqueando
+    Situacion.SIN_PERMISO -> Res.string.foco_bloqueo_sin_permiso
+    Situacion.OTRA_VPN -> Res.string.foco_bloqueo_otra_vpn
+    Situacion.RETIRADA -> Res.string.foco_bloqueo_retirada
+    Situacion.FALLO -> Res.string.foco_bloqueo_fallo
 }
 
 /** Con un DNS privado puesto a mano, las consultas van cifradas y Foco no las ve. */
@@ -70,7 +80,7 @@ fun BloqueoAjustes() {
         val avisoDns = activado && dnsPrivado
         val total = 1 + (if (avisoDns) 1 else 0) + (if (activado) bloqueo.lista.size else 0)
         SegmentedListItem(
-            supportingContent = { Text(textoDe(situacion)) },
+            supportingContent = { Text(stringResource(textoDe(situacion))) },
             trailingContent = {
                 Switch(checked = activado, enabled = !fijo, onCheckedChange = ::activar)
             },
@@ -80,16 +90,16 @@ fun BloqueoAjustes() {
                 if (situacion == Situacion.SIN_PERMISO) foco.pedir(Permiso.VPN)
                 else if (!fijo) activar(!activado)
             }
-        ) { Text("Bloquear redes sociales") }
+        ) { Text(stringResource(Res.string.foco_bloquear)) }
 
         if (avisoDns) SegmentedListItem(
             supportingContent = {
-                Text("Mientras esté puesto, el bloqueo puede no funcionar. Se cambia en Ajustes de Android → Red → DNS privado → Automático")
+                Text(stringResource(Res.string.foco_dns_privado_texto))
             },
             shapes = segmentedListItemShapes(1, total),
             colors = listItemColors,
             onClick = {}
-        ) { Text("Tienes un DNS privado") }
+        ) { Text(stringResource(Res.string.foco_dns_privado)) }
 
         if (activado) bloqueo.lista.forEachIndexed { i, servicio ->
             val si = servicio.id in elegidos

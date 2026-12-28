@@ -91,6 +91,12 @@ import tomato.shared.generated.resources.app_name_plus
 import tomato.shared.generated.resources.arrow_back
 import tomato.shared.generated.resources.back
 import tomato.shared.generated.resources.email
+import tomato.shared.generated.resources.foco_acerca_codigo
+import tomato.shared.generated.resources.foco_acerca_codigo_texto
+import tomato.shared.generated.resources.foco_acerca_creditos
+import tomato.shared.generated.resources.foco_acerca_creditos_texto
+import tomato.shared.generated.resources.foco_acerca_privacidad
+import tomato.shared.generated.resources.foco_acerca_privacidad_texto
 import tomato.shared.generated.resources.gavel
 import tomato.shared.generated.resources.github
 import tomato.shared.generated.resources.globe
@@ -297,8 +303,8 @@ fun AboutScreen(
                     SegmentedListItem(
                         onClick = { uriHandler.openUri(CODIGO_FUENTE) },
                         leadingContent = { Icon(painterResource(Res.drawable.github), null) },
-                        content = { Text("Código") },
-                        supportingContent = { Text("Instrucciones, errores y programa para el ordenador") },
+                        content = { Text(stringResource(Res.string.foco_acerca_codigo)) },
+                        supportingContent = { Text(stringResource(Res.string.foco_acerca_codigo_texto)) },
                         trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
                         shapes = segmentedListItemShapes(0, 4),
                         colors = listItemColors
@@ -308,8 +314,8 @@ fun AboutScreen(
                     SegmentedListItem(
                         onClick = { uriHandler.openUri(PRIVACIDAD) },
                         leadingContent = { Icon(painterResource(Res.drawable.info), null) },
-                        content = { Text("Privacidad") },
-                        supportingContent = { Text("Qué ve Foco, qué guarda y para qué es cada permiso") },
+                        content = { Text(stringResource(Res.string.foco_acerca_privacidad)) },
+                        supportingContent = { Text(stringResource(Res.string.foco_acerca_privacidad_texto)) },
                         trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
                         shapes = segmentedListItemShapes(1, 4),
                         colors = listItemColors
@@ -319,8 +325,8 @@ fun AboutScreen(
                     SegmentedListItem(
                         onClick = { uriHandler.openUri(CREDITOS) },
                         leadingContent = { Icon(painterResource(Res.drawable.label), null) },
-                        content = { Text("Créditos") },
-                        supportingContent = { Text("Basado en Tomato. Proyectos y licencias") },
+                        content = { Text(stringResource(Res.string.foco_acerca_creditos)) },
+                        supportingContent = { Text(stringResource(Res.string.foco_acerca_creditos_texto)) },
                         trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
                         shapes = segmentedListItemShapes(2, 4),
                         colors = listItemColors

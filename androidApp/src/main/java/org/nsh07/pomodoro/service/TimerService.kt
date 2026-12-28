@@ -269,7 +269,7 @@ class TimerService : Service(), KoinComponent {
             1,
             NotificationCompat.Builder(this, "timer")
                 .setSmallIcon(R.drawable.tomato_logo_notification)
-                .setContentTitle("Esperando a tu ordenador")
+                .setContentTitle(getString(R.string.foco_esperando))
                 .setContentIntent(
                     PendingIntent.getActivity(
                         this, 0, packageManager.getLaunchIntentForPackage(packageName),

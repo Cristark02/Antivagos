@@ -150,12 +150,12 @@ class BloqueoVpnService : VpnService() {
 
     private fun aviso(): Notification {
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CANAL, "Bloqueo", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CANAL, getString(R.string.foco_canal_bloqueo), NotificationManager.IMPORTANCE_LOW)
         )
         val elegidos = bloqueo.elegidos.value
         return NotificationCompat.Builder(this, CANAL)
             .setSmallIcon(R.drawable.tomato_logo_notification)
-            .setContentTitle("Bloqueo activo")
+            .setContentTitle(getString(R.string.foco_bloqueo_activo))
             .setContentText(
                 bloqueo.lista.filter { it.id in elegidos }.joinToString { it.nombre }
             )
