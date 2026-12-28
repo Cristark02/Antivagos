@@ -69,8 +69,10 @@ func (g *Guardia) Revisar(e sincro.Estado) error {
 	return nil
 }
 
-func (g *Guardia) pedir(orden string) error {
-	respuesta, err := Pedir(g.socket, orden)
+func (g *Guardia) pedir(orden string) error { return pedirOk(g.socket, orden) }
+
+func pedirOk(socket, orden string) error {
+	respuesta, err := Pedir(socket, orden)
 	if err == nil && respuesta != "ok" {
 		err = errors.New("el ayudante responde: " + respuesta)
 	}

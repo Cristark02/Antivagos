@@ -12,7 +12,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 07 QR de respaldo
 - [x] 08 Cierre: revisión y lista de pruebas
 - [x] 09 Identidad: logo propio en todas partes
-- [ ] 10 Aplicación de Linux: todo sin terminal
+- [~] 10 Aplicación de Linux: todo sin terminal
 - [ ] 11 Paquete .deb con doble clic
 - [ ] 12 Pulir el móvil
 - [ ] 13 README y cierre

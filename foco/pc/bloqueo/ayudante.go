@@ -22,10 +22,13 @@ const (
 	OrdenBloquear    = "block"
 	OrdenDesbloquear = "unblock"
 	OrdenEstado      = "status"
+	OrdenServicio    = "service" // seguida de un servicio de la lista y on u off
+
+	si, no = "on", "off"
 )
 
-// Ayudante es la parte que corre como root. Del usuario solo admite las tres
-// órdenes; qué se bloquea lo lee él de su lista.
+// Ayudante es la parte que corre como root. Del usuario solo admite estas
+// órdenes; qué dominios y procesos son los lee él de su lista.
 type Ayudante struct {
 	hosts    Hosts
 	lista    string
@@ -67,10 +70,13 @@ func (a *Ayudante) Orden(orden string) string {
 		}
 		return "unblocked"
 	default:
-		return "error: orden desconocida"
+		if !strings.HasPrefix(orden, OrdenServicio+" ") {
+			return "error: orden desconocida"
+		}
+		err = a.elegir(orden)
 	}
 	if err != nil {
-		log.Print(orden, ": ", err)
+		log.Printf("%q: %v", orden, err)
 		return "error: " + err.Error()
 	}
 	return "ok"
@@ -94,15 +100,23 @@ func (a *Ayudante) Tick() {
 }
 
 func (a *Ayudante) bloquear() error {
+	if err := a.aplicar(); err != nil {
+		return err
+	}
+	a.señal = a.ahora()
+	return nil
+}
+
+func (a *Ayudante) aplicar() error {
 	// Se lee cada vez: así valen los cambios del usuario sin reiniciar nada.
-	l, err := LeerLista(a.lista)
+	l, err := leerElegida(a.lista)
 	if err != nil {
 		return err
 	}
 	if err := a.hosts.Aplicar(l.Dominios()); err != nil {
 		return err
 	}
-	a.bloqueado, a.señal, a.cerrar = true, a.ahora(), l.Procesos()
+	a.bloqueado, a.cerrar = true, l.Procesos()
 	a.Procesos.Cerrar(a.cerrar)
 	return nil
 }

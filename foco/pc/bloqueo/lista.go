@@ -11,6 +11,7 @@ import (
 type Lista struct {
 	Version  int `json:"version"`
 	Services []struct {
+		ID        string   `json:"id"`
 		Enabled   *bool    `json:"enabled"` // si falta, activado
 		Domains   []string `json:"domains"`
 		LinuxProc []string `json:"linux_proc"`
