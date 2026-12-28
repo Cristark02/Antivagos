@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -227,8 +228,11 @@ func TestElEstadoCuentaQueFaltaActivar(t *testing.T) {
 // Lo que no toca se rechaza aquí: así nunca arranca Focus Timer para nada.
 func TestElTemporizadorPorDBus(t *testing.T) {
 	p := nuevaPareja(true)
+	var mu sync.Mutex // atiende otro hilo
 	var pedidas []string
 	panel := Panel{Nodo: p.pc, HayRed: func() bool { return true }, Ordenar: func(accion string) error {
+		mu.Lock()
+		defer mu.Unlock()
 		pedidas = append(pedidas, accion)
 		if accion == "parar" {
 			return errors.New("Focus Timer no arranca")
@@ -257,6 +261,8 @@ func TestElTemporizadorPorDBus(t *testing.T) {
 	if err := pedir("parar"); err == nil || !strings.Contains(err.Error(), "no arranca") {
 		t.Error("no cuenta el fallo: ", err)
 	}
+	mu.Lock()
+	defer mu.Unlock()
 	if hechas := strings.Join(pedidas, " "); hechas != "empezar pausar parar" {
 		t.Error(hechas)
 	}
