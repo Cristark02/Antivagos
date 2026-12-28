@@ -11,10 +11,17 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 06 Android: bloqueo por DNS
 - [x] 07 QR de respaldo
 - [x] 08 Cierre: revisión y lista de pruebas
+- [ ] 09 Identidad: logo propio en todas partes
+- [ ] 10 Aplicación de Linux: todo sin terminal
+- [ ] 11 Paquete .deb con doble clic
+- [ ] 12 Pulir el móvil
+- [ ] 13 README y cierre
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
+- FASE 2 (bloques 09 a 13): convertirlo en un producto redondo. Ya funciona en un Pixel 7a y un PC reales: sincronización en los dos sentidos, bloqueo en ambos, búsqueda por wifi y QR. No lo rompas. Lee el primer apartado de `INFORME.md`.
+- El usuario no está: decide tú, también el logo. «PC» significa Linux. No uses su móvil, aunque esté conectado, ni su sesión de escritorio.
 - Todos los bloques cerrados. `scripts/test.sh todo` en verde desde un clon limpio. Lo siguiente es del usuario: instalar y seguir `PRUEBAS.md`. Resumen al principio de `INFORME.md`.
 - Nada se ha ejecutado en un móvil ni con root, y nada se ha subido ni enviado.
 - El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
