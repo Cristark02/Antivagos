@@ -9,7 +9,7 @@
 Un pomodoro que va a la vez en tu móvil Android y en tu ordenador Linux, y que bloquea las redes sociales en los dos mientras te concentras.
 
 <p>
-  <img src="foco/marca/capturas/foco.png" alt="Ventana de Foco en Linux durante un foco: quedan 18:24, ciclo 2 de 4, botones de pausar, saltar y parar, redes bloqueadas y móvil conectado" width="260">
+  <img src="foco/marca/capturas/foco.png" alt="Ventana de Foco en Linux durante un foco: un anillo con los 18:24 que quedan, cuatro rayas para las etapas, botones de parar, pausar y saltar, redes bloqueadas y móvil conectado" width="260">
   <img src="foco/marca/capturas/foco-oscuro.png" alt="La misma ventana en modo oscuro" width="260">
 </p>
 

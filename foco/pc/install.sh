@@ -133,11 +133,11 @@ hacer systemctl --user restart foco.service
 echo "== QR de respaldo y ventana"
 # Solo se avisa: lo demás funciona sin ella. No se importa GTK, que escribe en la casa.
 if /usr/bin/python3 -I -c 'import gi
-gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")' 2>/dev/null; then
+gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1"); gi.require_foreign("cairo")' 2>/dev/null; then
   echo "Lista: abre «Foco» en el menú de aplicaciones. También: foco emparejar"
 else
   echo "Para usar la ventana y los QR faltan GTK 4 y libadwaita para Python."
-  echo "En Debian o Ubuntu: sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1"
+  echo "En Debian o Ubuntu: sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1"
 fi
 
 if ((!SECO)); then

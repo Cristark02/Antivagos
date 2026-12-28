@@ -125,3 +125,32 @@ print(" ".join(cabecera(e, instalado)))
 		}
 	}
 }
+
+// El anillo: la hora de dentro, lo que queda lleno y cuánto lleva cada etapa.
+func TestLaEsfera(t *testing.T) {
+	const base = `{"modo": "focus", "estado": "running", "transcurrido_ms": 300_000, "duracion_ms": 1_500_000, "ciclo": 2, "ciclos": 4`
+	for _, c := range []struct{ que, estado, quiero string }{
+		{"foco", base + `}`, "20:00 0.80 1.0 0.2 0.0 0.0"},
+		{"descanso", base + `, "modo": "short_break", "duracion_ms": 600_000}`, "05:00 0.50 1.0 1.0 0.0 0.0"},
+		{"acabado", base + `, "estado": "paused", "transcurrido_ms": 1_500_000}`, "00:00 0.00 1.0 1.0 0.0 0.0"},
+		{"sin límite", base + `, "duracion_ms": 86_400_000}`, "05:00 1.00 1.0 0.0 0.0 0.0"},
+		{"Focus Timer cerrado", base + `, "ciclo": 0, "ciclos": 0}`, "20:00 0.80 "},
+		{"parado", `{"estado": "stopped", "hechas": 1, "etapas": 4, "proxima_ms": 1_500_000}`, "25:00 1.00 1.0 0.0 0.0 0.0"},
+		{"parado y cerrado", `{"estado": "stopped", "hechas": 0, "etapas": 0, "proxima_ms": 0}`, "--:-- 0.00 "},
+	} {
+		fuente, err := os.ReadFile("textos.py")
+		if err != nil {
+			t.Fatal(err)
+		}
+		salida, err := exec.Command("python3", "-I", "-c", string(fuente)+`
+hora, queda, etapas = esfera(`+c.estado+`)
+print(hora, f"{queda:.2f}", *(f"{x:.1f}" for x in etapas))
+`).CombinedOutput()
+		if err != nil {
+			t.Fatalf("%s: %v\n%s", c.que, err, salida)
+		}
+		if hay := strings.TrimSpace(string(salida)); hay != strings.TrimSpace(c.quiero) {
+			t.Errorf("%s: %q, se esperaba %q", c.que, hay, c.quiero)
+		}
+	}
+}

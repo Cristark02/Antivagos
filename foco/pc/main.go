@@ -77,6 +77,10 @@ func sincronizar() error {
 	if err != nil {
 		return err
 	}
+	casa, err := os.UserHomeDir()
+	if err != nil {
+		return err
+	}
 	bus, err := focustimer.Conectar()
 	if err != nil {
 		return err
@@ -85,7 +89,8 @@ func sincronizar() error {
 	ctx, parar := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer parar()
 	return servir(ctx, bus, ajustes{codigo: codigo, equipo: equipo(string(id)), rev: ficheroRev,
-		sinAviso: filepath.Join(dir, nombre, "sin-aviso"), socket: socketAyudante, lista: listaBloqueo,
+		sinAviso:  filepath.Join(dir, nombre, "sin-aviso"),
+		ajustesFT: filepath.Join(casa, ".var/app", focustimer.Nombre, "config/glib-2.0/settings/keyfile"), socket: socketAyudante, lista: listaBloqueo,
 		abrirRed: func() (sincro.Transporte, error) {
 			red, err := sincro.AbrirUDP(nil, sincro.PuertoMulticast)
 			if err != nil {
@@ -97,9 +102,9 @@ func sincronizar() error {
 
 // ajustes es lo que cambia entre el equipo de verdad y las pruebas.
 type ajustes struct {
-	codigo, equipo               string
-	rev, sinAviso, socket, lista string // rutas
-	abrirRed                     func() (sincro.Transporte, error)
+	codigo, equipo                          string
+	rev, sinAviso, ajustesFT, socket, lista string // rutas
+	abrirRed                                func() (sincro.Transporte, error)
 }
 
 func servir(ctx context.Context, bus *dbus.Conn, a ajustes) error {
@@ -117,7 +122,7 @@ func servir(ctx context.Context, bus *dbus.Conn, a ajustes) error {
 	go vigilar(ctx, nodo, bloqueo.NuevaGuardia(a.socket, time.Now), a.rev, &sinBloqueo)
 	go func() {
 		panel := respaldo.Panel{Nodo: nodo, Codigo: a.codigo, Version: version, Socket: a.socket, Lista: a.lista,
-			SinAviso: a.sinAviso, Ordenar: puente.Ordenar, HayRed: sincro.HayRed, FalloBloqueo: func() string { return sinBloqueo.Load().(string) },
+			SinAviso: a.sinAviso, AjustesFT: a.ajustesFT, Ordenar: puente.Ordenar, HayRed: sincro.HayRed, FalloBloqueo: func() string { return sinBloqueo.Load().(string) },
 			PorActivar: func() bool { return porActivar(unidadPaquete, unidadAMano, usuarioAyudante, os.Getuid()) }}
 		if err := respaldo.Servir(ctx, panel); err != nil {
 			log.Print("Sin ventana ni QR de respaldo: ", err)

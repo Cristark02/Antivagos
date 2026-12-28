@@ -56,6 +56,8 @@ Una línea por decisión, con el motivo.
 - Fin de fase automático: `FinishedTime` y la siguiente empieza a esa misma hora (o se queda esperando actividad). Lo demás cuenta como del usuario, incluida la pausa al bloquear la pantalla o al cerrar la app.
 - Una fase sin empezar o acabada sin confirmar se cuenta como `paused`: su tiempo no avanza y mantiene el bloqueo.
 - `foco` no arranca Focus Timer si está cerrado: abrir una app que el usuario ha cerrado molesta. Excepción, desde el bloque 15: pulsar un botón del temporizador en la ventana de Foco. Al abrirla, se pone como el estado compartido.
+- El temporizador de la ventana de Linux imita el de Focus Timer (anillo, hora dentro y una raya por foco del ciclo), porque el usuario lo prefiere. Se dibuja con cairo: el paquete pide `python3-gi-cairo`.
+- Con Focus Timer cerrado, la duración y las etapas se leen de su fichero de ajustes: así se ve la hora sin arrancarlo.
 - El `device` del PC es un resumen de `/etc/machine-id`: estable y sin nada que guardar.
 - El bloque de `hosts` va al final: así un corte al escribir no puede dañar lo del usuario.
 - El ayudante cierra con SIGTERM los procesos de `linux_proc` del usuario instalado, también los que se abran durante el foco.

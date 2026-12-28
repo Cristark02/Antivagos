@@ -52,6 +52,24 @@ def ciclo(e):
     return f"Ciclo {e['ciclo']} de {e['ciclos']}" if e.get("ciclos") else ""
 
 
+def esfera(e):
+    """La hora de dentro del anillo, cuánto queda lleno (de 0 a 1) y cuánto lleva cada etapa."""
+    if e["estado"] == "stopped":
+        dura, total, hechas = e.get("proxima_ms", 0), e.get("etapas", 0), e.get("hechas", 0)
+        # Si Focus Timer no se ha abierto nunca, no se sabe cuánto durará
+        return reloj(dura) if dura else "--:--", 1.0 if dura else 0.0, [float(n < hechas) for n in range(total)]
+    if e["duracion_ms"] >= SIN_LIMITE:
+        queda, lleva = 1.0, 0.0
+    else:
+        lleva = min(e["transcurrido_ms"] / max(e["duracion_ms"], 1), 1.0)
+        queda = 1 - lleva
+    if e["modo"] != "focus":
+        lleva = 1.0  # en el descanso, el foco de esta etapa ya está hecho
+    n = e.get("ciclo", 0)
+    etapas = [1.0 if i < n else lleva if i == n else 0.0 for i in range(1, e.get("ciclos", 0) + 1)]
+    return cabecera(e)[1] or "00:00", queda, etapas
+
+
 def botones(e, instalado):
     """La acción del botón principal, su texto, y cuáles se pueden pulsar. Las mismas que Acciones, en ordenes.go."""
     if e["estado"] == "stopped":

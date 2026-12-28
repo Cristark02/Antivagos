@@ -1,11 +1,12 @@
 """Los QR de Foco. Sigue en textos.py y principal.py: los tres son un solo programa."""
+import math
 import sys
 
 import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 NOMBRE = "app.foco.Pomodoro"
 RUTA = "/app/foco/Pomodoro"

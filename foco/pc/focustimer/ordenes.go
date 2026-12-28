@@ -3,7 +3,10 @@ package focustimer
 import (
 	"context"
 	"errors"
+	"os"
 	"slices"
+	"strconv"
+	"strings"
 	"time"
 
 	"foco/sincro"
@@ -116,15 +119,72 @@ func (p *Puente) hacer(accion string) error {
 	return p.llamar(metodo).Err
 }
 
-// Ciclo dice por cuál va Focus Timer y cuántos son, o 0 si está cerrado o parado.
-func Ciclo(conn *dbus.Conn) (n, de int) {
+// Plan es lo que Focus Timer tiene por delante estando parado.
+type Plan struct {
+	Hechas, Etapas int
+	Dura           time.Duration // del foco siguiente
+}
+
+// Siguiente dice qué viene, o nada si Focus Timer está cerrado: no lo arranca.
+func Siguiente(conn *dbus.Conn) (s Plan) {
+	for _, c := range listarCiclos(conn) {
+		if peso, _ := c["weight"].Value().(float64); peso > 0 {
+			s.Etapas++
+			if c["status"].Value() != "scheduled" {
+				s.Hechas++
+			}
+		}
+	}
+	var fase map[string]dbus.Variant
+	if preguntar(conn, ".GetNextTimeBlock", &fase) {
+		principio, _ := fase["start_time"].Value().(int64)
+		final, _ := fase["end_time"].Value().(int64)
+		s.Dura = time.Duration(max(final-principio, 0)) * time.Microsecond
+	}
+	return s
+}
+
+// Guardado dice lo mismo con Focus Timer cerrado, leyendo sus ajustes. Ahí solo
+// está lo que se ha cambiado: lo demás vale lo que trae de serie.
+func Guardado(fichero string) Plan {
+	datos, err := os.ReadFile(fichero)
+	if err != nil {
+		return Plan{}
+	}
+	dura, etapas, dentro := 1500, 4, false
+	for _, linea := range strings.Split(string(datos), "\n") {
+		if strings.HasPrefix(linea, "[") {
+			dentro = strings.TrimSpace(linea) == "[io/github/focustimerhq/FocusTimer]"
+		}
+		clave, valor, _ := strings.Cut(linea, "=")
+		n, err := strconv.Atoi(strings.TrimPrefix(strings.TrimSpace(valor), "uint32 "))
+		if !dentro || err != nil || n < 1 {
+			continue
+		}
+		switch clave {
+		case "pomodoro-duration":
+			dura = min(n, 14400) // sus topes
+		case "cycles":
+			etapas = min(n, 6)
+		}
+	}
+	return Plan{Etapas: etapas, Dura: time.Duration(dura) * time.Second}
+}
+
+func preguntar(conn *dbus.Conn, metodo string, respuesta any) bool {
 	ctx, fin := context.WithTimeout(context.Background(), time.Second)
 	defer fin()
-	var ciclos []map[string]dbus.Variant
-	if conn.Object(nombre, ruta).CallWithContext(ctx, interfazSesion+".ListCycles", dbus.FlagNoAutoStart).Store(&ciclos) != nil {
-		return 0, 0
-	}
-	return contarCiclos(ciclos)
+	return conn.Object(nombre, ruta).CallWithContext(ctx, interfazSesion+metodo, dbus.FlagNoAutoStart).Store(respuesta) == nil
+}
+
+func listarCiclos(conn *dbus.Conn) (ciclos []map[string]dbus.Variant) {
+	preguntar(conn, ".ListCycles", &ciclos)
+	return ciclos
+}
+
+// Ciclo dice por cuál va Focus Timer y cuántos son, o 0 si está cerrado o parado.
+func Ciclo(conn *dbus.Conn) (n, de int) {
+	return contarCiclos(listarCiclos(conn))
 }
 
 // contarCiclos no cuenta los que se saltaron: pesan 0 y Focus Timer pone otro en su lugar.

@@ -50,20 +50,22 @@ BASE = {"modo": "focus", "estado": "running", "transcurrido_ms": 396_000, "durac
         "bloqueo_motivo": "", "movil": "conectado", "movil_hace_s": 2, "focus_timer": True, "red": True,
         "avisar": True, "version": "2.0.1", "ciclo": 2, "ciclos": 4}
 PARADO = {"estado": "stopped", "transcurrido_ms": 0, "duracion_ms": 0, "bloqueo": "no", "ciclo": 0, "ciclos": 0}
+LISTO = {**PARADO, "hechas": 1, "etapas": 4, "proxima_ms": 1_500_000}
 FALLOS = {"bloqueo": "fallo", "bloqueo_motivo": "El servicio de bloqueo no está en marcha.", "movil": "no_contesta", "focus_timer": False, "ciclo": 0, "ciclos": 0}
 ACABADO = {"modo": "short_break", "estado": "paused", "transcurrido_ms": 300_000, "duracion_ms": 300_000, "bloqueo": "no"}
 # nombre: estado, ancho, alto, oscuro, qué se abre
 CAPTURAS = {
-    "foco": ({}, 440, 700, False, None),
-    "foco-oscuro": ({}, 440, 700, True, None),
+    "foco": ({}, 440, 768, False, None),
+    "foco-oscuro": ({}, 440, 768, True, None),
     "foco-estrecha": ({}, 340, 700, False, None),
     "ajustes": ({}, 440, 1080, False, "ajustes"),
     "ajustes-abajo": ({}, 440, 700, False, "abajo"),
     "ajustes-oscuro": ({}, 440, 1080, True, "ajustes"),
     "ajustes-estrecha": ({**PARADO, "focus_timer": False}, 340, 1180, False, "ajustes"),
-    "pausa": ({"estado": "paused"}, 440, 700, False, None),
-    "descanso-acabado": (ACABADO, 440, 700, False, None),
-    "parado": ({**PARADO, "movil": "nunca", "focus_timer": False}, 440, 700, False, None),
+    "pausa": ({"estado": "paused"}, 440, 768, False, None),
+    "descanso-acabado": (ACABADO, 440, 768, False, None),
+    "listo": (LISTO, 440, 768, False, None),
+    "parado": ({**PARADO, "movil": "nunca", "focus_timer": False}, 440, 768, False, None),
     "sin-focus-timer": ({**PARADO, "focus_timer": False}, 340, 800, True, "sin instalar"),
     "por-activar": ({**PARADO, "bloqueo": "por_activar", "movil": "nunca", "focus_timer": False}, 340, 820, False, None),
     "fallos-estrecha": (FALLOS, 340, 820, False, None),

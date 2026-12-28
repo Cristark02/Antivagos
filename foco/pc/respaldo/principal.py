@@ -9,6 +9,79 @@ ICONOS = {"empezar": "media-playback-start-symbolic", "seguir": "media-playback-
 CADA_SALUDO = 10  # segundos: así se sabe si el móvil sigue ahí
 
 
+ESTILO = """
+.esfera-hora { font-size: 44pt; font-weight: 400; }
+.mando { min-width: 56px; min-height: 56px; padding: 0; -gtk-icon-size: 24px; }
+.mando-principal { min-width: 76px; min-height: 76px; color: @window_bg_color; background: @window_fg_color; }
+"""
+
+
+def estilo():
+    hoja = Gtk.CssProvider()
+    if hasattr(hoja, "load_from_string"):  # GTK 4.12
+        hoja.load_from_string(ESTILO)
+        return hoja
+    try:
+        hoja.load_from_data(ESTILO, -1)
+    except TypeError:  # antes de GTK 4.10
+        hoja.load_from_data(ESTILO.encode())
+    return hoja
+
+
+class Dibujo(Gtk.DrawingArea):
+    """Trazos gruesos con el color del texto, como en Focus Timer: tenue el recorrido y encima lo que lleva."""
+    GRUESO = 6
+
+    def __init__(self, ancho, alto, **como):
+        super().__init__(content_width=ancho, content_height=alto, halign=Gtk.Align.CENTER, **como)
+        self.set_draw_func(self.dibujar)
+
+    def dibujar(self, _, lienzo, ancho, alto):
+        lienzo.set_line_width(self.GRUESO)
+        lienzo.set_line_cap(1)  # redondeada
+        color = self.get_style_context().get_color()
+        for tenue in (True, False):
+            lienzo.set_source_rgba(color.red, color.green, color.blue, 0.14 if tenue else color.alpha)
+            self.trazos(lienzo, ancho, alto, tenue)
+
+
+class Anillo(Dibujo):
+    valor = 0.0
+
+    def poner(self, valor):
+        self.valor = valor
+        self.queue_draw()
+
+    def trazos(self, lienzo, ancho, alto, entero):
+        valor = 1.0 if entero else self.valor
+        if valor > 0:
+            arriba = -math.pi / 2
+            lienzo.arc(ancho / 2, alto / 2, (min(ancho, alto) - self.GRUESO) / 2, arriba, arriba + 2 * math.pi * valor)
+            lienzo.stroke()
+
+
+class Etapas(Dibujo):
+    """Una raya por foco del ciclo."""
+    valores = ()
+    HUECO = 8
+
+    def poner(self, valores, texto):
+        self.valores = valores
+        self.set_tooltip_text(texto or None)
+        self.set_visible(bool(valores))
+        self.queue_draw()
+
+    def trazos(self, lienzo, ancho, alto, entero):
+        cada = (ancho + self.HUECO) / max(len(self.valores), 1)
+        largo = max(cada - self.HUECO - self.GRUESO, 0)  # sin las puntas
+        for n, valor in enumerate(self.valores):
+            if entero or valor > 0:
+                x = n * cada + self.GRUESO / 2
+                lienzo.move_to(x, alto / 2)
+                lienzo.line_to(x + largo * (1.0 if entero else valor), alto / 2)
+                lienzo.stroke()
+
+
 class Fila(Adw.ActionRow):
     """Una línea del estado, con un botón si hay algo que hacer."""
 
@@ -32,6 +105,7 @@ class Principal(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Foco", default_width=440, default_height=780)
         self.set_size_request(340, 360)
+        Gtk.StyleContext.add_provider_for_display(self.get_display(), estilo(), Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.bus = Gio.bus_get_sync(Gio.BusType.SESSION)
         self.version = ""
         self.por_activar = False
@@ -99,28 +173,30 @@ class Principal(Adw.ApplicationWindow):
 
     def temporizador(self):
         self.fase = Gtk.Label(css_classes=["title-2"], wrap=True, justify=Gtk.Justification.CENTER)
-        self.tiempo = Gtk.Label(css_classes=["title-1", "numeric"])
-        self.tiempo.set_attributes(Pango.AttrList.from_string("0 -1 scale 2.2"))
+        self.tiempo = Gtk.Label(css_classes=["numeric", "esfera-hora"])
         self.nota = Gtk.Label(css_classes=["dim-label"], wrap=True, justify=Gtk.Justification.CENTER)
-        self.ciclo = Gtk.Label(css_classes=["dim-label"])
-        arriba = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        for etiqueta in (self.fase, self.tiempo, self.nota, self.ciclo):
-            arriba.append(etiqueta)
+        self.ciclo = Etapas(150, 14)
+        self.anillo = Anillo(270, 270)
+        dentro = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
+        dentro.append(self.tiempo)
+        dentro.append(self.ciclo)
+        esfera_ = Gtk.Overlay(child=self.anillo, halign=Gtk.Align.CENTER)
+        esfera_.add_overlay(dentro)
+        titulo = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        titulo.append(self.fase)
+        titulo.append(self.nota)
 
         def boton(icono, texto, accion, *clases):
-            dentro = Adw.ButtonContent(icon_name=icono, label=texto)
-            b = Gtk.Button(child=dentro, halign=Gtk.Align.CENTER, css_classes=["pill", *clases])
+            b = Gtk.Button(icon_name=icono, tooltip_text=texto, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER,
+                           css_classes=["circular", "mando", *clases])
             b.connect("clicked", lambda _: self.ordenar(accion or self.accion))
             return b
-        self.principal = boton(ICONOS["empezar"], "Empezar", None, "suggested-action")
-        self.saltar = boton("media-skip-forward-symbolic", "Saltar", "saltar")
-        self.parar = boton("media-playback-stop-symbolic", "Parar", "parar")
-        otros = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER)
-        otros.append(self.saltar)
-        otros.append(self.parar)
-        mandos = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        mandos.append(self.principal)
-        mandos.append(otros)
+        self.principal = boton(ICONOS["empezar"], "Empezar", None, "mando-principal")
+        self.saltar = boton("media-skip-forward-symbolic", "Saltar", "saltar", "flat")
+        self.parar = boton("media-playback-stop-symbolic", "Parar", "parar", "flat")
+        mandos = Gtk.Box(spacing=30, halign=Gtk.Align.CENTER)
+        for b in (self.parar, self.principal, self.saltar):
+            mandos.append(b)
 
         self.bloqueo = Fila(self.arreglar_bloqueo)
         self.movil = Fila(lambda: None)
@@ -128,7 +204,7 @@ class Principal(Adw.ApplicationWindow):
         estado = Adw.PreferencesGroup()
         for fila in (self.falta, self.bloqueo, self.movil):
             estado.add(fila)
-        return self.pagina(arriba, mandos, estado)
+        return self.pagina(titulo, esfera_, mandos, estado)
 
     def ajustes(self):
         self.servicios = Adw.PreferencesGroup(title="Qué se bloquea en este ordenador")
@@ -198,12 +274,15 @@ class Principal(Adw.ApplicationWindow):
         e = respuesta[0]
         self.version = e["version"]
         instalado = e["focus_timer"] or lanzador_focus_timer() is not None
-        fase, tiempo, nota = cabecera(e, instalado)
+        fase, _, nota = cabecera(e, instalado)
+        hora, queda, etapas = esfera(e)
         if self.pidiendo and not e["focus_timer"]:
             nota = "Poniendo en marcha Focus Timer…"
-        for etiqueta, texto in zip((self.fase, self.tiempo, self.nota, self.ciclo), (fase, tiempo, nota, ciclo(e))):
-            etiqueta.set_label(texto)
-            etiqueta.set_visible(bool(texto))
+        self.fase.set_label(fase)
+        self.tiempo.set_label(hora)
+        self.nota.set_label("" if nota == "restante" else nota)  # el anillo ya lo dice; vacía, guarda el sitio
+        self.anillo.poner(queda)
+        self.ciclo.poner(etapas, ciclo(e))
         self.por_activar = e["bloqueo"] == "por_activar"
         self.bloqueo.poner(*fila_bloqueo(e))
         self.movil.poner(*fila_movil(e))
@@ -218,8 +297,8 @@ class Principal(Adw.ApplicationWindow):
 
     def poner_botones(self, accion, texto, tocan):
         self.accion = accion
-        self.principal.get_child().set_icon_name(ICONOS[accion])
-        self.principal.get_child().set_label(texto)
+        self.principal.set_icon_name(ICONOS[accion])
+        self.principal.set_tooltip_text(texto)
         # Un botón que se apaga suelta el foco del teclado: que pase al principal
         perdido = self.get_focus() in (self.saltar, self.parar) and "saltar" not in tocan
         self.principal.set_sensitive(accion in tocan)

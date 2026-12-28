@@ -235,6 +235,12 @@ func (s sesionFalsa) ListCycles() ([]map[string]dbus.Variant, *dbus.Error) {
 	}, nil
 }
 
+// GetNextTimeBlock es la fase que viene, con su principio y su final en µs.
+func (s sesionFalsa) GetNextTimeBlock() (map[string]dbus.Variant, *dbus.Error) {
+	return map[string]dbus.Variant{"state": dbus.MakeVariant("pomodoro"),
+		"start_time": dbus.MakeVariant(int64(1000)), "end_time": dbus.MakeVariant(int64(1500_000_000 + 1000))}, nil
+}
+
 func cicloFalso(estado string, peso float64) map[string]dbus.Variant {
 	return map[string]dbus.Variant{"status": dbus.MakeVariant(estado), "weight": dbus.MakeVariant(peso)}
 }

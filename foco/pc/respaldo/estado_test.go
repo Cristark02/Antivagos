@@ -29,6 +29,7 @@ func abrirPanel(t *testing.T, p *pareja) (Panel, *bloqueo.Guardia) {
 	hosts := bloqueo.Hosts{Ruta: filepath.Join(dir, "hosts")}
 	panel := Panel{Nodo: p.pc, Codigo: clave, Version: "1.2.3", Socket: filepath.Join(dir, "s"),
 		Lista: filepath.Join(dir, "blocklist.json"), SinAviso: filepath.Join(dir, "foco", "sin-aviso"),
+		AjustesFT: filepath.Join(dir, "keyfile"),
 		FalloBloqueo: func() string { return "" }, HayRed: func() bool { return true }}
 	os.WriteFile(hosts.Ruta, nil, 0o644)
 	os.WriteFile(panel.Lista, []byte(`{"version":1,"services":[
@@ -269,6 +270,9 @@ func TestElTemporizadorPorDBus(t *testing.T) {
 }
 
 func TestElEstadoSinCiclo(t *testing.T) {
-	abrirPanel(t, nuevaPareja(true))
-	comprobar(t, "cerrado", map[string]any{"ciclo": int64(0), "ciclos": int64(0)})
+	panel, _ := abrirPanel(t, nuevaPareja(true))
+	comprobar(t, "cerrado", map[string]any{"ciclo": int64(0), "ciclos": int64(0),
+		"hechas": int64(0), "etapas": int64(0), "proxima_ms": int64(0)})
+	os.WriteFile(panel.AjustesFT, []byte("[io/github/focustimerhq/FocusTimer]\npomodoro-duration=3000\n"), 0o600)
+	comprobar(t, "cerrado, con sus ajustes", map[string]any{"etapas": int64(4), "proxima_ms": int64(3_000_000)})
 }

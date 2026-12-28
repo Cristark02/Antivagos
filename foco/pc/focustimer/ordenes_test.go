@@ -1,6 +1,8 @@
 package focustimer
 
 import (
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -124,6 +126,46 @@ func TestContarCiclos(t *testing.T) {
 		if n, de := contarCiclos(caso.ciclos); n != caso.n || de != caso.de {
 			t.Errorf("%v: %d de %d", caso.ciclos, n, de)
 		}
+	}
+}
+
+// Parado, la ventana enseña cuánto durará el foco siguiente y cuántas etapas van.
+func TestLoQueViene(t *testing.T) {
+	conn, err := dbus.ConnectSessionBus()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	if s := Siguiente(conn); s != (Plan{}) {
+		t.Errorf("cerrado: %+v", s)
+	}
+	abrirFalso(t, fotoParada())
+	if s := Siguiente(conn); s != (Plan{Hechas: 2, Etapas: 4, Dura: 25 * time.Minute}) {
+		t.Errorf("%+v", s)
+	}
+}
+
+// Cerrado, lo que viene se lee de sus ajustes. Solo guarda lo que se ha cambiado.
+func TestLoQueVieneEstandoCerrado(t *testing.T) {
+	const grupo = "[io/github/focustimerhq/FocusTimer]\n"
+	for _, c := range []struct {
+		ajustes string
+		quiero  Plan
+	}{
+		{grupo + "pomodoro-duration=1500\n", Plan{Etapas: 4, Dura: 25 * time.Minute}},
+		{grupo + "pomodoro-duration=uint32 3000\ncycles=uint32 2\n", Plan{Etapas: 2, Dura: 50 * time.Minute}},
+		{grupo + "cycles=6\n", Plan{Etapas: 6, Dura: 25 * time.Minute}},
+		{"[otro]\npomodoro-duration=60\n" + grupo, Plan{Etapas: 4, Dura: 25 * time.Minute}},
+		{grupo + "pomodoro-duration=roto\ncycles=-3\n", Plan{Etapas: 4, Dura: 25 * time.Minute}},
+	} {
+		fichero := filepath.Join(t.TempDir(), "keyfile")
+		os.WriteFile(fichero, []byte(c.ajustes), 0o600)
+		if hay := Guardado(fichero); hay != c.quiero {
+			t.Errorf("%q: %+v", c.ajustes, hay)
+		}
+	}
+	if hay := Guardado(filepath.Join(t.TempDir(), "no-esta")); hay != (Plan{}) {
+		t.Errorf("sin fichero: %+v", hay)
 	}
 }
 

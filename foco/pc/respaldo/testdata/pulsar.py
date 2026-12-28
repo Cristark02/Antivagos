@@ -99,6 +99,12 @@ def comprobar(app):
     estado()
     assert v.ciclo.get_visible()
 
+    # El anillo y las etapas se dibujan y se leen sin verlos
+    assert v.anillo.valor == 0.96 and v.ciclo.valores[1:] == [0, 0, 0], (v.anillo.valor, v.ciclo.valores)
+    assert v.tiempo.get_label() == "24:00" and v.ciclo.get_tooltip_text() == "Ciclo 1 de 4"
+    for boton, dice in ((v.principal, "Pausar"), (v.saltar, "Saltar"), (v.parar, "Parar")):
+        assert boton.get_tooltip_text() == dice
+
     # Cabe en una ventana estrecha
     assert v.measure(Gtk.Orientation.HORIZONTAL, -1)[0] <= 340, v.measure(Gtk.Orientation.HORIZONTAL, -1)
 

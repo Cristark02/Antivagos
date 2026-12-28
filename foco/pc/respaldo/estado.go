@@ -23,6 +23,7 @@ type Panel struct {
 	Version      string
 	Socket       string        // del ayudante
 	Lista        string        // blocklist.json
+	AjustesFT    string        // los de Focus Timer, para cuando está cerrado
 	SinAviso     string        // si existe este fichero, no se avisa
 	FalloBloqueo func() string // lo último que falló al bloquear, o nada
 	HayRed       func() bool
@@ -72,7 +73,13 @@ func (s servicio) Estado() (map[string]dbus.Variant, *dbus.Error) {
 		servicios = []bloqueo.Servicio{}
 	}
 	ciclo, ciclos := 0, 0
-	if abierto {
+	var viene focustimer.Plan
+	switch {
+	case e.Status == sincro.Stopped && abierto:
+		viene = focustimer.Siguiente(s.conn)
+	case e.Status == sincro.Stopped:
+		viene = focustimer.Guardado(s.AjustesFT)
+	case abierto:
 		ciclo, ciclos = focustimer.Ciclo(s.conn)
 	}
 	hace, _ := s.Nodo.Oido()
@@ -83,6 +90,7 @@ func (s servicio) Estado() (map[string]dbus.Variant, *dbus.Error) {
 		"bloqueo": corta, "bloqueo_motivo": motivo,
 		"movil": movil(s.Nodo), "movil_hace_s": int64(hace.Seconds()),
 		"focus_timer": abierto, "ciclo": int64(ciclo), "ciclos": int64(ciclos), "red": s.HayRed(),
+		"hechas": int64(viene.Hechas), "etapas": int64(viene.Etapas), "proxima_ms": viene.Dura.Milliseconds(),
 		"servicios": servicios, "avisar": avisar(s.SinAviso), "version": s.Version,
 	} {
 		respuesta[clave] = dbus.MakeVariant(valor)
