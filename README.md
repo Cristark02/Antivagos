@@ -15,7 +15,7 @@ Es un fork de [Tomato](https://github.com/nsh07/Tomato), con su interfaz, estad�
 ## Instalar
 
 ### En el ordenador (Linux con systemd)
-Necesitas [Focus Timer](https://flathub.org/apps/io.github.focustimerhq.FocusTimer) y Go 1.27 o posterior. Para la ventana del QR, además, GTK 4 para Python (en Debian y Ubuntu, `sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1`).
+Necesitas [Focus Timer](https://flathub.org/apps/io.github.focustimerhq.FocusTimer) y Go 1.21 o posterior (si no es el 1.27, se lo baja él solo). Para la ventana del QR, además, GTK 4 para Python (en Debian y Ubuntu, `sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1`).
 
 ```sh
 foco/pc/install.sh --dry-run   # enseña cada cambio sin hacer nada

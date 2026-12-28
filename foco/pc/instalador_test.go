@@ -95,3 +95,63 @@ func TestInstallExplicaElQR(t *testing.T) {
 	}
 	contiene(t, salida, "== QR de respaldo", "foco emparejar")
 }
+
+// instalar ejecuta install.sh de verdad con un go falso en ~/.local/bin y otro
+// en el PATH. Los dos fallan al compilar, y sudo y systemctl también son falsos:
+// nunca llega a instalar nada.
+func instalar(t *testing.T, enCasa, enSistema string) (salida, llamadas string) {
+	t.Helper()
+	casa, falsas := t.TempDir(), t.TempDir()
+	marca := filepath.Join(t.TempDir(), "llamadas")
+	orden := func(ruta, version string) {
+		guion := "#!/bin/sh\necho \"$0 $*\" >>" + marca + "\n"
+		if version != "" {
+			guion += "[ \"$1\" = version ] && echo 'go version " + version + " linux/amd64' && exit 0\n"
+		}
+		os.MkdirAll(filepath.Dir(ruta), 0o755)
+		if err := os.WriteFile(ruta, []byte(guion+"exit 1\n"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, nombre := range []string{"sudo", "systemctl", "ufw", "firewall-cmd"} {
+		orden(filepath.Join(falsas, nombre), "")
+	}
+	orden(filepath.Join(falsas, "go"), enSistema)
+	if enCasa != "" {
+		orden(filepath.Join(casa, ".local/bin/go"), enCasa)
+	}
+	cmd := exec.Command("bash", "install.sh")
+	cmd.Env = []string{"HOME=" + casa, "PATH=" + falsas + ":/usr/bin:/bin"}
+	datos, err := cmd.CombinedOutput()
+	if err == nil {
+		t.Fatalf("con un go falso no puede acabar bien:\n%s", datos)
+	}
+	hechas, _ := os.ReadFile(marca)
+	if strings.Contains(string(hechas), "sudo") || strings.Contains(string(hechas), "systemctl") {
+		t.Fatalf("ha seguido después de fallar:\n%s", hechas)
+	}
+	return string(datos), string(hechas)
+}
+
+func TestInstallPrefiereElGoDelUsuario(t *testing.T) {
+	_, llamadas := instalar(t, "go1.27.1", "go1.18.1")
+	if !strings.Contains(llamadas, "/.local/bin/go build") {
+		t.Errorf("no compila con el de ~/.local/bin:\n%s", llamadas)
+	}
+}
+
+func TestInstallExplicaQueGoEsAntiguo(t *testing.T) {
+	for _, version := range []string{"go1.18.1", "go1.20", "go1.9"} {
+		salida, llamadas := instalar(t, "", version)
+		contiene(t, salida, "Go "+strings.TrimPrefix(version, "go"), "1.21", "https://go.dev/dl")
+		if strings.Contains(llamadas, "go build") {
+			t.Errorf("%s: intenta compilar", version)
+		}
+	}
+	// Desde 1.21, go se baja solo la versión que pide go.mod.
+	for _, version := range []string{"go1.21.0", "go1.27.1", "go1.28rc1", "go2.0"} {
+		if _, llamadas := instalar(t, "", version); !strings.Contains(llamadas, "go build") {
+			t.Errorf("%s: no intenta compilar", version)
+		}
+	}
+}

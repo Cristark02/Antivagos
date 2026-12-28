@@ -4,7 +4,23 @@
 set -euo pipefail
 aqui="$(cd "$(dirname "$0")" && pwd)"
 source "$aqui/comun.sh"
-export PATH="$PATH:$HOME/.local/bin"
+# Delante: el Go de la distribución suele ser antiguo
+export PATH="$HOME/.local/bin:$PATH"
+
+# comprobar_go falla si Go no puede con go.mod. Desde 1.21 se baja solo la versión que pida.
+comprobar_go() {
+  local version
+  if ! version="$(go version 2>/dev/null)" || [[ ! $version =~ go([0-9]+)\.([0-9]+)[^[:space:]]* ]]; then
+    echo "Falta Go. Instálalo desde https://go.dev/dl y repite." >&2
+    exit 1
+  fi
+  if ((BASH_REMATCH[1] == 1 && BASH_REMATCH[2] < 21)); then
+    echo "Go ${BASH_REMATCH[0]#go} ($(command -v go)) es antiguo: hace falta 1.21 o posterior." >&2
+    echo "Instala uno nuevo desde https://go.dev/dl, ponlo en el PATH o enlázalo en ~/.local/bin, y repite." >&2
+    exit 1
+  fi
+}
+((SECO)) || comprobar_go
 
 tmp=""
 if ((!SECO)); then
