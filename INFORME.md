@@ -363,3 +363,26 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - El README dice qué está probado y qué no: hay que cambiarlo según salga `PRUEBAS.md`. También nombra la versión 2.0.1 en el fichero del paquete.
   - El inglés del README y de la ficha lo ha escrito Claude y no lo ha revisado nadie.
 - **Cambios respecto al plan**: donde el plan pedía decir que se programó «con ayuda de Claude Code», va el aviso obligatorio, que es más claro. El README enlaza a Releases aunque aún no haya nada publicado, y lo dice.
+
+## 14 Android: bloqueo por app
+
+- **Hecho**:
+  - «Bloquear apps», en los ajustes de Foco: durante el foco, una pantalla tapa las apps elegidas (de serie, TikTok, X e Instagram). Viene apagado, es aparte de la VPN y explica cada permiso antes de pedirlo.
+  - La pantalla que tapa, en Material 3 Expressive: cuenta atrás en un anillo ondulado, icono de la app y un botón grande.
+  - Arreglado un fallo que encontró el usuario: la pantalla salía también sobre Foco. Una pausa antigua se comía el aviso de que Instagram se había cerrado. Dos tests nuevos lo cubren.
+  - Al día `PRIVACY.md`, `CREDITS.md`, `README.md`, `PRUEBAS.md`, `foco/docs/permisos.md` y `foco/docs/arquitectura.md`.
+- **Comprobado**:
+  - El usuario, en su Pixel con Android 17 y la versión final: «funciona todo y es de inmediato». Respondía a una lista: las tres apps se tapan y vuelven al parar, Foco se puede usar mientras tanto, datos móviles, pantalla dividida y vídeo flotante. No contestó punto por punto.
+  - `scripts/test.sh todo` pasa. Demuestra, con avisos simulados, cuándo se tapa y se destapa, y que el APK pide solo los dos permisos previstos.
+  - La regla nueva, simulada con 24 horas de avisos reales de ese móvil: de 651 falsas alarmas a 10, de un segundo como mucho.
+  - NO demuestran: otros móviles ni otras versiones de Android, el gasto de batería, ni la versión reducida que se publica, que compila pero no se ha ejecutado. Claude no ha visto la pantalla nueva en marcha.
+- **Pendiente que puede hacer Claude**: buscar la causa de dos tests de Kotlin que fallaron una vez cada uno y al repetir pasaron: `SettingsViewModelTest` («session length is updated on action», de Tomato) y `ControlTest` («al emparejar con otro codigo se firma con el nuevo»). Los dos por tiempo agotado.
+- **Pendiente que necesita al usuario**: nada de este bloque. Siguen los pasos de `PRUEBAS.md`.
+- **Revisar en el futuro**:
+  - Android no deja cerrar desde fuera un vídeo flotante. Si algún día uno se escapa, es por esto.
+  - Se puede saltar quitando los permisos en los ajustes de Android. Es una ayuda, no un candado.
+  - Al traer novedades de Tomato, conservar en `Theme.android.kt` que el tema funcione fuera de una actividad.
+  - El inglés de los textos nuevos lo ha escrito Claude y no lo ha revisado nadie.
+- **Cambios respecto al plan**:
+  - El rediseño de la pantalla, a petición del usuario.
+  - Con su permiso, un test de `install.sh` usa una ruta de paquete falsa: fallaba en equipos con el `.deb` puesto. No cambia lo que comprueba.

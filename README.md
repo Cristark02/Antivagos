@@ -106,9 +106,9 @@ Pon las mismas duraciones en Focus Timer y en el móvil, y activa en los dos que
 - Los mensajes entre equipos van firmados, pero no cifrados: alguien en tu wifi podría ver en qué fase estás.
 
 **Qué se ha probado**
-- En un Pixel 7a con Android 17 y un ordenador, en la misma wifi: emparejar, empezar, pausar, seguir y parar en los dos sentidos, en menos de 2 s, y que `instagram.com` y `tiktok.com` dejan de resolverse en el móvil durante el foco.
+- En un Pixel 7a con Android 17 y un ordenador, en la misma wifi: emparejar, empezar, pausar, seguir y parar en los dos sentidos, en menos de 2 s, y que `instagram.com` y `tiktok.com` dejan de resolverse en el móvil durante el foco. También que las apps de TikTok, X e Instagram se tapan al momento, con wifi y con datos, y vuelven al parar.
 - Solo con pruebas automáticas o simuladas: la ventana de Linux, el paquete `.deb`, los primeros pasos del móvil y seguir tras reiniciarlo.
-- Sin comprobar: las apps de Instagram y TikTok ya abiertas, el bloqueo con datos móviles, el de los navegadores del ordenador, saltar de fase y varias horas en segundo plano. La lista está en [pruebas a mano](PRUEBAS.md).
+- Sin comprobar: el bloqueo de webs con datos móviles, el de los navegadores del ordenador, saltar de fase y varias horas en segundo plano. La lista está en [pruebas a mano](PRUEBAS.md).
 
 **Permisos**
 

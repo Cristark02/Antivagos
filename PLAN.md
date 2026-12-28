@@ -16,7 +16,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 11 Paquete .deb con doble clic
 - [x] 12 Pulir el móvil
 - [x] 13 README y cierre
-- [~] 14 Android: bloqueo por app
+- [x] 14 Android: bloqueo por app
 - [ ] 15 Linux: una sola ventana
 - [ ] 16 Guía rápida animada en los dos
 - [ ] 17 Cierre de la versión 2.1
@@ -24,16 +24,15 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 3 (bloques 14 a 17). El `.deb` 2.0.1 y el APK ya están instalados en los equipos del usuario, emparejados y funcionando. Lo que falla: las apps del móvil no se bloquean, solo las webs. Es lo primero.
-- Plan terminado: no queda ningún bloque. Lo siguiente es del usuario, en orden, al principio de `INFORME.md`. Si vuelve con fallos de `PRUEBAS.md`, abre un bloque 14 con ellos.
-- Nada de los bloques 10 a 13 se ha visto en equipos reales. El usuario tenía aún lo que puso `install.sh` antes del bloque 10.
-- No uses su móvil, aunque esté conectado, ni su sesión de escritorio. No crees su clave de firma.
+- FASE 3 (bloques 14 a 17). Cerrado el 14, confirmado por el usuario en su Pixel. Lleva puesto el APK de pruebas de este bloque; su PC sigue con el `.deb` 2.0.1.
+- Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo de este bloque.
+- Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
+- Sin el usuario delante, no uses su móvil ni su sesión de escritorio. Empezar un foco en el móvil también lo empieza en su PC y le cierra apps. No crees su clave de firma.
 - `install.sh` y `uninstall.sh` se paran si está el `.deb`. Al probarlos, nunca sin `--dry-run`: `FOCO_PAQUETE` cambia la ruta que miran.
 - El aviso del README se compara palabra por palabra con el de `foco/docs/bloques/13.md`: se cambian los dos a la vez.
-- El README dice qué está probado: actualízalo con lo que salga de `PRUEBAS.md`.
 - Los tests del paquete usan `fakeroot` y `dpkg --root`: nunca contra la raíz de verdad. El de `lintian` se salta porque no está instalado.
 - El SDK va en `local.properties`, fuera de git: cópialo si compilas en otro clon. Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`.
-- Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → ampliar `foco/blocklist.json`.
+- Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → «Bloquear apps».
 - Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez.
 - Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y mira las capturas: el README usa dos.
 - Para probar con el Focus Timer real sin tocar la sesión: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas. Con `unshare -rn`, también la red.
@@ -133,3 +132,10 @@ Una línea por decisión, con el motivo.
 - «Acerca de», en Linux, no nombra autor: el README dice que nadie se presenta como tal. El mantenedor del paquete sí va, porque Debian lo exige.
 - El tiempo apagado de un foco a medias sigue contando en estadísticas, como ya comprobaba su test: es la excepción a «solo lo que ha medido él».
 - El test de los enlaces y el aviso del README va con los de Go: son los más rápidos y ya leen ficheros del repositorio.
+- «Bloquear apps» es aparte de la VPN y viene apagado: cada uno funciona sin el otro y tiene sus permisos.
+- Sin servicio nuevo: el vigilante vive en el proceso que ya mantiene `TimerService`, y solo mira en foco y con la pantalla encendida, cada 400 ms.
+- La pantalla de Foco se queda hasta pulsar su botón o abrir otra cosa: si se quitara al llegar al inicio, no daría tiempo a leerla.
+- Las apps conocidas se reconocen por paquete o por nombre: las modificadas suelen conservar el nombre. La lista se guarda solo cuando el usuario la toca.
+- Con el inicio o las recientes delante no se tapa nada: con gestos, la app de debajo puede seguir contando como abierta.
+- La pantalla que tapa usa Compose y el tema de Foco, a petición del usuario. Por eso `TomatoTheme` ya no exige estar en una actividad.
+- El test de `install.sh` usa una ruta de paquete falsa: con el `.deb` puesto en el equipo fallaba. Lo autorizó el usuario y no cambia lo que comprueba.

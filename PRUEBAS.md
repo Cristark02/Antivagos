@@ -9,6 +9,7 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [x] Emparejar desde cero: el móvil encuentra el PC por la wifi y, con el código, queda conectado.
 - [x] Empezar, pausar, seguir y parar, desde el móvil y desde el PC: el otro lo hace en menos de 2 s, también con el móvil bloqueado.
 - [x] Dar el permiso de VPN y empezar un foco: sale la llave, `instagram.com` y `tiktok.com` no resuelven en el móvil y otras webs sí. Al parar, vuelven.
+- [x] «Bloquear apps»: TikTok, X e Instagram se tapan al momento y vuelven al parar, y Foco se puede usar mientras tanto.
 
 ## Pendiente
 
@@ -17,7 +18,7 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [ ] 2. **APK de publicación** (versión reducida, que nunca se ha ejecutado). `scripts/publicar-apk.sh` sin clave → explica cómo crearla. Crearla con esa orden, guardar una copia y repetir → pide la contraseña y deja `build/foco-2.0.1.apk`. Desinstalar la app de pruebas e instalar esta con `adb install` → abre, y salen tres primeros pasos: emparejar, bloquear y avisos. Cada permiso se pide solo al tocar su botón. En el de emparejar, elegir leer el QR → se abre la cámara y, con el QR de «Emparejar móvil» del PC, pide confirmar y empareja.
 
 ### Lo que más puede fallar
-- [ ] 3. **Apps abiertas y datos móviles.** Con Instagram y TikTok ya abiertos, empezar un foco → dejan de cargar, en la app y en el navegador; también con datos móviles. Mientras, otras webs, WhatsApp y el banco van normal. Al pasar al descanso, la llave desaparece y las redes vuelven. Apunta cuánto tardan o cuál se escapa.
+- [ ] 3. **Webs con datos móviles y apps normales.** Sin wifi, durante un foco, `tiktok.com` e `instagram.com` no cargan en el navegador del móvil. Mientras, otras webs, WhatsApp y el banco van normal, y se puede contestar una llamada. Al pasar al descanso, la llave desaparece y las redes vuelven.
 - [ ] 4. **Navegador del PC.** Durante un foco, `getent hosts tiktok.com` da `0.0.0.0` o `::`, e Instagram no carga al recargar. Si carga, apaga el «DNS seguro» del navegador y apunta cuál es.
 - [ ] 5. **Reiniciar el móvil.** Emparejado y con el bloqueo encendido, empezar un foco de 25 min, reiniciar, desbloquear y no abrir Foco → en un minuto vuelven la cuenta atrás, descontado el tiempo apagado, y la llave. Reiniciar otra vez con todo parado, sin abrir Foco, y empezar un foco en el PC → el móvil lo sigue y bloquea. Con un foco de 1 min y el móvil apagado más tiempo → al encender está parado y no suena nada.
 - [ ] 6. **Segundo plano.** Móvil bloqueado 30 min sin tocarlo y empezar un foco en el PC → apunta cuánto tarda. Al encender la pantalla está al día en menos de 2 s y ya bloquea.
