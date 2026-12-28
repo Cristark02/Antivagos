@@ -131,6 +131,28 @@ class VigiaTest {
     }
 
     @Test
+    fun `una pausa antigua no se come el aviso de que se ha cerrado`() {
+        // Visto en el Pixel: bloquear y desbloquear pausa la app sin ocultarla, y al final solo se oculta
+        repeat(3) { pasa(TIKTOK, USA); pasa(TIKTOK, DEJA) }
+        pasa(TIKTOK, USA)
+        pasa(INICIO, USA); pasa(TIKTOK, OCULTA)
+        pasa(INICIO, DEJA); pasa("foco", USA)
+        assertFalse(mirar())
+        assertFalse(vigia.tapada)
+    }
+
+    @Test
+    fun `si al final no hay ninguna elegida delante, se quita sola`() {
+        // El aviso de que TikTok se ha ocultado llega una vuelta más tarde que el de la otra app
+        pasa(TIKTOK, USA); pasa("foco", USA)
+        mirar()
+        assertTrue(vigia.tapada)
+        pasa(TIKTOK, OCULTA)
+        assertFalse(mirar())
+        assertFalse(vigia.tapada)
+    }
+
+    @Test
     fun `los avisos repetidos no cuentan dos veces y ninguno se pierde`() {
         val lector = LectorDeEventos()
         val a = EventoApp(TIKTOK, "Main", USA, 5_000)

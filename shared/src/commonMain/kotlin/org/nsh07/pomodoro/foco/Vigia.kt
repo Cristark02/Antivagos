@@ -53,8 +53,11 @@ class LectorDeEventos {
 class Vigia(private val inicio: Set<String>) {
     private val enUso = mutableSetOf<Pair<String, String>>()
 
-    /** Pausadas de las que falta saber que se han ocultado: dos pantallas pueden llamarse igual */
-    private val porOcultar = mutableMapOf<Pair<String, String>, Int>()
+    /**
+     * Pausadas de las que falta saber que se han ocultado: dos pantallas pueden llamarse igual. Solo
+     * mientras no se abra otra app, porque Android no siempre llega a avisar.
+     */
+    private val porOcultar = mutableSetOf<Pair<String, String>>()
     private var enInicioDesde: Long? = null
     private var ultimoIntento: Long? = null
 
@@ -103,6 +106,7 @@ class Vigia(private val inicio: Set<String>) {
         // En las recientes, la app de debajo puede seguir en uso
         val delante = if (enInicio) null else enUso.firstOrNull { it.first in bloquear }?.first
         if (delante == null) {
+            if (!enInicio && enUso.isNotEmpty()) destapar() // hay otra cosa delante: que se vea
             ultimoIntento = null
             return false
         }
@@ -116,18 +120,17 @@ class Vigia(private val inicio: Set<String>) {
     private fun anotar(e: EventoApp) {
         val pantalla = e.paquete to e.actividad
         when (e.tipo) {
-            EventoApp.Tipo.USA -> enUso += pantalla
-            EventoApp.Tipo.DEJA -> {
-                enUso -= pantalla
-                porOcultar[pantalla] = (porOcultar[pantalla] ?: 0) + 1
+            EventoApp.Tipo.USA -> {
+                porOcultar.removeAll { it.first != e.paquete }
+                enUso += pantalla
             }
 
-            EventoApp.Tipo.OCULTA -> {
-                val quedan = porOcultar[pantalla] ?: 0
-                if (quedan == 0) enUso -= pantalla
-                else if (quedan == 1) porOcultar -= pantalla
-                else porOcultar[pantalla] = quedan - 1
+            EventoApp.Tipo.DEJA -> {
+                enUso -= pantalla
+                porOcultar += pantalla
             }
+
+            EventoApp.Tipo.OCULTA -> if (!porOcultar.remove(pantalla)) enUso -= pantalla
         }
     }
 }

@@ -8,8 +8,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.PackageManager
-import android.graphics.Color
 import android.graphics.PixelFormat
 import android.os.Build
 import android.os.PowerManager
@@ -18,17 +16,19 @@ import android.provider.Settings
 import android.provider.Telephony
 import android.telecom.TelecomManager
 import android.util.Log
-import android.util.TypedValue
-import android.view.Gravity
-import android.view.View
 import android.view.WindowManager
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.TextView
+import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.savedstate.SavedStateRegistryController
+import androidx.savedstate.SavedStateRegistryOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate
@@ -36,9 +36,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.nsh07.pomodoro.R
 import org.nsh07.pomodoro.data.StateRepository
-import org.nsh07.pomodoro.utils.millisecondsToStr
 
 private const val CADA = 400L
 
@@ -173,95 +171,71 @@ class TapaApps(
     }
 
     private fun poner(vigia: Vigia) {
-        val puesta = tapa ?: Tapa(context) {
+        val puesta = tapa ?: Tapa(context, estado) {
             vigia.destapar()
             quitar()
             irAlInicio()
         }.also {
             try {
-                ventanas.addView(it, it.parametros())
+                ventanas.addView(it.vista, parametros())
+                it.empezar()
                 tapa = it
             } catch (e: Exception) { // han quitado el permiso en este instante
                 Log.e("Foco", "No se puede tapar: ${e.javaClass.simpleName}")
                 return
             }
         }
-        val sesion = estado.timerState.value
-        val quedan = millisecondsToStr(estado.time.value.coerceAtLeast(0))
-        puesta.actualizar(
-            app = vigia.culpable?.let(::nombre).orEmpty(),
-            tiempo = when {
-                sesion.infiniteFocus -> ""
-                sesion.timerRunning -> context.getString(R.string.foco_tapada_quedan, quedan)
-                else -> context.getString(R.string.foco_tapada_pausa, quedan)
-            }
-        )
+        puesta.paquete.value = vigia.culpable
     }
 
     private fun quitar() {
-        tapa?.let(ventanas::removeView)
+        tapa?.let {
+            it.acabar()
+            ventanas.removeView(it.vista)
+        }
         tapa = null
-    }
-
-    private fun nombre(paquete: String) = try {
-        context.packageManager.run { getApplicationInfo(paquete, 0).loadLabel(this).toString() }
-    } catch (_: PackageManager.NameNotFoundException) {
-        paquete
     }
 }
 
-/** La pantalla que se pone encima. Sin Compose: fuera de una actividad necesitaría mucho más. */
-@SuppressLint("ViewConstructor")
-private class Tapa(context: Context, alPulsar: () -> Unit) : LinearLayout(context) {
-    private val tiempo = linea(22f)
-    private val texto = linea(16f)
+/** La ventana con [PantallaTapada], y lo que Compose espera encontrar en una actividad. */
+private class Tapa(context: Context, estado: StateRepository, alInicio: () -> Unit) :
+    SavedStateRegistryOwner {
+    val paquete = MutableStateFlow<String?>(null)
+
+    override val lifecycle = LifecycleRegistry(this)
+    private val guardado = SavedStateRegistryController.create(this)
+    override val savedStateRegistry get() = guardado.savedStateRegistry
+
+    val vista = ComposeView(context).apply {
+        setViewTreeLifecycleOwner(this@Tapa)
+        setViewTreeSavedStateRegistryOwner(this@Tapa)
+        setContent { PantallaTapada(estado, paquete, alInicio) }
+    }
 
     init {
-        orientation = VERTICAL
-        gravity = Gravity.CENTER
-        setBackgroundColor(Color.rgb(16, 24, 48))
-        val margen = (32 * resources.displayMetrics.density).toInt()
-        setPadding(margen, margen, margen, margen)
-        addView(linea(32f).apply { setText(R.string.foco_tapada_titulo) })
-        addView(tiempo)
-        addView(texto)
-        addView(Button(context).apply {
-            setText(R.string.foco_tapada_boton)
-            setOnClickListener { alPulsar() }
-        }, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
-            topMargin = margen
-        })
+        guardado.performRestore(null)
     }
 
-    private fun linea(tamano: Float) = TextView(context).apply {
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, tamano)
-        setTextColor(Color.WHITE)
-        gravity = Gravity.CENTER
-        setPadding(0, 0, 0, (12 * resources.displayMetrics.density).toInt())
+    fun empezar() {
+        lifecycle.currentState = Lifecycle.State.RESUMED
     }
 
-    fun actualizar(app: String, tiempo: String) {
-        this.tiempo.poner(tiempo)
-        texto.poner(context.getString(R.string.foco_tapada_texto, app))
+    fun acabar() {
+        lifecycle.currentState = Lifecycle.State.DESTROYED
     }
+}
 
-    private fun TextView.poner(nuevo: String) {
-        visibility = if (nuevo.isEmpty()) View.GONE else View.VISIBLE
-        if (text.toString() != nuevo) text = nuevo
-    }
-
-    fun parametros() = WindowManager.LayoutParams(
-        WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
-        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-        // Sin teclado, para no quitárselo a nadie; los toques sí se quedan aquí
-        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-        PixelFormat.OPAQUE
-    ).apply {
-        if (Build.VERSION.SDK_INT >= 28) layoutInDisplayCutoutMode =
-            if (Build.VERSION.SDK_INT >= 30) WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-            else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-        if (Build.VERSION.SDK_INT >= 30) fitInsetsTypes = 0
-    }
+private fun parametros() = WindowManager.LayoutParams(
+    WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
+    WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+    // Sin teclado, para no quitárselo a nadie; los toques sí se quedan aquí
+    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+    PixelFormat.OPAQUE
+).apply {
+    if (Build.VERSION.SDK_INT >= 28) layoutInDisplayCutoutMode =
+        if (Build.VERSION.SDK_INT >= 30) WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+        else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+    if (Build.VERSION.SDK_INT >= 30) fitInsetsTypes = 0
 }

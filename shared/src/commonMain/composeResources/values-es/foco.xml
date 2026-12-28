@@ -134,7 +134,7 @@
     <string name="foco_estado_apps_falta">Las apps no se bloquean: falta un permiso</string>
     <string name="foco_tapada_titulo">Estás en foco</string>
     <string name="foco_tapada_texto">%1$s vuelve cuando acabe.</string>
-    <string name="foco_tapada_quedan">Quedan %1$s</string>
-    <string name="foco_tapada_pausa">En pausa. Quedan %1$s</string>
+    <string name="foco_tapada_quedan">para acabar</string>
+    <string name="foco_tapada_pausa">En pausa</string>
     <string name="foco_tapada_boton">Ir al inicio</string>
 </resources>

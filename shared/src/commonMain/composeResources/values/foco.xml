@@ -134,7 +134,7 @@
     <string name="foco_estado_apps_falta">Apps aren’t being blocked: permission missing</string>
     <string name="foco_tapada_titulo">You’re in focus</string>
     <string name="foco_tapada_texto">%1$s will be back when it ends.</string>
-    <string name="foco_tapada_quedan">%1$s left</string>
-    <string name="foco_tapada_pausa">Paused. %1$s left</string>
+    <string name="foco_tapada_quedan">left</string>
+    <string name="foco_tapada_pausa">Paused</string>
     <string name="foco_tapada_boton">Go to home screen</string>
 </resources>
