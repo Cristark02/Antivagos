@@ -72,7 +72,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            // Foco: without a keystore here, scripts/publicar-apk.sh signs it afterwards
+            signingConfig =
+                signingConfigs.getByName("release").takeIf { it.storeFile?.exists() == true }
             buildConfigField("String", "REVENUECAT_API_KEY", "\"goog_jBpRIBjTYvhKYluCqkPXSHbuFbX\"")
         }
         debug {

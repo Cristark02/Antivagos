@@ -56,5 +56,6 @@ CurrentVersion: 2.0.1
 CurrentVersionCode: 40
 ```
 
+Para dar el APK por tu cuenta (por ejemplo, en GitHub): `scripts/publicar-apk.sh RUTA_DE_TU_CLAVE` lo deja firmado en `build/`. Sin clave, explica cómo crearla.
 F-Droid firma con su clave: su APK no actualiza al que hayas instalado tú, hay que desinstalar antes.
 Que las incidencias (`IssueTracker`) estén activadas: GitHub las apaga en los forks.

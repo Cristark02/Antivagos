@@ -23,7 +23,7 @@ correr() {
 
 go_()     { [[ -d foco/pc ]] || { echo "falta foco/pc"; return 1; }; (cd foco/pc && go vet ./... && go test -race ./...); }
 kotlin_() { ./gradlew :shared:jvmTest -q --console=plain; }
-apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain && manifiesto_ && icono_ && libres_; }
+apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain && manifiesto_ && icono_ && libres_ && publicar_; }
 marca_()  { python3 foco/marca/generar.py --comprobar; }
 
 # La variante de F-Droid no puede llevar nada propietario.
@@ -34,6 +34,15 @@ libres_() {
   if grep -iE 'revenuecat|com\.google\.(android\.(gms|play)|firebase)|com\.android\.billingclient|crashlytics' <<<"$lista"; then
     echo "la variante foss lleva algo propietario (foco/docs/fdroid.md)"; return 1
   fi
+}
+
+# Sin una clave de fuera del repositorio no se publica, y se explica por qué. No llega a compilar.
+publicar_() {
+  local sale
+  sale="$(scripts/publicar-apk.sh /no/existe.jks </dev/null 2>&1)" && { echo "publica sin clave"; return 1; }
+  grep -q 'keytool -genkeypair' <<<"$sale" || { echo "no explica cómo crear la clave: $sale"; return 1; }
+  sale="$(scripts/publicar-apk.sh scripts/test.sh </dev/null 2>&1)" && { echo "publica con una clave del repositorio"; return 1; }
+  grep -q 'dentro del repositorio' <<<"$sale" || { echo "no avisa de la clave del repositorio: $sale"; return 1; }
 }
 
 # El manifiesto que va en el APK, con lo que añadan las bibliotecas.
