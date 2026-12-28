@@ -121,3 +121,97 @@ def fila_focus_timer(e, instalado):
         return "alarm-symbolic", "Focus Timer está cerrado", "Se pone en marcha solo al empezar un foco desde aquí.", "Abrir"
     return ("dialog-warning-symbolic", "Focus Timer no está instalado",
             "Es el temporizador de este ordenador. Se instala gratis desde Flathub: pulsa «Install» en su página.", "Ver página")
+
+
+# --- La guía rápida: los mismos textos y dibujos que en el móvil (foco/vectors/guia.json) ---
+
+GUIA = {
+    "que_hace": ("Un foco para los dos", "Empiezas en un equipo y las redes sociales se bloquean en los dos."),
+    "emparejar": ("Empareja una sola vez",
+                  "El móvil y el ordenador se unen por la wifi o con un QR, y ya no hay que repetirlo."),
+    "emparejado": ("Ya están emparejados", "El móvil y el ordenador ya se conocen: no tienes que hacer nada más."),
+    "empezar": ("Empieza un foco", "Pulsa el botón de empezar en cualquiera de los dos y el otro lo sigue."),
+    "bloquear": ("Qué se bloquea y cómo parar",
+                 "Las redes que elijas, en webs y en apps, hasta que acabe el foco o lo pares: en pausa siguen bloqueadas."),
+}
+
+
+def guia(e):
+    """Las cuatro pantallas: título, texto, nota y botón. El estado puede no saberse aún (None)."""
+    e = e or {}
+    if e.get("movil") in ("conectado", "ausente"):  # solo se le oye si tiene el mismo código
+        pareja = (*GUIA["emparejado"], "", "")
+    else:
+        pareja = (*GUIA["emparejar"], "Si ya lo hiciste, no hace falta otra vez: abre Foco en el móvil y aparecerá aquí.",
+                  "Emparejar móvil")
+    activar = e.get("bloqueo") == "por_activar"
+    return [(*GUIA["que_hace"], "", ""), pareja, (*GUIA["empezar"], "", ""),
+            (*GUIA["bloquear"], "En este ordenador falta activarlo. Pide la contraseña solo esta vez." if activar else "",
+             "Activar" if activar else "")]
+
+
+def tramo(t, desde, hasta):
+    """De 0 a 1 entre dos momentos, con arranque y frenada suaves."""
+    x = min(max((t - desde) / (hasta - desde), 0.0), 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def escena(hoja, t):
+    """Lo que se dibuja en el momento t (de 0 a 1) sobre 320 x 180: tipo, cuatro medidas, color y opacidad.
+
+    Igual que Guia.kt en el móvil: se cambian a la vez."""
+    trazos = []
+
+    def pon(tipo, a, b, c, d, color="tinta", alfa=1.0):
+        if alfa > 0:
+            trazos.append((tipo, a, b, c, d, color, alfa))
+
+    def candado(x, y, alfa):
+        pon("caja", x - 7, y - 16, 14, 18, "acento", alfa)
+        pon("placa", x - 12, y - 4, 24, 18, "acento", alfa)
+
+    def anillo(x, y, radio, valor):
+        pon("arco", x, y, radio, 1, "tinta", 0.15)
+        if valor > 0:
+            pon("arco", x, y, radio, valor, "acento")
+
+    pon("caja", 30, 40, 130, 84)  # el ordenador
+    pon("linea", 95, 124, 95, 142)
+    pon("linea", 70, 142, 120, 142)
+    pon("caja", 222, 38, 60, 106)  # el móvil
+    if hoja == "que_hace":
+        anillo(95, 82, 28, tramo(t, 0.05, 0.35))
+        viaje = tramo(t, 0.35, 0.55)
+        if 0 < viaje < 1:
+            pon("punto", 128 + 94 * viaje, 82 + 9 * viaje, 5, 0, "acento")
+        anillo(252, 91, 22, tramo(t, 0.55, 0.8))
+        candado(95, 83, tramo(t, 0.8, 1))
+        candado(252, 92, tramo(t, 0.8, 1))
+    elif hoja == "emparejar":
+        for n in range(5):
+            pon("punto", 169 + 11 * n, 91, 2.5, 0, "tinta", tramo(t, 0.1 + 0.1 * n, 0.2 + 0.1 * n))
+        sale = tramo(t, 0.65, 0.9)
+        pon("logo", 191, 91, 24 + 16 * sale, 0, "marca", sale)
+    elif hoja == "empezar":
+        valor = 0.75 * tramo(t, 0.4, 1)
+        for x, y, radio, desde in ((252, 91, 22, 0.35), (95, 82, 28, 0.55)):
+            anillo(x, y, radio, valor)
+            pon("flecha", x, y, 18, 0, "acento", 0.3 + 0.7 * tramo(t, desde, desde + 0.1))
+        dedo = tramo(t, 0, 0.3)
+        pon("punto", 300 - 44 * dedo, 160 - 63 * dedo, 9, 0, "tinta", 0.5 * (1 - tramo(t, 0.4, 0.55)))
+    elif hoja == "bloquear":
+        cierra = tramo(t, 0.25, 0.6)
+        tenue = 0.5 - 0.35 * cierra
+        pon("linea", 30, 58, 160, 58)  # una web
+        pon("placa", 44, 70, 44, 40, "tinta", tenue)
+        pon("linea", 102, 76, 146, 76, "tinta", tenue)
+        pon("linea", 102, 90, 146, 90, "tinta", tenue)
+        for x in (232, 256):  # apps
+            for y in (60, 84, 108):
+                pon("placa", x, y, 16, 16, "tinta", tenue)
+        candado(95, 92, cierra)
+        candado(252, 92, cierra)
+        para = tramo(t, 0.7, 0.95)  # el botón de parar
+        pon("arco", 191, 91, 16, 1, "tinta", para)
+        pon("placa", 185, 85, 12, 12, "tinta", para)
+    return trazos

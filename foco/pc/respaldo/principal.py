@@ -2,6 +2,8 @@
 
 # --- La ventana principal ---
 
+import os
+
 FOCUS_TIMER = "io.github.focustimerhq.FocusTimer"
 CODIGO_FUENTE = "https://github.com/Cristark02/Tomato"
 ICONOS = {"empezar": "media-playback-start-symbolic", "seguir": "media-playback-start-symbolic",
@@ -93,6 +95,191 @@ class Etapas(Dibujo):
                 lienzo.stroke()
 
 
+class Animacion(Gtk.DrawingArea):
+    """El dibujo de una pantalla de la guía. Se anima una vez y se queda en la imagen final."""
+    DURA = 3.5  # segundos
+
+    def __init__(self, hoja):
+        super().__init__(content_width=240, content_height=200, accessible_role=Gtk.AccessibleRole.PRESENTATION)
+        self.hoja = hoja
+        self.reloj = 0
+        self.t = 0.0 if self.se_anima() else 1.0
+        self.set_draw_func(self.dibujar)
+        self.connect("unmap", lambda _: self.parar())
+
+    def se_anima(self):
+        return self.get_settings().props.gtk_enable_animations
+
+    def empezar(self):
+        self.parar()
+        self.t = 0.0 if self.se_anima() else 1.0
+        self.queue_draw()
+        if self.t == 0:
+            self.desde = GLib.get_monotonic_time()
+            self.reloj = self.add_tick_callback(self.avanzar)
+
+    def parar(self):
+        if self.reloj:
+            self.remove_tick_callback(self.reloj)
+        self.reloj = 0
+
+    def avanzar(self, *_):
+        self.t = min((GLib.get_monotonic_time() - self.desde) / 1e6 / self.DURA, 1.0)
+        self.queue_draw()
+        if self.t == 1:
+            self.reloj = 0
+        return self.t < 1
+
+    def dibujar(self, _, lienzo, ancho, alto):
+        escala = min(ancho / 320, alto / 180)
+        lienzo.translate((ancho - 320 * escala) / 2, (alto - 180 * escala) / 2)
+        lienzo.scale(escala, escala)
+        lienzo.set_line_cap(1)
+        lienzo.set_line_join(1)
+        estilo_ = self.get_style_context()
+        hay, acento = estilo_.lookup_color("accent_color")
+        colores = {"tinta": estilo_.get_color(), "acento": acento if hay else estilo_.get_color()}
+        for tipo, a, b, c, d, color, alfa in escena(self.hoja, self.t):
+            if tipo == "logo":
+                self.logo(lienzo, a, b, c, alfa)
+                continue
+            color = colores[color]
+            lienzo.set_source_rgba(color.red, color.green, color.blue, color.alpha * alfa)
+            lienzo.set_line_width(4)
+            lienzo.new_path()
+            if tipo in ("caja", "placa"):
+                self.redondeada(lienzo, a, b, c, d, min(8, c / 2, d / 2) if tipo == "caja" else 4)
+            elif tipo == "linea":
+                lienzo.move_to(a, b)
+                lienzo.line_to(c, d)
+            elif tipo == "arco":
+                lienzo.arc(a, b, c, -math.pi / 2, -math.pi / 2 + 2 * math.pi * d)
+            elif tipo == "punto":
+                lienzo.arc(a, b, c, 0, 2 * math.pi)
+            elif tipo == "flecha":
+                lienzo.move_to(a - c * 0.3, b - c / 2)
+                lienzo.line_to(a + c * 0.55, b)
+                lienzo.line_to(a - c * 0.3, b + c / 2)
+                lienzo.close_path()
+            lienzo.stroke() if tipo in ("caja", "linea", "arco") else lienzo.fill()
+
+    @staticmethod
+    def redondeada(lienzo, x, y, ancho, alto, radio):
+        for n, (cx, cy) in enumerate(((x + ancho - radio, y + radio), (x + ancho - radio, y + alto - radio),
+                                      (x + radio, y + alto - radio), (x + radio, y + radio))):
+            lienzo.arc(cx, cy, radio, (n - 1) * math.pi / 2, n * math.pi / 2)
+        lienzo.close_path()
+
+    def logo(self, lienzo, x, y, lado, alfa):
+        """El de foco/marca/foco.svg, en trazos."""
+        lienzo.save()
+        lienzo.translate(x - lado / 2, y - lado / 2)
+        lienzo.scale(lado / 100, lado / 100)
+        lienzo.push_group()
+        lienzo.set_source_rgb(0x1F / 255, 0x4A / 255, 0x73 / 255)
+        self.redondeada(lienzo, 2, 2, 96, 96, 22)
+        lienzo.fill()
+        lienzo.translate(10.22, 11)
+        lienzo.scale(0.78, 0.78)
+        lienzo.set_source_rgb(1, 0xC8 / 255, 0x57 / 255)
+        lienzo.set_line_width(18)
+        lienzo.move_to(29, 82)
+        lienzo.line_to(29, 42)
+        lienzo.arc(53, 42, 24, math.pi, 1.5 * math.pi)
+        lienzo.line_to(73, 18)
+        lienzo.stroke()
+        lienzo.arc(63, 54, 13, 0, 2 * math.pi)
+        lienzo.fill()
+        lienzo.pop_group_to_source()
+        lienzo.paint_with_alpha(alfa)
+        lienzo.restore()
+
+
+class Hoja(Gtk.ScrolledWindow):
+    """Una pantalla de la guía: dibujo, título, frase y, si hay algo que hacer, un botón."""
+
+    def __init__(self, id_hoja, al_pulsar):
+        super().__init__(hscrollbar_policy=Gtk.PolicyType.NEVER, hexpand=True, vexpand=True)
+        centrado = {"wrap": True, "justify": Gtk.Justification.CENTER}
+        self.dibujo = Animacion(id_hoja)
+        self.titulo = Gtk.Label(css_classes=["title-1"], **centrado)
+        self.texto = Gtk.Label(max_width_chars=36, **centrado)
+        self.nota = Gtk.Label(css_classes=["dim-label"], max_width_chars=40, **centrado)
+        self.boton = Gtk.Button(halign=Gtk.Align.CENTER, css_classes=["pill"])
+        self.boton.connect("clicked", lambda _: al_pulsar())
+        caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, margin_start=24, margin_end=24,
+                       margin_top=12, margin_bottom=12, valign=Gtk.Align.CENTER)
+        for parte in (self.dibujo, self.titulo, self.texto, self.nota, self.boton):
+            caja.append(parte)
+        self.set_child(Adw.Clamp(maximum_size=480, child=caja))
+
+    def poner(self, titulo, texto, nota, boton):
+        self.titulo.set_label(titulo)
+        self.texto.set_label(texto)
+        self.nota.set_label(nota)
+        self.nota.set_visible(bool(nota))
+        self.boton.set_label(boton)
+        self.boton.set_visible(bool(boton))
+
+
+class Guia(Gtk.Box):
+    """La guía rápida, encima de la ventana mientras dura."""
+
+    def __init__(self, emparejar, activar, al_acabar):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        self.al_acabar = al_acabar
+        self.n = 0
+        nada = lambda: None
+        self.hojas = [Hoja("que_hace", nada), Hoja("emparejar", emparejar), Hoja("empezar", nada), Hoja("bloquear", activar)]
+        # Una pila y no un Adw.Carousel: con las animaciones reducidas, a veces no cambiaba de pantalla
+        self.pila = Gtk.Stack(vexpand=True, transition_type=Gtk.StackTransitionType.SLIDE_LEFT_RIGHT)
+        for hoja in self.hojas:
+            self.pila.add_child(hoja)
+        self.cuenta = Gtk.Label(css_classes=["dim-label", "numeric"])
+
+        self.saltar = Gtk.Button(label="Saltar")
+        self.saltar.connect("clicked", lambda _: al_acabar())
+        barra = Adw.HeaderBar(title_widget=Adw.WindowTitle(title="Guía rápida"))
+        barra.pack_start(self.saltar)
+        self.atras = Gtk.Button(label="Atrás")
+        self.atras.connect("clicked", lambda _: self.ir(self.n - 1))
+        self.siguiente = Gtk.Button(css_classes=["suggested-action"])
+        self.siguiente.connect("clicked", lambda _: self.ir(self.n + 1))
+        pie = Gtk.CenterBox(start_widget=self.atras, center_widget=self.cuenta,
+                            end_widget=self.siguiente, margin_start=12, margin_end=12, margin_top=12, margin_bottom=12)
+        for parte in (barra, self.pila, pie):
+            self.append(parte)
+        self.poner(None)
+        self.botones()
+        self.connect("map", lambda _: self.en(self.n))
+
+    def ir(self, n):
+        if n == len(self.hojas):
+            self.al_acabar()
+        elif n >= 0:
+            self.en(n)
+
+    def en(self, n):
+        """Pasa a esa pantalla: solo se mueve su dibujo."""
+        self.n = n
+        self.pila.set_visible_child(self.hojas[n])
+        for hoja in self.hojas:
+            hoja.dibujo.parar()
+        self.hojas[n].dibujo.empezar()
+        self.botones()
+
+    def botones(self):
+        ultima = self.n == len(self.hojas) - 1
+        self.cuenta.set_label(f"{self.n + 1} de {len(self.hojas)}")
+        self.siguiente.set_label("Listo" if ultima else "Siguiente")
+        self.saltar.set_visible(not ultima)
+        self.atras.set_sensitive(self.n > 0)
+
+    def poner(self, e):
+        for hoja, textos in zip(self.hojas, guia(e)):
+            hoja.poner(*textos)
+
+
 class Fila(Adw.ActionRow):
     """Una línea del estado, con un botón si hay algo que hacer."""
 
@@ -125,6 +312,8 @@ class Principal(Adw.ApplicationWindow):
         self.vueltas = 0
         self.accion = "empezar"  # la del botón principal
         self.pidiendo = False
+        self.guia = None  # mientras se ve
+        self.ultimo = None  # el último estado
 
         menu = Gio.Menu()
         menu.append("Acerca de Foco", "win.acerca")
@@ -142,11 +331,13 @@ class Principal(Adw.ApplicationWindow):
         self.pila = Gtk.Stack(vexpand=True)
         self.pila.add_named(self.contenido(), "todo")
         self.pila.add_named(self.sin_foco(), "parado")
-        self.avisos = Adw.ToastOverlay(child=self.pila)
         caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         caja.append(barra)
-        caja.append(self.avisos)
-        self.set_content(caja)
+        caja.append(self.pila)
+        self.capas = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
+        self.capas.add_named(caja, "ventana")
+        self.avisos = Adw.ToastOverlay(child=self.capas)
+        self.set_content(self.avisos)
 
         # Quien tenga el foco del teclado usa antes el espacio: aquí llega si no le sirve
         self.atajo_espacio = Gtk.Shortcut.new(Gtk.ShortcutTrigger.parse_string("space"), Gtk.CallbackAction.new(self.espacio))
@@ -235,13 +426,44 @@ class Principal(Adw.ApplicationWindow):
         fila.add_suffix(self.avisar)
         movil = Adw.PreferencesGroup(title="Móvil")
         movil.add(fila)
-        return self.pagina(self.servicios, reloj_pc, movil, self.boton_qr("Emparejar móvil", "pair"))
+        self.repetir_guia = Fila(self.ver_guia)
+        self.repetir_guia.poner("help-about-symbolic", "Guía rápida", "Qué hace Foco, en cuatro pantallas.", "Ver")
+        ayuda = Adw.PreferencesGroup(title="Ayuda")
+        ayuda.add(self.repetir_guia)
+        return self.pagina(self.servicios, reloj_pc, movil, ayuda, self.boton_qr("Emparejar móvil", "pair"))
 
     def sin_foco(self):
         boton = Gtk.Button(label="Arrancar Foco", halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"])
         boton.connect("clicked", lambda _: self.reiniciar("--user", "foco.service"))
         return Adw.StatusPage(icon_name=NOMBRE, title="Foco no está en marcha", child=boton,
                               description="Sin él no hay sincronización ni bloqueo. Si no arranca, vuelve a instalarlo.")
+
+    # --- La guía rápida ---
+
+    def guia_si_toca(self):
+        if not os.path.exists(guia_vista()):
+            self.ver_guia()
+
+    def ver_guia(self):
+        if self.guia:
+            return
+        self.guia = Guia(lambda: abrir_qr(self.get_application(), "pair", self), self.arreglar_bloqueo, self.cerrar_guia)
+        self.guia.poner(self.ultimo)
+        self.capas.add_named(self.guia, "guia")
+        self.capas.set_visible_child(self.guia)
+        self.guia.siguiente.grab_focus()
+
+    def cerrar_guia(self):
+        """Al saltarla o acabarla. Si se cierra la ventana a medias, vuelve a salir."""
+        try:
+            os.makedirs(os.path.dirname(guia_vista()), 0o700, exist_ok=True)
+            open(guia_vista(), "w").close()
+        except OSError as error:
+            self.decir("La guía volverá a salir: " + error.strerror)
+        self.capas.set_visible_child_name("ventana")
+        self.capas.remove(self.guia)
+        self.guia = None
+        self.principal.grab_focus()
 
     def acerca(self):
         ventana = Adw.AboutWindow(
@@ -282,7 +504,9 @@ class Principal(Adw.ApplicationWindow):
             if not error.matches(Gio.io_error_quark(), Gio.IOErrorEnum.TIMED_OUT):
                 self.pila.set_visible_child_name("parado")
             return
-        e = respuesta[0]
+        e = self.ultimo = respuesta[0]
+        if self.guia:
+            self.guia.poner(e)
         self.version = e["version"]
         instalado = e["focus_timer"] or lanzador_focus_timer() is not None
         fase, _, nota = cabecera(e, instalado)
@@ -353,7 +577,7 @@ class Principal(Adw.ApplicationWindow):
         self.llamar("Temporizador", GLib.Variant("(s)", (accion,)), hecho, 35000)
 
     def espacio(self, *_):
-        if self.paginas.get_visible_child_name() != "temporizador" or not self.principal.is_sensitive():
+        if self.guia or self.paginas.get_visible_child_name() != "temporizador" or not self.principal.is_sensitive():
             return False
         self.ordenar(self.accion)
         return True
@@ -425,6 +649,10 @@ class Principal(Adw.ApplicationWindow):
                       GLib.Variant("(sava{sv})", ("preferences", [], datos)), None, Gio.DBusCallFlags.NONE, 20000, None, hecho)
 
 
+def guia_vista():
+    return GLib.get_user_config_dir() + "/foco/guia-vista"
+
+
 def lanzador_focus_timer():
     try:
         return Gio.DesktopAppInfo.new(FOCUS_TIMER + ".desktop")
@@ -440,6 +668,7 @@ def al_ejecutar(app, orden):
         return 0
     principal = next((w for w in app.get_windows() if isinstance(w, Principal)), None) or Principal(app)
     principal.present()
+    principal.guia_si_toca()
     return 0
 
 

@@ -12,7 +12,13 @@ import (
 )
 
 // La ventana de verdad, en una pantalla que no se ve y con un foco de mentira que apunta lo que le piden.
-func TestLaVentanaPideLoQueSePulsa(t *testing.T) {
+func TestLaVentanaPideLoQueSePulsa(t *testing.T) { enLaVentana(t, "testdata/pulsar.py") }
+
+// La guía rápida: sale una vez, se salta, se repite, dice lo que toca y no gasta cuando no se ve.
+func TestLaGuiaDeLaVentana(t *testing.T) { enLaVentana(t, "testdata/guia.py") }
+
+// enLaVentana ejecuta un guion detrás del programa de la ventana.
+func enLaVentana(t *testing.T, fichero string) {
 	pantalla, err := exec.LookPath("gtk4-broadwayd")
 	if err != nil {
 		t.Skip("falta gtk4-broadwayd (paquete libgtk-4-bin)")
@@ -38,7 +44,7 @@ func TestLaVentanaPideLoQueSePulsa(t *testing.T) {
 		}
 		time.Sleep(50 * time.Millisecond)
 	}
-	guion, err := os.ReadFile("testdata/pulsar.py")
+	guion, err := os.ReadFile(fichero)
 	if err != nil {
 		t.Fatal(err)
 	}

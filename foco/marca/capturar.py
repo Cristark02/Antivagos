@@ -34,7 +34,8 @@ def grupo(carpeta, n):
         pathlib.Path(casa, ".config/foco/codigo").write_text(CODIGO)
         pathlib.Path(casa, "bus.conf").write_text(BUS)
         entorno = {"HOME": casa, "XDG_RUNTIME_DIR": casa, "PATH": "/usr/bin:/bin", "LANG": os.environ.get("LANG", "C.UTF-8"),
-                   "GDK_BACKEND": "broadway", "BROADWAY_DISPLAY": pantalla_n, "GSETTINGS_BACKEND": "memory", "GTK_A11Y": "none"}
+                   "GDK_BACKEND": "broadway", "BROADWAY_DISPLAY": pantalla_n, "GSETTINGS_BACKEND": "memory", "GTK_A11Y": "none",
+                   "FOTOGRAMAS": os.environ.get("FOTOGRAMAS", "")}
         pantalla = subprocess.Popen(["gtk4-broadwayd", "--address=127.0.0.1", pantalla_n], env=entorno,
                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
@@ -75,6 +76,16 @@ CAPTURAS = {
     "emparejar-codigo": ({}, 440, 780, True, "codigo"),
     "qr-sin-cambios": (PARADO, 440, 780, False, "sync"),
     "acerca": ({}, 440, 780, False, "acerca"),
+    # La guía: pantalla y momento de su dibujo
+    "guia-1": ({}, 440, 768, False, "guia 0 1"),
+    "guia-2": ({"movil": "nunca"}, 440, 768, False, "guia 1 1"),
+    "guia-2-emparejado": ({}, 440, 768, True, "guia 1 1"),
+    "guia-3": ({}, 440, 768, True, "guia 2 1"),
+    "guia-4": ({}, 440, 768, False, "guia 3 1"),
+    "guia-4-estrecha": ({**PARADO, "bloqueo": "por_activar"}, 340, 560, True, "guia 3 1"),
+}
+FOTOGRAMAS = {  # con FOTOGRAMAS=1 en el entorno: para revisar las animaciones, no se guardan en el repositorio
+    f"guia-{n + 1}-{int(t * 100):03}": ({}, 400, 560, n % 2 == 1, f"guia {n} {t}") for n in range(4) for t in (0, 0.3, 0.45, 0.6, 0.75, 1)
 }
 XML = """<node><interface name="app.foco.Pomodoro">
 <method name="Estado"><arg type="a{sv}" direction="out"/></method><method name="Buscar"/>
@@ -147,7 +158,7 @@ def dentro(carpeta, n):
             return Gdk.Texture.new_from_bytes(qr), ""
         v["pedir_qr"] = pedir
         Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(str(PC / "iconos"))
-        for nombre, (estado, ancho, alto, oscuro, que) in list(CAPTURAS.items())[n::3]:
+        for nombre, (estado, ancho, alto, oscuro, que) in list((FOTOGRAMAS if os.environ.get("FOTOGRAMAS") else CAPTURAS).items())[n::3]:
             actual["e"] = estado
             Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK if oscuro else Adw.ColorScheme.FORCE_LIGHT)
             v["lanzador_focus_timer"] = lambda: None if que == "sin instalar" else True
@@ -159,6 +170,16 @@ def dentro(carpeta, n):
             if que == "acerca":
                 ventana.acerca()
                 objetivo = next(w for w in Gtk.Window.list_toplevels() if isinstance(w, Adw.AboutWindow))
+            elif que and que.startswith("guia"):
+                hoja, momento = que.split()[1:]
+                Gtk.Settings.get_default().props.gtk_enable_animations = False  # quieta
+                ventana.ver_guia()
+                pasa(0.5)
+                ventana.guia.ir(int(hoja)) if int(hoja) else None
+                pasa(0.5)
+                dibujo = ventana.guia.hojas[int(hoja)].dibujo
+                dibujo.t = float(momento)
+                dibujo.queue_draw()
             elif que in ("ajustes", "abajo"):
                 ventana.paginas.set_visible_child_name("ajustes")
                 pasa(0.5)
