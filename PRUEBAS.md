@@ -15,6 +15,10 @@ Los pasos 3 a 16 dan por hecho: Focus Timer abierto, las mismas duraciones y ava
 - [ ] 3f. Parado, encender YouTube → no pide contraseña, y en el foco siguiente `getent hosts youtube.com` da `0.0.0.0` o `::`. Durante ese foco los servicios encendidos salen atenuados y no se pueden quitar. Repetir `foco/pc/install.sh` después → YouTube sigue encendido.
 - [ ] 3g. Cerrar Focus Timer del todo → la ventana dice «Focus Timer está cerrado» y «Abrir» lo abre.
 - [ ] 3h. `systemctl stop foco-helper` y empezar un foco → sale «El bloqueo no funciona» con «Reiniciar»; al pulsarlo, GNOME pide la contraseña y en unos 10 s vuelve a bloquear.
+- [ ] 3i. Paquete, sin desinstalar lo que haya: `scripts/paquete.sh`, y doble clic en el `.deb` de `build/` → se abre Software, pide la contraseña e instala sin preguntar nada más. Abrir «Foco» → el móvil sigue conectado sin emparejar otra vez, los servicios elegidos son los de antes y no pide activar el bloqueo. `command -v foco` da `/usr/bin/foco`, y `systemctl status foco-helper` y `systemctl --user status foco` salen activos y con `/usr/bin/foco`.
+- [ ] 3j. Con el paquete puesto y un foco en marcha, desinstalar «Foco» desde Software → `/etc/hosts` queda sin el bloque de Foco y las redes cargan. Instalarlo otra vez y abrir «Foco» → sigue emparejado.
+- [ ] 3k. Con el paquete puesto, `sudo rm /etc/foco/usuario` y `sudo systemctl stop foco-helper`, para verlo como en un equipo nuevo. Abrir «Foco» → «Falta activar el bloqueo» con «Activar». Cancelar la contraseña → no sale ningún error. Repetir y escribirla → pasa a «Sin bloqueo», y en el foco siguiente bloquea.
+- [ ] 3l. Al final de todo, `sudo apt purge foco` → no quedan `/etc/foco`, `~/.config/foco` ni `~/.local/state/foco`.
 
 ## Lo que más puede fallar
 - [ ] 4. (El 28-dic, por la wifi: permiso, llave y nombres sin resolver, bien. Falta con las apps abiertas y con datos móviles.) VPN: Ajustes → «Bloquear redes sociales», aceptar y empezar un foco con Instagram y TikTok ya abiertos → dejan de cargar, en la app y en el navegador; también con datos móviles. Apunta cuánto tardan o cuál se escapa.
@@ -35,4 +39,4 @@ Los pasos 3 a 16 dan por hecho: Focus Timer abierto, las mismas duraciones y ava
 - [ ] 15. En pleno foco, desconectar la VPN en los ajustes de Android; repetir otro día con otra VPN activa → el temporizador sigue, Ajustes explica qué pasa y Foco no pelea por la VPN.
 - [ ] 16. Con un foco en marcha, `systemctl --user stop foco` → a los 30 s `/etc/hosts` queda sin el bloque de Foco. Después, `systemctl --user start foco`.
 - [ ] 17. Ajustes → «Acerca de» → sale Foco, y Código, Privacidad y Créditos abren su página (hace falta haber subido la rama a GitHub).
-- [ ] 18. `foco/pc/uninstall.sh` → `/etc/hosts` queda como antes de instalar y no quedan `/usr/local/bin/foco`, `/etc/foco` ni `~/.config/foco`.
+- [ ] 18. (Solo si está instalado con `install.sh`; con el paquete es el 3l.) `foco/pc/uninstall.sh` → `/etc/hosts` queda como antes de instalar y no quedan `/usr/local/bin/foco`, `/etc/foco` ni `~/.config/foco`.

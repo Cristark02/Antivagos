@@ -55,6 +55,15 @@ Para que un escaneo cubra toda la sesión, las dos apps necesitan las mismas dur
 - Sincroniza en la misma red o por QR
 - Un DNS cifrado puesto a mano, un proxy u otra VPN pueden saltarse el bloqueo
 
+## Paquete de Linux
+`scripts/paquete.sh` crea `build/foco_VERSIÓN_ARQ.deb` sin root, con lo que hay en `foco/pc/paquete/`. Los tests lo instalan con el `dpkg` de verdad sobre una raíz temporal y órdenes falsas.
+
+- El paquete no sabe a qué usuario atiende el ayudante, así que `foco-helper` no arranca hasta que exista `/etc/foco/usuario`. Lo crea «Activar», en la ventana: `pkexec foco activar` apunta el `PKEXEC_UID` y lo arranca. Vale el último que lo active.
+- Abrir la ventana activa y arranca `foco.service` para ese usuario. En su primer arranque crea el código, con permisos 0600.
+- `postinst` sustituye lo que dejó `install.sh`, y saca el usuario de su unidad. En la casa del usuario los guiones solo entran como él (`runuser`).
+- `prerm` quita el bloqueo de `/etc/hosts` antes que nada. Solo si eso falla se detiene la desinstalación.
+- La lista va en `/usr/share/foco/` y se copia a `/etc/foco/`. Al actualizar, se renueva solo si nadie la ha cambiado.
+
 ## Ventana de Linux
 - `foco ventana`, `foco qr` y `foco emparejar` abren la misma aplicación (`app.foco.Ventana`): un programa de Python que va dentro del binario, en tres trozos de `foco/pc/respaldo/`: `ventana.py` (QR), `textos.py` (qué se dice de cada estado, sin GTK) y `principal.py`
 - No decide nada: pregunta cada segundo a `foco` por D-Bus (`Estado`) y le pide los cambios: `Elegir(id, activo)`, `Avisar(activo)` y `Buscar()`, que saluda al móvil. Las claves de `Estado` están en `respaldo/estado.go`

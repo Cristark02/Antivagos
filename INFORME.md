@@ -252,3 +252,32 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - La ventana está solo en español.
   - `capturar.py` usa funciones internas de GTK porque PyGObject 3.42 no las ofrece: puede romperse con otra versión. Solo sirve para hacer capturas.
 - **Cambios respecto al plan**: `foco emparejar` ya no enseña el código al abrirse: hay que pulsar «Mostrar el código». Lo demás, como estaba previsto.
+
+## 11 Paquete .deb
+
+- **Hecho**:
+  - `scripts/paquete.sh` crea `build/foco_2.0.1_amd64.deb` (1,7 MB) sin root. Lleva el programa ya compilado, la ventana, los iconos, el lanzador, los dos servicios, la lista y las licencias. Lo que hay detrás está en `foco/pc/paquete/`.
+  - Al instalar prepara el servicio de bloqueo y abre el puerto en `ufw` o `firewalld` si están en uso. No escribe nada en la casa del usuario, salvo para retirar el servicio viejo de `install.sh`.
+  - La primera vez, abrir «Foco» arranca la sincronización y crea el código. La ventana muestra entonces «Falta activar el bloqueo» con «Activar», que pide la contraseña una vez (`foco/pc/activar.go`).
+  - Actualizar conserva el código, los servicios elegidos y el `rev`. Si había una instalación de `install.sh`, la sustituye sin tener que emparejar ni activar otra vez.
+  - Desinstalar quita antes el bloqueo de `/etc/hosts`. Si no puede, no se desinstala y lo dice. `purge` borra también la configuración y el código.
+- **Comprobado**:
+  - Pasan los cuatro grupos de `scripts/test.sh` (go, kotlin, apk y marca), lanzados por separado a la vez.
+  - Los tests instalan, actualizan, migran, desinstalan y purgan con el `dpkg` de verdad, sobre una raíz temporal. También desinstalan con cada orden rota (`systemctl`, `ufw`, `firewall-cmd`, `runuser`, `getent`): `/etc/hosts` queda limpio siempre.
+  - Comprueban además el contenido, los propietarios y los permisos, y que no hay rutas de este equipo ni nada con forma de código.
+  - `lintian` no está instalado y su test se salta. Se pasó una vez a mano, extraído en una carpeta temporal: ningún error, con una excepción declarada (el programa es estático a propósito), y avisos por llamar a `systemctl` directamente y por no tener página de manual.
+  - Dos construcciones seguidas dan el mismo fichero, byte a byte.
+  - Mirada la captura nueva, `foco/marca/capturas/por-activar.png`. Las demás se rehicieron.
+  - NO demuestran: que se instale con doble clic, que systemd arranque los servicios nuevos, que `pkexec` active el bloqueo ni que los servicios del usuario se reinicien al actualizar. En los tests esas órdenes son falsas. El botón «Activar» no se ha pulsado.
+- **Pendiente que puede hacer Claude**: contar el paquete en el README (bloque 13).
+- **Pendiente que necesita al usuario**: los pasos 3i a 3l de `PRUEBAS.md`. Hacen falta root y su pantalla.
+- **Revisar en el futuro**:
+  - En un ordenador con varios usuarios solo se bloquea para uno: el último que pulse «Activar».
+  - Si el cortafuegos se enciende después de instalar, el puerto no se abre solo.
+  - Quien venga de `install.sh` conserva su lista: si no es idéntica a la que trae el paquete, no se renovará con él.
+  - Usar `install.sh` o `uninstall.sh` con el paquete puesto mezcla las dos instalaciones: `uninstall.sh` borra `/etc/foco`, que el paquete necesita. Se arregla reinstalando el paquete.
+  - Pide libadwaita 1.2 o posterior: un Ubuntu 22.04 sin más trae una anterior y no lo dejará instalar. Solo se ha construido para amd64; el guion admite arm64, sin probar.
+  - `purge` solo borra el código del usuario activado, no el de otras cuentas.
+- **Cambios respecto al plan**:
+  - El servicio de usuario lo activa la ventana, no el paquete: así no corre en cuentas que no usan Foco.
+  - Para Focus Timer la ventana ya abría su página de Flathub; solo se ha añadido la explicación.

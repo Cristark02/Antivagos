@@ -49,6 +49,7 @@ CAPTURAS = {
     "foco-oscuro": ({}, 440, 940, True, None),
     "foco-abajo": ({}, 440, 940, False, "abajo"),
     "parado": ({**PARADO, "movil": "nunca", "focus_timer": False}, 440, 940, False, None),
+    "por-activar": ({**PARADO, "bloqueo": "por_activar", "movil": "nunca", "focus_timer": False}, 340, 1100, False, None),
     "fallos-estrecha": (FALLOS, 340, 1100, False, None),
     "fallos-oscuro": ({**FALLOS, "red": False}, 340, 1100, True, None),
     "sin-foco": (None, 440, 780, False, None),

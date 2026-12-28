@@ -13,7 +13,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 08 Cierre: revisión y lista de pruebas
 - [x] 09 Identidad: logo propio en todas partes
 - [x] 10 Aplicación de Linux: todo sin terminal
-- [~] 11 Paquete .deb con doble clic
+- [x] 11 Paquete .deb con doble clic
 - [ ] 12 Pulir el móvil
 - [ ] 13 README y cierre
 
@@ -22,16 +22,17 @@ Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce
 
 - FASE 2 (bloques 09 a 13): convertirlo en un producto redondo. Ya funciona en un Pixel 7a y un PC reales: sincronización en los dos sentidos, bloqueo en ambos, búsqueda por wifi y QR. No lo rompas. Lee el primer apartado de `INFORME.md`.
 - El usuario no está: decide tú. «PC» significa Linux. No uses su móvil, aunque esté conectado, ni su sesión de escritorio.
-- Bloque 10 cerrado; sigue el 11. En el equipo del usuario está instalada la versión anterior: ni ventana, ni icono, ni orden `service` hasta que repita `install.sh`.
-- Para el `.deb`: hay que llevar también `app.foco.Ventana.desktop`, los iconos y las dependencias de Python de la ventana (`python3-gi gir1.2-gtk-4.0 gir1.2-adw-1`), y conservar `/etc/foco/elegidos.json` al actualizar.
-- La versión del PC es una constante de `main.go`; un test exige que sea la `app-versionName` del móvil.
-- Lo nuevo de la fase 2 no se ha ejecutado en un móvil ni con root, y nada se ha subido ni enviado.
+- Bloque 11 cerrado; sigue el 12. `scripts/paquete.sh` deja el `.deb` en `build/` (fuera de git). No se ha instalado de verdad: en el equipo del usuario sigue lo que puso `install.sh` antes del bloque 10.
+- Para el README (bloque 13): la instalación principal pasa a ser el `.deb`, con «Activar» en la ventana la primera vez; `install.sh` queda para quien compile. Aún no lo cuenta, y dice que no se ha probado en un móvil, que ya no es cierto.
+- La versión del PC es una constante de `main.go`, de donde la lee el paquete; un test exige que sea la `app-versionName` del móvil.
+- Los tests del paquete usan `fakeroot` y `dpkg --root` con órdenes falsas: nunca lo lances contra la raíz de verdad. `lintian` no está instalado y su test se salta; se pasó una vez extraído en `/tmp`, sin errores.
+- La unidad del ayudante está dos veces, en `install.sh` y en `foco/pc/paquete/`: un test exige la misma protección.
 - El SDK está en `~/Android/Sdk` (por `local.properties`, que no va en git). Id instalado en depuración: `app.foco.pomodoro.debug`.
-- Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → ampliar `foco/blocklist.json` (la ya instalada en `/etc/foco/` no se actualiza sola).
+- Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → ampliar `foco/blocklist.json`.
 - Las reglas del nodo están dos veces, `nodo.go` y `Nodo.kt`: se cambian a la vez. `Nodo.Oido()` solo es para la ventana.
 - Los iconos no se editan (`foco/marca/generar.py`). Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y míralas.
 - Un test revisa el código fuente de `ConsultaDns`, `FiltroDns` y `BloqueoVpnService`: si se renombran o se les añade un registro, falla. Otro, los enlaces de «Acerca de» y la ficha de `fastlane/`.
-- Para probar con el Focus Timer real, o la ventana, sin tocar la sesión del usuario: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas. Con `unshare -rn` se puede además usar la red y el ayudante de verdad; ciérralo con KILL, que ignora TERM.
+- Para probar con el Focus Timer real, o la ventana, sin tocar la sesión del usuario: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas. Con `unshare -rn`, también la red y el ayudante; ciérralo con KILL.
 - Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`. `SettingsViewModelTest` (de Tomato) falló una vez por tiempo con el equipo cargado.
 
 ## Decisiones tomadas
@@ -112,3 +113,10 @@ Una línea por decisión, con el motivo.
 - `foco emparejar` también oculta el código hasta pulsar «Mostrar el código»: es la misma ventana.
 - Reiniciar el ayudante desde la ventana usa `systemctl` y GNOME pide la contraseña: así no hace falta dar otro permiso.
 - El botón del QR de sincronización va fijo abajo, fuera de lo que se desliza: es la única forma de que esté siempre a la vista.
+- El ayudante del paquete atiende a quien lo active desde la ventana, con `pkexec` y la contraseña, y vale el último. Riesgo: en un ordenador compartido solo se bloquea para uno, y quien sepa la contraseña de administrador puede quedárselo.
+- Abrir la ventana activa el servicio de usuario, en vez de activarlo el paquete para todos: así no corre en cuentas que no usan Foco ni en la pantalla de acceso. Quien lo pare a mano lo vuelve a arrancar al abrirla.
+- La lista no es un «conffile» de Debian: dpkg preguntaría qué hacer al venir de `install.sh`, y con doble clic no se puede contestar bien.
+- `purge` borra también el código y el `rev` de la casa del usuario activado, como `uninstall.sh`. Debian lo desaconseja, pero lo pide el plan. Se hace como ese usuario, no como root.
+- La regla del cortafuegos solo se añade si está en uso al instalar o actualizar. Quien lo encienda después tendrá que actualizar o abrir el puerto.
+- El paquete lleva el correo `noreply` de GitHub, no el del usuario: el `.deb` es público.
+- El binario del paquete es estático y se comprime con xz: vale en más distribuciones.
