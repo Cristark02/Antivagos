@@ -2,8 +2,8 @@
 <!-- Los textos de Foco, aparte de los de Tomato. Android y Compose leen este fichero: usa ’ y «», no ' ni ". -->
 <resources>
     <!-- Permisos: los comprueba un test contra foco/docs/permisos.md -->
-    <string name="foco_vpn_titulo">Para bloquear Instagram y TikTok, Foco usa una VPN local</string>
-    <string name="foco_vpn_texto">Android te avisará de que una VPN puede supervisar tu tráfico. Foco solo mira el nombre de las webs y servicios que se abren (por ejemplo, tiktok.com) para decidir si los bloquea. No ve tus mensajes ni contraseñas, no guarda nada y se apaga al acabar el foco. Mientras esté activa verás una llave en la barra de estado.</string>
+    <string name="foco_vpn_titulo">Para bloquear Instagram y TikTok, Antivagos usa una VPN local</string>
+    <string name="foco_vpn_texto">Android te avisará de que una VPN puede supervisar tu tráfico. Antivagos solo mira el nombre de las webs y servicios que se abren (por ejemplo, tiktok.com) para decidir si los bloquea. No ve tus mensajes ni contraseñas, no guarda nada y se apaga al acabar el foco. Mientras esté activa verás una llave en la barra de estado.</string>
     <string name="foco_vpn_si_no">Temporizador sin bloqueo</string>
     <string name="foco_red_titulo">Para hablar con tu ordenador</string>
     <string name="foco_red_texto">Android lo llama «dispositivos cercanos». Solo sirve para sincronizar el pomodoro por tu wifi.</string>
@@ -29,15 +29,15 @@
     <string name="foco_buscando">Buscando tu ordenador…</string>
     <string name="foco_buscando_texto">Tiene que estar en la misma wifi.</string>
     <string name="foco_encontrado">Ordenador encontrado</string>
-    <string name="foco_encontrado_texto">Falta confirmar que es el tuyo. En el ordenador, abre Foco y pulsa «Emparejar móvil». Después, elige:\n\n• Leer el QR con la cámara del móvil y tocar el enlace que sale.\n• Escribir aquí el código, que se ve al pulsar «Mostrar el código».</string>
+    <string name="foco_encontrado_texto">Falta confirmar que es el tuyo. En el ordenador, abre Antivagos y pulsa «Emparejar móvil». Después, elige:\n\n• Leer el QR con la cámara del móvil y tocar el enlace que sale.\n• Escribir aquí el código, que se ve al pulsar «Mostrar el código».</string>
     <string name="foco_leer_qr">Leer el QR</string>
     <string name="foco_escribir_codigo">Escribir el código</string>
     <string name="foco_sin_camara">No se ha podido abrir la cámara. Ábrela tú y apunta al QR, o escribe el código.</string>
     <string name="foco_no_encontrado">No encuentro tu ordenador</string>
-    <string name="foco_no_encontrado_texto">Comprueba que está encendido, con Foco instalado y en la misma wifi. Algunas redes no dejan que los equipos se vean: abre Foco en él, pulsa «Emparejar móvil» y lee el QR con la cámara del móvil.</string>
+    <string name="foco_no_encontrado_texto">Comprueba que está encendido, con Antivagos instalado y en la misma wifi. Algunas redes no dejan que los equipos se vean: abre Antivagos en él, pulsa «Emparejar móvil» y lee el QR con la cámara del móvil.</string>
     <string name="foco_volver_a_buscar">Volver a buscar</string>
     <string name="foco_codigo_titulo">Código de emparejamiento</string>
-    <string name="foco_codigo_ayuda">En tu ordenador, abre Foco, pulsa «Emparejar móvil» y «Mostrar el código», y cópialo.</string>
+    <string name="foco_codigo_ayuda">En tu ordenador, abre Antivagos, pulsa «Emparejar móvil» y «Mostrar el código», y cópialo.</string>
     <string name="foco_guardar">Guardar</string>
     <string name="foco_desemparejar">Desemparejar</string>
     <string name="foco_codigo_vacio">Escribe el código que muestra tu ordenador.</string>
@@ -51,7 +51,7 @@
     <string name="foco_qr_codigo">Código: %1$s\n\n%2$s</string>
     <string name="foco_qr_confirmar">Acepta solo si acabas de escanear el QR de tu ordenador.</string>
     <string name="foco_qr_confirmar_cambio">Acepta solo si acabas de escanear el QR de tu ordenador. El móvil dejará de sincronizarse con el de ahora.</string>
-    <string name="foco_qr_roto">Este QR no es de Foco o está dañado.</string>
+    <string name="foco_qr_roto">Este QR no es de Antivagos o está dañado.</string>
     <string name="foco_qr_sin_emparejar">Este QR solo sirve con el móvil ya emparejado. En el ordenador, pulsa «Emparejar móvil», que está debajo de este QR y en Ajustes, y escanea el QR que sale.</string>
     <string name="foco_qr_al_dia">Ya estaba sincronizado con tu ordenador.</string>
     <string name="foco_qr_antiguo">Este QR es antiguo. Escanea el que muestra ahora tu ordenador.</string>
@@ -64,7 +64,7 @@
     <string name="foco_bloqueo_listo">Se activa solo durante el foco</string>
     <string name="foco_bloqueo_bloqueando">Bloqueando. No se puede cambiar hasta que acabe el foco</string>
     <string name="foco_bloqueo_sin_permiso">Falta el permiso de VPN. Temporizador sin bloqueo. Toca para concederlo</string>
-    <string name="foco_bloqueo_otra_vpn">Hay otra VPN activa y Android solo permite una: Foco no bloqueará</string>
+    <string name="foco_bloqueo_otra_vpn">Hay otra VPN activa y Android solo permite una: Antivagos no bloqueará</string>
     <string name="foco_bloqueo_retirada">Se ha desconectado la VPN: sin bloqueo hasta el próximo foco</string>
     <string name="foco_bloqueo_fallo">Android no ha dejado abrir la VPN: ahora no se bloquea</string>
     <string name="foco_vpn_concedida">Permiso concedido. La llave aparecerá cuando empieces un foco</string>
@@ -80,11 +80,11 @@
     <string name="foco_acerca_codigo">Código</string>
     <string name="foco_acerca_codigo_texto">Instrucciones, errores y programa para el ordenador</string>
     <string name="foco_acerca_privacidad">Privacidad</string>
-    <string name="foco_acerca_privacidad_texto">Qué ve Foco, qué guarda y para qué es cada permiso</string>
+    <string name="foco_acerca_privacidad_texto">Qué ve Antivagos, qué guarda y para qué es cada permiso</string>
     <string name="foco_acerca_creditos">Créditos</string>
     <string name="foco_acerca_creditos_texto">Basado en Tomato. Proyectos y licencias</string>
     <string name="foco_apoyo">Apoya a %1$s, autor de Tomato</string>
-    <string name="foco_apoyo_texto">Todo está incluido. Foco se basa en Tomato, de %1$s: si te sirve, puedes apoyar su trabajo en BuyMeACoffee.</string>
+    <string name="foco_apoyo_texto">Todo está incluido. Antivagos se basa en Tomato, de %1$s: si te sirve, puedes apoyar su trabajo en BuyMeACoffee.</string>
 
     <!-- Pantalla del temporizador -->
     <string name="foco_estado_apagado">Bloqueo apagado</string>
@@ -114,14 +114,14 @@
     <string name="foco_paso_avisos_boton">Permitir avisos</string>
     <string name="foco_paso_avisos_hecho">Los avisos están permitidos</string>
     <string name="foco_repetir">Guía rápida</string>
-    <string name="foco_repetir_texto">Qué hace Foco y cómo se usa</string>
+    <string name="foco_repetir_texto">Qué hace Antivagos y cómo se usa</string>
 
     <!-- Bloqueo por app -->
     <string name="foco_uso_titulo">Para saber si tienes delante una app bloqueada</string>
-    <string name="foco_uso_texto">Android lo llama «acceso a datos de uso». Durante el foco, y con la pantalla encendida, Foco mira qué app está abierta para tapar solo las que elijas. No ve lo que haces dentro, y no guarda ni envía qué apps usas.</string>
+    <string name="foco_uso_texto">Android lo llama «acceso a datos de uso». Durante el foco, y con la pantalla encendida, Antivagos mira qué app está abierta para tapar solo las que elijas. No ve lo que haces dentro, y no guarda ni envía qué apps usas.</string>
     <string name="foco_uso_si_no">Las apps no se bloquean</string>
     <string name="foco_encima_titulo">Para tapar las apps bloqueadas</string>
-    <string name="foco_encima_texto">Android lo llama «mostrar sobre otras apps». Durante el foco, Foco pone su pantalla delante de la app que hayas elegido y te lleva al inicio. No lee lo que hay debajo ni sale en ningún otro momento.</string>
+    <string name="foco_encima_texto">Android lo llama «mostrar sobre otras apps». Durante el foco, Antivagos pone su pantalla delante de la app que hayas elegido y te lleva al inicio. No lee lo que hay debajo ni sale en ningún otro momento.</string>
     <string name="foco_encima_si_no">Las apps se siguen pudiendo usar</string>
     <string name="foco_apps_bloquear">Bloquear apps</string>
     <string name="foco_apps_apagado">Apagado: las apps de redes sociales se pueden abrir</string>
@@ -130,7 +130,7 @@
     <string name="foco_apps_sin_uso">Las apps no se bloquean: falta el permiso de acceso a datos de uso. Toca para darlo</string>
     <string name="foco_apps_sin_encima">Las apps no se bloquean: falta el permiso de mostrar sobre otras apps. Toca para darlo</string>
     <string name="foco_apps_restringido">¿Android no te deja activarlo?</string>
-    <string name="foco_apps_restringido_texto">Si dice que es un ajuste restringido, toca aquí para abrir la ficha de Foco. Arriba a la derecha, en los tres puntos, elige «Permitir ajustes restringidos» y vuelve a probar.</string>
+    <string name="foco_apps_restringido_texto">Si dice que es un ajuste restringido, toca aquí para abrir la ficha de Antivagos. Arriba a la derecha, en los tres puntos, elige «Permitir ajustes restringidos» y vuelve a probar.</string>
     <string name="foco_apps_elegir">Elegir apps</string>
     <string name="foco_apps_ninguna">Ninguna: no se bloquea nada</string>
     <string name="foco_apps_hecho">Hecho</string>

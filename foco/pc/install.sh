@@ -63,7 +63,7 @@ fi
 echo "== Ayudante (root): edita /etc/hosts durante el foco"
 escribir "$UNIDAD_SISTEMA" root <<UNIDAD
 [Unit]
-Description=Foco: bloqueo durante el foco
+Description=Antivagos: bloqueo durante el foco
 
 [Service]
 ExecStart=$BINARIO helper --uid $(id -u)
@@ -89,7 +89,7 @@ hacer sudo systemctl restart foco-helper.service
 
 echo "== Puerto UDP $PUERTO en el cortafuegos"
 if tiene ufw; then
-  hacer sudo ufw allow "$PUERTO/udp" comment Foco
+  hacer sudo ufw allow "$PUERTO/udp" comment Antivagos
 fi
 if tiene firewall-cmd; then
   hacer sudo firewall-cmd --permanent "--add-port=$PUERTO/udp" &&
@@ -115,7 +115,7 @@ fi
 echo "== Servicio de usuario: sincroniza con el móvil y Focus Timer"
 escribir "$UNIDAD_USUARIO" <<UNIDAD
 [Unit]
-Description=Foco: sincronización con el móvil y Focus Timer
+Description=Antivagos: sincronización con el móvil y Focus Timer
 StartLimitIntervalSec=0
 
 [Service]
@@ -134,7 +134,7 @@ echo "== QR de respaldo y ventana"
 # Solo se avisa: lo demás funciona sin ella. No se importa GTK, que escribe en la casa.
 if /usr/bin/python3 -I -c 'import gi
 gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1"); gi.require_foreign("cairo")' 2>/dev/null; then
-  echo "Lista: abre «Foco» en el menú de aplicaciones. También: foco emparejar"
+  echo "Lista: abre «Antivagos» en el menú de aplicaciones. También: foco emparejar"
 else
   echo "Para usar la ventana y los QR faltan GTK 4 y libadwaita para Python."
   echo "En Debian o Ubuntu: sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1"

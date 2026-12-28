@@ -1,4 +1,4 @@
-"""Los QR de Foco. Sigue en textos.py y principal.py: los tres son un solo programa."""
+"""Los QR de Antivagos. Sigue en textos.py y principal.py: los tres son un solo programa."""
 import math
 import sys
 
@@ -26,7 +26,7 @@ def motivo(error):
     """Lo que dice un fallo de D-Bus, sin el nombre del error."""
     if error.matches(Gio.dbus_error_quark(), Gio.DBusError.FAILED):
         return error.message.split(": ", 1)[-1]
-    return "Foco no está en marcha. Ábrelo desde el menú de aplicaciones para arrancarlo."
+    return "Antivagos no está en marcha. Ábrelo desde el menú de aplicaciones para arrancarlo."
 
 
 def pedir_qr(bus, tipo):
@@ -51,7 +51,7 @@ def codigo_oculto():
             with open(GLib.get_user_config_dir() + "/foco/codigo", encoding="utf-8") as fichero:
                 codigo = Gtk.Label(label=fichero.read().strip(), selectable=True, css_classes=["title-3", "monospace"])
         except OSError:
-            codigo = Gtk.Label(label="No se puede leer el código. Vuelve a instalar Foco.", wrap=True)
+            codigo = Gtk.Label(label="No se puede leer el código. Vuelve a instalar Antivagos.", wrap=True)
         pila.add_named(codigo, "codigo")
         pila.set_visible_child_name("codigo")
 

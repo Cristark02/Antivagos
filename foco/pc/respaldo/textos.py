@@ -111,7 +111,7 @@ def fila_movil(e):
         return ("phone-symbolic", "Móvil en reposo o sin conexión",
                 f"Última respuesta, {hace(e['movil_hace_s'])}. Se pondrá al día al encender su pantalla.", "Emparejar")
     return ("phone-symbolic", "Sin noticias del móvil",
-            "Abre Foco en el móvil. Si no está emparejado, pulsa «Emparejar».", "Emparejar")
+            "Abre Antivagos en el móvil. Si no está emparejado, pulsa «Emparejar».", "Emparejar")
 
 
 def fila_focus_timer(e, instalado):
@@ -142,7 +142,7 @@ def guia(e):
     if e.get("movil") in ("conectado", "ausente"):  # solo se le oye si tiene el mismo código
         pareja = (*GUIA["emparejado"], "", "")
     else:
-        pareja = (*GUIA["emparejar"], "Si ya lo hiciste, no hace falta otra vez: abre Foco en el móvil y aparecerá aquí.",
+        pareja = (*GUIA["emparejar"], "Si ya lo hiciste, no hace falta otra vez: abre Antivagos en el móvil y aparecerá aquí.",
                   "Emparejar móvil")
     activar = e.get("bloqueo") == "por_activar"
     return [(*GUIA["que_hace"], "", ""), pareja, (*GUIA["empezar"], "", ""),

@@ -13,7 +13,7 @@ class IdentidadTest {
         val copia = File(
             "src/androidMain/kotlin/org/nsh07/pomodoro/data/AndroidBackupRestoreManager.kt"
         ).readText()
-        assertTrue("\"foco-backup-" in copia)
+        assertTrue("\"antivagos-backup-" in copia)
         assertTrue("tomato-backup" !in copia)
     }
 

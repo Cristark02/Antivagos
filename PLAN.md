@@ -19,7 +19,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 14 Android: bloqueo por app
 - [x] 15 Linux: una sola ventana
 - [x] 16 Guía rápida animada en los dos
-- [ ] 18 Antivagos: nombre, logo y estética común
+- [~] 18 Antivagos: nombre, logo y estética común
 - [ ] 17 Cierre de la versión 2.1
 
 ## Traspaso
@@ -155,3 +155,4 @@ Una línea por decisión, con el motivo.
 - El PC no sabe si está emparejado hasta oír al móvil: sin él, la guía añade «Si ya lo hiciste, no hace falta otra vez».
 - En Linux la guía usa `Gtk.Stack` y no `Adw.Carousel`: con las animaciones reducidas, el carrusel no cambiaba de pantalla en el test.
 - La guía del móvil sustituye a los tres primeros pasos: avisos va en «Empieza un foco», y webs y apps en «Qué se bloquea y cómo parar».
+- Desde el bloque 18 la app se llama Antivagos en todo lo que se ve. Por dentro sigue siendo `foco` (`applicationId`, `foco://`, D-Bus, `/etc/foco`, `~/.config/foco`, servicios, orden y paquete `.deb`): así se actualiza encima sin emparejar otra vez. «Foco» es solo la fase.

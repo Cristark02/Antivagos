@@ -1,6 +1,6 @@
 # Privacidad
 
-Foco no tiene servidor, cuentas, anuncios, analíticas ni informes de error. Nadie recibe tus datos: ni quien lo mantiene ni terceros.
+Antivagos no tiene servidor, cuentas, anuncios, analíticas ni informes de error. Nadie recibe tus datos: ni quien lo mantiene ni terceros.
 
 ## Qué ve
 - **El temporizador**: fase, estado y tiempo. El móvil y el ordenador se lo cuentan por tu red local.
@@ -13,7 +13,7 @@ Foco no tiene servidor, cuentas, anuncios, analíticas ni informes de error. Nad
 - Qué webs abres en el ordenador: allí solo se cambia `/etc/hosts`.
 
 ## Qué sale de tus equipos
-- **Por la red local**, mensajes con el estado del temporizador y un identificador del equipo (`movil-` o `pc-` y unas letras y números). Van firmados con tu código, así que nadie sin él puede falsificarlos, pero **no van cifrados**: alguien en la misma wifi podría leerlos. Al emparejar, el móvil pregunta sin firmar si hay algún ordenador con Foco, y este contesta solo que sí: quien esté en tu wifi puede saber que lo usas, pero no el código.
+- **Por la red local**, mensajes con el estado del temporizador y un identificador del equipo (`movil-` o `pc-` y unas letras y números). Van firmados con tu código, así que nadie sin él puede falsificarlos, pero **no van cifrados**: alguien en la misma wifi podría leerlos. Al emparejar, el móvil pregunta sin firmar si hay algún ordenador con Antivagos, y este contesta solo que sí: quien esté en tu wifi puede saber que lo usas, pero no el código.
 - **Consultas DNS del móvil durante el foco**: las permitidas se reenvían sin cambios al DNS de tu red, el mismo que ya usa Android, pero **sin cifrar**, aunque Android las cifrase con el DNS privado en «Automático». Las bloqueadas no salen del móvil.
 
 ## Qué guarda
@@ -30,7 +30,7 @@ Los que Android pregunta son opcionales: sin ellos solo se pierde su función.
 |---|---|
 | VPN (Android lo pregunta) | Bloquear durante el foco. Es local: no hay servidor al otro lado |
 | Acceso a datos de uso (en ajustes de Android) | Saber si tienes delante una app que has elegido bloquear |
-| Mostrar sobre otras apps (en ajustes de Android) | Taparla con la pantalla de Foco y llevarte al inicio |
+| Mostrar sobre otras apps (en ajustes de Android) | Taparla con la pantalla de Antivagos y llevarte al inicio |
 | Red local (Android 17 lo pregunta) | Hablar con tu ordenador |
 | Notificaciones (Android 13 o posterior lo pregunta) | Ver la cuenta atrás y el aviso de fin de fase |
 | Acceso a No molestar (en ajustes de Android) | Activarlo durante el foco, si lo eliges |
@@ -41,7 +41,7 @@ Los que Android pregunta son opcionales: sin ellos solo se pierde su función.
 | Arrancar al encender el móvil | Volver a escuchar a tu ordenador, solo si está emparejado, y seguir con el foco y el bloqueo que quedaran a medias. También lo usan los widgets |
 | Mantener despierto | Lo añade la biblioteca de widgets de Android para actualizarlos |
 
-Foco no pide la cámara: el QR lo lee la cámara de tu móvil.
+Antivagos no pide la cámara: el QR lo lee la cámara de tu móvil.
 
 ## En el ordenador
 Un ayudante con permisos de administrador edita `/etc/hosts` y cierra las apps que hayas puesto en la lista. Solo acepta «bloquear», «desbloquear», «estado» y activar o quitar un servicio de su lista, y solo de tu usuario. No usa la red.

@@ -29,7 +29,7 @@ apksigner="$(ls "$sdk"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -n1 
 version="$(sed -n 's/^app-versionName *= *"\(.*\)"/\1/p' gradle/libs.versions.toml)"
 [[ -n $version ]] || { echo "No se lee la versión de gradle/libs.versions.toml" >&2; exit 1; }
 
-echo "Compilando Foco $version (tarda unos minutos)…"
+echo "Compilando Antivagos $version (tarda unos minutos)…"
 ./gradlew :androidApp:assembleFossRelease -q --console=plain
 sin_firmar=androidApp/build/outputs/apk/foss/release/androidApp-foss-release-unsigned.apk
 [[ -s $sin_firmar ]] || { echo "Falta $sin_firmar. ¿Hay un androidApp/keystore.jks?" >&2; exit 1; }

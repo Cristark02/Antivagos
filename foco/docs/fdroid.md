@@ -1,4 +1,4 @@
-# Enviar Foco a F-Droid
+# Enviar Antivagos a F-Droid
 
 No se ha enviado nada. Esto es lo que hay y los pasos que faltan.
 
@@ -11,7 +11,7 @@ No se ha enviado nada. Esto es lo que hay y los pasos que faltan.
 
 ## Antes de enviar
 1. Pasa `PRUEBAS.md` en un móvil.
-2. Añade capturas de Foco en `fastlane/metadata/android/en-US/images/phoneScreenshots/1.png`, `2.png`… Sin ninguna imagen, F-Droid no la enseña en «Novedades».
+2. Añade capturas de Antivagos en `fastlane/metadata/android/en-US/images/phoneScreenshots/1.png`, `2.png`… Sin ninguna imagen, F-Droid no la enseña en «Novedades».
 3. El icono ya está en `fastlane/`. Sale de `foco/marca/foco.svg`: para cambiarlo, edita ese fichero y ejecuta `foco/marca/generar.py`.
 4. Avisa a quien hace Tomato (borrador en `foco/docs/aviso.md`).
 5. Sube la rama a tu GitHub. Los enlaces de «Acerca de» funcionan cuando la rama principal del fork tenga estos ficheros.
@@ -32,13 +32,13 @@ Según la [guía de F-Droid](https://f-droid.org/docs/Submitting_to_F-Droid_Quic
 Categories:
   - Timer
 License: GPL-3.0-only
-SourceCode: https://github.com/Cristark02/Tomato
-IssueTracker: https://github.com/Cristark02/Tomato/issues
+SourceCode: https://github.com/Cristark02/Antivagos
+IssueTracker: https://github.com/Cristark02/Antivagos/issues
 
-AutoName: Foco
+AutoName: Antivagos
 
 RepoType: git
-Repo: https://github.com/Cristark02/Tomato.git
+Repo: https://github.com/Cristark02/Antivagos.git
 
 Builds:
   - versionName: 2.0.1

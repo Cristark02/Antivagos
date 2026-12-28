@@ -49,7 +49,7 @@ licencia() { printf '\n\n== %s ==\n\n' "$1"; cat "$2"; }
 } >"$tmp/copyright"
 poner "$tmp/copyright" /usr/share/doc/foco/copyright
 {
-  printf 'foco (%s) unstable; urgency=medium\n\n  * Los cambios están en https://github.com/Cristark02/Tomato\n\n' "$version"
+  printf 'foco (%s) unstable; urgency=medium\n\n  * Los cambios están en https://github.com/Cristark02/Antivagos\n\n' "$version"
   printf ' -- %s  %s\n' "$(sed -n 's/^Maintainer: //p' paquete/control)" "$(LC_ALL=C date -uRd "@$SOURCE_DATE_EPOCH")"
 } | gzip -9n >"$tmp/changelog.gz"
 poner "$tmp/changelog.gz" /usr/share/doc/foco/changelog.gz

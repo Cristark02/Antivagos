@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Foco
+Name=Antivagos
 GenericName=Pomodoro
 Comment=Sincroniza Focus Timer con el móvil y bloquea las redes sociales durante el foco
 Exec=foco ventana

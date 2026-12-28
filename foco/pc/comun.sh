@@ -25,7 +25,7 @@ fi
 
 # Con el .deb puesto, install.sh taparía sus servicios y uninstall.sh borraría su configuración.
 if [[ -e ${FOCO_PAQUETE:-/usr/lib/systemd/system/foco-helper.service} ]]; then
-  echo "Foco está instalado con el paquete .deb: para actualizarlo, abre un .deb nuevo; para quitarlo," >&2
+  echo "Antivagos está instalado con el paquete .deb: para actualizarlo, abre un .deb nuevo; para quitarlo," >&2
   echo "usa el centro de software o «sudo apt remove foco». Estos guiones mezclarían las dos instalaciones." >&2
   ((SECO)) || exit 1
 fi

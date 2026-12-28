@@ -1,5 +1,5 @@
 [Unit]
-Description=Foco: bloqueo durante el foco
+Description=Antivagos: bloqueo durante el foco
 # Dice a quién atiende. Lo crea «pkexec foco activar», desde la ventana.
 ConditionPathExists=/etc/foco/usuario
 

@@ -2,8 +2,8 @@
 <!-- Foco's own strings, apart from Tomato's. Android and Compose both read this file: use ’ and “”, not ' or ". -->
 <resources>
     <!-- Permissions -->
-    <string name="foco_vpn_titulo">To block Instagram and TikTok, Foco uses a local VPN</string>
-    <string name="foco_vpn_texto">Android will warn you that a VPN can monitor your traffic. Foco only looks at the names of the websites and services being opened (for example, tiktok.com) to decide whether to block them. It can’t see your messages or passwords, stores nothing, and turns off when the focus ends. While it’s on, you’ll see a key in the status bar.</string>
+    <string name="foco_vpn_titulo">To block Instagram and TikTok, Antivagos uses a local VPN</string>
+    <string name="foco_vpn_texto">Android will warn you that a VPN can monitor your traffic. Antivagos only looks at the names of the websites and services being opened (for example, tiktok.com) to decide whether to block them. It can’t see your messages or passwords, stores nothing, and turns off when the focus ends. While it’s on, you’ll see a key in the status bar.</string>
     <string name="foco_vpn_si_no">Timer without blocking</string>
     <string name="foco_red_titulo">To talk to your computer</string>
     <string name="foco_red_texto">Android calls it “nearby devices”. It’s only used to sync the pomodoro over your Wi-Fi.</string>
@@ -29,15 +29,15 @@
     <string name="foco_buscando">Looking for your computer…</string>
     <string name="foco_buscando_texto">It has to be on the same Wi-Fi.</string>
     <string name="foco_encontrado">Computer found</string>
-    <string name="foco_encontrado_texto">Now confirm it’s yours. On the computer, open Foco and press “Emparejar móvil” (pair phone). Then choose:\n\n• Scan the QR code with your phone’s camera and tap the link that appears.\n• Type the code here. Press “Mostrar el código” (show the code) to see it.</string>
+    <string name="foco_encontrado_texto">Now confirm it’s yours. On the computer, open Antivagos and press “Emparejar móvil” (pair phone). Then choose:\n\n• Scan the QR code with your phone’s camera and tap the link that appears.\n• Type the code here. Press “Mostrar el código” (show the code) to see it.</string>
     <string name="foco_leer_qr">Scan the QR code</string>
     <string name="foco_escribir_codigo">Type the code</string>
     <string name="foco_sin_camara">The camera couldn’t be opened. Open it yourself and point it at the QR code, or type the code.</string>
     <string name="foco_no_encontrado">Can’t find your computer</string>
-    <string name="foco_no_encontrado_texto">Check that it’s on, has Foco installed and is on the same Wi-Fi. Some networks don’t let devices see each other: open Foco on it, press “Emparejar móvil” (pair phone) and scan the QR code with your phone’s camera.</string>
+    <string name="foco_no_encontrado_texto">Check that it’s on, has Antivagos installed and is on the same Wi-Fi. Some networks don’t let devices see each other: open Antivagos on it, press “Emparejar móvil” (pair phone) and scan the QR code with your phone’s camera.</string>
     <string name="foco_volver_a_buscar">Search again</string>
     <string name="foco_codigo_titulo">Pairing code</string>
-    <string name="foco_codigo_ayuda">On your computer, open Foco, press “Emparejar móvil” and “Mostrar el código”, and copy it here.</string>
+    <string name="foco_codigo_ayuda">On your computer, open Antivagos, press “Emparejar móvil” and “Mostrar el código”, and copy it here.</string>
     <string name="foco_guardar">Save</string>
     <string name="foco_desemparejar">Unpair</string>
     <string name="foco_codigo_vacio">Type the code shown on your computer.</string>
@@ -51,7 +51,7 @@
     <string name="foco_qr_codigo">Code: %1$s\n\n%2$s</string>
     <string name="foco_qr_confirmar">Only accept if you have just scanned your computer’s QR code.</string>
     <string name="foco_qr_confirmar_cambio">Only accept if you have just scanned your computer’s QR code. The phone will stop syncing with the current one.</string>
-    <string name="foco_qr_roto">This QR code isn’t from Foco or is damaged.</string>
+    <string name="foco_qr_roto">This QR code isn’t from Antivagos or is damaged.</string>
     <string name="foco_qr_sin_emparejar">This QR code only works once your phone is paired. On your computer, press “Emparejar móvil” (pair phone), below this QR code and in Ajustes (settings), and scan the one that appears.</string>
     <string name="foco_qr_al_dia">Already in sync with your computer.</string>
     <string name="foco_qr_antiguo">This QR code is old. Scan the one your computer is showing now.</string>
@@ -64,7 +64,7 @@
     <string name="foco_bloqueo_listo">Turns on only during focus</string>
     <string name="foco_bloqueo_bloqueando">Blocking. It can’t be changed until the focus ends</string>
     <string name="foco_bloqueo_sin_permiso">VPN permission missing. Timer without blocking. Tap to grant it</string>
-    <string name="foco_bloqueo_otra_vpn">Another VPN is on and Android only allows one: Foco won’t block</string>
+    <string name="foco_bloqueo_otra_vpn">Another VPN is on and Android only allows one: Antivagos won’t block</string>
     <string name="foco_bloqueo_retirada">The VPN was disconnected: no blocking until the next focus</string>
     <string name="foco_bloqueo_fallo">Android didn’t allow the VPN to open: nothing is being blocked</string>
     <string name="foco_vpn_concedida">Permission granted. The key will appear when you start a focus</string>
@@ -80,11 +80,11 @@
     <string name="foco_acerca_codigo">Source code</string>
     <string name="foco_acerca_codigo_texto">Instructions, bugs and the computer program</string>
     <string name="foco_acerca_privacidad">Privacy</string>
-    <string name="foco_acerca_privacidad_texto">What Foco sees, what it stores and what each permission is for</string>
+    <string name="foco_acerca_privacidad_texto">What Antivagos sees, what it stores and what each permission is for</string>
     <string name="foco_acerca_creditos">Credits</string>
     <string name="foco_acerca_creditos_texto">Based on Tomato. Projects and licences</string>
     <string name="foco_apoyo">Support %1$s, the author of Tomato</string>
-    <string name="foco_apoyo_texto">Everything is included. Foco is based on Tomato, by %1$s: if you find it useful, you can support their work on BuyMeACoffee.</string>
+    <string name="foco_apoyo_texto">Everything is included. Antivagos is based on Tomato, by %1$s: if you find it useful, you can support their work on BuyMeACoffee.</string>
 
     <!-- Timer screen -->
     <string name="foco_estado_apagado">Blocking is off</string>
@@ -114,14 +114,14 @@
     <string name="foco_paso_avisos_boton">Allow notifications</string>
     <string name="foco_paso_avisos_hecho">Notifications are allowed</string>
     <string name="foco_repetir">Quick guide</string>
-    <string name="foco_repetir_texto">What Foco does and how to use it</string>
+    <string name="foco_repetir_texto">What Antivagos does and how to use it</string>
 
     <!-- App blocking -->
     <string name="foco_uso_titulo">To know when a blocked app is in front</string>
-    <string name="foco_uso_texto">Android calls it “usage access”. During focus, and while the screen is on, Foco checks which app is open so it can cover only the ones you choose. It can’t see what you do inside them, and it doesn’t store or send which apps you use.</string>
+    <string name="foco_uso_texto">Android calls it “usage access”. During focus, and while the screen is on, Antivagos checks which app is open so it can cover only the ones you choose. It can’t see what you do inside them, and it doesn’t store or send which apps you use.</string>
     <string name="foco_uso_si_no">Apps won’t be blocked</string>
     <string name="foco_encima_titulo">To cover blocked apps</string>
-    <string name="foco_encima_texto">Android calls it “display over other apps”. During focus, Foco puts its own screen in front of the app you chose and takes you to the home screen. It doesn’t read what’s underneath and never appears at any other time.</string>
+    <string name="foco_encima_texto">Android calls it “display over other apps”. During focus, Antivagos puts its own screen in front of the app you chose and takes you to the home screen. It doesn’t read what’s underneath and never appears at any other time.</string>
     <string name="foco_encima_si_no">Apps can still be used</string>
     <string name="foco_apps_bloquear">Block apps</string>
     <string name="foco_apps_apagado">Off: social media apps can be opened</string>
@@ -130,7 +130,7 @@
     <string name="foco_apps_sin_uso">Apps aren’t being blocked: usage access is missing. Tap to grant it</string>
     <string name="foco_apps_sin_encima">Apps aren’t being blocked: the display over other apps permission is missing. Tap to grant it</string>
     <string name="foco_apps_restringido">Android won’t let you turn it on?</string>
-    <string name="foco_apps_restringido_texto">If it says the setting is restricted, tap here to open Foco’s app info. In the three-dot menu at the top right, choose “Allow restricted settings” and try again.</string>
+    <string name="foco_apps_restringido_texto">If it says the setting is restricted, tap here to open the Antivagos app info. In the three-dot menu at the top right, choose “Allow restricted settings” and try again.</string>
     <string name="foco_apps_elegir">Choose apps</string>
     <string name="foco_apps_ninguna">None: nothing is blocked</string>
     <string name="foco_apps_hecho">Done</string>

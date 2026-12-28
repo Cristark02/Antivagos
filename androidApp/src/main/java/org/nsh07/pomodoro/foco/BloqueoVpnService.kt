@@ -125,14 +125,14 @@ class BloqueoVpnService : VpnService() {
 
     // Sin allowBypass: así Android corta las conexiones que las apps ya tuvieran abiertas
     private fun abrir(): ParcelFileDescriptor? = Builder()
-        .setSession("Foco")
+        .setSession("Antivagos")
         .addAddress(DIRECCION, 32)
         .addDnsServer(DNS_VIRTUAL)
         .addRoute(DNS_VIRTUAL, 32)
         // Lo demás sigue por la red de siempre, también por IPv6
         .allowFamily(OsConstants.AF_INET)
         .allowFamily(OsConstants.AF_INET6)
-        .addDisallowedApplication(packageName) // Foco sigue viendo la red de verdad
+        .addDisallowedApplication(packageName) // Antivagos sigue viendo la red de verdad
         .setConfigureIntent(abrirApp())
         .apply { if (Build.VERSION.SDK_INT >= 29) setMetered(false) }
         .establish()

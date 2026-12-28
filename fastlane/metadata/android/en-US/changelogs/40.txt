@@ -1,1 +1,1 @@
-First version of Foco, based on Tomato 2.0.1: sync with GNOME Focus Timer, blocking during focus and QR fallback.
+First version of Antivagos, based on Tomato 2.0.1: sync with GNOME Focus Timer, blocking during focus and QR fallback.

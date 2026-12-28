@@ -5,7 +5,7 @@
 import os
 
 FOCUS_TIMER = "io.github.focustimerhq.FocusTimer"
-CODIGO_FUENTE = "https://github.com/Cristark02/Tomato"
+CODIGO_FUENTE = "https://github.com/Cristark02/Antivagos"
 ICONOS = {"empezar": "media-playback-start-symbolic", "seguir": "media-playback-start-symbolic",
           "pausar": "media-playback-pause-symbolic"}
 CADA_SALUDO = 10  # segundos: así se sabe si el móvil sigue ahí
@@ -301,7 +301,7 @@ class Fila(Adw.ActionRow):
 
 class Principal(Adw.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="Foco", default_width=440, default_height=780)
+        super().__init__(application=app, title="Antivagos", default_width=440, default_height=780)
         self.set_size_request(340, 360)
         Gtk.StyleContext.add_provider_for_display(self.get_display(), estilo(), Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.bus = Gio.bus_get_sync(Gio.BusType.SESSION)
@@ -316,7 +316,7 @@ class Principal(Adw.ApplicationWindow):
         self.ultimo = None  # el último estado
 
         menu = Gio.Menu()
-        menu.append("Acerca de Foco", "win.acerca")
+        menu.append("Acerca de Antivagos", "win.acerca")
         accion = Gio.SimpleAction(name="acerca")
         accion.connect("activate", lambda *_: self.acerca())
         self.add_action(accion)
@@ -427,15 +427,15 @@ class Principal(Adw.ApplicationWindow):
         movil = Adw.PreferencesGroup(title="Móvil")
         movil.add(fila)
         self.repetir_guia = Fila(self.ver_guia)
-        self.repetir_guia.poner("help-about-symbolic", "Guía rápida", "Qué hace Foco, en cuatro pantallas.", "Ver")
+        self.repetir_guia.poner("help-about-symbolic", "Guía rápida", "Qué hace Antivagos, en cuatro pantallas.", "Ver")
         ayuda = Adw.PreferencesGroup(title="Ayuda")
         ayuda.add(self.repetir_guia)
         return self.pagina(self.servicios, reloj_pc, movil, ayuda, self.boton_qr("Emparejar móvil", "pair"))
 
     def sin_foco(self):
-        boton = Gtk.Button(label="Arrancar Foco", halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"])
+        boton = Gtk.Button(label="Arrancar Antivagos", halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"])
         boton.connect("clicked", lambda _: self.reiniciar("--user", "foco.service"))
-        return Adw.StatusPage(icon_name=NOMBRE, title="Foco no está en marcha", child=boton,
+        return Adw.StatusPage(icon_name=NOMBRE, title="Antivagos no está en marcha", child=boton,
                               description="Sin él no hay sincronización ni bloqueo. Si no arranca, vuelve a instalarlo.")
 
     # --- La guía rápida ---
@@ -467,11 +467,11 @@ class Principal(Adw.ApplicationWindow):
 
     def acerca(self):
         ventana = Adw.AboutWindow(
-            transient_for=self, application_name="Foco", application_icon=NOMBRE, version=self.version,
+            transient_for=self, application_name="Antivagos", application_icon=NOMBRE, version=self.version,
             website=CODIGO_FUENTE, issue_url=CODIGO_FUENTE + "/issues",
             license_type=Gtk.License.GPL_3_0_ONLY,
             comments="Un pomodoro que va al paso de tu móvil y aparta las redes sociales mientras te concentras.\n\n"
-                     "Lo que Foco añade se ha generado con Claude Code, un agente de IA. Se ofrece sin garantía.\n\n"
+                     "Lo que Antivagos añade se ha generado con Claude Code, un agente de IA. Se ofrece sin garantía.\n\n"
                      "No está afiliado a los proyectos en los que se apoya ni avalado por ellos.")
         ventana.add_credit_section("Se apoya en", [
             "Tomato, de nsh07 https://github.com/nsh07/Tomato",
@@ -674,7 +674,7 @@ def al_ejecutar(app, orden):
 
 def main():
     GLib.set_prgname(ID_VENTANA)  # en X11 la une a su lanzador
-    GLib.set_application_name("Foco")
+    GLib.set_application_name("Antivagos")
     app = Adw.Application(application_id=ID_VENTANA, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
     app.connect("command-line", al_ejecutar)
     return app.run(sys.argv)

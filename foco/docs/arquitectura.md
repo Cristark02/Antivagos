@@ -1,13 +1,13 @@
 # Arquitectura
 
 ```
-Focus Timer <--D-Bus--> foco (usuario) <--UDP o QR--> Foco para Android
+Focus Timer <--D-Bus--> foco (usuario) <--UDP o QR--> Antivagos para Android
                           |                             |
                     foco-helper (root)             VpnService (DNS)
                       /etc/hosts
 ```
 
-Cada app lleva su propia cuenta. Foco solo transmite los cambios.
+Cada app lleva su propia cuenta. Antivagos solo transmite los cambios.
 
 ## Mensaje
 ```json
@@ -24,7 +24,7 @@ Cada app lleva su propia cuenta. Foco solo transmite los cambios.
 - Casos comunes a Go y Kotlin en `foco/vectors/messages.json`
 
 ### Buscar el ordenador
-Antes de emparejar, el móvil no tiene el código y no puede firmar. Pregunta con `{"type":"find"}` y el PC contesta `{"type":"here"}`, tal cual y sin más campos: son los dos únicos mensajes sin `mac`. Solo dicen que hay un ordenador con Foco en la red, no cuál ni qué hace, y no cambian nada. El código nunca viaja: se copia a mano o va en el QR. Casos comunes en `foco/vectors/find.json`.
+Antes de emparejar, el móvil no tiene el código y no puede firmar. Pregunta con `{"type":"find"}` y el PC contesta `{"type":"here"}`, tal cual y sin más campos: son los dos únicos mensajes sin `mac`. Solo dicen que hay un ordenador con Antivagos en la red, no cuál ni qué hace, y no cambian nada. El código nunca viaja: se copia a mano o va en el QR. Casos comunes en `foco/vectors/find.json`.
 
 ## Reglas
 - Multicast `239.255.70.67:53570`, TTL 1

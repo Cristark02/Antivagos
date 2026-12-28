@@ -28,11 +28,11 @@ class EnlacesTest {
     }
 
     @Test
-    fun `el nombre es Foco en todos los idiomas`() {
+    fun `el nombre es Antivagos en todos los idiomas`() {
         val nombre = Regex("""<string name="app_name(?:_plus)?"[^>]*>([^<]*)<""")
         val nombres = File("src/commonMain/composeResources").walk()
             .filter { it.name == "strings.xml" }
             .flatMap { f -> nombre.findAll(f.readText()).map { it.groupValues[1] } }
-        assertEquals(setOf("Foco"), nombres.toSet())
+        assertEquals(setOf("Antivagos"), nombres.toSet())
     }
 }

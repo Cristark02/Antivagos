@@ -16,7 +16,7 @@ class FichaTest {
         assertEquals(listOf("en-US", "es-ES"), idiomas.map { it.name })
         for (idioma in idiomas) {
             fun texto(nombre: String) = File(idioma, nombre).readText().trim()
-            assertEquals("Foco", texto("title.txt"))
+            assertEquals("Antivagos", texto("title.txt"))
             val corta = texto("short_description.txt")
             assertTrue(corta.length in 1..79 && !corta.endsWith("."), "$idioma: $corta")
             assertTrue(texto("full_description.txt").length in 1..4000, "$idioma")

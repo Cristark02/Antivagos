@@ -52,7 +52,7 @@ class AndroidBackupRestoreManager(
                 context.contentResolver,
                 parentDocumentUri,
                 "application/octet-stream", // MIME type
-                "foco-backup-${Clock.System.now()}.db"
+                "antivagos-backup-${Clock.System.now()}.db"
             )
 
             fileUri?.let {

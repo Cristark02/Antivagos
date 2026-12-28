@@ -1,5 +1,5 @@
 [Unit]
-Description=Foco: sincronización con el móvil y Focus Timer
+Description=Antivagos: sincronización con el móvil y Focus Timer
 StartLimitIntervalSec=0
 
 [Service]

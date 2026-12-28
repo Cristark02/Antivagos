@@ -1,1 +1,1 @@
-Primera versión de Foco, basada en Tomato 2.0.1: sincronización con Focus Timer de GNOME, bloqueo durante el foco y QR de respaldo.
+Primera versión de Antivagos, basada en Tomato 2.0.1: sincronización con Focus Timer de GNOME, bloqueo durante el foco y QR de respaldo.

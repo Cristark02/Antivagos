@@ -1,6 +1,6 @@
 # Créditos
 
-Foco se distribuye bajo GPL-3.0, como los proyectos en los que se apoya.
+Antivagos se distribuye bajo GPL-3.0, como los proyectos en los que se apoya.
 
 | Proyecto | Autor | Licencia | Cómo se usa |
 |---|---|---|---|
@@ -12,15 +12,15 @@ Foco se distribuye bajo GPL-3.0, como los proyectos en los que se apoya.
 | [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) | JetBrains | Apache-2.0 | Biblioteca de JSON de los mensajes en Android, sin modificar |
 | [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro DNS en Android, sin copiar su código |
 | [Mindful](https://github.com/akaMrNagar/Mindful) | akaMrNagar y colaboradores | GPL-2.0 | Referencia para bloquear apps en Android: de él sale la idea de mirar cada poco qué app está delante y taparla. No se ha copiado código |
-| [Reef](https://github.com/aload0/Reef) | aload0 y colaboradores | MIT | Consultado para bloquear apps en Android. No se ha tomado nada: usa el servicio de accesibilidad y Foco no |
+| [Reef](https://github.com/aload0/Reef) | aload0 y colaboradores | MIT | Consultado para bloquear apps en Android. No se ha tomado nada: usa el servicio de accesibilidad y Antivagos no |
 
 La ventana de Linux usa el GTK 4, el libadwaita y el PyGObject del sistema: el paquete los pide, no los lleva dentro. Las demás bibliotecas de la app Android son las que ya usaba Tomato.
 
-Lo que Foco añade se ha generado con Claude Code, un agente de programación con IA. La idea, los requisitos y las pruebas en equipos reales son de quien publica este repositorio, que no se presenta como autor del código.
+Lo que Antivagos añade se ha generado con Claude Code, un agente de programación con IA. La idea, los requisitos y las pruebas en equipos reales son de quien publica este repositorio, que no se presenta como autor del código.
 
-Foco no está afiliado a estos proyectos ni avalado por ellos.
+Antivagos no está afiliado a estos proyectos ni avalado por ellos.
 
 ## Código copiado
 Fichero de origen, fichero de destino y cambios.
 
-- `androidApp/src/main/res/drawable/history_widget_preview.webp`, de Tomato: se ha cambiado el tomate por la marca de Foco
+- `androidApp/src/main/res/drawable/history_widget_preview.webp`, de Tomato: se ha cambiado el tomate por la marca de Antivagos

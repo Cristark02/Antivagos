@@ -89,7 +89,7 @@ func (a *aviso) revisar(n *sincro.Nodo) {
 	if !avisar(a.sinAviso) {
 		return
 	}
-	err := a.llamar("Notify", "Foco", a.id, Nombre, "El móvil no contesta",
+	err := a.llamar("Notify", "Antivagos", a.id, Nombre, "El móvil no contesta",
 		"Puedes pasarle el temporizador con un QR.",
 		[]string{"default", "Mostrar QR", "qr", "Mostrar QR", nunca, "No volver a avisar"}, map[string]dbus.Variant{}, int32(-1)).Store(&a.id)
 	if err != nil {
@@ -128,7 +128,7 @@ func (a *aviso) callar() {
 		log.Print("No se pudo guardar que no se avise: ", err)
 		return
 	}
-	log.Print("No se avisará más. Se vuelve a encender en la ventana de Foco.")
+	log.Print("No se avisará más. Se vuelve a encender en la ventana de Antivagos.")
 }
 
 func (a *aviso) llamar(metodo string, args ...any) *dbus.Call {

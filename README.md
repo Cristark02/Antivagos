@@ -1,15 +1,15 @@
-<img src="foco/marca/foco.svg" alt="Logo de Foco" width="96" height="96">
+<img src="foco/marca/foco.svg" alt="Logo de Antivagos" width="96" height="96">
 
-# Foco
+# Antivagos
 
-**In English.** Foco keeps a Pomodoro timer in step between an Android phone and a Linux computer, and blocks social media on both while you focus. No server, no account. The Android app is a fork of [Tomato](https://github.com/nsh07/Tomato); on Linux it drives an unmodified [Focus Timer](https://github.com/focustimerhq/FocusTimer). The Android app is in Spanish and English; the Linux window and these pages are in Spanish only. **Notice of non-authorship and liability — read this before evaluating or using this repository.** *No authorship:* I do not present myself as the author of Foco’s code, technical architecture or design; I provided the idea, the requirements and the testing. *AI experiment:* what Foco adds was generated with Claude Code, a coding agent that worked in a highly automated way. The base of the Android app is neither the AI’s nor mine: it is Tomato, by nsh07 and its contributors; see `CREDITS.md`. *Not a professional sample:* this code does not reflect my experience or technical skills; it is the result of delegating a task to an AI. *No warranty or support:* it is provided “as is”. I do not promise maintenance, or that it is secure, efficient or free of errors. It edits `/etc/hosts` with administrator rights and uses a local VPN on Android: use it at your own risk. To the extent permitted by law, I am not liable for data loss or any other damage. *License:* GPL-3.0, like Tomato. You may use, modify and share it under its terms, which include the absence of warranty.
+**In English.** Antivagos keeps a Pomodoro timer in step between an Android phone and a Linux computer, and blocks social media on both while you focus. No server, no account. The Android app is a fork of [Tomato](https://github.com/nsh07/Tomato); on Linux it drives an unmodified [Focus Timer](https://github.com/focustimerhq/FocusTimer). The Android app is in Spanish and English; the Linux window and these pages are in Spanish only. **Notice of non-authorship and liability — read this before evaluating or using this repository.** *No authorship:* I do not present myself as the author of Antivagos’s code, technical architecture or design; I provided the idea, the requirements and the testing. *AI experiment:* what Antivagos adds was generated with Claude Code, a coding agent that worked in a highly automated way. The base of the Android app is neither the AI’s nor mine: it is Tomato, by nsh07 and its contributors; see `CREDITS.md`. *Not a professional sample:* this code does not reflect my experience or technical skills; it is the result of delegating a task to an AI. *No warranty or support:* it is provided “as is”. I do not promise maintenance, or that it is secure, efficient or free of errors. It edits `/etc/hosts` with administrator rights and uses a local VPN on Android: use it at your own risk. To the extent permitted by law, I am not liable for data loss or any other damage. *License:* GPL-3.0, like Tomato. You may use, modify and share it under its terms, which include the absence of warranty.
 
 ## Qué es
 
 Un pomodoro que va a la vez en tu móvil Android y en tu ordenador Linux, y que bloquea las redes sociales en los dos mientras te concentras.
 
 <p>
-  <img src="foco/marca/capturas/foco.png" alt="Ventana de Foco en Linux durante un foco: un anillo con los 18:24 que quedan, cuatro rayas para las etapas, botones de parar, pausar y saltar, redes bloqueadas y móvil conectado" width="260">
+  <img src="foco/marca/capturas/foco.png" alt="Ventana de Antivagos en Linux durante un foco: un anillo con los 18:24 que quedan, cuatro rayas para las etapas, botones de parar, pausar y saltar, redes bloqueadas y móvil conectado" width="260">
   <img src="foco/marca/capturas/foco-oscuro.png" alt="La misma ventana en modo oscuro" width="260">
 </p>
 
@@ -19,15 +19,15 @@ La ventana de Linux, con datos de ejemplo. Faltan las capturas del móvil.
 
 Lee esto antes de evaluar o usar este repositorio.
 
-- **No autoría:** no me presento como autor del código, la arquitectura técnica ni el diseño de Foco. Yo puse la idea, los requisitos y las pruebas.
-- **Experimento con IA:** lo que Foco añade se ha generado con Claude Code, un agente de programación que ha trabajado de forma muy automatizada. La base de la app Android no es de la IA ni mía: es Tomato, de nsh07 y sus colaboradores. Ver `CREDITS.md`.
+- **No autoría:** no me presento como autor del código, la arquitectura técnica ni el diseño de Antivagos. Yo puse la idea, los requisitos y las pruebas.
+- **Experimento con IA:** lo que Antivagos añade se ha generado con Claude Code, un agente de programación que ha trabajado de forma muy automatizada. La base de la app Android no es de la IA ni mía: es Tomato, de nsh07 y sus colaboradores. Ver `CREDITS.md`.
 - **No es una muestra profesional:** este código no refleja mi experiencia ni mis habilidades técnicas. Es el resultado de delegar una tarea en una IA.
 - **Sin garantía ni soporte:** se ofrece «tal cual». No prometo mantenimiento ni que sea seguro, eficiente o libre de errores. Edita `/etc/hosts` con permisos de administrador y usa una VPN local en Android: úsalo bajo tu responsabilidad. En la medida que permita la ley, no respondo de pérdidas de datos ni de otros daños.
 - **Licencia:** GPL-3.0, como Tomato. Puedes usarlo, modificarlo y compartirlo según sus condiciones, que incluyen la ausencia de garantía.
 
 ## Por qué existe
 
-Hay muchos pomodoros, pero casi siempre queda una vía para entrar en Instagram o TikTok: si se bloquean en el ordenador, está el móvil, y al revés. Foco los bloquea en los dos a la vez, en la app y en el navegador, sin extensiones, sin cuentas y sin servidor. No es infalible: mira sus [límites](#límites-y-privacidad).
+Hay muchos pomodoros, pero casi siempre queda una vía para entrar en Instagram o TikTok: si se bloquean en el ordenador, está el móvil, y al revés. Antivagos los bloquea en los dos a la vez, en la app y en el navegador, sin extensiones, sin cuentas y sin servidor. No es infalible: mira sus [límites](#límites-y-privacidad).
 
 ## Qué hace
 
@@ -40,17 +40,17 @@ Cada parte es opcional. Sin ordenador, la app del móvil funciona sola.
 ## Cómo funciona
 
 ```
-      ORDENADOR                                   MÓVIL
-Focus Timer <--> Foco  <--- red local o QR --->  Foco
-                  |                               |
-        bloquea en /etc/hosts          bloquea con una VPN local
-                                       y tapando apps
+      ORDENADOR                                       MÓVIL
+Focus Timer <--> Antivagos  <--- red local o QR --->  Antivagos
+                     |                                    |
+           bloquea en /etc/hosts               bloquea con una VPN local
+                                               y tapando apps
 ```
 
 - Cada equipo lleva su propia cuenta. Solo se envían los cambios, firmados con el código que compartes al emparejar.
 - En el ordenador, un ayudante con permisos de administrador apunta las webs bloqueadas en `/etc/hosts` y las quita al acabar.
 - En el móvil, una VPN que no sale del teléfono mira qué nombre se busca (por ejemplo, `tiktok.com`) y, si está bloqueado, responde que no existe. El resto del tráfico no pasa por ella.
-- También en el móvil, y si lo activas, Foco mira qué app está delante durante el foco y tapa las que hayas elegido. No usa el servicio de accesibilidad.
+- También en el móvil, y si lo activas, Antivagos mira qué app está delante durante el foco y tapa las que hayas elegido. No usa el servicio de accesibilidad.
 
 Los detalles están en [arquitectura](foco/docs/arquitectura.md).
 
@@ -62,20 +62,20 @@ Los detalles están en [arquitectura](foco/docs/arquitectura.md).
 | [Focus Timer](https://github.com/focustimerhq/FocusTimer) | Kamil Prusko y colaboradores | GPL-3.0 | El temporizador en Linux. Se usa sin modificar |
 | [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro del móvil |
 
-Foco añade la sincronización, el bloqueo en los dos equipos, los QR, la ventana de Linux y su paquete, la guía rápida en los dos y los ajustes propios en el móvil.
+Antivagos añade la sincronización, el bloqueo en los dos equipos, los QR, la ventana de Linux y su paquete, la guía rápida en los dos y los ajustes propios en el móvil.
 
-Foco no está afiliado a estos proyectos ni avalado por ellos. Sus fallos se cuentan aquí, no allí. La lista completa está en [créditos](CREDITS.md).
+Antivagos no está afiliado a estos proyectos ni avalado por ellos. Sus fallos se cuentan aquí, no allí. La lista completa está en [créditos](CREDITS.md).
 
 ## Instalar, emparejar y desinstalar
 
-Los ficheros para instalar se publicarán en [Releases](https://github.com/Cristark02/Tomato/releases). Si aún no hay ninguno, tendrás que [compilarlos](#compilar-y-contribuir).
+Los ficheros para instalar se publicarán en [Releases](https://github.com/Cristark02/Antivagos/releases). Si aún no hay ninguno, tendrás que [compilarlos](#compilar-y-contribuir).
 
 ### En el ordenador
 Hace falta un Linux con systemd y paquetes `.deb`, y libadwaita 1.2 o posterior: Debian 12 la trae; Ubuntu 22.04, no.
 
 1. Instala [Focus Timer](https://flathub.org/apps/io.github.focustimerhq.FocusTimer) desde Flathub.
 2. Haz doble clic en `foco_2.0.1_amd64.deb` e instálalo.
-3. Abre «Foco» desde el menú de aplicaciones y pulsa «Activar». Pide la contraseña solo esa vez.
+3. Abre «Antivagos» desde el menú de aplicaciones y pulsa «Activar». Pide la contraseña solo esa vez.
 
 Con terminal, el paso 2 es `sudo apt install ./foco_2.0.1_amd64.deb`.
 
@@ -83,14 +83,14 @@ Con terminal, el paso 2 es `sudo apt install ./foco_2.0.1_amd64.deb`.
 Android 8 o posterior.
 
 1. Abre el APK en el móvil e instálalo. Convive con Tomato: es otra app.
-2. Sigue la guía rápida: qué hace Foco, emparejar, empezar un foco y qué se bloquea. Puedes saltarla y repetirla desde Configuración.
+2. Sigue la guía rápida: qué hace Antivagos, emparejar, empezar un foco y qué se bloquea. Puedes saltarla y repetirla desde Configuración.
 
 ### Emparejar
 1. Con los dos en la misma wifi, en el móvil: Configuración → «Sincronizar con tu ordenador».
-2. En el ordenador, abre Foco y pulsa «Emparejar móvil».
+2. En el ordenador, abre Antivagos y pulsa «Emparejar móvil».
 3. Lee el QR con la cámara del móvil, o pulsa «Mostrar el código» y escríbelo en el móvil.
 
-Pon las mismas duraciones en el ordenador (en Foco, «Ajustes» → «Cambiar») y en el móvil, y activa en los dos que la fase siguiente empiece sola.
+Pon las mismas duraciones en el ordenador (en Antivagos, «Ajustes» → «Cambiar») y en el móvil, y activa en los dos que la fase siguiente empiece sola.
 
 ### Desinstalar
 - **Ordenador**: desde el centro de software o con `sudo apt remove foco`. Antes quita el bloqueo de `/etc/hosts`. Conserva el emparejamiento; `sudo apt purge foco` lo borra también.
@@ -102,7 +102,7 @@ Pon las mismas duraciones en el ordenador (en Foco, «Ajustes» → «Cambiar»)
 - Solo funciona en Linux y Android. No hay versión para Windows, Mac ni iPhone.
 - No bloquea lo que no está en su lista, ni a quien quiera saltárselo: un DNS cifrado puesto a mano, un proxy u otra VPN pueden evitar el bloqueo.
 - En el ordenador bloquea para un solo usuario: el último que pulse «Activar».
-- Android solo permite una VPN a la vez: con otra activa, Foco no bloquea en el móvil.
+- Android solo permite una VPN a la vez: con otra activa, Antivagos no bloquea en el móvil.
 - Los mensajes entre equipos van firmados, pero no cifrados: alguien en tu wifi podría ver en qué fase estás.
 
 **Qué se ha probado**
@@ -120,17 +120,17 @@ Pon las mismas duraciones en el ordenador (en Foco, «Ajustes» → «Cambiar»)
 | Red local, en el móvil (Android 17) | Hablar con tu ordenador |
 | Notificaciones, en el móvil (Android 13 o posterior) | La cuenta atrás y el aviso de fin de fase |
 
-Los del móvil son opcionales: sin uno, solo se pierde su función. Foco no pide la cámara. No hay anuncios ni analíticas, y ni los nombres de las webs ni qué apps abres se guardan. El resto de permisos y qué guarda cada equipo, en [privacidad](PRIVACY.md).
+Los del móvil son opcionales: sin uno, solo se pierde su función. Antivagos no pide la cámara. No hay anuncios ni analíticas, y ni los nombres de las webs ni qué apps abres se guardan. El resto de permisos y qué guarda cada equipo, en [privacidad](PRIVACY.md).
 
 ## Problemas frecuentes
 
 - **El móvil no encuentra el ordenador.** Comprueba que están en la misma wifi y que el ordenador no usa una VPN. Hay redes, como las de muchas universidades, que aíslan los equipos: usa el QR de «Emparejar móvil».
 - **«El móvil no contesta».** Pulsa «Mostrar QR de sincronización» y léelo con la cámara. Si no usas el móvil, apaga ese aviso en la ventana.
-- **Encendiste el cortafuegos después de instalar Foco.** Abre el puerto UDP 53570 o vuelve a instalar el paquete.
+- **Encendiste el cortafuegos después de instalar Antivagos.** Abre el puerto UDP 53570 o vuelve a instalar el paquete.
 - **Una red sigue cargando.** Recarga la página. En el ordenador, apaga el «DNS seguro» del navegador. En el móvil, pon el DNS privado de Android en «Automático».
 - **«El bloqueo no funciona» en el ordenador.** Pulsa «Reiniciar» en la ventana.
 - **Los tiempos no coinciden al cambiar de fase.** Revisa que las duraciones sean las mismas en los dos.
-- **Empiezas en el móvil y el ordenador no se mueve.** Focus Timer tiene que estar en marcha, y desde el móvil no se arranca. Pulsa «Empezar» en la ventana de Foco del ordenador y él lo pone en marcha por detrás.
+- **Empiezas en el móvil y el ordenador no se mueve.** Focus Timer tiene que estar en marcha, y desde el móvil no se arranca. Pulsa «Empezar» en la ventana de Antivagos del ordenador y él lo pone en marcha por detrás.
 - **Sigue fallando.** En el ordenador, mira `journalctl --user -u foco` y `journalctl -u foco-helper`.
 
 ## Compilar y contribuir
@@ -146,7 +146,7 @@ adb install androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk
 
 **Linux sin paquetes `.deb`**: `foco/pc/install.sh` compila e instala, y `foco/pc/uninstall.sh` lo quita todo. Con `--dry-run` solo enseñan lo que harían. La ventana necesita Python con GTK 4 y libadwaita.
 
-**Contribuir**: lo de Foco está en `foco/` y en las carpetas `foco` de `shared` y `androidApp`. El resto es Tomato y se toca lo mínimo, para poder traer sus novedades. Antes de proponer un cambio, añade su prueba y pasa `scripts/test.sh todo`.
+**Contribuir**: lo de Antivagos está en `foco/` y en las carpetas `foco` de `shared` y `androidApp`. El resto es Tomato y se toca lo mínimo, para poder traer sus novedades. Antes de proponer un cambio, añade su prueba y pasa `scripts/test.sh todo`.
 
 ## Licencia
 
