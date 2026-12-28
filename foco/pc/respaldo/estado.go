@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"time"
 
 	"foco/bloqueo"
@@ -25,7 +26,8 @@ type Panel struct {
 	SinAviso     string        // si existe este fichero, no se avisa
 	FalloBloqueo func() string // lo último que falló al bloquear, o nada
 	HayRed       func() bool
-	PorActivar   func() bool // si el ayudante aún no atiende a este usuario
+	Ordenar      func(accion string) error // en Focus Timer
+	PorActivar   func() bool               // si el ayudante aún no atiende a este usuario
 }
 
 // Con la ventana abierta se saluda cada 10 s: esto permite perder una respuesta.
@@ -69,6 +71,10 @@ func (s servicio) Estado() (map[string]dbus.Variant, *dbus.Error) {
 	if servicios == nil {
 		servicios = []bloqueo.Servicio{}
 	}
+	ciclo, ciclos := 0, 0
+	if abierto {
+		ciclo, ciclos = focustimer.Ciclo(s.conn)
+	}
 	hace, _ := s.Nodo.Oido()
 	respuesta := map[string]dbus.Variant{}
 	for clave, valor := range map[string]any{
@@ -76,7 +82,7 @@ func (s servicio) Estado() (map[string]dbus.Variant, *dbus.Error) {
 		"transcurrido_ms": e.Elapsed.Milliseconds(), "duracion_ms": e.Duration.Milliseconds(),
 		"bloqueo": corta, "bloqueo_motivo": motivo,
 		"movil": movil(s.Nodo), "movil_hace_s": int64(hace.Seconds()),
-		"focus_timer": abierto, "red": s.HayRed(),
+		"focus_timer": abierto, "ciclo": int64(ciclo), "ciclos": int64(ciclos), "red": s.HayRed(),
 		"servicios": servicios, "avisar": avisar(s.SinAviso), "version": s.Version,
 	} {
 		respuesta[clave] = dbus.MakeVariant(valor)
@@ -97,6 +103,15 @@ func (s servicio) Elegir(id string, activo bool) *dbus.Error {
 		return fallo(errors.New("durante un foco no se puede quitar"))
 	}
 	return fallo(bloqueo.Elegir(s.Socket, id, activo))
+}
+
+// Temporizador hace en Focus Timer lo que se pulsa en la ventana. Lo que no toca
+// se rechaza aquí: así nunca se arranca para nada.
+func (s servicio) Temporizador(accion string) *dbus.Error {
+	if !slices.Contains(focustimer.Acciones(s.Nodo.Estado().Status), accion) {
+		return fallo(errors.New("ahora no se puede " + accion))
+	}
+	return fallo(s.Ordenar(accion))
 }
 
 // Avisar enciende o apaga el aviso «El móvil no contesta».

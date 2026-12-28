@@ -2,6 +2,7 @@ package respaldo
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -221,4 +222,47 @@ func TestElEstadoCuentaQueFaltaActivar(t *testing.T) {
 	if b, _ := panel.bloqueo(); b != "no" {
 		t.Fatal(b)
 	}
+}
+
+// Lo que no toca se rechaza aquí: así nunca arranca Focus Timer para nada.
+func TestElTemporizadorPorDBus(t *testing.T) {
+	p := nuevaPareja(true)
+	var pedidas []string
+	panel := Panel{Nodo: p.pc, HayRed: func() bool { return true }, Ordenar: func(accion string) error {
+		pedidas = append(pedidas, accion)
+		if accion == "parar" {
+			return errors.New("Focus Timer no arranca")
+		}
+		return nil
+	}}
+	if err := panel.publicar(conectar(t)); err != nil {
+		t.Fatal(err)
+	}
+	pedir := func(accion string) error { return llamar(t, "Temporizador", accion).Err }
+	for _, a := range []string{"pausar", "seguir", "saltar", "parar", "otra"} {
+		if pedir(a) == nil {
+			t.Errorf("parado, acepta %s", a)
+		}
+	}
+	if err := pedir("empezar"); err != nil {
+		t.Error(err)
+	}
+	p.pc.Cambio(enFoco(0))
+	if pedir("empezar") == nil {
+		t.Error("en foco, acepta empezar")
+	}
+	if err := pedir("pausar"); err != nil {
+		t.Error(err)
+	}
+	if err := pedir("parar"); err == nil || !strings.Contains(err.Error(), "no arranca") {
+		t.Error("no cuenta el fallo: ", err)
+	}
+	if hechas := strings.Join(pedidas, " "); hechas != "empezar pausar parar" {
+		t.Error(hechas)
+	}
+}
+
+func TestElEstadoSinCiclo(t *testing.T) {
+	abrirPanel(t, nuevaPareja(true))
+	comprobar(t, "cerrado", map[string]any{"ciclo": int64(0), "ciclos": int64(0)})
 }

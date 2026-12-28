@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 AQUI = pathlib.Path(__file__).resolve().parent
 PC = AQUI.parent / "pc"
@@ -21,18 +22,25 @@ BUS = """<busconfig><type>session</type><listen>unix:tmpdir=/tmp</listen><auth>E
 
 
 def fuera(carpeta):
+    """Todas, repartidas en tres pantallas a la vez."""
+    with ThreadPoolExecutor(3) as grupos:
+        return max(grupos.map(lambda n: grupo(carpeta, n), range(3)))
+
+
+def grupo(carpeta, n):
+    pantalla_n = f":{97 + n}"
     with tempfile.TemporaryDirectory() as casa:
         os.makedirs(casa + "/.config/foco")
         pathlib.Path(casa, ".config/foco/codigo").write_text(CODIGO)
         pathlib.Path(casa, "bus.conf").write_text(BUS)
         entorno = {"HOME": casa, "XDG_RUNTIME_DIR": casa, "PATH": "/usr/bin:/bin", "LANG": os.environ.get("LANG", "C.UTF-8"),
-                   "GDK_BACKEND": "broadway", "BROADWAY_DISPLAY": ":97", "GSETTINGS_BACKEND": "memory", "GTK_A11Y": "none"}
-        pantalla = subprocess.Popen(["gtk4-broadwayd", "--address=127.0.0.1", ":97"], env=entorno,
+                   "GDK_BACKEND": "broadway", "BROADWAY_DISPLAY": pantalla_n, "GSETTINGS_BACKEND": "memory", "GTK_A11Y": "none"}
+        pantalla = subprocess.Popen(["gtk4-broadwayd", "--address=127.0.0.1", pantalla_n], env=entorno,
                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             time.sleep(1)
             return subprocess.run(["dbus-run-session", "--config-file=" + casa + "/bus.conf", "--",
-                                   "/usr/bin/python3", __file__, "--dentro", carpeta], env=entorno).returncode
+                                   "/usr/bin/python3", __file__, "--dentro", carpeta, str(n)], env=entorno).returncode
         finally:
             pantalla.terminate()
             pantalla.wait()
@@ -40,18 +48,26 @@ def fuera(carpeta):
 
 BASE = {"modo": "focus", "estado": "running", "transcurrido_ms": 396_000, "duracion_ms": 1_500_000, "bloqueo": "si",
         "bloqueo_motivo": "", "movil": "conectado", "movil_hace_s": 2, "focus_timer": True, "red": True,
-        "avisar": True, "version": "2.0.1"}
-PARADO = {"estado": "stopped", "transcurrido_ms": 0, "duracion_ms": 0, "bloqueo": "no"}
-FALLOS = {"bloqueo": "fallo", "bloqueo_motivo": "El servicio de bloqueo no está en marcha.", "movil": "no_contesta", "focus_timer": False}
+        "avisar": True, "version": "2.0.1", "ciclo": 2, "ciclos": 4}
+PARADO = {"estado": "stopped", "transcurrido_ms": 0, "duracion_ms": 0, "bloqueo": "no", "ciclo": 0, "ciclos": 0}
+FALLOS = {"bloqueo": "fallo", "bloqueo_motivo": "El servicio de bloqueo no está en marcha.", "movil": "no_contesta", "focus_timer": False, "ciclo": 0, "ciclos": 0}
+ACABADO = {"modo": "short_break", "estado": "paused", "transcurrido_ms": 300_000, "duracion_ms": 300_000, "bloqueo": "no"}
 # nombre: estado, ancho, alto, oscuro, qué se abre
 CAPTURAS = {
-    "foco": ({}, 440, 940, False, None),
-    "foco-oscuro": ({}, 440, 940, True, None),
-    "foco-abajo": ({}, 440, 940, False, "abajo"),
-    "parado": ({**PARADO, "movil": "nunca", "focus_timer": False}, 440, 940, False, None),
-    "por-activar": ({**PARADO, "bloqueo": "por_activar", "movil": "nunca", "focus_timer": False}, 340, 1100, False, None),
-    "fallos-estrecha": (FALLOS, 340, 1100, False, None),
-    "fallos-oscuro": ({**FALLOS, "red": False}, 340, 1100, True, None),
+    "foco": ({}, 440, 700, False, None),
+    "foco-oscuro": ({}, 440, 700, True, None),
+    "foco-estrecha": ({}, 340, 700, False, None),
+    "ajustes": ({}, 440, 1080, False, "ajustes"),
+    "ajustes-abajo": ({}, 440, 700, False, "abajo"),
+    "ajustes-oscuro": ({}, 440, 1080, True, "ajustes"),
+    "ajustes-estrecha": ({**PARADO, "focus_timer": False}, 340, 1180, False, "ajustes"),
+    "pausa": ({"estado": "paused"}, 440, 700, False, None),
+    "descanso-acabado": (ACABADO, 440, 700, False, None),
+    "parado": ({**PARADO, "movil": "nunca", "focus_timer": False}, 440, 700, False, None),
+    "sin-focus-timer": ({**PARADO, "focus_timer": False}, 340, 800, True, "sin instalar"),
+    "por-activar": ({**PARADO, "bloqueo": "por_activar", "movil": "nunca", "focus_timer": False}, 340, 820, False, None),
+    "fallos-estrecha": (FALLOS, 340, 820, False, None),
+    "fallos-oscuro": ({**FALLOS, "red": False}, 340, 820, True, None),
     "sin-foco": (None, 440, 780, False, None),
     "emparejar": ({}, 440, 780, False, "pair"),
     "emparejar-codigo": ({}, 440, 780, True, "codigo"),
@@ -63,7 +79,7 @@ XML = """<node><interface name="app.foco.Pomodoro">
 </interface></node>"""
 
 
-def dentro(carpeta):
+def dentro(carpeta, n):
     v = {"__name__": "foco"}
     for trozo in ("ventana", "textos", "principal"):
         exec(compile((PC / "respaldo" / (trozo + ".py")).read_text(), trozo, "exec"), v)
@@ -129,9 +145,10 @@ def dentro(carpeta):
             return Gdk.Texture.new_from_bytes(qr), ""
         v["pedir_qr"] = pedir
         Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(str(PC / "iconos"))
-        for nombre, (estado, ancho, alto, oscuro, que) in CAPTURAS.items():
+        for nombre, (estado, ancho, alto, oscuro, que) in list(CAPTURAS.items())[n::3]:
             actual["e"] = estado
             Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK if oscuro else Adw.ColorScheme.FORCE_LIGHT)
+            v["lanzador_focus_timer"] = lambda: None if que == "sin instalar" else True
             ventana = v["Principal"](app)
             ventana.set_default_size(ancho, alto)
             ventana.present()
@@ -140,11 +157,13 @@ def dentro(carpeta):
             if que == "acerca":
                 ventana.acerca()
                 objetivo = next(w for w in Gtk.Window.list_toplevels() if isinstance(w, Adw.AboutWindow))
-            elif que == "abajo":
-                for w in descendientes(ventana):
-                    if isinstance(w, Gtk.ScrolledWindow):
-                        w.get_vadjustment().set_value(w.get_vadjustment().get_upper())
-            elif que:
+            elif que in ("ajustes", "abajo"):
+                ventana.paginas.set_visible_child_name("ajustes")
+                pasa(0.5)
+                if que == "abajo":
+                    hasta = ventana.paginas.get_visible_child().get_vadjustment()
+                    hasta.set_value(hasta.get_upper())
+            elif que and que != "sin instalar":
                 v["abrir_qr"](app, "pair" if que == "codigo" else que, ventana)
                 objetivo = next(iter(v["abiertas"].values()))
                 if que == "codigo":
@@ -173,8 +192,8 @@ def dentro(carpeta):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--dentro":
-        sys.exit(dentro(sys.argv[2]))
+    if len(sys.argv) == 4 and sys.argv[1] == "--dentro":
+        sys.exit(dentro(sys.argv[2], int(sys.argv[3])))
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     os.makedirs(sys.argv[1], exist_ok=True)

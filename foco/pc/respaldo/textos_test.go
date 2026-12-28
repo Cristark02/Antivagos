@@ -70,3 +70,58 @@ for linea in (cabecera(e), fila_bloqueo(e), fila_movil(e), fila_focus_timer(e, i
 		}
 	}
 }
+
+// La pestaña del temporizador: qué botones salen y qué se explica.
+func TestLosBotonesDeCadaEstado(t *testing.T) {
+	base := map[string]any{"modo": "focus", "estado": "running", "transcurrido_ms": 60_000, "duracion_ms": 1_500_000,
+		"focus_timer": true, "ciclo": 2, "ciclos": 4}
+	for _, c := range []struct {
+		que       string
+		cambia    map[string]any
+		instalado bool
+		quiero    string // principal|texto|encendidos|ciclo
+		nota      string
+	}{
+		{"parado", map[string]any{"estado": "stopped", "ciclo": 0, "ciclos": 0}, true, "empezar|Empezar|empezar|", "Empieza un foco"},
+		{"foco", nil, true, "pausar|Pausar|pausar saltar parar|Ciclo 2 de 4", "restante"},
+		{"pausa", map[string]any{"estado": "paused"}, true, "seguir|Seguir|seguir saltar parar|Ciclo 2 de 4", "restante"},
+		{"descanso acabado", map[string]any{"modo": "short_break", "estado": "paused", "transcurrido_ms": 300_000, "duracion_ms": 300_000},
+			true, "seguir|Empezar foco|seguir saltar parar|Ciclo 2 de 4", "Descanso corto acabado"},
+		{"foco acabado", map[string]any{"estado": "paused", "transcurrido_ms": 1_500_000}, true,
+			"seguir|Empezar descanso|seguir saltar parar|Ciclo 2 de 4", "Foco acabado"},
+		{"sin empezar", map[string]any{"estado": "paused", "transcurrido_ms": 0}, true, "seguir|Empezar|seguir saltar parar|Ciclo 2 de 4", "Foco por empezar"},
+		{"cerrado a medias", map[string]any{"focus_timer": false, "ciclo": 0, "ciclos": 0}, true, "pausar|Pausar|pausar saltar parar|", "restante"},
+		{"sin instalar", map[string]any{"focus_timer": false, "estado": "stopped", "ciclo": 0, "ciclos": 0}, false, "empezar|Empezar||", "Falta Focus Timer"},
+	} {
+		e := map[string]any{}
+		for _, m := range []map[string]any{base, c.cambia} {
+			for k, v := range m {
+				e[k] = v
+			}
+		}
+		datos, _ := json.Marshal([]any{e, c.instalado})
+		fuente, err := os.ReadFile("textos.py")
+		if err != nil {
+			t.Fatal(err)
+		}
+		cmd := exec.Command("python3", "-I", "-c", string(fuente)+`
+import json, sys
+e, instalado = json.load(sys.stdin)
+accion, texto, encendidos = botones(e, instalado)
+print("|".join([accion, texto, " ".join(encendidos), ciclo(e)]))
+print(" ".join(cabecera(e, instalado)))
+`)
+		cmd.Stdin = strings.NewReader(string(datos))
+		salida, err := cmd.CombinedOutput()
+		if err != nil {
+			t.Fatalf("%s: %v\n%s", c.que, err, salida)
+		}
+		lineas := strings.SplitN(string(salida), "\n", 2)
+		if lineas[0] != c.quiero {
+			t.Errorf("%s: %q, se esperaba %q", c.que, lineas[0], c.quiero)
+		}
+		if !strings.Contains(lineas[1], c.nota) {
+			t.Errorf("%s: falta %q en %q", c.que, c.nota, lineas[1])
+		}
+	}
+}

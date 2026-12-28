@@ -4,6 +4,8 @@
 
 FOCUS_TIMER = "io.github.focustimerhq.FocusTimer"
 CODIGO_FUENTE = "https://github.com/Cristark02/Tomato"
+ICONOS = {"empezar": "media-playback-start-symbolic", "seguir": "media-playback-start-symbolic",
+          "pausar": "media-playback-pause-symbolic"}
 CADA_SALUDO = 10  # segundos: así se sabe si el móvil sigue ahí
 
 
@@ -36,12 +38,19 @@ class Principal(Adw.ApplicationWindow):
         self.interruptores = {}
         self.cambiando = False  # lo cambia el programa, no el usuario
         self.vueltas = 0
+        self.accion = "empezar"  # la del botón principal
+        self.pidiendo = False
 
         menu = Gio.Menu()
         menu.append("Acerca de Foco", "win.acerca")
         accion = Gio.SimpleAction(name="acerca")
         accion.connect("activate", lambda *_: self.acerca())
         self.add_action(accion)
+        self.paginas = Adw.ViewStack(vexpand=True)
+        self.paginas.add_titled(self.temporizador(), "temporizador", "Temporizador").set_icon_name("alarm-symbolic")
+        self.paginas.add_titled(self.ajustes(), "ajustes", "Ajustes").set_icon_name("emblem-system-symbolic")
+        # En su fila: en la barra del título no caben en una ventana estrecha
+        self.pestanas = Adw.ViewSwitcher(stack=self.paginas, policy=Adw.ViewSwitcherPolicy.WIDE, halign=Gtk.Align.CENTER, margin_top=6)
         barra = Adw.HeaderBar()
         barra.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text="Menú principal", primary=True))
 
@@ -54,6 +63,13 @@ class Principal(Adw.ApplicationWindow):
         caja.append(self.avisos)
         self.set_content(caja)
 
+        # Quien tenga el foco del teclado usa antes el espacio: aquí llega si no le sirve
+        self.atajo_espacio = Gtk.Shortcut.new(Gtk.ShortcutTrigger.parse_string("space"), Gtk.CallbackAction.new(self.espacio))
+        atajos = Gtk.ShortcutController()
+        atajos.add_shortcut(self.atajo_espacio)
+        self.add_controller(atajos)
+        self.set_focus(self.principal)
+
         self.renovar()
         reloj_ventana = GLib.timeout_add(1000, self.renovar)
         self.connect("close-request", lambda _: GLib.source_remove(reloj_ventana) and False)
@@ -61,47 +77,78 @@ class Principal(Adw.ApplicationWindow):
     # --- Cómo es ---
 
     def contenido(self):
+        fuera = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        fuera.append(self.pestanas)
+        fuera.append(self.paginas)
+        fuera.append(Gtk.Separator())
+        # Fuera de las pestañas: a la vista siempre
+        fuera.append(self.boton_qr("Mostrar QR de sincronización", "sync", margin_top=12, margin_bottom=12))
+        return fuera
+
+    def boton_qr(self, texto, tipo, **como):
+        boton = Gtk.Button(label=texto, halign=Gtk.Align.CENTER, css_classes=["pill"], **como)
+        boton.connect("clicked", lambda _: abrir_qr(self.get_application(), tipo, self))
+        return boton
+
+    def pagina(self, *partes):
+        todo = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24,
+                       margin_top=24, margin_bottom=24, margin_start=12, margin_end=12)
+        for parte in partes:
+            todo.append(parte)
+        return Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, child=Adw.Clamp(maximum_size=520, child=todo))
+
+    def temporizador(self):
         self.fase = Gtk.Label(css_classes=["title-2"], wrap=True, justify=Gtk.Justification.CENTER)
         self.tiempo = Gtk.Label(css_classes=["title-1", "numeric"])
         self.tiempo.set_attributes(Pango.AttrList.from_string("0 -1 scale 2.2"))
         self.nota = Gtk.Label(css_classes=["dim-label"], wrap=True, justify=Gtk.Justification.CENTER)
+        self.ciclo = Gtk.Label(css_classes=["dim-label"])
         arriba = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        for etiqueta in (self.fase, self.tiempo, self.nota):
+        for etiqueta in (self.fase, self.tiempo, self.nota, self.ciclo):
             arriba.append(etiqueta)
+
+        def boton(icono, texto, accion, *clases):
+            dentro = Adw.ButtonContent(icon_name=icono, label=texto)
+            b = Gtk.Button(child=dentro, halign=Gtk.Align.CENTER, css_classes=["pill", *clases])
+            b.connect("clicked", lambda _: self.ordenar(accion or self.accion))
+            return b
+        self.principal = boton(ICONOS["empezar"], "Empezar", None, "suggested-action")
+        self.saltar = boton("media-skip-forward-symbolic", "Saltar", "saltar")
+        self.parar = boton("media-playback-stop-symbolic", "Parar", "parar")
+        otros = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER)
+        otros.append(self.saltar)
+        otros.append(self.parar)
+        mandos = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        mandos.append(self.principal)
+        mandos.append(otros)
 
         self.bloqueo = Fila(self.arreglar_bloqueo)
         self.movil = Fila(lambda: None)
-        self.focus_timer = Fila(self.abrir_focus_timer)
+        self.falta = Fila(self.abrir_focus_timer)  # solo si no está instalado
         estado = Adw.PreferencesGroup()
-        for fila in (self.bloqueo, self.movil, self.focus_timer):
+        for fila in (self.falta, self.bloqueo, self.movil):
             estado.add(fila)
+        return self.pagina(arriba, mandos, estado)
 
-        def boton_qr(texto, tipo, **como):
-            boton = Gtk.Button(label=texto, halign=Gtk.Align.CENTER, **como)
-            boton.connect("clicked", lambda _: abrir_qr(self.get_application(), tipo, self))
-            return boton
-
+    def ajustes(self):
         self.servicios = Adw.PreferencesGroup(title="Qué se bloquea en este ordenador")
+
+        self.focus_timer = Fila(self.abrir_focus_timer)
+        self.duraciones = Fila(self.ajustes_focus_timer)
+        self.duraciones.poner("document-edit-symbolic", "Duración del foco y los descansos",
+                              "Se cambia en los ajustes de Focus Timer.", "Cambiar")
+        reloj_pc = Adw.PreferencesGroup(title="Temporizador")
+        reloj_pc.add(self.duraciones)
+        reloj_pc.add(self.focus_timer)
+
         self.avisar = Gtk.Switch(valign=Gtk.Align.CENTER)
         self.avisar.connect("state-set", self.al_cambiar, "Avisar", ())
         fila = Adw.ActionRow(title="Avisar si el móvil no contesta", subtitle="El aviso ofrece el QR de sincronización.",
                              subtitle_lines=0, title_lines=0, activatable_widget=self.avisar)
         fila.add_suffix(self.avisar)
-        otros = Adw.PreferencesGroup(title="Avisos")
-        otros.add(fila)
-
-        todo = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24,
-                       margin_top=24, margin_bottom=24, margin_start=12, margin_end=12)
-        for parte in (arriba, estado, boton_qr("Emparejar móvil", "pair", css_classes=["pill"]), self.servicios, otros):
-            todo.append(parte)
-        fuera = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        fuera.append(Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
-                                        child=Adw.Clamp(maximum_size=520, child=todo)))
-        fuera.append(Gtk.Separator())
-        # Fuera de lo que se desliza: a la vista siempre
-        fuera.append(boton_qr("Mostrar QR de sincronización", "sync", css_classes=["pill", "suggested-action"],
-                              margin_top=12, margin_bottom=12))
-        return fuera
+        movil = Adw.PreferencesGroup(title="Móvil")
+        movil.add(fila)
+        return self.pagina(self.servicios, reloj_pc, movil, self.boton_qr("Emparejar móvil", "pair"))
 
     def sin_foco(self):
         boton = Gtk.Button(label="Arrancar Foco", halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"])
@@ -126,14 +173,14 @@ class Principal(Adw.ApplicationWindow):
 
     # --- Qué cuenta ---
 
-    def llamar(self, metodo, args, al_acabar):
+    def llamar(self, metodo, args, al_acabar, plazo=6000):
         """Llama a foco sin parar la ventana. al_acabar recibe la respuesta o None, y el fallo."""
         def respondido(bus, resultado):
             try:
                 al_acabar(bus.call_finish(resultado).unpack(), None)
             except GLib.Error as error:
                 al_acabar(None, error)
-        self.bus.call(NOMBRE, RUTA, NOMBRE, metodo, args, None, Gio.DBusCallFlags.NO_AUTO_START, 6000, None, respondido)
+        self.bus.call(NOMBRE, RUTA, NOMBRE, metodo, args, None, Gio.DBusCallFlags.NO_AUTO_START, plazo, None, respondido)
 
     def renovar(self):
         if self.vueltas % CADA_SALUDO == 0:
@@ -150,20 +197,40 @@ class Principal(Adw.ApplicationWindow):
             return
         e = respuesta[0]
         self.version = e["version"]
-        for etiqueta, texto in zip((self.fase, self.tiempo, self.nota), cabecera(e)):
+        instalado = e["focus_timer"] or lanzador_focus_timer() is not None
+        fase, tiempo, nota = cabecera(e, instalado)
+        if self.pidiendo and not e["focus_timer"]:
+            nota = "Poniendo en marcha Focus Timer…"
+        for etiqueta, texto in zip((self.fase, self.tiempo, self.nota, self.ciclo), (fase, tiempo, nota, ciclo(e))):
             etiqueta.set_label(texto)
             etiqueta.set_visible(bool(texto))
         self.por_activar = e["bloqueo"] == "por_activar"
         self.bloqueo.poner(*fila_bloqueo(e))
         self.movil.poner(*fila_movil(e))
-        self.focus_timer.poner(*fila_focus_timer(e, lanzador_focus_timer() is not None))
+        self.poner_botones(*botones(e, instalado))
+        self.focus_timer.poner(*fila_focus_timer(e, instalado))
+        self.falta.poner(*fila_focus_timer(e, instalado))
+        self.falta.set_visible(not instalado)
+        self.duraciones.set_sensitive(instalado)
         self.poner_servicios(e)
         self.poner(self.avisar, e["avisar"])
         self.pila.set_visible_child_name("todo")
 
+    def poner_botones(self, accion, texto, tocan):
+        self.accion = accion
+        self.principal.get_child().set_icon_name(ICONOS[accion])
+        self.principal.get_child().set_label(texto)
+        # Un botón que se apaga suelta el foco del teclado: que pase al principal
+        perdido = self.get_focus() in (self.saltar, self.parar) and "saltar" not in tocan
+        self.principal.set_sensitive(accion in tocan)
+        self.saltar.set_sensitive("saltar" in tocan)
+        self.parar.set_sensitive("parar" in tocan)
+        if perdido:
+            self.principal.grab_focus()
+
     def poner_servicios(self, e):
         foco = en_foco(e)
-        self.servicios.set_description("Activa antes el bloqueo, arriba." if self.por_activar else
+        self.servicios.set_description("Activa antes el bloqueo, en Temporizador." if self.por_activar else
                                        "Durante un foco puedes añadir, pero no quitar." if foco else None)
         for id_servicio, activo in e["servicios"]:
             if id_servicio not in self.interruptores:
@@ -180,6 +247,26 @@ class Principal(Adw.ApplicationWindow):
             self.interruptores[id_servicio].set_sensitive(not self.por_activar and not (foco and activo))
 
     # --- Qué cambia ---
+
+    def ordenar(self, accion):
+        """Lo hace foco en Focus Timer. Si está cerrado, tarda lo que tarde en arrancar."""
+        if self.pidiendo:
+            return
+
+        def hecho(_, error):
+            self.pidiendo = False
+            if error:
+                self.decir("No se ha podido: " + motivo(error))
+            self.llamar("Estado", None, self.con_estado)
+            GLib.timeout_add(200, lambda: self.llamar("Estado", None, self.con_estado))  # el cambio puede llegar algo después
+        self.pidiendo = True
+        self.llamar("Temporizador", GLib.Variant("(s)", (accion,)), hecho, 35000)
+
+    def espacio(self, *_):
+        if self.paginas.get_visible_child_name() != "temporizador" or not self.principal.is_sensitive():
+            return False
+        self.ordenar(self.accion)
+        return True
 
     def poner(self, interruptor, activo):
         self.cambiando = True
@@ -232,6 +319,20 @@ class Principal(Adw.ApplicationWindow):
             lanzador.launch([], self.get_display().get_app_launch_context())
         except GLib.Error as error:
             self.decir(error.message)
+
+
+    def ajustes_focus_timer(self):
+        """Solo sus ajustes, sin su ventana. Lo arranca si está cerrado."""
+        def hecho(bus, resultado):
+            try:
+                bus.call_finish(resultado)
+            except GLib.Error:
+                self.decir("No se han podido abrir los ajustes de Focus Timer.")
+        # La ficha deja que sus ajustes salgan delante
+        ficha = self.get_display().get_app_launch_context().get_startup_notify_id(lanzador_focus_timer(), [])
+        datos = {"activation-token": GLib.Variant("s", ficha), "desktop-startup-id": GLib.Variant("s", ficha)} if ficha else {}
+        self.bus.call(FOCUS_TIMER, "/" + FOCUS_TIMER.replace(".", "/"), "org.freedesktop.Application", "ActivateAction",
+                      GLib.Variant("(sava{sv})", ("preferences", [], datos)), None, Gio.DBusCallFlags.NONE, 20000, None, hecho)
 
 
 def lanzador_focus_timer():

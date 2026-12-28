@@ -117,7 +117,7 @@ func servir(ctx context.Context, bus *dbus.Conn, a ajustes) error {
 	go vigilar(ctx, nodo, bloqueo.NuevaGuardia(a.socket, time.Now), a.rev, &sinBloqueo)
 	go func() {
 		panel := respaldo.Panel{Nodo: nodo, Codigo: a.codigo, Version: version, Socket: a.socket, Lista: a.lista,
-			SinAviso: a.sinAviso, HayRed: sincro.HayRed, FalloBloqueo: func() string { return sinBloqueo.Load().(string) },
+			SinAviso: a.sinAviso, Ordenar: puente.Ordenar, HayRed: sincro.HayRed, FalloBloqueo: func() string { return sinBloqueo.Load().(string) },
 			PorActivar: func() bool { return porActivar(unidadPaquete, unidadAMano, usuarioAyudante, os.Getuid()) }}
 		if err := respaldo.Servir(ctx, panel); err != nil {
 			log.Print("Sin ventana ni QR de respaldo: ", err)

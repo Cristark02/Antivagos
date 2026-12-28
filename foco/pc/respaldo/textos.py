@@ -26,17 +26,45 @@ def hace(segundos):
     return f"hace {segundos // 3600} h"
 
 
-def cabecera(e):
+def acabada(e):
+    """La fase ha llegado al final y Focus Timer espera a que se confirme la siguiente."""
+    return e["estado"] == "paused" and e["transcurrido_ms"] >= e["duracion_ms"]
+
+
+def cabecera(e, instalado=True):
     """Fase, tiempo y explicación."""
     if e["estado"] == "stopped":
-        return "Parado", "", "Empieza un foco en Focus Timer o en el móvil."
+        if not instalado:
+            return "Parado", "", "Falta Focus Timer, que es quien lleva la cuenta en este ordenador."
+        return "Parado", "", "Empieza un foco aquí o en el móvil."
     fase = FASES.get(e["modo"], e["modo"])
-    pausa = " en pausa" if e["estado"] == "paused" else ""
+    if acabada(e):
+        return fase + " acabado", "", "Sigue cuando quieras."
+    pausa = "" if e["estado"] != "paused" else " en pausa" if e["transcurrido_ms"] else " por empezar"
     if e["duracion_ms"] >= SIN_LIMITE:
         return fase + " sin límite" + pausa, reloj(e["transcurrido_ms"]), "transcurrido"
     # Hacia arriba, como cualquier cuenta atrás: 25:00 al empezar
     quedan = max(e["duracion_ms"] - e["transcurrido_ms"], 0)
     return fase + pausa, reloj(quedan + 999), "restante"
+
+
+def ciclo(e):
+    return f"Ciclo {e['ciclo']} de {e['ciclos']}" if e.get("ciclos") else ""
+
+
+def botones(e, instalado):
+    """La acción del botón principal, su texto, y cuáles se pueden pulsar. Las mismas que Acciones, en ordenes.go."""
+    if e["estado"] == "stopped":
+        accion, texto, tocan = "empezar", "Empezar", ("empezar",)
+    elif e["estado"] == "running":
+        accion, texto, tocan = "pausar", "Pausar", ("pausar", "saltar", "parar")
+    else:
+        accion, texto, tocan = "seguir", "Seguir", ("seguir", "saltar", "parar")
+        if acabada(e):
+            texto = "Empezar descanso" if e["modo"] == "focus" else "Empezar foco"
+        elif not e["transcurrido_ms"]:
+            texto = "Empezar"
+    return accion, texto, tocan if instalado else ()
 
 
 # Cada fila: icono, título, explicación y botón, si hace falta hacer algo.
@@ -65,13 +93,13 @@ def fila_movil(e):
         return ("phone-symbolic", "Móvil en reposo o sin conexión",
                 f"Última respuesta, {hace(e['movil_hace_s'])}. Se pondrá al día al encender su pantalla.", "")
     return ("phone-symbolic", "Sin noticias del móvil",
-            "Abre Foco en el móvil. Si es la primera vez, pulsa «Emparejar móvil».", "")
+            "Abre Foco en el móvil. Si es la primera vez, pulsa «Emparejar móvil» en Ajustes.", "")
 
 
 def fila_focus_timer(e, instalado):
     if e["focus_timer"]:
-        return "alarm-symbolic", "Focus Timer está abierto", "Es el temporizador de este ordenador.", ""
+        return "alarm-symbolic", "Focus Timer está abierto", "Es quien lleva la cuenta en este ordenador.", ""
     if instalado:
-        return "alarm-symbolic", "Focus Timer está cerrado", "Ábrelo para usar el temporizador aquí.", "Abrir"
+        return "alarm-symbolic", "Focus Timer está cerrado", "Se pone en marcha solo al empezar un foco desde aquí.", "Abrir"
     return ("dialog-warning-symbolic", "Focus Timer no está instalado",
             "Es el temporizador de este ordenador. Se instala gratis desde Flathub: pulsa «Install» en su página.", "Ver página")
