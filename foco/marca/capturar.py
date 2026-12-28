@@ -184,7 +184,10 @@ def dentro(carpeta, n):
                 ventana.paginas.set_visible_child_name("ajustes")
                 pasa(0.5)
                 if que == "abajo":
-                    hasta = ventana.paginas.get_visible_child().get_vadjustment()
+                    zona = next(w for w in descendientes(ventana.paginas.get_visible_child())
+                                if isinstance(w, Gtk.ScrolledWindow))
+                    hasta = zona.get_vadjustment()
+                    pasa(1)  # hasta que la página tiene tamaño
                     hasta.set_value(hasta.get_upper())
             elif que and que != "sin instalar":
                 v["abrir_qr"](app, "pair" if que == "codigo" else que, ventana)
