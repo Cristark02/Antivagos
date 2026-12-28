@@ -98,18 +98,23 @@
     <string name="foco_paso">Step %1$d of %2$d · Optional</string>
     <string name="foco_paso_saltar">Skip all</string>
     <string name="foco_paso_siguiente">Next</string>
-    <string name="foco_paso_empezar">Start</string>
-    <string name="foco_paso_emparejar">One pomodoro for both</string>
-    <string name="foco_paso_emparejar_texto">Pair your phone with your Linux computer and the timer will run on both at once. If you only use the phone, go to the next step.</string>
+    <string name="foco_paso_listo">Done</string>
+    <string name="foco_paso_que_hace">One focus for both</string>
+    <string name="foco_paso_que_hace_texto">Start on one device and social media is blocked on both.</string>
+    <string name="foco_paso_emparejar">Pair just once</string>
+    <string name="foco_paso_emparejar_texto">Your phone and computer connect over Wi-Fi or with a QR code, and you never have to do it again.</string>
+    <string name="foco_paso_emparejado">Already paired</string>
+    <string name="foco_paso_emparejado_texto">Your phone and computer already know each other: there is nothing else to do.</string>
+    <string name="foco_paso_empezar">Start a focus</string>
+    <string name="foco_paso_empezar_texto">Press the start button on either one and the other follows.</string>
+    <string name="foco_paso_bloquear">What is blocked and how to stop</string>
+    <string name="foco_paso_bloquear_texto">The networks you choose, on websites and in apps, until the focus ends or you stop it: they stay blocked while paused.</string>
     <string name="foco_paso_emparejar_boton">Find my computer</string>
-    <string name="foco_paso_emparejar_hecho">Paired</string>
-    <string name="foco_paso_bloquear">No social media while you focus</string>
-    <string name="foco_paso_bloquear_texto">Foco blocks it only during focus and leaves it alone during breaks. Choose which apps in Settings.</string>
     <string name="foco_paso_bloquear_boton">Turn on blocking</string>
     <string name="foco_paso_avisos_boton">Allow notifications</string>
     <string name="foco_paso_avisos_hecho">Notifications are allowed</string>
-    <string name="foco_repetir">Repeat the first steps</string>
-    <string name="foco_repetir_texto">Pairing, blocking and notifications</string>
+    <string name="foco_repetir">Quick guide</string>
+    <string name="foco_repetir_texto">What Foco does and how to use it</string>
 
     <!-- App blocking -->
     <string name="foco_uso_titulo">To know when a blocked app is in front</string>

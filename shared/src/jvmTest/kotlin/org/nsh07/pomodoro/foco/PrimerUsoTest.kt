@@ -45,7 +45,7 @@ class PrimerUsoTest {
     fun `se puede saltar entero y el temporizador funciona`() = runBlocking {
         control.arrancar()
         val primerUso = abrirApp()
-        assertEquals(Paso.EMPAREJAR, primerUso.paso.value)
+        assertEquals(Paso.QUE_HACE, primerUso.paso.value)
         primerUso.saltar()
         assertNull(primerUso.paso.value)
         assertNull(abrirApp().paso.value) // ni vuelve a salir
@@ -60,10 +60,10 @@ class PrimerUsoTest {
     }
 
     @Test
-    fun `pasar los tres pasos sin aceptar nada tampoco pide permisos`() {
+    fun `pasar los cuatro pasos sin aceptar nada tampoco pide permisos`() {
         val primerUso = abrirApp()
         val vistos = generateSequence { primerUso.paso.value?.also { primerUso.siguiente() } }.take(9)
-        assertEquals(listOf(Paso.EMPAREJAR, Paso.BLOQUEAR, Paso.AVISOS), vistos.toList())
+        assertEquals(listOf(Paso.QUE_HACE, Paso.EMPAREJAR, Paso.EMPEZAR, Paso.BLOQUEAR), vistos.toList())
         assertTrue(almacen.primerUsoVisto)
         assertNull(control.pantalla.value)
         assertFalse(almacen.avisosExplicados) // se explicarán al empezar el primer pomodoro
@@ -74,7 +74,7 @@ class PrimerUsoTest {
         val primerUso = abrirApp()
         primerUso.siguiente()
         primerUso.anterior()
-        assertEquals(Paso.EMPAREJAR, primerUso.paso.value)
+        assertEquals(Paso.QUE_HACE, primerUso.paso.value)
         assertFalse(almacen.primerUsoVisto) // a medias: si se cierra la app, vuelve a salir
         primerUso.anterior()
         assertNull(primerUso.paso.value)
@@ -87,7 +87,7 @@ class PrimerUsoTest {
         val primerUso = abrirApp()
         assertNull(primerUso.paso.value)
         primerUso.repetir()
-        assertEquals(Paso.EMPAREJAR, primerUso.paso.value)
+        assertEquals(Paso.QUE_HACE, primerUso.paso.value)
     }
 
     @Test

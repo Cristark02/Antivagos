@@ -149,3 +149,9 @@ Una línea por decisión, con el motivo.
 - El QR de sincronizar no lleva el código de emparejar: sale a menudo y a la vista. En su lugar, debajo hay un botón que abre el de emparejar.
 - El PC no puede saber si el móvil se ha desemparejado, solo que no contesta: por eso «Emparejar» sale siempre que no está conectado.
 - El texto del móvil que nombraba `foco emparejar` se cambió aquí, con su test, y no en el 17: es lo que confundió al usuario.
+- La guía se da por vista al saltarla o acabarla, no al abrirla: si se cierra a medias, vuelve a salir. En el PC lo apunta `~/.config/foco/guia-vista`.
+- Cada dibujo se mueve una vez y se queda en la imagen final: en bucle distrae y gasta.
+- En el PC la guía sale una vez también a quien ya usaba Foco; en el móvil no, como hasta ahora: ahí se ve desde Ajustes.
+- El PC no sabe si está emparejado hasta oír al móvil: sin él, la guía añade «Si ya lo hiciste, no hace falta otra vez».
+- En Linux la guía usa `Gtk.Stack` y no `Adw.Carousel`: con las animaciones reducidas, el carrusel no cambiaba de pantalla en el test.
+- La guía del móvil sustituye a los tres primeros pasos: avisos va en «Empieza un foco», y webs y apps en «Qué se bloquea y cómo parar».

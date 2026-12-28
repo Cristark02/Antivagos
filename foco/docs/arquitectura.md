@@ -74,3 +74,8 @@ Para que un escaneo cubra toda la sesión, las dos apps necesitan las mismas dur
 - No decide nada: pregunta cada segundo a `foco` por D-Bus (`Estado`) y le pide los cambios: `Elegir(id, activo)`, `Avisar(activo)` y `Buscar()`, que saluda al móvil. Las claves de `Estado` están en `respaldo/estado.go`
 - El código de emparejamiento solo sale por `QR("pair")`
 - `foco/marca/capturar.py CARPETA` la retrata con datos inventados, sin tocar la sesión
+
+## Guía rápida
+- Los textos en español y los dibujos son los mismos en los dos: `foco/vectors/guia.json` los fija y lo miran los tests de Go y de Kotlin
+- Los dibujos son una función del tiempo, `escena`, en `textos.py` y en `Guia.kt`: se cambian a la vez. `principal.py` y `DibujoGuia.kt` solo los pintan
+- En Android son los pasos de `PrimerUso`; en Linux, la clase `Guia`, dentro de la misma ventana

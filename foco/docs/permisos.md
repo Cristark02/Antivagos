@@ -15,7 +15,7 @@
 | Datos de uso | Al activar «Bloquear apps» | Para saber si tienes delante una app bloqueada | Android lo llama «acceso a datos de uso». Durante el foco, y con la pantalla encendida, Foco mira qué app está abierta para tapar solo las que elijas. No ve lo que haces dentro, y no guarda ni envía qué apps usas. | Las apps no se bloquean |
 | Mostrar sobre otras apps | Después del anterior | Para tapar las apps bloqueadas | Android lo llama «mostrar sobre otras apps». Durante el foco, Foco pone su pantalla delante de la app que hayas elegido y te lleva al inicio. No lee lo que hay debajo ni sale en ningún otro momento. | Las apps se siguen pudiendo usar |
 
-Los tres primeros se piden también en los primeros pasos, cada uno al pulsar el suyo. Se pueden saltar y repetir desde Ajustes.
+También se piden en la guía rápida, cada uno al pulsar su botón: los avisos en «Empieza un foco», y el de bloquear webs y los dos de bloquear apps en «Qué se bloquea y cómo parar». Se puede saltar y repetir desde Ajustes.
 
 ## Permisos que Android no pregunta
 Internet, estado de la red y multicast: para hablar con el ordenador emparejado por la red local y, con el bloqueo activo, reenviar las consultas DNS permitidas al DNS de tu red. Foco no envía nada más.

@@ -4,14 +4,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-enum class Paso { EMPAREJAR, BLOQUEAR, AVISOS }
+enum class Paso { QUE_HACE, EMPAREJAR, EMPEZAR, BLOQUEAR }
 
 interface AlmacenPrimerUso {
     var primerUsoVisto: Boolean
 }
 
 /**
- * Los pasos que salen la primera vez que se abre la app. Todos se pueden saltar, y ninguno pide nada
+ * La guía rápida: los pasos que salen la primera vez que se abre la app. Todos se pueden saltar, y ninguno pide nada
  * por sí solo: los permisos se piden al tocar el botón de su paso.
  *
  * @param yaConfigurado si ya se ha emparejado o activado el bloqueo: entonces no hace falta

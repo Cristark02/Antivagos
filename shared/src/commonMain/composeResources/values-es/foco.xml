@@ -98,18 +98,23 @@
     <string name="foco_paso">Paso %1$d de %2$d · Opcional</string>
     <string name="foco_paso_saltar">Saltar todo</string>
     <string name="foco_paso_siguiente">Siguiente</string>
-    <string name="foco_paso_empezar">Empezar</string>
-    <string name="foco_paso_emparejar">Un pomodoro para los dos</string>
-    <string name="foco_paso_emparejar_texto">Empareja el móvil con tu ordenador Linux y el temporizador irá a la vez en ambos. Si solo usas el móvil, pasa al siguiente.</string>
+    <string name="foco_paso_listo">Listo</string>
+    <string name="foco_paso_que_hace">Un foco para los dos</string>
+    <string name="foco_paso_que_hace_texto">Empiezas en un equipo y las redes sociales se bloquean en los dos.</string>
+    <string name="foco_paso_emparejar">Empareja una sola vez</string>
+    <string name="foco_paso_emparejar_texto">El móvil y el ordenador se unen por la wifi o con un QR, y ya no hay que repetirlo.</string>
+    <string name="foco_paso_emparejado">Ya están emparejados</string>
+    <string name="foco_paso_emparejado_texto">El móvil y el ordenador ya se conocen: no tienes que hacer nada más.</string>
+    <string name="foco_paso_empezar">Empieza un foco</string>
+    <string name="foco_paso_empezar_texto">Pulsa el botón de empezar en cualquiera de los dos y el otro lo sigue.</string>
+    <string name="foco_paso_bloquear">Qué se bloquea y cómo parar</string>
+    <string name="foco_paso_bloquear_texto">Las redes que elijas, en webs y en apps, hasta que acabe el foco o lo pares: en pausa siguen bloqueadas.</string>
     <string name="foco_paso_emparejar_boton">Buscar mi ordenador</string>
-    <string name="foco_paso_emparejar_hecho">Emparejado</string>
-    <string name="foco_paso_bloquear">Sin redes sociales mientras te concentras</string>
-    <string name="foco_paso_bloquear_texto">Foco las bloquea solo durante el foco, y en los descansos las deja. En Ajustes eliges cuáles.</string>
     <string name="foco_paso_bloquear_boton">Activar el bloqueo</string>
     <string name="foco_paso_avisos_boton">Permitir avisos</string>
     <string name="foco_paso_avisos_hecho">Los avisos están permitidos</string>
-    <string name="foco_repetir">Repetir los primeros pasos</string>
-    <string name="foco_repetir_texto">Emparejar, bloquear y avisos</string>
+    <string name="foco_repetir">Guía rápida</string>
+    <string name="foco_repetir_texto">Qué hace Foco y cómo se usa</string>
 
     <!-- Bloqueo por app -->
     <string name="foco_uso_titulo">Para saber si tienes delante una app bloqueada</string>

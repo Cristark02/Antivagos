@@ -62,7 +62,7 @@ Los detalles están en [arquitectura](foco/docs/arquitectura.md).
 | [Focus Timer](https://github.com/focustimerhq/FocusTimer) | Kamil Prusko y colaboradores | GPL-3.0 | El temporizador en Linux. Se usa sin modificar |
 | [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro del móvil |
 
-Foco añade la sincronización, el bloqueo en los dos equipos, los QR, la ventana de Linux y su paquete, y los primeros pasos y ajustes propios en el móvil.
+Foco añade la sincronización, el bloqueo en los dos equipos, los QR, la ventana de Linux y su paquete, la guía rápida en los dos y los ajustes propios en el móvil.
 
 Foco no está afiliado a estos proyectos ni avalado por ellos. Sus fallos se cuentan aquí, no allí. La lista completa está en [créditos](CREDITS.md).
 
@@ -83,7 +83,7 @@ Con terminal, el paso 2 es `sudo apt install ./foco_2.0.1_amd64.deb`.
 Android 8 o posterior.
 
 1. Abre el APK en el móvil e instálalo. Convive con Tomato: es otra app.
-2. Sigue los primeros pasos: emparejar, bloquear y avisos. Puedes saltarlos y repetirlos desde Configuración.
+2. Sigue la guía rápida: qué hace Foco, emparejar, empezar un foco y qué se bloquea. Puedes saltarla y repetirla desde Configuración.
 
 ### Emparejar
 1. Con los dos en la misma wifi, en el móvil: Configuración → «Sincronizar con tu ordenador».
@@ -107,7 +107,7 @@ Pon las mismas duraciones en el ordenador (en Foco, «Ajustes» → «Cambiar»)
 
 **Qué se ha probado**
 - En un Pixel 7a con Android 17 y un ordenador, en la misma wifi: emparejar, empezar, pausar, seguir y parar en los dos sentidos, en menos de 2 s, y que `instagram.com` y `tiktok.com` dejan de resolverse en el móvil durante el foco. También que las apps de TikTok, X e Instagram se tapan al momento, con wifi y con datos, y vuelven al parar.
-- Solo con pruebas automáticas o simuladas: la ventana de Linux, el paquete `.deb`, los primeros pasos del móvil y seguir tras reiniciarlo.
+- Solo con pruebas automáticas o simuladas: la ventana de Linux, el paquete `.deb`, la guía rápida y seguir tras reiniciarlo.
 - Sin comprobar: el bloqueo de webs con datos móviles, el de los navegadores del ordenador, saltar de fase y varias horas en segundo plano. La lista está en [pruebas a mano](PRUEBAS.md).
 
 **Permisos**

@@ -62,7 +62,7 @@ private fun abrir(context: Context, accion: String) =
 
 /** Explica los dos permisos de bloquear apps, uno tras otro, y abre los ajustes de Android. */
 @Composable
-private fun PantallasPreviasApps(foco: Control, apps: BloqueoApps, alVolverSin: () -> Unit) {
+internal fun PantallasPreviasApps(foco: Control, apps: BloqueoApps, alVolverSin: () -> Unit) {
     val context = LocalContext.current
     val ambito = rememberCoroutineScope()
     var pedido by rememberSaveable { mutableStateOf<Permiso?>(null) }
