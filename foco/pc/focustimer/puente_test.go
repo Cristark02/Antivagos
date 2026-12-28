@@ -74,9 +74,10 @@ func (r *red) cambios() []sincro.Mensaje {
 }
 
 type banco struct {
-	t    *testing.T
-	red  *red
-	nodo *sincro.Nodo
+	t      *testing.T
+	red    *red
+	nodo   *sincro.Nodo
+	puente *Puente
 }
 
 func nuevoBanco(t *testing.T) *banco {
@@ -86,7 +87,7 @@ func nuevoBanco(t *testing.T) *banco {
 		t.Fatal(err)
 	}
 	p := NuevoPuente(conn)
-	b := &banco{t: t, red: &red{}}
+	b := &banco{t: t, red: &red{}, puente: p}
 	b.nodo = sincro.NuevoNodo("pc", clave, b.red, time.Now, p.Aplicar)
 	ctx, parar := context.WithCancel(context.Background())
 	fin := make(chan error, 1)

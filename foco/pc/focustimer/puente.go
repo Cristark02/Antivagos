@@ -43,6 +43,12 @@ type Puente struct {
 	actual    foto // según las propiedades recibidas
 	vista     foto // en el último Changed
 	desdeAqui dbus.Sequence
+
+	ordenes     chan orden
+	pendientes  []orden // a la espera de que Focus Timer esté listo
+	pedido      bool    // el próximo Changed lo ha provocado una orden, aunque no lo parezca
+	arrancar    func() error
+	esperaOrden time.Duration
 }
 
 // Conectar abre el bus de sesión conservando el orden de las señales.
@@ -51,7 +57,10 @@ func Conectar() (*dbus.Conn, error) {
 }
 
 func NuevoPuente(conn *dbus.Conn) *Puente {
-	return &Puente{conn: conn, app: conn.Object(nombre, ruta), aviso: make(chan struct{}, 1)}
+	p := &Puente{conn: conn, app: conn.Object(nombre, ruta), aviso: make(chan struct{}, 1),
+		ordenes: make(chan orden), esperaOrden: 15 * time.Second}
+	p.arrancar = p.activar
+	return p
 }
 
 // Aplicar es el alCambiar del nodo. No recibe el estado por aquí: Servir se lo
@@ -103,9 +112,17 @@ func (p *Puente) Servir(ctx context.Context, n *sincro.Nodo) error {
 			default:
 			}
 			p.señal(s)
+		case o := <-p.ordenes:
+			select {
+			case <-p.aviso:
+				p.remoto()
+			default:
+			}
+			p.pendientes = append(p.pendientes, o)
 		case <-reloj.C:
 			p.abrir()
 		}
+		p.atender()
 	}
 }
 
@@ -133,7 +150,8 @@ func (p *Puente) señal(s *dbus.Signal) {
 	case interfaz + ".Changed": // llega cuando todas las propiedades cuadran
 		antes := p.vista
 		p.vista = p.actual
-		p.local(automatico(antes, p.vista))
+		p.local(automatico(antes, p.vista) && !p.pedido)
+		p.pedido = false
 	}
 }
 

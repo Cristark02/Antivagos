@@ -52,6 +52,9 @@ func abrirFalso(t *testing.T, inicial foto) *falso {
 	if err := conn.Export(metodos{a}, ruta, interfaz); err != nil {
 		t.Fatal(err)
 	}
+	if err := conn.Export(sesionFalsa{a}, ruta, interfazSesion); err != nil {
+		t.Fatal(err)
+	}
 	if err := conn.Export(propsFalsas{a}, ruta, propiedades); err != nil {
 		t.Fatal(err)
 	}
@@ -213,6 +216,28 @@ func (m metodos) Start() *dbus.Error  { m.anotar("Start"); m.a.empezar(); return
 func (m metodos) Stop() *dbus.Error   { m.anotar("Stop"); m.a.parar(); return nil }
 func (m metodos) Pause() *dbus.Error  { m.anotar("Pause"); m.a.pausar(); return nil }
 func (m metodos) Resume() *dbus.Error { m.anotar("Resume"); m.a.reanudar(); return nil }
+
+func (m metodos) Skip() *dbus.Error { m.anotar("Skip"); m.a.saltar(); return nil }
+
+type sesionFalsa struct{ a *falso }
+
+// Advance confirma la fase siguiente; Start, con una fase acabada, no hace nada.
+func (s sesionFalsa) Advance() *dbus.Error {
+	metodos{s.a}.anotar("Advance")
+	s.a.saltar()
+	return nil
+}
+
+func (s sesionFalsa) ListCycles() ([]map[string]dbus.Variant, *dbus.Error) {
+	return []map[string]dbus.Variant{
+		cicloFalso("uncompleted", 0), cicloFalso("completed", 1), cicloFalso("in-progress", 1),
+		cicloFalso("scheduled", 1), cicloFalso("scheduled", 1),
+	}, nil
+}
+
+func cicloFalso(estado string, peso float64) map[string]dbus.Variant {
+	return map[string]dbus.Variant{"status": dbus.MakeVariant(estado), "weight": dbus.MakeVariant(peso)}
+}
 
 func (m metodos) GetElapsed(ts int64) (int64, *dbus.Error) {
 	if ts == -1 {
