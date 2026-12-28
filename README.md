@@ -1,4 +1,4 @@
-<img src="foco/marca/foco.svg" alt="Logo de Antivagos" width="96" height="96">
+<img src="foco/marca/antivagos.svg" alt="Logo de Antivagos" width="96" height="96">
 
 # Antivagos
 

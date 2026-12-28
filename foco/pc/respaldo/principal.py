@@ -171,7 +171,7 @@ class Animacion(Gtk.DrawingArea):
         lienzo.close_path()
 
     def logo(self, lienzo, x, y, lado, alfa):
-        """El de foco/marca/foco.svg, en trazos."""
+        """El de foco/marca/antivagos.svg, en trazos."""
         lienzo.save()
         lienzo.translate(x - lado / 2, y - lado / 2)
         lienzo.scale(lado / 100, lado / 100)

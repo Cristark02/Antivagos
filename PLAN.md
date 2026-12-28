@@ -156,3 +156,4 @@ Una línea por decisión, con el motivo.
 - En Linux la guía usa `Gtk.Stack` y no `Adw.Carousel`: con las animaciones reducidas, el carrusel no cambiaba de pantalla en el test.
 - La guía del móvil sustituye a los tres primeros pasos: avisos va en «Empieza un foco», y webs y apps en «Qué se bloquea y cómo parar».
 - Desde el bloque 18 la app se llama Antivagos en todo lo que se ve. Por dentro sigue siendo `foco` (`applicationId`, `foco://`, D-Bus, `/etc/foco`, `~/.config/foco`, servicios, orden y paquete `.deb`): así se actualiza encima sin emparejar otra vez. «Foco» es solo la fase.
+- El logo es el tomate vigilante que dibujó el usuario; sustituye a la «F». Para los iconos de un solo color, `generar.py` pinta la figura y sigue su contorno: lo verde queda hueco. Así vale para cualquier dibujo sin rehacerlo a mano.
