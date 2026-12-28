@@ -8,6 +8,7 @@ Fork de Tomato (pomodoro Android, Material 3 Expressive) que se sincroniza por r
 - `androidApp/.../foco/` red, VPN y enlaces QR
 - `foco/pc/` programa Go para Linux: habla con Focus Timer por D-Bus, sincroniza y bloquea
 - `foco/vectors/*.json`, `foco/blocklist.json` casos y lista compartidos por Go y Kotlin
+- `foco/marca/` logo maestro y `generar.py`, que crea todos los iconos: no los edites a mano
 - `foco/docs/` arquitectura y bloques
 
 ## Cómo trabajar
@@ -15,7 +16,7 @@ Fork de Tomato (pomodoro Android, Material 3 Expressive) que se sincroniza por r
 - Lee solo `PLAN.md`, el bloque activo y lo que cite. No explores todo Tomato: busca lo que necesites.
 - TDD por sección: escribe sus tests, comprueba que fallan, implementa y haz un commit.
 - No cambies un test existente para que pase, ni de Tomato ni nuestro.
-- Tests: `scripts/test.sh go|kotlin|apk|todo` (solo imprime fallos).
+- Tests: `scripts/test.sh go|kotlin|apk|marca|todo` (solo imprime fallos).
 - Ante la duda, la opción más simple. Apunta la decisión en `PLAN.md`.
 
 ## Reglas duras

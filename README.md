@@ -1,3 +1,5 @@
+<img src="foco/marca/foco.svg" alt="Logo de Foco" width="96" height="96">
+
 # Foco
 
 Un pomodoro para Android que va al paso de tu ordenador y aparta las redes sociales mientras te concentras.

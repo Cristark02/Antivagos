@@ -47,6 +47,11 @@ echo "== Programa"
 (cd "$aqui" && hacer go build -trimpath -o "${tmp:-<temporal>}/foco" .)
 hacer sudo install -Dm755 "${tmp:-<temporal>}/foco" "$BINARIO"
 
+echo "== Icono"
+for icono in "${FICHEROS_ICONO[@]}"; do
+  hacer sudo install -Dm644 "$aqui/iconos/hicolor/$icono" "$ICONOS/$icono"
+done
+
 echo "== Lista de bloqueo"
 if [[ -e $ETC/blocklist.json ]]; then
   echo "Se conserva $ETC/blocklist.json"

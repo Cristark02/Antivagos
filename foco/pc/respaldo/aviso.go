@@ -93,7 +93,7 @@ func (a *aviso) revisar(n *sincro.Nodo) {
 	if _, err := os.Stat(a.sinAviso); err == nil {
 		return
 	}
-	err := a.llamar("Notify", "Foco", a.id, "phone", "El móvil no contesta",
+	err := a.llamar("Notify", "Foco", a.id, Nombre, "El móvil no contesta",
 		"Puedes pasarle el temporizador con un QR.",
 		[]string{"default", "Mostrar QR", "qr", "Mostrar QR", nunca, "No volver a avisar"}, map[string]dbus.Variant{}, int32(-1)).Store(&a.id)
 	if err != nil {

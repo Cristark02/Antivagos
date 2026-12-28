@@ -76,6 +76,7 @@ def abrir(app, tipo):
 
 def main():
     tipo = sys.argv[1]
+    Gtk.Window.set_default_icon_name(NOMBRE)
     # Un id por tipo: repetir la orden trae la ventana que ya hay
     app = Adw.Application(application_id="app.foco.QR." + tipo)
     app.connect("activate", abrir, tipo)

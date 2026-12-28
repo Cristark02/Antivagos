@@ -69,6 +69,7 @@ type escritorio struct {
 	id   uint32
 	// Lo recibido
 	acciones [][]string
+	iconos   []string
 	cerradas []uint32
 }
 
@@ -78,6 +79,7 @@ func (e *escritorio) Notify(app string, reemplaza uint32, icono, titulo, texto s
 	defer e.mu.Unlock()
 	e.id++
 	e.acciones = append(e.acciones, acciones)
+	e.iconos = append(e.iconos, icono)
 	return e.id, nil
 }
 
@@ -340,5 +342,21 @@ func TestNoVolverAAvisar(t *testing.T) {
 	cambio(20 * time.Minute)
 	if n := len(e.avisos()); n != 2 {
 		t.Fatalf("%d avisos tras borrar el fichero", n)
+	}
+}
+
+func TestElAvisoYLaVentanaLlevanElIconoDeFoco(t *testing.T) {
+	e, p := abrirEscritorio(t), nuevaPareja(false)
+	a := nuevoAviso(conectar(t), nil)
+	p.pc.Cambio(enFoco(0))
+	p.pasa(3 * time.Second)
+	a.revisar(p.pc)
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if !slices.Equal(e.iconos, []string{Nombre}) {
+		t.Errorf("iconos = %q", e.iconos)
+	}
+	if !strings.Contains(ventana, "Gtk.Window.set_default_icon_name(NOMBRE)") {
+		t.Error("la ventana no pone el icono")
 	}
 }

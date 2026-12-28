@@ -11,7 +11,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 06 Android: bloqueo por DNS
 - [x] 07 QR de respaldo
 - [x] 08 Cierre: revisión y lista de pruebas
-- [ ] 09 Identidad: logo propio en todas partes
+- [~] 09 Identidad: logo propio en todas partes
 - [ ] 10 Aplicación de Linux: todo sin terminal
 - [ ] 11 Paquete .deb con doble clic
 - [ ] 12 Pulir el móvil
@@ -96,4 +96,9 @@ Una línea por decisión, con el motivo.
 - La ficha de Tomato se borra de `fastlane/` en vez de convivir: F-Droid publicaría sus traducciones. Al traer cambios del original, descartar los de esa carpeta.
 - Etiquetas `foco-X.Y.Z`, no `v…`: las `v…` son de Tomato y lanzan sus paquetes en GitHub Actions.
 - Para encontrar el PC antes de tener el código hay dos mensajes sin firma y sin datos (`find` y `here`). El código se sigue copiando a mano o por QR: por la red no viaja.
+- Logo: una «F» que es también una lámpara (un foco) sobre un punto, el de atención. Un trazo y un círculo: se lee a 16 px y en un color.
+- Los iconos los dibuja `generar.py` solo con la biblioteca estándar de Python: sin conversores, sale lo mismo en cualquier equipo.
+- Los recursos `tomato_logo_*` conservan el nombre y cambian el dibujo: menos conflictos al traer cambios de Tomato.
+- La versión de escritorio y la de Google Play de Tomato no se publican: cambian de icono, pero no de textos.
+- «Ayuda a traducir Tomato» se quita de la versión `foss`; la donación sigue y dice que es para el autor de Tomato.
 - `install.sh` exige Go 1.21 y no el 1.27 de `go.mod`: desde 1.21 se baja solo la versión que haga falta.

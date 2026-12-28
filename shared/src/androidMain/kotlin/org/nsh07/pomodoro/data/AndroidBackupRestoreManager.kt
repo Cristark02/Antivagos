@@ -52,7 +52,7 @@ class AndroidBackupRestoreManager(
                 context.contentResolver,
                 parentDocumentUri,
                 "application/octet-stream", // MIME type
-                "tomato-backup-${Clock.System.now()}.db"
+                "foco-backup-${Clock.System.now()}.db"
             )
 
             fileUri?.let {

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por foco/marca/generar.py a partir de foco.svg: no lo edites a mano. -->
 <resources>
-    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="ic_launcher_background">#1F4A73</color>
 </resources>

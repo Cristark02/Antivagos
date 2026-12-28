@@ -17,4 +17,4 @@ Foco no está afiliado a estos proyectos ni avalado por ellos.
 ## Código copiado
 Fichero de origen, fichero de destino y cambios.
 
-- (ninguno)
+- `androidApp/src/main/res/drawable/history_widget_preview.webp`, de Tomato: se ha cambiado el tomate por la marca de Foco

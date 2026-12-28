@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Uso: scripts/test.sh go|kotlin|apk|todo
+# Uso: scripts/test.sh go|kotlin|apk|marca|todo
 # Si todo pasa imprime una línea; si falla, solo lo relevante (máx. 60 líneas).
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -23,7 +23,8 @@ correr() {
 
 go_()     { [[ -d foco/pc ]] || { echo "falta foco/pc"; return 1; }; (cd foco/pc && go vet ./... && go test -race ./...); }
 kotlin_() { ./gradlew :shared:jvmTest -q --console=plain; }
-apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain && manifiesto_ && libres_; }
+apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain && manifiesto_ && icono_ && libres_; }
+marca_()  { python3 foco/marca/generar.py --comprobar; }
 
 # La variante de F-Droid no puede llevar nada propietario.
 libres_() {
@@ -49,16 +50,40 @@ manifiesto_() {
   grep -q 'android:scheme="foco"' "$m" || { echo "el manifiesto final no abre foco://"; return 1; }
 }
 
+# El icono al que apunta el manifiesto del APK es el de foco/marca/foco.svg.
+icono_() {
+  local apk=androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk sdk aapt trazo capa id fichero
+  sdk="${ANDROID_HOME:-$(sed -n 's/^sdk\.dir=//p' local.properties)}"
+  aapt="$(ls "$sdk"/build-tools/*/aapt2 | sort -V | tail -n1)"
+  [[ -x $aapt ]] || { echo "falta aapt2 en $sdk"; return 1; }
+  trazo="$(sed -n 's/.*id="marca".* d="\([^"]*\)".*/\1/p' foco/marca/foco.svg)"
+  [[ -n $trazo ]] || { echo "no se lee la marca de foco.svg"; return 1; }
+  # recurso ID: el fichero que hay detrás de un recurso
+  recurso() { "$aapt" dump resources "$apk" | grep -A1 "resource $1 " | sed -n 's/.*(file) \([^ ]*\).*/\1/p'; }
+  id="$("$aapt" dump xmltree "$apk" --file AndroidManifest.xml | grep -A20 'E: application' | sed -n 's/.*:icon(.*=@\(0x[0-9a-f]*\).*/\1/p' | head -n1)"
+  fichero="$(recurso "$id")"
+  [[ -n $fichero ]] || { echo "el manifiesto final no tiene icono"; return 1; }
+  for capa in foreground monochrome; do
+    id="$("$aapt" dump xmltree "$apk" --file "$fichero" | grep -A3 "E: $capa" | sed -n 's/.*=@\(0x[0-9a-f]*\).*/\1/p' | head -n1)"
+    "$aapt" dump xmltree "$apk" --file "$(recurso "$id")" | grep -F "$trazo" >/dev/null ||
+      { echo "la capa $capa del icono del APK no es la de foco.svg"; return 1; }
+  done
+}
+
 case "${1:-}" in
   go)     correr go go_ ;;
   kotlin) correr kotlin kotlin_ ;;
   apk)    correr apk apk_ ;;
+  marca)  correr marca marca_ ;;
   todo)
     fallo=0
+    # A la vez, porque no comparten nada. Los de Gradle no: se esperarían entre ellos.
+    correr marca marca_ & marca=$!
     correr go go_ || fallo=1
+    wait "$marca" || fallo=1
     correr kotlin kotlin_ || fallo=1
     correr apk apk_ || fallo=1
     exit "$fallo"
     ;;
-  *) echo "uso: $0 go|kotlin|apk|todo" >&2; exit 2 ;;
+  *) echo "uso: $0 go|kotlin|apk|marca|todo" >&2; exit 2 ;;
 esac

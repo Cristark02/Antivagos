@@ -155,3 +155,23 @@ func TestInstallExplicaQueGoEsAntiguo(t *testing.T) {
 		}
 	}
 }
+
+const (
+	icono      = "/usr/local/share/icons/hicolor/scalable/apps/app.foco.Pomodoro.svg"
+	iconoLinea = "/usr/local/share/icons/hicolor/symbolic/apps/app.foco.Pomodoro-symbolic.svg"
+)
+
+func TestElIconoSeInstalaYSeQuita(t *testing.T) {
+	for _, guion := range []string{"install.sh", "uninstall.sh"} {
+		salida, err := simular(t, guion, "--dry-run")
+		if err != nil {
+			t.Fatal(err, salida)
+		}
+		contiene(t, salida, icono, iconoLinea)
+	}
+	for _, ruta := range []string{icono, iconoLinea} {
+		if _, err := os.Stat("iconos" + strings.TrimPrefix(ruta, "/usr/local/share/icons")); err != nil {
+			t.Error(err)
+		}
+	}
+}

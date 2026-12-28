@@ -9,6 +9,8 @@ Los pasos 3 a 16 dan por hecho: Focus Timer abierto, las mismas duraciones y ava
 - [x] 3. Móvil: Configuración → «Sincronizar con tu ordenador» → explica la red local, Android pide «dispositivos cercanos» y sale «Ordenador encontrado»; copiar el código que enseña `foco emparejar` en el PC → «Conectado con tu ordenador».
 - [ ] 3b. Desemparejar, apagar la wifi del móvil y repetir → «No encuentro tu ordenador» y ofrece el QR. Con la wifi encendida, leer el QR de `foco emparejar` con la cámara → pide confirmar y empareja.
 
+- [ ] 3c. Icono, tras actualizar el móvil y repetir `foco/pc/install.sh` → la «F» con un punto, amarilla sobre azul, sale en el cajón de apps, los iconos temáticos, la notificación, el botón rápido, el widget de historial y «Acerca de»; en el PC, en el aviso «El móvil no contesta». Ningún tomate.
+
 ## Lo que más puede fallar
 - [ ] 4. (El 28-dic, por la wifi: permiso, llave y nombres sin resolver, bien. Falta con las apps abiertas y con datos móviles.) VPN: Ajustes → «Bloquear redes sociales», aceptar y empezar un foco con Instagram y TikTok ya abiertos → dejan de cargar, en la app y en el navegador; también con datos móviles. Apunta cuánto tardan o cuál se escapa.
 - [ ] 5. VPN: en ese foco, usar otras webs, WhatsApp y el banco, y pasar de wifi a datos y volver → todo va normal; al pasar al descanso, la llave desaparece y las redes vuelven.

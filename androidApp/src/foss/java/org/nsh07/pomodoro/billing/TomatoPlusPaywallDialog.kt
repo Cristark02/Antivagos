@@ -41,9 +41,8 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.nsh07.pomodoro.ui.theme.LocalAppFonts
 import tomato.shared.generated.resources.Res
+import tomato.shared.generated.resources.app_name
 import tomato.shared.generated.resources.bmc
-import tomato.shared.generated.resources.tomato_foss
-import tomato.shared.generated.resources.tomato_foss_desc
 
 @Composable
 fun TomatoPlusPaywallDialog(
@@ -68,14 +67,15 @@ fun TomatoPlusPaywallDialog(
             )
             Spacer(Modifier.height(16.dp))
             Text(
-                stringResource(Res.string.tomato_foss),
+                stringResource(Res.string.app_name),
                 style = typography.headlineSmall,
                 fontFamily = LocalAppFonts.current.topBarTitle,
                 color = colorScheme.onSurface
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                stringResource(Res.string.tomato_foss_desc, "BuyMeACoffee"),
+                "Todo está incluido. Foco se basa en Tomato, de Nishant Mishra: si te sirve, " +
+                        "puedes apoyar su trabajo en BuyMeACoffee.",
                 textAlign = TextAlign.Center,
                 color = colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 24.dp)

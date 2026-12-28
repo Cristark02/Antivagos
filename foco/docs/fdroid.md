@@ -12,7 +12,7 @@ No se ha enviado nada. Esto es lo que hay y los pasos que faltan.
 ## Antes de enviar
 1. Pasa `PRUEBAS.md` en un móvil.
 2. Añade capturas de Foco en `fastlane/metadata/android/en-US/images/phoneScreenshots/1.png`, `2.png`… Sin ninguna imagen, F-Droid no la enseña en «Novedades».
-3. Decide el icono: ahora es el de Tomato. Conviene uno propio para que no se confundan.
+3. El icono ya está en `fastlane/`. Sale de `foco/marca/foco.svg`: para cambiarlo, edita ese fichero y ejecuta `foco/marca/generar.py`.
 4. Avisa a quien hace Tomato (borrador en `foco/docs/aviso.md`).
 5. Sube la rama a tu GitHub. Los enlaces de «Acerca de» funcionan cuando la rama principal del fork tenga estos ficheros.
 6. Crea y sube la etiqueta: `git tag foco-2.0.1 && git push origin foco-2.0.1`. No uses `v…`: son las de Tomato y lanzan sus paquetes en GitHub Actions.
