@@ -120,9 +120,9 @@ Pon las mismas duraciones en el ordenador (en Linux, «Ajustes» → «Cambiar»
 
 **Qué se ha probado**
 - En un Pixel 7a con Android 17 y un ordenador con Linux, en la misma wifi: emparejar, empezar, pausar, seguir y parar en los dos sentidos, en menos de 2 s, y que `instagram.com` y `tiktok.com` dejan de resolverse en el móvil durante el foco. También que las apps de TikTok, X e Instagram se tapan al momento, con wifi y con datos, y vuelven al parar; el paquete `.deb`, un pomodoro con su descanso desde la ventana de Linux, la guía rápida, emparejar y sincronizar con el QR, también sin wifi, que Instagram no carga en el navegador del ordenador, y que el foco y el bloqueo siguen tras reiniciar el móvil.
-- En un PC con Windows 11: instalar, emparejar con el código y con el QR, seguir un foco con el Pixel, y que Instagram no carga en Firefox, Edge y Chrome y vuelve al parar. También que, al finalizar la app de golpe, `hosts` queda limpio en menos de 30 segundos, y suspender, reiniciar, y desinstalar y volver a instalar a medio foco.
+- En un PC con Windows 11: instalar, emparejar con el código y con el QR, seguir un foco con el Pixel, y que Instagram no carga en Firefox, Edge y Chrome y vuelve al parar. También que, al finalizar la app de golpe, `hosts` queda limpio en menos de 30 segundos, y suspender, reiniciar, y desinstalar y volver a instalar a medio foco, y un corte de luz.
 - Solo con pruebas automáticas o simuladas: desinstalar el paquete, los cortes de red y la app en inglés. En Windows, además, cambiar de red, dos usuarios, y el icono y el relojito de la barra de tareas.
-- Sin comprobar: el bloqueo de webs con datos móviles, todos los navegadores, varias horas en segundo plano, el gasto de batería, otros móviles y otras versiones de Android. En Windows: Windows 10 y un corte de luz a medio foco. La lista está en [pruebas a mano](PRUEBAS.md).
+- Sin comprobar: el bloqueo de webs con datos móviles, todos los navegadores, varias horas en segundo plano, el gasto de batería, otros móviles y otras versiones de Android. También Windows 10. La lista está en [pruebas a mano](PRUEBAS.md).
 
 **Permisos**
 

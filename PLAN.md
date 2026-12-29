@@ -23,7 +23,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 17 Cierre de la versión 2.1
 - [x] 19 Windows: un .exe que sincroniza con el Pixel y bloquea una web
 - [x] 20 Windows: que nada quede bloqueado, e instalador
-- [~] 21 Windows: emparejar con QR, y después aspecto de Windows
+- [x] 21 Windows: emparejar con QR, y después aspecto de Windows
 - [x] 22 Windows: aguantar el día a día
 - [x] 24 Windows: el reloj y las etapas en la barra de tareas
 - [x] 23 Windows: cierre
@@ -65,7 +65,7 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- 23 cerrado: la 2.2.0 está publicada en Releases y en la web (rama `gh-pages`), para los tres. Sin probar: corte de luz y Windows 10; lo demás sin marcar en `PRUEBAS.md`, sin confirmar. El 21 sigue en [~] hasta que el usuario dé el visto bueno al aspecto.
+- 23 cerrado: la 2.2.0 está publicada en Releases y en la web (rama `gh-pages`), para los tres. Sin probar: Windows 10; lo demás sin marcar en `PRUEBAS.md`, sin confirmar. El 21, cerrado con su visto bueno al aspecto en Windows 11.
 - Windows: instalador con `scripts/instalador.ps1`. `python build/simular.py` (fuera de git) prueba la app empaquetada en 45 s, con datos temporales y un `hosts` de mentira. A mano: `APPDATA`, `LOCALAPPDATA`, `ProgramData` y `ProgramFiles` a carpetas temporales, y `antivagos-servicio.exe probar CARPETA`, siendo esa carpeta `ProgramData\Antivagos`; no pongas la lista en `ProgramFiles`, o la app cerrará el Discord del usuario. Los navegadores recuerdan el fallo hasta 90 s.
 - Sus commits llevan su correo de la universidad: lo sabe y lo deja así. El test de `lintian` se salta porque no está instalado. `foco/marca/capturas/acerca.png` aún dice 2.1.0: se repite en Linux.
 - Si algo falla: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → marcar la red en «Bloquear distracciones».

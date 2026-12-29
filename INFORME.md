@@ -1,8 +1,9 @@
 # Resumen (29 de diciembre de 2026, versión 2.2.0, con Windows, publicada)
 
 - **Publicada** en Releases (`foco-2.2.0`) con el `.deb`, el APK y el `.exe`, y en la web. La suma del `.exe` descargado coincide con su `.sha256`: `97732d9057af7cd9b743434279f61843b9c16065e7b5c0f92e8e444a0cde22c2`.
-- **Probado por el usuario, según cuenta**, en Windows 11, su portátil con Linux y su Pixel: instalar la 2.2.0 encima en los tres, un foco con bloqueo, los botones del móvil y, en Windows, reiniciar a medio foco, desinstalar y volver a instalar, y suspender.
-- **SIN PROBAR**: un corte de luz a medio foco en Windows, y Windows 10.
+- **Probado por el usuario, según cuenta**, en Windows 11, su portátil con Linux y su Pixel: instalar la 2.2.0 encima en los tres, un foco con bloqueo, los botones del móvil y, en Windows, reiniciar a medio foco, desinstalar y volver a instalar, suspender y un corte de luz.
+- **SIN PROBAR**: Windows 10.
+- **Visto bueno del usuario** al aspecto en Windows 11. El bloque 21 queda cerrado.
 - **Sin confirmar uno a uno**, y por eso sin marcar en `PRUEBAS.md`: cambiar de red, VPN, DNS cifrado, dos usuarios, el icono y el relojito de la barra, muchas horas en marcha, e instalar Focus Timer en un ordenador sin nada de Flathub.
 - **No comprobado por Claude**: el contenido del `.exe`. Se creó en el PC con Windows; aquí solo se han mirado su suma y su versión.
 - La etiqueta apunta a `887a8ee9`, de donde salen el `.deb` y el APK. El commit siguiente (`55615937`) añade las licencias al instalador de Windows.
@@ -573,7 +574,7 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
 
 ## 21 Windows: QR y aspecto de Windows 11
 
-Sin cerrar: falta que el usuario la instale y diga si le vale.
+**Cerrado después** con el visto bueno del usuario (resumen del principio). Al escribirse: sin cerrar, falta que el usuario la instale y diga si le vale.
 
 - **Hecho**:
   - Emparejar el móvil con un QR que se oculta solo, y otro QR para pasar la cuenta si los demás no contestan.

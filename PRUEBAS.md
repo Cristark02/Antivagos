@@ -5,9 +5,8 @@
 La 2.2.0 está publicada para los tres. El usuario la ha instalado y probado el 29 de diciembre de 2026 en su PC con Windows 11, su portátil con Linux y su Pixel, y dice que funciona. Lo probado está marcado más abajo.
 
 Sigue sin probar:
-1. **Un corte de luz en Windows** a medio foco.
-2. **Windows 10**, si consigues uno → instalar, emparejar, un foco y desinstalar.
-3. **Lo demás que sale sin marcar más abajo.** Son casos sueltos que no has confirmado uno a uno. Si ya has hecho alguno, dilo y se marca.
+1. **Windows 10**, si consigues uno → instalar, emparejar, un foco y desinstalar.
+2. **Lo demás que sale sin marcar más abajo.** Son casos sueltos que no has confirmado uno a uno. Si ya has hecho alguno, dilo y se marca.
 
 ## Los detalles
 
@@ -34,7 +33,7 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [x] Servicio instalado, app con el código de siempre, y los dos equipos se siguen. Instagram no carga en el foco y vuelve al parar. Sin avisos de Defender.
 - [x] Finalizar solo la app en pleno foco: `hosts`, limpio a los 24 s. Finalizar también el servicio: Windows lo reinicia y limpia a los 5 s.
 - [x] **Actualizar a la 2.2.0 (bloque 23).** Lo cuenta el usuario, 29 de diciembre de 2026. Doble clic en `build/Antivagos-2.2.0-setup.exe` con la 2.1.0 puesta → sin errores, con tu código y estadísticas de siempre, y «Acerca de» dice 2.2.0. Empezar un foco → Instagram no carga, y al parar vuelve. Importa porque el servicio crea ahora su carpeta de otra forma, y con la cuenta del sistema no se ha podido probar.
-- [ ] **Aspecto y uso en Windows (bloque 21).** Con el instalador nuevo: temporizador, Configuración y Estadísticas en claro y oscuro → parecen de Windows. Quitar y poner una red en «Bloquear distracciones» → se queda puesto. Cerrar la ventana → avisa una vez de que sigue junto al reloj. Durante un foco, «Salir» desde ese icono → pregunta antes.
+- [ ] **Aspecto y uso en Windows (bloque 21).** El aspecto en Windows 11 le parece bien al usuario (29 de diciembre de 2026). Sin confirmar uno a uno: lo demás de este paso. Con el instalador nuevo: temporizador, Configuración y Estadísticas en claro y oscuro → parecen de Windows. Quitar y poner una red en «Bloquear distracciones» → se queda puesto. Cerrar la ventana → avisa una vez de que sigue junto al reloj. Durante un foco, «Salir» desde ese icono → pregunta antes.
 - [ ] **QR si no contestan.** Con el móvil sin wifi, empezar un foco en Windows → a los pocos segundos sale «Tus otros equipos no contestan». Con «Mostrar» y la cámara del móvil, el móvil se pone en foco.
 - [ ] **Teclado y Windows 10.** Moverse con el tabulador → se ve un borde en lo elegido. En un Windows 10, la app se lee bien.
 - [ ] **DNS cifrado en Windows.** Con un foco en marcha, Firefox con «DNS sobre HTTPS» en «Protección máxima», y Edge y Chrome con «DNS seguro» y un proveedor elegido → `instagram.com` no carga. Si carga, apuntar en cuál. Dejar los ajustes como estaban.
@@ -51,7 +50,7 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [ ] **Mover el relojito (bloque 24, SIN PROBAR).** Arrastrarlo por la barra → no se pone sobre los iconos ni sobre el reloj de Windows. Con las dos barras a la vista, pasarlo a la otra pantalla → se queda, con buen tamaño. Cerrar Antivagos y abrirlo → sigue donde lo dejaste. Desconectar esa pantalla → pasa a la principal.
 - [ ] **Relojito y pantalla completa (bloque 24, SIN PROBAR).** Un vídeo con F11 y un juego → no se ve encima. Al salir, vuelve con la barra. En el Administrador de tareas, reiniciar «Explorador de Windows» → vuelve solo, y el icono sigue llenándose. Repetir con la barra siempre visible, si algún día la pones así, y con los iconos en el centro.
 - [ ] **Un foco entero con el relojito (bloque 24, SIN PROBAR).** Usarlo un foco completo → no estorba. Si estorba, apuntar en qué.
-- [ ] **Corte de luz (sin probar).** Con todo guardado, foco en marcha y el botón de apagado 10 s → al volver, igual que «Reinicio a medio foco».
+- [x] **Corte de luz.** Lo cuenta el usuario, 29 de diciembre de 2026. Con todo guardado, foco en marcha y el botón de apagado 10 s → al volver, igual que «Reinicio a medio foco».
 - [ ] **Apagar con Inicio rápido (sin probar).** Empezar un foco y «Apagar» normal → 30 s después de entrar, igual que «Reinicio a medio foco».
 - [x] **Desinstalar en pleno foco y reinstalar.** Lo cuenta el usuario, 29 de diciembre de 2026. Configuración → Aplicaciones → Antivagos → Desinstalar, y «No» a borrar los datos → Instagram carga en un minuto, y no quedan el acceso del menú Inicio, el servicio, la regla ni la carpeta. Instalar otra vez → sigue emparejado.
 
