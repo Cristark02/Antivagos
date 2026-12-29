@@ -20,11 +20,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 import org.nsh07.pomodoro.BuildKonfig
 import org.nsh07.pomodoro.foco.Aspecto
 import org.nsh07.pomodoro.foco.BloqueoAjustesPc
 import org.nsh07.pomodoro.foco.DatosTemporizador
 import org.nsh07.pomodoro.foco.FocoAjustesPc
+import org.nsh07.pomodoro.foco.PrimerUso
 import org.nsh07.pomodoro.settingsScreens
 import org.nsh07.pomodoro.ui.NavItem
 import org.nsh07.pomodoro.ui.Screen
@@ -36,6 +38,8 @@ import tomato.shared.generated.resources.backup_and_restore
 import tomato.shared.generated.resources.foco_bloquear
 import tomato.shared.generated.resources.foco_pc_aplicacion
 import tomato.shared.generated.resources.foco_pc_equipos
+import tomato.shared.generated.resources.foco_repetir
+import tomato.shared.generated.resources.foco_repetir_texto
 import tomato.shared.generated.resources.reset_data
 import tomato.shared.generated.resources.restore
 import tomato.shared.generated.resources.settings
@@ -102,6 +106,11 @@ internal object AspectoWin : Aspecto {
                     stringResource(Res.string.backup_and_restore),
                     stringResource(Res.string.backup) + ", " + stringResource(Res.string.restore), Icono.GUARDAR
                 ) { ir(Screen.Settings.Backup) }
+                val guia = koinInject<PrimerUso>()
+                Enlace(
+                    stringResource(Res.string.foco_repetir), stringResource(Res.string.foco_repetir_texto),
+                    Icono.AYUDA, guia::repetir
+                )
                 Enlace(
                     stringResource(Res.string.about),
                     stringResource(Res.string.app_name) + " " + BuildKonfig.VERSION_NAME, Icono.INFO

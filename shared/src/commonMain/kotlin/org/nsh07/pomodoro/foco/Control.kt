@@ -213,6 +213,12 @@ class Control(
     /** False si no se ha oído al ordenador o no respondió al último cambio. */
     fun pcVisto(): Boolean = sincronizador?.nodo?.peerVisto() == true
 
+    /** Si nadie ha respondido al último cambio hecho aquí. */
+    fun sinRespuesta(): Boolean = sincronizador?.nodo?.sinRespuesta() == true
+
+    /** Lo que lleva el QR de sincronizar, con la cuenta de ahora mismo. */
+    fun enlaceDeAhora(): String? = sincronizador?.nodo?.firmado()?.let(::enlaceDeSincronizar)
+
     fun pantallaEncendida() {
         sincronizador?.nodo?.hola()
         enlace.reintentar()

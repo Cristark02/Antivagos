@@ -20,6 +20,9 @@ private const val MAXIMO = 1500
 
 private val BASE64 = Base64.UrlSafe.withPadding(Base64.PaddingOption.PRESENT_OPTIONAL)
 
+/** @param datos un mensaje `state` firmado */
+fun enlaceDeSincronizar(datos: ByteArray) = SYNC + BASE64.encode(datos).trimEnd('=')
+
 /** Null si no es un enlace de Foco o está roto. */
 fun leerEnlace(texto: String): EnlaceFoco? = when {
     texto.length > MAXIMO -> null

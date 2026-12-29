@@ -15,6 +15,16 @@ object Ventana {
 
     fun pedir() = _pedida.update { it + 1 }
 
+    private val _saliendo = MutableStateFlow(false)
+
+    /** Hay que preguntar antes de salir: se está bloqueando */
+    val saliendo: StateFlow<Boolean> = _saliendo.asStateFlow()
+
+    fun preguntarSalir(si: Boolean) {
+        _saliendo.value = si
+        if (si) pedir()
+    }
+
     /** Windows no deja ponerse delante sin más a un programa que no se está usando. */
     fun traerDelante(ventana: Window) {
         val encima = ventana.isAlwaysOnTop

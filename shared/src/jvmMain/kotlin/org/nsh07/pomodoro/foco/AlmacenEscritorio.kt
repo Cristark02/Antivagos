@@ -6,6 +6,7 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.security.SecureRandom
 import java.util.Properties
+import kotlin.reflect.KProperty
 
 private const val BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
 
@@ -16,7 +17,7 @@ internal fun codigoNuevo(): String {
 }
 
 /** Lo de Foco en un fichero de la carpeta del usuario. El código es un secreto: no va en errores. */
-internal class AlmacenEscritorio(private val fichero: File) : Almacen {
+internal class AlmacenEscritorio(private val fichero: File) : Almacen, AlmacenPrimerUso {
     private val datos = Properties()
 
     init {
@@ -50,6 +51,28 @@ internal class AlmacenEscritorio(private val fichero: File) : Almacen {
 
     /** Windows no pide permisos. */
     override var avisosExplicados = true
+
+    override var primerUsoVisto by Apuntado("guia")
+
+    /** Si ya se ha dicho que al cerrar la ventana se queda en la bandeja */
+    var bandejaExplicada by Apuntado("bandeja")
+
+    /** «No volver a avisar» de que el móvil no contesta */
+    var sinAvisoQr by Apuntado("sin_aviso_qr")
+
+    /** Algo que se apunta una vez. Si no se puede guardar, vale hasta que se cierre la app. */
+    private inner class Apuntado(private val clave: String) {
+        private var ahora: Boolean? = null
+        operator fun getValue(yo: Any?, propiedad: KProperty<*>) = ahora ?: (leer(clave) == "si")
+        operator fun setValue(yo: Any?, propiedad: KProperty<*>, valor: Boolean) {
+            ahora = valor
+            try {
+                guardar(clave, if (valor) "si" else null)
+            } catch (_: IOException) {
+                // Se repetirá la próxima vez
+            }
+        }
+    }
 
     @Synchronized
     private fun leer(clave: String): String? = datos.getProperty(clave)

@@ -185,4 +185,15 @@
     <string name="foco_pc_equipos">Your other devices</string>
     <string name="foco_pc_aplicacion">App</string>
     <string name="foco_pc_cambiar_codigo">See or change the code</string>
+    <string name="foco_pc_abrir">Open Antivagos</string>
+    <string name="foco_pc_salir">Quit</string>
+    <string name="foco_pc_salir_titulo">Quit in the middle of a focus?</string>
+    <string name="foco_pc_salir_texto">Antivagos will stop blocking on this computer. If you only want the window gone, close it: it keeps working next to the clock.</string>
+    <string name="foco_pc_salir_no">Stay focused</string>
+    <string name="foco_pc_bandeja">Antivagos is still open</string>
+    <string name="foco_pc_bandeja_texto">It is next to the Windows clock. To close it completely, right-click its icon and choose «Quit».</string>
+    <string name="foco_pc_no_contesta">Your other devices are not answering</string>
+    <string name="foco_pc_no_contesta_texto">You can pass the timer to your phone with a QR code.</string>
+    <string name="foco_pc_no_avisar">Do not tell me again</string>
+    <string name="foco_pc_qr_sync_texto">Open the phone camera, point it at the QR code and tap the link. The phone must already be paired.</string>
 </resources>

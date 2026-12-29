@@ -37,10 +37,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ApplicationScope
+import androidx.compose.ui.window.Notification
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.isTraySupported
+import androidx.compose.ui.window.rememberTrayState
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
@@ -49,8 +51,12 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.nsh07.pomodoro.data.StateRepository
+import org.nsh07.pomodoro.foco.AlmacenEscritorio
+import org.nsh07.pomodoro.foco.PrimerUso
 import org.nsh07.pomodoro.foco.Ventana
 import org.nsh07.pomodoro.foco.winui.BarraWin
+import org.nsh07.pomodoro.foco.winui.DialogoSalir
+import org.nsh07.pomodoro.foco.winui.GuiaWin
 import org.nsh07.pomodoro.foco.winui.LocalWin
 import org.nsh07.pomodoro.ui.AppScreen
 import org.nsh07.pomodoro.ui.LocalContentWindowInsets
@@ -60,6 +66,8 @@ import org.nsh07.pomodoro.utils.OS
 import org.nsh07.pomodoro.utils.currentOS
 import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.app_name
+import tomato.shared.generated.resources.foco_pc_bandeja
+import tomato.shared.generated.resources.foco_pc_bandeja_texto
 import tomato.shared.generated.resources.logo
 
 @Composable
@@ -75,6 +83,19 @@ fun ApplicationScope.AppWindow(
 
     val pedida by Ventana.pedida.collectAsState()
     LaunchedEffect(pedida) { if (pedida > 0) stateRepository.windowVisible.value = true }
+
+    val almacen = koinInject<AlmacenEscritorio>()
+    val bandeja = rememberTrayState()
+    val aviso = Notification(
+        stringResource(Res.string.foco_pc_bandeja), stringResource(Res.string.foco_pc_bandeja_texto)
+    )
+    val cerrar = {
+        stateRepository.windowVisible.value = false
+        if (isTraySupported && !almacen.bandejaExplicada) {
+            almacen.bandejaExplicada = true
+            bandeja.sendNotification(aviso)
+        }
+    }
 
     val windowViewModelStoreOwner = remember {
         object : ViewModelStoreOwner {
@@ -97,14 +118,14 @@ fun ApplicationScope.AppWindow(
         }
     ) {
         if (isTraySupported) {
-            AppSystemTray()
+            AppSystemTray(bandeja)
         }
 
         if (windowVisible) {
             key(customWindowDecor) {
                 Window(
                     state = windowState,
-                    onCloseRequest = { stateRepository.windowVisible.update { false } },
+                    onCloseRequest = cerrar,
                     title = stringResource(Res.string.app_name),
                     icon = painterResource(Res.drawable.logo),
                     undecorated = customWindowDecorsEnabled,
@@ -149,7 +170,12 @@ fun ApplicationScope.AppWindow(
                                 )
                                 .background(if (currentOS == OS.WINDOWS) LocalWin.current.fondo else colorScheme.surface)
                         ) {
-                            AppScreen(isAODEnabled = settingsState.aodEnabled)
+                            val primerUso = koinInject<PrimerUso>()
+                            val paso by primerUso.paso.collectAsState()
+                            paso?.let { GuiaWin(primerUso, it) }
+                                ?: AppScreen(isAODEnabled = settingsState.aodEnabled)
+                            val saliendo by Ventana.saliendo.collectAsState()
+                            if (saliendo) DialogoSalir({ Ventana.preguntarSalir(false) }, ::exitApplication)
 
                             AnimatedVisibility(
                                 windowState.placement != WindowPlacement.Fullscreen &&
@@ -165,7 +191,7 @@ fun ApplicationScope.AppWindow(
                                             windowState.placement = WindowPlacement.Maximized
                                         else windowState.placement = WindowPlacement.Floating
                                     },
-                                    onClose = { stateRepository.windowVisible.update { false } }
+                                    onClose = cerrar
                                 )
                             }
                         }

@@ -20,13 +20,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.nayuki.qrcodegen.QrCode
 import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.nsh07.pomodoro.foco.winui.BotonWin
 import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.foco_pc_ocultar
 import tomato.shared.generated.resources.foco_pc_qr
 import tomato.shared.generated.resources.foco_pc_qr_oculta
+import tomato.shared.generated.resources.foco_pc_qr_sync_texto
 import tomato.shared.generated.resources.foco_pc_qr_texto
+import tomato.shared.generated.resources.foco_qr_titulo
 
 /** Lo que tarda en ocultarse solo */
 internal const val SEGUNDOS_QR = 60
@@ -60,7 +63,16 @@ internal fun DibujoQr(enlace: String, modifier: Modifier = Modifier) {
 
 /** El QR lleva el código: solo sale al pedirlo, se oculta solo y no se deja capturar. */
 @Composable
-internal fun DialogoQr(codigo: String, cerrar: () -> Unit) {
+internal fun DialogoQr(codigo: String, cerrar: () -> Unit) =
+    DialogoConQr(Res.string.foco_pc_qr, Res.string.foco_pc_qr_texto, cerrar) { enlaceDeEmparejar(codigo) }
+
+/** El de sincronizar, cuando el móvil no contesta por la red. Se rehace mientras se ve: la cuenta corre. */
+@Composable
+internal fun DialogoQrDeSincronizar(foco: Control, cerrar: () -> Unit) =
+    DialogoConQr(Res.string.foco_qr_titulo, Res.string.foco_pc_qr_sync_texto, cerrar) { foco.enlaceDeAhora() }
+
+@Composable
+private fun DialogoConQr(titulo: StringResource, texto: StringResource, cerrar: () -> Unit, enlace: () -> String?) {
     var quedan by remember { mutableIntStateOf(SEGUNDOS_QR) }
     LaunchedEffect(Unit) {
         cuentaAtras { quedan = it }
@@ -69,14 +81,14 @@ internal fun DialogoQr(codigo: String, cerrar: () -> Unit) {
     SinCapturas()
     AlertDialog(
         onDismissRequest = cerrar,
-        title = { Text(stringResource(Res.string.foco_pc_qr)) },
+        title = { Text(stringResource(titulo)) },
         text = {
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                DibujoQr(enlaceDeEmparejar(codigo), Modifier.size(260.dp))
-                Text(stringResource(Res.string.foco_pc_qr_texto))
+                remember(quedan / 5) { enlace() }?.let { DibujoQr(it, Modifier.size(260.dp)) }
+                Text(stringResource(texto))
                 Text(stringResource(Res.string.foco_pc_qr_oculta, quedan))
             }
         },

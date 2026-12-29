@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,8 +41,10 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import org.nsh07.pomodoro.foco.AlmacenEscritorio
 import org.nsh07.pomodoro.foco.Cara
 import org.nsh07.pomodoro.foco.DatosTemporizador
+import org.nsh07.pomodoro.foco.DialogoQrDeSincronizar
 import org.nsh07.pomodoro.foco.Escritorio
 import org.nsh07.pomodoro.foco.Marca
 import org.nsh07.pomodoro.foco.SituacionPc
@@ -58,7 +61,11 @@ import tomato.shared.generated.resources.foco_pc_hacer_fallo
 import tomato.shared.generated.resources.foco_pc_hacer_noticias
 import tomato.shared.generated.resources.foco_pc_hacer_red
 import tomato.shared.generated.resources.foco_pc_hacer_servicio
+import tomato.shared.generated.resources.foco_pc_no_avisar
+import tomato.shared.generated.resources.foco_pc_no_contesta
+import tomato.shared.generated.resources.foco_pc_no_contesta_texto
 import tomato.shared.generated.resources.foco_pc_sin_noticias
+import tomato.shared.generated.resources.foco_pc_ver
 import tomato.shared.generated.resources.foco_pc_sin_red
 import tomato.shared.generated.resources.foco_pc_sospecha
 import tomato.shared.generated.resources.foco_pc_vigila
@@ -182,7 +189,31 @@ internal fun TemporizadorWin(datos: DatosTemporizador) {
                     }
                 }
             }
+            SinRespuesta()
             Situacion(datos)
+        }
+    }
+}
+
+/** Como el aviso de Linux: si no contestan, ofrece el QR. */
+@Composable
+private fun SinRespuesta() {
+    val foco = koinInject<Escritorio>().control
+    val almacen = koinInject<AlmacenEscritorio>()
+    var conQr by remember { mutableStateOf(false) }
+    val callados by produceState(false) {
+        while (true) {
+            value = foco.sinRespuesta() && !almacen.sinAvisoQr
+            delay(1_000)
+        }
+    }
+    if (conQr) DialogoQrDeSincronizar(foco) { conQr = false }
+    if (callados) Tarjeta {
+        FilaWin(stringResource(Res.string.foco_pc_no_contesta), stringResource(Res.string.foco_pc_no_contesta_texto), Icono.QR) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                BotonWin(stringResource(Res.string.foco_pc_ver)) { conQr = true }
+                BotonWin(stringResource(Res.string.foco_pc_no_avisar)) { almacen.sinAvisoQr = true }
+            }
         }
     }
 }

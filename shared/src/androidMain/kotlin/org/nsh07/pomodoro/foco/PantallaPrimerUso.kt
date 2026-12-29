@@ -1,5 +1,6 @@
 package org.nsh07.pomodoro.foco
 
+import android.animation.ValueAnimator
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -79,7 +80,7 @@ fun PantallaPrimerUso(primerUso: PrimerUso, paso: Paso) {
                         .fillMaxWidth()
                         .verticalScroll(rememberScrollState())
                 ) {
-                    DibujoGuia(paso)
+                    DibujoGuia(paso, ValueAnimator.areAnimatorsEnabled())
                     Text(
                         stringResource(Res.string.foco_paso, paso.ordinal + 1, Paso.entries.size),
                         style = typography.labelLarge,

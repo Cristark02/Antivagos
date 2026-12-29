@@ -57,6 +57,7 @@ import org.nsh07.pomodoro.foco.Escritorio
 import org.nsh07.pomodoro.foco.Guardia
 import org.nsh07.pomodoro.foco.ServicioWindows
 import org.nsh07.pomodoro.foco.ServiciosPc
+import org.nsh07.pomodoro.foco.PrimerUso
 import org.nsh07.pomodoro.foco.abrirRedEscritorio
 import org.nsh07.pomodoro.foco.direccionDeSalida
 import org.nsh07.pomodoro.foco.hayRestos
@@ -106,6 +107,8 @@ val servicesModule = module {
 }
 
 val focoModule = module {
+    single { AlmacenEscritorio(File(FileKit.filesDir.path, "foco.properties")) }
+    single { get<AlmacenEscritorio>().let { PrimerUso(it) { it.codigo != null } } }
     single<Escritorio> {
         val ayudante = get<DesktopTimerHelper>()
         val servicio = ServicioWindows(
@@ -114,7 +117,7 @@ val focoModule = module {
         val hosts = File(System.getenv("SystemRoot") ?: "/nada", "System32/drivers/etc/hosts")
         Escritorio(
             timer = get<TimerManager>(),
-            almacen = AlmacenEscritorio(File(FileKit.filesDir.path, "foco.properties")),
+            almacen = get<AlmacenEscritorio>(),
             abrir = ::abrirRedEscritorio,
             salida = ::direccionDeSalida,
             guardia = Guardia(servicio::pedir, { System.nanoTime() / 1_000_000 }) { hayRestos(hosts) },

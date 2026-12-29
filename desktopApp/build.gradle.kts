@@ -42,7 +42,7 @@ compose.desktop {
             packageVersion = libs.versions.app.versionName.get()
             description = "Minimalist, data-oriented pomodoro timer"
             copyright = "Copyright (c) 2025-2026 Nishant Mishra"
-            vendor = "Nishant Mishra"
+            vendor = "Antivagos"
             licenseFile.set(project.file("../LICENSE"))
 
             // Required by FileKit / dbus-java-transport-native-unixsocket on Linux

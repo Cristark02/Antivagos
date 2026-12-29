@@ -24,12 +24,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.Tray
+import androidx.compose.ui.window.TrayState
 import kotlinx.coroutines.flow.update
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.nsh07.pomodoro.data.StateRepository
+import org.nsh07.pomodoro.foco.Escritorio
+import org.nsh07.pomodoro.foco.SituacionPc
+import org.nsh07.pomodoro.foco.Ventana
+import org.nsh07.pomodoro.foco.caraDe
+import org.nsh07.pomodoro.foco.winui.palabraDe
 import org.nsh07.pomodoro.ui.timerScreen.viewModel.TimerAction
 import org.nsh07.pomodoro.ui.timerScreen.viewModel.TimerMode
 import org.nsh07.pomodoro.ui.timerScreen.viewModel.TimerViewModel
@@ -37,14 +43,13 @@ import org.nsh07.pomodoro.utils.OS
 import org.nsh07.pomodoro.utils.currentOS
 import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.app_name
+import tomato.shared.generated.resources.foco_pc_abrir
+import tomato.shared.generated.resources.foco_pc_salir
 import tomato.shared.generated.resources.focus
 import tomato.shared.generated.resources.infinite
-import tomato.shared.generated.resources.logo
 import tomato.shared.generated.resources.long_break
 import tomato.shared.generated.resources.min_remaining_notification
-import tomato.shared.generated.resources.open_tomato
 import tomato.shared.generated.resources.paused
-import tomato.shared.generated.resources.quit_tomato
 import tomato.shared.generated.resources.restart
 import tomato.shared.generated.resources.short_break
 import tomato.shared.generated.resources.skip
@@ -56,13 +61,14 @@ import kotlin.text.Typography.middleDot
 
 @Composable
 fun ApplicationScope.AppSystemTray(
+    estado: TrayState,
     timerViewModel: TimerViewModel = koinViewModel(),
     stateRepository: StateRepository = koinInject()
 ) {
     val timerState by timerViewModel.timerState.collectAsState()
 
-    val openTomato = stringResource(Res.string.open_tomato)
-    val quitTomato = stringResource(Res.string.quit_tomato)
+    val openTomato = stringResource(Res.string.foco_pc_abrir)
+    val quitTomato = stringResource(Res.string.foco_pc_salir)
     val infiniteString = stringResource(Res.string.infinite)
     val pausedString = stringResource(Res.string.paused)
     val stopString = stringResource(Res.string.stop)
@@ -87,13 +93,17 @@ fun ApplicationScope.AppSystemTray(
     val remainingTimeStr = stringResource(Res.string.min_remaining_notification, remainingTimeS)
 
     val trayIcon = painterResource(
-        if (currentOS == OS.WINDOWS) Res.drawable.logo
+        if (currentOS == OS.WINDOWS) caraDe(timerState).dibujo
         else Res.drawable.tomato_logo_notification
     )
 
+    val foco = koinInject<Escritorio>()
     Tray(
         icon = trayIcon,
-        tooltip = stringResource(Res.string.app_name),
+        state = estado,
+        // La cara, siempre con su texto
+        tooltip = stringResource(Res.string.app_name) + " $middleDot $timerModeStr $middleDot " +
+                stringResource(palabraDe(caraDe(timerState))),
         onAction = { stateRepository.windowVisible.update { true } }
     ) {
         if (!timerState.alarmRinging) {
@@ -116,6 +126,8 @@ fun ApplicationScope.AppSystemTray(
         }
         Separator()
         Item(openTomato) { stateRepository.windowVisible.update { true } }
-        Item(quitTomato, onClick = ::exitApplication)
+        Item(quitTomato) {
+            if (foco.situacion.value == SituacionPc.BLOQUEANDO) Ventana.preguntarSalir(true) else exitApplication()
+        }
     }
 }

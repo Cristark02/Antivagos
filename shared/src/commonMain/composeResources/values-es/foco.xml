@@ -185,4 +185,15 @@
     <string name="foco_pc_equipos">Tus otros equipos</string>
     <string name="foco_pc_aplicacion">Aplicación</string>
     <string name="foco_pc_cambiar_codigo">Ver o cambiar el código</string>
+    <string name="foco_pc_abrir">Abrir Antivagos</string>
+    <string name="foco_pc_salir">Salir</string>
+    <string name="foco_pc_salir_titulo">¿Salir en pleno foco?</string>
+    <string name="foco_pc_salir_texto">Antivagos dejará de bloquear en este ordenador. Si solo quieres quitar la ventana, ciérrala: sigue trabajando junto al reloj.</string>
+    <string name="foco_pc_salir_no">Seguir en foco</string>
+    <string name="foco_pc_bandeja">Antivagos sigue abierto</string>
+    <string name="foco_pc_bandeja_texto">Está junto al reloj de Windows. Para cerrarlo del todo, clic derecho en su icono y «Salir».</string>
+    <string name="foco_pc_no_contesta">Tus otros equipos no contestan</string>
+    <string name="foco_pc_no_contesta_texto">Puedes pasarle el temporizador al móvil con un QR.</string>
+    <string name="foco_pc_no_avisar">No volver a avisar</string>
+    <string name="foco_pc_qr_sync_texto">Abre la cámara del móvil, apunta al QR y toca el enlace que sale. El móvil tiene que estar ya emparejado.</string>
 </resources>

@@ -1,6 +1,5 @@
 package org.nsh07.pomodoro.foco
 
-import android.animation.ValueAnimator
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,11 +26,11 @@ import org.jetbrains.compose.resources.painterResource
 
 private val LINEA = Stroke(width = 4f, cap = StrokeCap.Round)
 
-/** El dibujo de un paso. Se mueve una vez y se queda en la imagen final; quieto si así está el móvil. */
+/** El dibujo de un paso. Se mueve una vez y se queda en la imagen final; quieto si no se quieren animaciones. */
 @Composable
-fun DibujoGuia(paso: Paso, modifier: Modifier = Modifier) {
+fun DibujoGuia(paso: Paso, animado: Boolean, modifier: Modifier = Modifier) {
     var t by remember(paso) { mutableFloatStateOf(0f) }
-    LaunchedEffect(paso) { animarGuia(ValueAnimator.areAnimatorsEnabled()) { t = it } }
+    LaunchedEffect(paso) { animarGuia(animado) { t = it } }
     val tinta = colorScheme.onSurface
     val acento = colorScheme.primary
     val logo = painterResource(Cara.FOCO.dibujo)

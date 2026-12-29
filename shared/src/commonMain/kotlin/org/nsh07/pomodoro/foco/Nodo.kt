@@ -94,6 +94,12 @@ class Nodo(
     /** False si aún no se ha oído a nadie o el último cambio no tuvo ack. */
     fun peerVisto(): Boolean = cerrojo.withLock { peerVisto }
 
+    /** Si el último cambio hecho aquí sigue sin ack pasado el plazo. Si llega tarde, deja de decirlo. */
+    fun sinRespuesta(): Boolean = cerrojo.withLock { sinConfirmar && limiteAck == null }
+
+    /** El mensaje state de ahora mismo, para el QR. Null si aún no se conoce ningún cambio. */
+    fun firmado(): ByteArray? = cerrojo.withLock { if (autor.isEmpty()) null else mensaje() }
+
     /** Procesa un mensaje de la red. Lo que no esté bien firmado se ignora. */
     fun recibir(datos: ByteArray) {
         val m = Mensaje.abrir(datos, clave) ?: return
@@ -213,14 +219,14 @@ class Nodo(
                 .coerceAtMost(maxOf(estado.duration, estado.elapsed))
         )
 
-    private fun enviarEstado() {
+    private fun enviarEstado() = enviar(mensaje())
+
+    private fun mensaje(): ByteArray {
         val e = actual()
-        enviar(
-            Mensaje(
-                Mensaje.STATE, rev, autor, e.mode.name.lowercase(), e.status.name.lowercase(),
-                e.elapsed, e.duration
-            ).firmar(clave)
-        )
+        return Mensaje(
+            Mensaje.STATE, rev, autor, e.mode.name.lowercase(), e.status.name.lowercase(),
+            e.elapsed, e.duration
+        ).firmar(clave)
     }
 
     private companion object {

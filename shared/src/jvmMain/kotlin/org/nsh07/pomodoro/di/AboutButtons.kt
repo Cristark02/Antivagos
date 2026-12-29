@@ -32,11 +32,8 @@ import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
 import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
 import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.bmc
-import tomato.shared.generated.resources.bmc_desc
-import tomato.shared.generated.resources.help_with_translation
-import tomato.shared.generated.resources.help_with_translation_desc
+import tomato.shared.generated.resources.foco_apoyo
 import tomato.shared.generated.resources.open_in_browser
-import tomato.shared.generated.resources.weblate
 
 @Composable
 fun TopButton(modifier: Modifier = Modifier) {
@@ -52,32 +49,15 @@ fun TopButton(modifier: Modifier = Modifier) {
             )
         },
         content = { Text(stringResource(Res.string.bmc)) },
-        supportingContent = { Text(stringResource(Res.string.bmc_desc)) },
+        supportingContent = { Text(stringResource(Res.string.foco_apoyo, "Nishant Mishra")) },
         trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
-        shapes = segmentedListItemShapes(0, 2),
+        shapes = segmentedListItemShapes(0, 1),
         colors = listItemColors,
         modifier = modifier
     )
 }
 
+/** Foco: aquí Tomato pide ayuda para traducirse, y Foco no está en su Weblate. */
 @Composable
-fun BottomButton(modifier: Modifier = Modifier) {
-    val uriHandler = LocalUriHandler.current
-    SegmentedListItem(
-        onClick = { uriHandler.openUri("https://hosted.weblate.org/engage/tomato/") },
-        leadingContent = {
-            Icon(
-                painterResource(Res.drawable.weblate),
-                tint = colorScheme.secondary,
-                contentDescription = null,
-                modifier = Modifier.size(24.dp)
-            )
-        },
-        content = { Text(stringResource(Res.string.help_with_translation)) },
-        supportingContent = { Text(stringResource(Res.string.help_with_translation_desc)) },
-        trailingContent = { Icon(painterResource(Res.drawable.open_in_browser), null) },
-        shapes = segmentedListItemShapes(1, 2),
-        colors = listItemColors,
-        modifier = modifier
-    )
-}
+@Suppress("UNUSED_PARAMETER")
+fun BottomButton(modifier: Modifier = Modifier) = Unit

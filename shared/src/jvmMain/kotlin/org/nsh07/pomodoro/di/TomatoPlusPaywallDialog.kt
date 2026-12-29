@@ -43,9 +43,9 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.nsh07.pomodoro.ui.theme.LocalAppFonts
 import tomato.shared.generated.resources.Res
+import tomato.shared.generated.resources.app_name
 import tomato.shared.generated.resources.bmc
-import tomato.shared.generated.resources.tomato_foss
-import tomato.shared.generated.resources.tomato_foss_desc
+import tomato.shared.generated.resources.foco_apoyo_texto
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,14 +74,14 @@ fun TomatoPlusPaywallDialog(
                 )
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    stringResource(Res.string.tomato_foss),
+                    stringResource(Res.string.app_name),
                     style = typography.headlineSmall,
                     fontFamily = LocalAppFonts.current.topBarTitle,
                     color = colorScheme.onSurface
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    stringResource(Res.string.tomato_foss_desc, "BuyMeACoffee"),
+                    stringResource(Res.string.foco_apoyo_texto, "Nishant Mishra"),
                     textAlign = TextAlign.Center,
                     color = colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 24.dp)
