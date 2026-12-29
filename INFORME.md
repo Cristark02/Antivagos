@@ -1,3 +1,23 @@
+# Resumen (29 de diciembre de 2026, al cerrar el bloque 17: versión 2.1.0)
+
+**Los 19 bloques están cerrados. Lo principal funciona en un Pixel 7a con Android 17 y en el PC del usuario.** En otros equipos no se ha probado.
+
+- **Funciona de verdad**, visto por el usuario:
+  - Emparejar, con código o QR, y empezar, pausar, seguir y parar en los dos sentidos.
+  - El bloqueo: nombres de webs en el móvil, apps tapadas e Instagram en el navegador del PC.
+  - La ventana de Linux, el `.deb` (instalar y actualizar) y la guía rápida.
+  - Reiniciar el móvil a medio foco: sigue solo, vuelve a bloquear y no suma el tiempo apagado.
+- **Solo pasa tests**: desinstalar y purgar el `.deb`, saltar de fase, los cortes de red, la suspensión y la app en inglés.
+- **No se sabe**: si las webs se bloquean con datos móviles, cómo aguanta horas en segundo plano, cuánta batería gasta y si funciona la versión reducida del APK, que compila pero nunca se ha ejecutado.
+- **Falta**: subir la rama y publicar el `.deb` y el APK.
+- **Qué tienes que hacer tú, en orden**:
+  1. Renombrar el repositorio de GitHub a Antivagos y subir la rama. Hasta entonces, los enlaces de la app no abren lo nuevo.
+  2. Seguir `PRUEBAS.md`: 10 pasos, los tres primeros son los que importan.
+  3. Si quieres publicar: crear tu clave de firma, guardar una copia fuera del equipo y crear el APK (paso 3 de `PRUEBAS.md`). Después, Releases con la etiqueta `foco-2.1.0`.
+  4. Opcional: avisar a los autores (`foco/docs/aviso.md`) y F-Droid (`foco/docs/fdroid.md`).
+
+Los números de `PRUEBAS.md` que citan los informes de abajo son los de cuando se escribieron.
+
 # Resumen (28 de diciembre de 2026, al cerrar el bloque 13)
 
 **Los catorce bloques están escritos. La sincronización y el bloqueo por nombres del móvil funcionan en equipos reales; la ventana de Linux, el `.deb` y lo nuevo del móvil solo han pasado tests.**
@@ -454,3 +474,25 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
 - **Cambios respecto al plan**:
   - La sección única de bloqueo no estaba en el plan. A cambio, ya no se puede bloquear solo la web o solo la app de una red.
   - El arreglo del aviso de espera tampoco estaba.
+
+## 17 Cierre de la versión 2.1
+
+- **Hecho**:
+  - Repaso de lo cambiado desde el bloque 14: permisos, apps protegidas, batería, privacidad y licencias. Sin fallos importantes.
+  - Al reiniciar el móvil a medio foco, el tiempo apagado ya no suma en las estadísticas (`TimerManager.kt`).
+  - Versión 2.1.0 en los dos equipos y `build/foco_2.1.0_amd64.deb`.
+  - Al día `README.md`, `PRIVACY.md`, la ficha de `fastlane/`, `foco/docs/arquitectura.md` y `foco/docs/fdroid.md`. `CREDITS.md` y `foco/docs/permisos.md` se revisaron y no hizo falta cambiarlos.
+  - `PRUEBAS.md`, de 14 pasos a 10.
+- **Comprobado**:
+  - El usuario, en su PC: «va perfe», tras una lista con actualizar el `.deb`, ver la versión, seguir conectado e Instagram en el navegador. En su Pixel: «todo ha funcionado genial», tras reiniciar a medio foco. No contestó punto por punto, ni dijo qué navegador usa ni cuántos minutos sumaron las estadísticas.
+  - Las cuatro partes de `scripts/test.sh todo` pasan desde clones limpios, lanzadas por separado y a la vez. Los tests nuevos demuestran que no se suma el tiempo apagado, tampoco con dos reinicios, y que no se pierde lo hecho antes de una pausa.
+  - Se comparó línea a línea lo añadido con el código de Mindful: solo coinciden líneas corrientes de Android.
+  - La versión reducida del APK compila.
+  - NO demuestran: el gasto de batería, que solo se ha mirado leyendo el código, ni que la versión reducida funcione. La comparación con Mindful no vería código copiado y reescrito.
+- **Pendiente que puede hacer Claude**: la causa de los dos tests de Kotlin que fallan a veces, anotados en el bloque 14. Esta vez pasaron.
+- **Pendiente que necesita al usuario**: lo del resumen de arriba.
+- **Revisar en el futuro**:
+  - Tras un reinicio se pierde hasta un minuto de estadísticas: el medido desde el último guardado.
+  - Si Focus Timer rechaza la orden de empezar, `foco` podría tomar la siguiente fase automática por un cambio del usuario (`foco/pc/focustimer/puente.go`). Visto al leer el código; no se ha reproducido ni cambiado.
+- **Cambios respecto al plan**:
+  - Las capturas del PC se rehicieron, pero solo cambió la de «Acerca de»: las del README ya estaban al día.

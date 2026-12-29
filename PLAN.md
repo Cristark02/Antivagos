@@ -20,13 +20,13 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 15 Linux: una sola ventana
 - [x] 16 Guía rápida animada en los dos
 - [x] 18 Antivagos: nombre, logo y estética común
-- [~] 17 Cierre de la versión 2.1
+- [x] 17 Cierre de la versión 2.1
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 3 (bloques 14 a 18). Cerrados del 14 al 16 y el 18, vistos por el usuario. Queda el 17, que cierra la versión 2.1. Su Pixel lleva lo último del 18; su PC, el `.deb` 2.0.1 rehecho con el logo nuevo. Para actualizar sin subir la versión, `sudo apt install --reinstall`.
-- GitHub: quiere una portada cuidada. El README ya tiene capturas de los dos. En el 17, dale también la descripción corta y las etiquetas del repositorio, y guíale para renombrarlo a Antivagos y subir la rama (lo hace él). Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
+- FASE 3 cerrada con la versión 2.1.0. No quedan bloques. El PC y el Pixel del usuario la llevan; en el Pixel es la de pruebas (`app.foco.pomodoro.debug`).
+- GitHub: el usuario tiene los pasos para renombrarlo a Antivagos y subir `dev`. Mira `git remote -v` antes de suponer que lo ha hecho. Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
 - Capturas del móvil: `Configuración` enseña el código de emparejamiento. Abre la app con `am start --activity-clear-task`, que cae en el temporizador. `uiautomator` no lee sus pantallas.

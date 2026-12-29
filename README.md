@@ -119,9 +119,9 @@ Pon las mismas duraciones en el ordenador (en Antivagos, «Ajustes» → «Cambi
 - Los mensajes entre equipos van firmados, pero no cifrados: alguien en tu wifi podría ver en qué fase estás.
 
 **Qué se ha probado**
-- En un Pixel 7a con Android 17 y un ordenador, en la misma wifi: emparejar, empezar, pausar, seguir y parar en los dos sentidos, en menos de 2 s, y que `instagram.com` y `tiktok.com` dejan de resolverse en el móvil durante el foco. También que las apps de TikTok, X e Instagram se tapan al momento, con wifi y con datos, y vuelven al parar; el paquete `.deb`, un pomodoro con su descanso desde la ventana de Linux, la guía rápida y emparejar y sincronizar con el QR, también sin wifi.
-- Solo con pruebas automáticas o simuladas: desinstalar el paquete, seguir un foco tras reiniciar el móvil, los cortes de red y la app en inglés.
-- Sin comprobar: el bloqueo de webs con datos móviles, el de los navegadores del ordenador, varias horas en segundo plano, el gasto de batería, otros móviles y otras versiones de Android. La lista está en [pruebas a mano](PRUEBAS.md).
+- En un Pixel 7a con Android 17 y un ordenador, en la misma wifi: emparejar, empezar, pausar, seguir y parar en los dos sentidos, en menos de 2 s, y que `instagram.com` y `tiktok.com` dejan de resolverse en el móvil durante el foco. También que las apps de TikTok, X e Instagram se tapan al momento, con wifi y con datos, y vuelven al parar; el paquete `.deb`, un pomodoro con su descanso desde la ventana de Linux, la guía rápida, emparejar y sincronizar con el QR, también sin wifi, que Instagram no carga en el navegador del ordenador, y que el foco y el bloqueo siguen tras reiniciar el móvil.
+- Solo con pruebas automáticas o simuladas: desinstalar el paquete, los cortes de red y la app en inglés.
+- Sin comprobar: el bloqueo de webs con datos móviles, todos los navegadores, varias horas en segundo plano, el gasto de batería, otros móviles y otras versiones de Android. La lista está en [pruebas a mano](PRUEBAS.md).
 
 **Permisos**
 
