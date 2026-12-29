@@ -23,11 +23,11 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [x] Servicio instalado, app con el código de siempre, y los dos equipos se siguen. Instagram no carga en el foco y vuelve al parar. Sin avisos de Defender.
 - [x] Finalizar solo la app en pleno foco: `hosts`, limpio a los 24 s. Finalizar también el servicio: Windows lo reinicia y limpia a los 5 s.
 - [ ] **DNS cifrado en Windows.** Con un foco en marcha, Firefox con «DNS sobre HTTPS» en «Protección máxima», y Edge y Chrome con «DNS seguro» y un proveedor elegido → `instagram.com` no carga. Si carga, apuntar en cuál. Dejar los ajustes como estaban.
-- [ ] **Instalador.** Doble clic en `build/Antivagos-2.1.0-setup.exe`, marcando el escritorio → acaba sin errores, abre la app con tu código y ajustes de siempre, sale al buscar «Antivagos» y se puede anclar a la barra. Con ella en la bandeja, abrirla desde el menú Inicio → enseña la ventana, sin un segundo tomate junto al reloj.
-- [ ] **Reinicio a medio foco.** Empezar un foco, comprobar que Instagram no carga y reiniciar → al entrar, el tomate está junto al reloj sin ventana e Instagram carga en un minuto (o sigue bloqueado si el foco sigue en el móvil).
-- [ ] **Corte de luz.** Con todo guardado, foco en marcha y el botón de apagado 10 s → al volver, igual que el anterior.
-- [ ] **Apagar con Inicio rápido.** Foco y «Apagar» normal → 30 s después de entrar, igual que el anterior.
-- [ ] **Desinstalar en pleno foco.** Configuración → Aplicaciones → Antivagos → Desinstalar, y «No» a borrar los datos → Instagram carga en un minuto, y no quedan el acceso del menú Inicio, el servicio, la regla ni la carpeta. Instalar otra vez → sigue emparejado.
+- [x] **Instalador** (16:49, encima del servicio del bloque 19; el usuario lo buscó, lo ancló y sincronizó un foco). Doble clic en `build/Antivagos-2.1.0-setup.exe`, marcando el escritorio → acaba sin errores, abre la app con tu código y ajustes de siempre, sale al buscar «Antivagos» y se puede anclar a la barra. Con ella en la bandeja, abrirla desde el menú Inicio → enseña la ventana, sin un segundo tomate junto al reloj.
+- [ ] **Reinicio a medio foco.** Empezar un foco, comprobar que Instagram no carga y reiniciar → al entrar, el tomate está junto al reloj sin ventana e Instagram carga en un minuto (o sigue bloqueado si el foco sigue en el móvil). El usuario dice que fue bien, pero el registro de este PC no lo recoge: no hay ningún arranque después de las 14:42.
+- [ ] **Corte de luz (sin probar).** Con todo guardado, foco en marcha y el botón de apagado 10 s → al volver, igual que el anterior.
+- [ ] **Apagar con Inicio rápido (sin probar).** Foco y «Apagar» normal → 30 s después de entrar, igual que el anterior.
+- [ ] **Desinstalar en pleno foco.** Configuración → Aplicaciones → Antivagos → Desinstalar, y «No» a borrar los datos → Instagram carga en un minuto, y no quedan el acceso del menú Inicio, el servicio, la regla ni la carpeta. Instalar otra vez → sigue emparejado. El usuario dice que fue bien, pero el registro de este PC no lo recoge: el servicio y su carpeta siguen siendo los creados a las 15:46.
 
 ## Pendiente en el portátil con Linux
 - [ ] `scripts/test.sh go`, `kotlin` y `apk`: Linux y el móvil siguen igual tras el bloque 19.

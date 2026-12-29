@@ -22,8 +22,8 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 18 Antivagos: nombre, logo y estética común
 - [x] 17 Cierre de la versión 2.1
 - [x] 19 Windows: un .exe que sincroniza con el Pixel y bloquea una web
-- [~] 20 Windows: que nada quede bloqueado, e instalador
-- [ ] 21 Windows: la app, con aspecto de Windows, y emparejar con QR
+- [x] 20 Windows: que nada quede bloqueado, e instalador
+- [ ] 21 Windows: emparejar con QR, y después aspecto de Windows
 - [ ] 22 Windows: aguantar el día a día
 - [ ] 23 Windows: cierre
 
@@ -63,8 +63,8 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 4 (Windows): cerrado el 19, sigue el 20, con el usuario delante (`/bloque-conmigo`). FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
-- Windows, bloque 20: todo hecho y con tests; falta que el usuario pruebe el instalador (`PRUEBAS.md`, «Windows»), y entonces se cierra. Se crea con `scripts/instalador.ps1`. Hasta que lo instale, usa la app de `build/windows/Antivagos`, ruta de la regla del cortafuegos: no la borres. El instalador nunca se ha ejecutado como administrador. Los navegadores recuerdan el fallo hasta un minuto: tras desbloquear, espera 90 s antes de decir que no va. Para comprobar una prueba suya, mira `hosts` y el visor de eventos: sus respuestas son cortas.
+- FASE 4 (Windows): cerrados el 19 y el 20, sigue el 21: primero el QR y luego WinUI 3, con el usuario delante (`/bloque-conmigo`). FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
+- Windows: el usuario usa la app instalada en `Archivos de programa\Antivagos`; `build/windows/` ya no hace falta. El instalador se crea con `scripts/instalador.ps1`. Actualizar encima, visto. El usuario dice haber reiniciado a medio foco y desinstalado, pero el registro del PC no lo recoge; el corte de luz, sin probar (`PRUEBAS.md`). Los navegadores recuerdan el fallo hasta un minuto: tras desbloquear, espera 90 s antes de decir que no va. Para comprobar una prueba suya, mira `hosts` y el visor de eventos: sus respuestas son cortas.
 - GitHub: el usuario tiene los pasos para renombrarlo a Antivagos y subir `dev`. Mira `git remote -v` antes de suponer que lo ha hecho. Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.

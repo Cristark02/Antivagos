@@ -535,3 +535,29 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
 - **Cambios respecto al plan**:
   - El reinicio del servicio, que era del 20, se adelantó: el usuario finalizó su proceso y se quedó bloqueado hasta reinstalar.
   - La primera versión tenía una fila que parecía un botón y no hacía nada. Ahora solo informa.
+
+## 20 Windows: que nada quede bloqueado, e instalador
+
+- **Hecho**:
+  - `scripts/instalador.ps1` crea `build/Antivagos-2.1.0-setup.exe` (`foco/pc/windows/antivagos.iss`): menú Inicio, escritorio opcional, desinstalar desde Configuración, el tomate como icono y el servicio incluido. Lleva su propio Java.
+  - Se abre al iniciar sesión, oculto junto al reloj, si se deja la casilla. Abrirlo dos veces enseña la ventana que ya había (`UnaSola.kt`).
+  - Si `hosts` está ocupado, el servicio insiste y no dice que ha desbloqueado. El desinstalador limpia `hosts` también sin el servicio, y si no puede, se detiene.
+  - Si el servicio desaparece con webs bloqueadas, la app lo dice y explica cómo arreglarlo.
+- **Comprobado**:
+  - El usuario: instalar, buscar, anclar y un foco sincronizado. Claude vio en el PC la instalación de las 16:49 encima de la anterior, el servicio en marcha, la regla apuntando a la app instalada y `hosts` igual que antes de empezar el bloque.
+  - Claude: la app empaquetada arranca oculta y no se abre dos veces, con datos temporales.
+  - Los tests instalan, actualizan y desinstalan en una carpeta temporal, sin administrador ni servicio, y comparan las dos limpiezas de `hosts` en cientos de casos.
+  - NO consta: el usuario dice que también reinició a medio foco, desinstaló en pleno foco y reinstaló, todo bien. El registro de este PC no lo recoge: el último arranque es de las 14:42, solo hay un alta del servicio y su carpeta sigue siendo la de las 15:46.
+  - SIN PROBAR: el corte de luz en pleno foco, y «Apagar» normal con Inicio rápido.
+- **Pendiente que puede hacer Claude**: emparejar con QR desde Windows, lo primero del 21. El README de Windows y el aviso de SmartScreen, en el 23.
+- **Pendiente que necesita al usuario**: el corte de luz, apagar con Inicio rápido, y repetir el reinicio y la desinstalación (`PRUEBAS.md`). En su portátil, `scripts/test.sh go`, `kotlin` y `apk`.
+- **Revisar en el futuro**:
+  - `quitar` y el desinstalador no consta que se hayan ejecutado como administrador en un equipo real.
+  - Las reglas para limpiar `hosts` están dos veces, en Go y en el desinstalador: se cambian a la vez.
+  - Si quien da la contraseña de administrador es otra cuenta, el desinstalador no encuentra los datos del usuario y no ofrece borrarlos.
+  - El arranque al iniciar sesión vale para todos los usuarios del PC.
+- **Cambios respecto al plan**:
+  - «Una sola copia» era del 21 y se adelantó: con el arranque oculto habría dos equipos con el mismo id.
+  - El README de Windows pasa entero al 23; ahora solo dice que está en pruebas y qué falta por probar.
+  - Los tests de Kotlin usan su propia carpeta temporal: uno la revisa entera y tropezaba con otros programas.
+  - Se cierra sin que conste todo lo de «Hecho cuando», a petición del usuario.
