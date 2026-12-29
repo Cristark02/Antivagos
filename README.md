@@ -43,7 +43,10 @@ Hay muchos pomodoros, pero casi siempre queda una vía para entrar en Instagram 
 
 - **Sincroniza**: empieza, pausa, salta o para en un equipo y el otro lo sigue, por tu red local.
 - **Bloquea durante el foco**, también en pausa: Instagram, TikTok, X, Facebook y Reddit. Discord y YouTube, si los activas; en el ordenador, el de Discord también cierra su app. En los descansos vuelven.
+- **Tapa apps en el móvil**: marcar una red bloquea su web y su app, y puedes añadir cualquier otra app. Al abrirla sale una pantalla con el tiempo que queda.
+- **Una sola ventana en Linux**: el temporizador, el bloqueo, el móvil y los ajustes. Focus Timer lleva la cuenta por detrás, sin abrir el suyo.
 - **Ofrece un QR** si la red no deja que los equipos se vean: lo lees con la cámara del móvil y se pone al día.
+- **Se explica sola**: una guía rápida de cuatro pantallas, igual en los dos, que puedes saltar o repetir.
 
 Cada parte es opcional. Sin ordenador, la app del móvil funciona sola.
 
@@ -84,10 +87,10 @@ Los ficheros para instalar se publicarán en [Releases](https://github.com/Crist
 Hace falta un Linux con systemd y paquetes `.deb`, y libadwaita 1.2 o posterior: Debian 12 la trae; Ubuntu 22.04, no.
 
 1. Instala [Focus Timer](https://flathub.org/apps/io.github.focustimerhq.FocusTimer) desde Flathub.
-2. Haz doble clic en `foco_2.0.1_amd64.deb` e instálalo.
+2. Haz doble clic en `foco_2.1.0_amd64.deb` e instálalo.
 3. Abre «Antivagos» desde el menú de aplicaciones y pulsa «Activar». Pide la contraseña solo esa vez.
 
-Con terminal, el paso 2 es `sudo apt install ./foco_2.0.1_amd64.deb`.
+Con terminal, el paso 2 es `sudo apt install ./foco_2.1.0_amd64.deb`.
 
 ### En el móvil
 Android 8 o posterior.
@@ -116,9 +119,9 @@ Pon las mismas duraciones en el ordenador (en Antivagos, «Ajustes» → «Cambi
 - Los mensajes entre equipos van firmados, pero no cifrados: alguien en tu wifi podría ver en qué fase estás.
 
 **Qué se ha probado**
-- En un Pixel 7a con Android 17 y un ordenador, en la misma wifi: emparejar, empezar, pausar, seguir y parar en los dos sentidos, en menos de 2 s, y que `instagram.com` y `tiktok.com` dejan de resolverse en el móvil durante el foco. También que las apps de TikTok, X e Instagram se tapan al momento, con wifi y con datos, y vuelven al parar.
-- Solo con pruebas automáticas o simuladas: la ventana de Linux, el paquete `.deb`, la guía rápida y seguir tras reiniciarlo.
-- Sin comprobar: el bloqueo de webs con datos móviles, el de los navegadores del ordenador, saltar de fase y varias horas en segundo plano. La lista está en [pruebas a mano](PRUEBAS.md).
+- En un Pixel 7a con Android 17 y un ordenador, en la misma wifi: emparejar, empezar, pausar, seguir y parar en los dos sentidos, en menos de 2 s, y que `instagram.com` y `tiktok.com` dejan de resolverse en el móvil durante el foco. También que las apps de TikTok, X e Instagram se tapan al momento, con wifi y con datos, y vuelven al parar; el paquete `.deb`, un pomodoro con su descanso desde la ventana de Linux, la guía rápida y emparejar y sincronizar con el QR, también sin wifi.
+- Solo con pruebas automáticas o simuladas: desinstalar el paquete, seguir un foco tras reiniciar el móvil, los cortes de red y la app en inglés.
+- Sin comprobar: el bloqueo de webs con datos móviles, el de los navegadores del ordenador, varias horas en segundo plano, el gasto de batería, otros móviles y otras versiones de Android. La lista está en [pruebas a mano](PRUEBAS.md).
 
 **Permisos**
 

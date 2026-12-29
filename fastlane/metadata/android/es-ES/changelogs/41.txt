@@ -1,0 +1,5 @@
+- Bloqueo por app: durante el foco, una pantalla tapa las apps que elijas. Marcar una red vale para su web y su app.
+- Nombre, logo y colores nuevos: Antivagos.
+- Guía rápida de cuatro pantallas.
+- El aviso «Esperando a tu ordenador» se puede quitar.
+- Si reinicias el móvil a medio foco, el tiempo apagado no cuenta en las estadísticas.

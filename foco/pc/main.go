@@ -23,7 +23,7 @@ import (
 
 const (
 	nombre  = "foco"
-	version = "2.0.1" // la misma que app-versionName, en gradle/libs.versions.toml
+	version = "2.1.0" // la misma que app-versionName, en gradle/libs.versions.toml
 )
 
 func main() {

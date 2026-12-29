@@ -49,7 +49,7 @@ def grupo(carpeta, n):
 
 BASE = {"modo": "focus", "estado": "running", "transcurrido_ms": 396_000, "duracion_ms": 1_500_000, "bloqueo": "si",
         "bloqueo_motivo": "", "movil": "conectado", "movil_hace_s": 2, "focus_timer": True, "red": True,
-        "avisar": True, "version": "2.0.1", "ciclo": 2, "ciclos": 4}
+        "avisar": True, "version": "2.1.0", "ciclo": 2, "ciclos": 4}
 PARADO = {"estado": "stopped", "transcurrido_ms": 0, "duracion_ms": 0, "bloqueo": "no", "ciclo": 0, "ciclos": 0}
 LISTO = {**PARADO, "hechas": 1, "etapas": 4, "proxima_ms": 1_500_000}
 FALLOS = {"bloqueo": "fallo", "bloqueo_motivo": "El servicio de bloqueo no está en marcha.", "movil": "no_contesta", "focus_timer": False, "ciclo": 0, "ciclos": 0}

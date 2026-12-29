@@ -5,8 +5,8 @@ Antivagos no tiene servidor, cuentas, anuncios, analíticas ni informes de error
 ## Qué ve
 - **El temporizador**: fase, estado y tiempo. El móvil y el ordenador se lo cuentan por tu red local.
 - **Los nombres de las webs y servicios que se abren en el móvil** (por ejemplo, `tiktok.com`), solo si activas el bloqueo y solo durante el foco.
-- **Qué app del móvil está abierta**, solo si activas «Bloquear apps», durante el foco (también en pausa) y con la pantalla encendida. Al empezar repasa las últimas 24 horas de avisos de uso de Android, para saber cuál estaba ya abierta. Solo lo tiene en memoria: no lo guarda, no lo registra y no lo envía.
-- **La lista de apps instaladas**, solo si activas «Bloquear apps», para que elijas cuáles.
+- **Qué app del móvil está abierta**, solo si activas «Bloquear distracciones» y le das acceso a los datos de uso, durante el foco (también en pausa) y con la pantalla encendida. Al empezar repasa las últimas 24 horas de avisos de uso de Android, para saber cuál estaba ya abierta. Solo lo tiene en memoria: no lo guarda, no lo registra y no lo envía.
+- **La lista de apps instaladas**, solo al elegir qué apps bloquear.
 
 ## Qué no ve
 - El contenido de lo que visitas, tus mensajes ni tus contraseñas: por la VPN del móvil solo pasan consultas DNS, y de las apps solo sabe cuál está abierta, no lo que haces dentro.

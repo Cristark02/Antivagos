@@ -1,0 +1,5 @@
+- App blocking: during focus, a screen covers the apps you choose. Picking a network covers both its site and its app.
+- New name, logo and colours: Antivagos.
+- Four-screen quick guide.
+- The "waiting for your computer" notice can be dismissed.
+- If you restart the phone mid-focus, the time it was off no longer counts in your statistics.
