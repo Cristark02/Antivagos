@@ -46,7 +46,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import org.nsh07.pomodoro.foco.alineacionDelTitulo
+import org.nsh07.pomodoro.foco.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -155,7 +156,7 @@ fun SharedTransitionScope.StatsMainScreen(
                     {}
                 },
                 subtitle = {},
-                titleHorizontalAlignment = Alignment.CenterHorizontally,
+                titleHorizontalAlignment = alineacionDelTitulo,
                 scrollBehavior = scrollBehavior,
                 colors = topBarColors,
                 windowInsets = WindowInsets()

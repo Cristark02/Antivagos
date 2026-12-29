@@ -17,6 +17,9 @@
 
 package org.nsh07.pomodoro.ui
 
+import org.jetbrains.compose.resources.getString
+import tomato.shared.generated.resources.Res
+import tomato.shared.generated.resources.default_name
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
@@ -102,7 +105,7 @@ actual fun rememberRingtonePickerLauncherCallback(
 
 @Composable
 actual fun rememberRingtoneNameProviderCallback(): suspend (String?) -> String = { path ->
-    path?.let { PlatformFile(it).name } ?: "..."
+    path?.takeIf { it != "null" }?.let { PlatformFile(it).name } ?: getString(Res.string.default_name)
 }
 
 actual fun Modifier.hideCursor(): Modifier {

@@ -173,4 +173,16 @@
     <string name="foco_pc_sin_servicio">Not blocking: the Antivagos service is missing</string>
     <string name="foco_pc_fallo">Not blocking: Windows won’t allow changes to the hosts file</string>
     <string name="foco_pc_restos">The Antivagos service is missing and some websites are still blocked. Reinstall Antivagos, or uninstall it, to unblock them.</string>
+    <string name="foco_pc_activado">On</string>
+    <string name="foco_pc_desactivado">Off</string>
+    <string name="foco_pc_vigila">Watching you</string>
+    <string name="foco_pc_sospecha">Suspicious</string>
+    <string name="foco_pc_en_paz">Leaving you alone</string>
+    <string name="foco_pc_hacer_servicio">Install Antivagos again with its installer. The timer still works.</string>
+    <string name="foco_pc_hacer_fallo">Your antivirus may be protecting that file. Allow Antivagos in it or restart the computer.</string>
+    <string name="foco_pc_hacer_red">Connect to the same network as your other devices. Blocking still works.</string>
+    <string name="foco_pc_hacer_noticias">Open Antivagos on them. If nothing changes, set this network to «Private» in Windows and turn off your VPN, if you use one.</string>
+    <string name="foco_pc_equipos">Your other devices</string>
+    <string name="foco_pc_aplicacion">App</string>
+    <string name="foco_pc_cambiar_codigo">See or change the code</string>
 </resources>

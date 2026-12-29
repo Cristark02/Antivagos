@@ -27,6 +27,9 @@ import androidx.compose.ui.graphics.Color
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.material3.rememberDynamicColorScheme
 import org.nsh07.pomodoro.foco.esquemaDeMarca
+import org.nsh07.pomodoro.foco.winui.TemaWin
+import org.nsh07.pomodoro.utils.OS
+import org.nsh07.pomodoro.utils.currentOS
 
 @Composable
 actual fun TomatoTheme(
@@ -36,6 +39,12 @@ actual fun TomatoTheme(
     blackTheme: Boolean,
     content: @Composable () -> Unit
 ) {
+    if (currentOS == OS.WINDOWS) {
+        CustomColors.black = blackTheme && darkTheme
+        TemaWin(darkTheme, seedColor, blackTheme && darkTheme, content)
+        return
+    }
+
     val colorScheme = when {
         darkTheme -> darkScheme
         else -> lightScheme

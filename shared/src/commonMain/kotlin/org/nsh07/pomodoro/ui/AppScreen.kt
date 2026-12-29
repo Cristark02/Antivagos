@@ -58,6 +58,8 @@ import androidx.window.core.layout.WindowSizeClass
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.nsh07.pomodoro.di.FlavorUI
+import org.nsh07.pomodoro.foco.DatosTemporizador
+import org.nsh07.pomodoro.foco.LocalAspecto
 import org.nsh07.pomodoro.ui.settingsScreen.SettingsScreenRoot
 import org.nsh07.pomodoro.ui.settingsScreen.components.CreateTopicBottomSheet
 import org.nsh07.pomodoro.ui.settingsScreen.viewModel.SettingsViewModel
@@ -103,8 +105,9 @@ fun AppScreen(
     val backStack = timerViewModel.rootBackstack
     val currentRoute = backStack.lastOrNull()
     val isAod = currentRoute is Screen.AOD
-    val showNavigationRail = isMediumOrWider && !isAod
-    val showFloatingNavigationBar = !isMediumOrWider && !isAod
+    val aspecto = LocalAspecto.current
+    val showNavigationRail = (isMediumOrWider || aspecto != null) && !isAod
+    val showFloatingNavigationBar = !showNavigationRail && !isAod
 
     val railState = rememberWideNavigationRailState(
         initialValue = if (isLargeOrWider) WideNavigationRailValue.Expanded
@@ -189,7 +192,8 @@ fun AppScreen(
                 exit = shrinkHorizontally(motionScheme.slowSpatialSpec()) +
                         fadeOut(motionScheme.defaultEffectsSpec())
             ) {
-                AppNavigationRail(
+                if (aspecto != null) aspecto.Menu(mainScreens, currentRoute, onSelectNavItem)
+                else AppNavigationRail(
                     railState = railState,
                     mainScreens = mainScreens,
                     selectedRoute = currentRoute,
@@ -221,6 +225,7 @@ fun AppScreen(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
+                        .then(aspecto?.marco() ?: Modifier)
                         .let {
                             if (showNavigationRail) it.consumeWindowInsets(consumedRailWindowInsets)
                             else it
@@ -257,7 +262,27 @@ fun AppScreen(
                                         )
                                     }
 
-                                    TimerScreen(
+                                    val abrirTemas: () -> Unit = {
+                                        if (backStack.size < 2) backStack.add(Screen.Settings.Main)
+                                        else backStack[1] = Screen.Settings.Main
+                                        settingsViewModel.backStack.clear()
+                                        settingsViewModel.backStack.add(Screen.Settings.Main)
+                                        settingsViewModel.backStack.add(Screen.Settings.Topics)
+                                    }
+                                    val abrirAjustes: () -> Unit = {
+                                        if (backStack.size < 2) backStack.add(Screen.Settings.Main)
+                                        else backStack[1] = Screen.Settings.Main
+                                        settingsViewModel.backStack.clear()
+                                        settingsViewModel.backStack.add(Screen.Settings.Main)
+                                    }
+
+                                    if (aspecto != null) aspecto.Temporizador(
+                                        DatosTemporizador(
+                                            uiState, topics, currentTopic, { progress },
+                                            timerViewModel::onAction, { showCreateTopicSheet = true },
+                                            abrirTemas, abrirAjustes
+                                        )
+                                    ) else TimerScreen(
                                         timerState = uiState,
                                         topics = topics,
                                         currentTopic = currentTopic,
@@ -265,19 +290,8 @@ fun AppScreen(
                                         progress = { progress },
                                         onAction = timerViewModel::onAction,
                                         onAddTopic = { showCreateTopicSheet = true },
-                                        onOpenTopicSettings = {
-                                            if (backStack.size < 2) backStack.add(Screen.Settings.Main)
-                                            else backStack[1] = Screen.Settings.Main
-                                            settingsViewModel.backStack.clear()
-                                            settingsViewModel.backStack.add(Screen.Settings.Main)
-                                            settingsViewModel.backStack.add(Screen.Settings.Topics)
-                                        },
-                                        onAbrirAjustes = {
-                                            if (backStack.size < 2) backStack.add(Screen.Settings.Main)
-                                            else backStack[1] = Screen.Settings.Main
-                                            settingsViewModel.backStack.clear()
-                                            settingsViewModel.backStack.add(Screen.Settings.Main)
-                                        },
+                                        onOpenTopicSettings = abrirTemas,
+                                        onAbrirAjustes = abrirAjustes,
                                         modifier = if (isAODEnabled) Modifier
                                             .clickable(
                                                 interactionSource = aodInteractionSource,

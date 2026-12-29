@@ -1,11 +1,6 @@
 package org.nsh07.pomodoro.foco
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -13,9 +8,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.unit.dp
+import java.io.File
+import java.io.IOException
+import java.nio.file.Files
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,17 +20,18 @@ import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
-import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
+import org.nsh07.pomodoro.foco.winui.FilaWin
+import org.nsh07.pomodoro.foco.winui.Icono
+import org.nsh07.pomodoro.foco.winui.InterruptorWin
+import org.nsh07.pomodoro.foco.winui.LocalWin
+import org.nsh07.pomodoro.foco.winui.Raya
+import org.nsh07.pomodoro.foco.winui.Tarjeta
+import org.nsh07.pomodoro.foco.winui.queHacer
 import tomato.shared.generated.resources.Res
-import tomato.shared.generated.resources.foco_bloquear
 import tomato.shared.generated.resources.foco_bloqueo_nada
 import tomato.shared.generated.resources.foco_pc_cierra
 import tomato.shared.generated.resources.foco_pc_no_cambia
 import tomato.shared.generated.resources.foco_pc_solo_anadir
-import java.io.File
-import java.io.IOException
-import java.nio.file.Files
 
 /** Un servicio de la lista y si se bloquea. */
 data class ServicioPc(val id: String, val nombre: String, val activo: Boolean, val programas: List<String>)
@@ -121,34 +117,27 @@ internal fun BloqueoAjustesPc() {
         ambito.launch { fallo = !foco.servicios.elegir(servicio.id, !servicio.activo) }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        val total = lista.size + 1
-        ListItem( // solo informa
-            headlineContent = { Text(stringResource(Res.string.foco_bloquear)) },
-            supportingContent = {
-                Column {
-                    Text(stringResource(textoDelBloqueoPc(situacion, lista)))
-                    if (bloqueando) Text(stringResource(Res.string.foco_pc_solo_anadir))
-                    if (fallo) Text(stringResource(Res.string.foco_pc_no_cambia))
+    val c = LocalWin.current
+    val arreglo = queHacer(situacion)
+    Tarjeta {
+        Column {
+            FilaWin(
+                stringResource(textoDelBloqueoPc(situacion, lista)),
+                listOfNotNull(
+                    arreglo, Res.string.foco_pc_solo_anadir.takeIf { bloqueando }, Res.string.foco_pc_no_cambia.takeIf { fallo }
+                ).map { stringResource(it) }.joinToString("\n").ifEmpty { null },
+                if (arreglo == null) Icono.ESCUDO else Icono.AVISO,
+                color = if (arreglo == null) c.texto else c.fallo
+            )
+            for (servicio in lista) {
+                Raya()
+                FilaWin(
+                    servicio.nombre,
+                    if (servicio.programas.isEmpty()) null else stringResource(Res.string.foco_pc_cierra)
+                ) {
+                    InterruptorWin(servicio.activo, hayServicio && !(bloqueando && servicio.activo)) { elegir(servicio) }
                 }
-            },
-            colors = listItemColors,
-            modifier = Modifier.clip(segmentedListItemShapes(0, total).shape)
-        )
-        lista.forEachIndexed { i, servicio ->
-            val sePuede = hayServicio && !(bloqueando && servicio.activo)
-            SegmentedListItem(
-                supportingContent = if (servicio.programas.isEmpty()) null else {
-                    { Text(stringResource(Res.string.foco_pc_cierra)) }
-                },
-                trailingContent = {
-                    Switch(checked = servicio.activo, enabled = sePuede, onCheckedChange = { elegir(servicio) })
-                },
-                shapes = segmentedListItemShapes(i + 1, total),
-                colors = listItemColors,
-                enabled = sePuede,
-                onClick = { elegir(servicio) }
-            ) { Text(servicio.nombre) }
+            }
         }
     }
 }

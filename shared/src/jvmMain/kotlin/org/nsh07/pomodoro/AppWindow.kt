@@ -50,6 +50,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.foco.Ventana
+import org.nsh07.pomodoro.foco.winui.BarraWin
+import org.nsh07.pomodoro.foco.winui.LocalWin
 import org.nsh07.pomodoro.ui.AppScreen
 import org.nsh07.pomodoro.ui.LocalContentWindowInsets
 import org.nsh07.pomodoro.ui.settingsScreen.viewModel.SettingsViewModel
@@ -80,13 +82,15 @@ fun ApplicationScope.AppWindow(
         }
     }
 
-    val customWindowDecorsEnabled = settingsState.customWindowDecor && !isMacOS
+    // En Windows, la barra de Windows: lleva el color del fondo (ver BarraTitulo.kt)
+    val customWindowDecor = settingsState.customWindowDecor && currentOS != OS.WINDOWS
+    val customWindowDecorsEnabled = customWindowDecor && !isMacOS
 
     CompositionLocalProvider(
         LocalViewModelStoreOwner provides windowViewModelStoreOwner,
         LocalContentWindowInsets provides {
             WindowInsets(
-                top = if (settingsState.customWindowDecor)
+                top = if (customWindowDecor)
                     if (isMacOS) 28.dp else 32.dp
                 else 0.dp
             )
@@ -97,7 +101,7 @@ fun ApplicationScope.AppWindow(
         }
 
         if (windowVisible) {
-            key(settingsState.customWindowDecor) {
+            key(customWindowDecor) {
                 Window(
                     state = windowState,
                     onCloseRequest = { stateRepository.windowVisible.update { false } },
@@ -114,7 +118,7 @@ fun ApplicationScope.AppWindow(
                         }
                     }
 
-                    if (isMacOS && settingsState.customWindowDecor) {
+                    if (isMacOS && customWindowDecor) {
                         window.rootPane.apply {
                             putClientProperty("apple.awt.fullWindowContent", true)
                             putClientProperty("apple.awt.transparentTitleBar", true)
@@ -135,6 +139,7 @@ fun ApplicationScope.AppWindow(
                         seedColor = seed,
                         blackTheme = settingsState.blackTheme
                     ) {
+                        if (currentOS == OS.WINDOWS) BarraWin(window)
                         Box(
                             Modifier
                                 .then(
@@ -142,13 +147,13 @@ fun ApplicationScope.AppWindow(
                                         Modifier.clip(shapes.small)
                                     else Modifier
                                 )
-                                .background(colorScheme.surface)
+                                .background(if (currentOS == OS.WINDOWS) LocalWin.current.fondo else colorScheme.surface)
                         ) {
                             AppScreen(isAODEnabled = settingsState.aodEnabled)
 
                             AnimatedVisibility(
                                 windowState.placement != WindowPlacement.Fullscreen &&
-                                        settingsState.customWindowDecor,
+                                        customWindowDecor,
                                 enter = expandVertically(),
                                 exit = shrinkVertically()
                             ) {

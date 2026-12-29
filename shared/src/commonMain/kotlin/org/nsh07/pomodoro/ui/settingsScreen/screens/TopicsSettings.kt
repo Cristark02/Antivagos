@@ -51,7 +51,7 @@ import androidx.compose.foundation.style.styleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalIconButton
+import org.nsh07.pomodoro.foco.piezas.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -64,7 +64,8 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import org.nsh07.pomodoro.foco.LocalAspecto
+import org.nsh07.pomodoro.foco.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
@@ -227,11 +228,12 @@ fun TopicsSettings(
                         .verticalScroll(scrollState)
                         .padding(insets)
                 ) {
+                    val esquinas = if (LocalAspecto.current == null) 40.dp else 4.dp // Foco
                     Box(
                         modifier = Modifier
                             .padding(horizontal = 16.dp)
                             .styleable {
-                                shape(RoundedCornerShape(40.dp))
+                                shape(RoundedCornerShape(esquinas))
                                 clip(true)
                                 background(colorScheme.primary)
                             }

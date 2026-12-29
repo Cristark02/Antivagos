@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import io.nayuki.qrcodegen.QrCode
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import org.nsh07.pomodoro.foco.winui.BotonWin
 import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.foco_pc_ocultar
 import tomato.shared.generated.resources.foco_pc_qr
@@ -81,7 +81,7 @@ internal fun DialogoQr(codigo: String, cerrar: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = cerrar) { Text(stringResource(Res.string.foco_pc_ocultar)) }
+            BotonWin(stringResource(Res.string.foco_pc_ocultar), alTocar = cerrar)
         }
     )
 }

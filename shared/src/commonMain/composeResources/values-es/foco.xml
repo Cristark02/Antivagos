@@ -173,4 +173,16 @@
     <string name="foco_pc_sin_servicio">No bloquea: falta el servicio de Antivagos</string>
     <string name="foco_pc_fallo">No bloquea: Windows no deja cambiar el fichero hosts</string>
     <string name="foco_pc_restos">Falta el servicio de Antivagos y quedan webs bloqueadas. Vuelve a instalar Antivagos, o desinstálalo, y se desbloquean.</string>
+    <string name="foco_pc_activado">Activado</string>
+    <string name="foco_pc_desactivado">Desactivado</string>
+    <string name="foco_pc_vigila">Vigilando</string>
+    <string name="foco_pc_sospecha">Sospecha</string>
+    <string name="foco_pc_en_paz">Te deja en paz</string>
+    <string name="foco_pc_hacer_servicio">Vuelve a instalar Antivagos con su instalador. El temporizador sigue funcionando.</string>
+    <string name="foco_pc_hacer_fallo">Puede que el antivirus proteja ese fichero. Permite Antivagos en él o reinicia el ordenador.</string>
+    <string name="foco_pc_hacer_red">Conéctate a la misma red que tus otros equipos. El bloqueo funciona igual.</string>
+    <string name="foco_pc_hacer_noticias">Abre Antivagos en ellos. Si sigue igual, pon esta red como «Privada» en Windows y desconecta la VPN, si usas una.</string>
+    <string name="foco_pc_equipos">Tus otros equipos</string>
+    <string name="foco_pc_aplicacion">Aplicación</string>
+    <string name="foco_pc_cambiar_codigo">Ver o cambiar el código</string>
 </resources>

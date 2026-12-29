@@ -23,7 +23,9 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.nsh07.pomodoro.foco.LocalAspecto
 
 object TomatoShapeDefaults {
     val topListItemShape: RoundedCornerShape
@@ -57,7 +59,9 @@ object TomatoShapeDefaults {
         singleElement: Boolean = count == 1,
         selectedShape: CornerBasedShape = shapes.extraLargeIncreased
     ): ListItemShapes =
-        ListItemDefaults.segmentedShapes(
+        if (LocalAspecto.current != null) RoundedCornerShape(4.dp).let {
+            ListItemDefaults.shapes(it, it, it, it, it, it)
+        } else ListItemDefaults.segmentedShapes(
             index,
             count,
             ListItemDefaults.shapes(
@@ -70,5 +74,6 @@ object TomatoShapeDefaults {
             )
         )
 
-    val PANE_MAX_WIDTH = 600.dp
+    val PANE_MAX_WIDTH: Dp
+        @Composable get() = if (LocalAspecto.current == null) 600.dp else 1000.dp
 }

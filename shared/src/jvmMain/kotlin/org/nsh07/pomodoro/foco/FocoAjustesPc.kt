@@ -2,10 +2,11 @@ package org.nsh07.pomodoro.foco
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -15,22 +16,28 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import java.io.IOException
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
-import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
+import org.nsh07.pomodoro.foco.winui.BotonWin
+import org.nsh07.pomodoro.foco.winui.FilaWin
+import org.nsh07.pomodoro.foco.winui.Icono
+import org.nsh07.pomodoro.foco.winui.Raya
+import org.nsh07.pomodoro.foco.winui.Tarjeta
 import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.foco_cancelar
 import tomato.shared.generated.resources.foco_codigo_titulo
 import tomato.shared.generated.resources.foco_desemparejar
 import tomato.shared.generated.resources.foco_guardar
 import tomato.shared.generated.resources.foco_pc_ayuda
+import tomato.shared.generated.resources.foco_pc_cambiar_codigo
 import tomato.shared.generated.resources.foco_pc_conectado
 import tomato.shared.generated.resources.foco_pc_crear
 import tomato.shared.generated.resources.foco_pc_crear_texto
@@ -44,7 +51,6 @@ import tomato.shared.generated.resources.foco_pc_sin_red
 import tomato.shared.generated.resources.foco_pc_titulo
 import tomato.shared.generated.resources.foco_pc_usar
 import tomato.shared.generated.resources.foco_pc_ver
-import java.io.IOException
 
 @Composable
 internal fun textoDeConexion(foco: Control): StringResource {
@@ -81,32 +87,24 @@ internal fun FocoAjustesPc() {
         if (guardar(foco.control, codigoNuevo()) == null) escribiendo = true
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        val sinCodigo = codigo == null
-        val total = if (sinCodigo) 3 else 2
-        SegmentedListItem(
-            supportingContent = { Text(stringResource(textoDeConexion(foco.control))) },
-            shapes = segmentedListItemShapes(0, total),
-            colors = listItemColors,
-            onClick = { escribiendo = true }
-        ) { Text(stringResource(Res.string.foco_pc_titulo)) }
-        if (sinCodigo) {
-            SegmentedListItem(
-                shapes = segmentedListItemShapes(1, total),
-                colors = listItemColors,
-                onClick = { escribiendo = true }
-            ) { Text(stringResource(Res.string.foco_pc_usar)) }
-            SegmentedListItem(
-                shapes = segmentedListItemShapes(2, total),
-                colors = listItemColors,
-                onClick = { creando = true }
-            ) { Text(stringResource(Res.string.foco_pc_crear)) }
-        } else SegmentedListItem(
-            supportingContent = { Text(stringResource(Res.string.foco_pc_qr_fila)) },
-            shapes = segmentedListItemShapes(1, total),
-            colors = listItemColors,
-            onClick = { conQr = true }
-        ) { Text(stringResource(Res.string.foco_pc_qr)) }
+    Tarjeta {
+        Column {
+            FilaWin(
+                stringResource(Res.string.foco_pc_titulo), stringResource(textoDeConexion(foco.control)), Icono.EQUIPOS
+            ) {
+                if (codigo != null)
+                    BotonWin(stringResource(Res.string.foco_pc_cambiar_codigo)) { escribiendo = true }
+            }
+            Raya()
+            if (codigo != null) FilaWin(
+                stringResource(Res.string.foco_pc_qr), stringResource(Res.string.foco_pc_qr_fila), Icono.QR
+            ) {
+                BotonWin(stringResource(Res.string.foco_pc_ver)) { conQr = true }
+            } else Row(Modifier.padding(16.dp), Arrangement.spacedBy(8.dp)) {
+                BotonWin(stringResource(Res.string.foco_pc_usar), principal = true) { escribiendo = true }
+                BotonWin(stringResource(Res.string.foco_pc_crear)) { creando = true }
+            }
+        }
     }
 }
 
@@ -123,10 +121,10 @@ private fun DialogoCrear(cerrar: () -> Unit, crear: () -> Unit) = AlertDialog(
     title = { Text(stringResource(Res.string.foco_pc_crear)) },
     text = { Text(stringResource(Res.string.foco_pc_crear_texto)) },
     confirmButton = {
-        TextButton(onClick = crear) { Text(stringResource(Res.string.foco_pc_crear)) }
+        BotonWin(stringResource(Res.string.foco_pc_crear), principal = true, alTocar = crear)
     },
     dismissButton = {
-        TextButton(onClick = cerrar) { Text(stringResource(Res.string.foco_cancelar)) }
+        BotonWin(stringResource(Res.string.foco_cancelar), alTocar = cerrar)
     }
 )
 
@@ -161,21 +159,21 @@ private fun DialogoCodigoPc(foco: Control, actual: String?, cerrar: () -> Unit) 
             )
         },
         confirmButton = {
-            TextButton(onClick = {
+            BotonWin(stringResource(Res.string.foco_guardar), principal = true) {
                 error = guardar(foco, texto)
                 if (error == null) cerrar()
-            }) { Text(stringResource(Res.string.foco_guardar)) }
+            }
         },
         dismissButton = {
-            if (actual != null) TextButton(onClick = {
+            if (actual != null) BotonWin(stringResource(Res.string.foco_desemparejar)) {
                 try {
                     foco.desemparejar()
                     cerrar()
                 } catch (_: IOException) {
                     error = texto(Res.string.foco_pc_sin_guardar)
                 }
-            }) { Text(stringResource(Res.string.foco_desemparejar)) }
-            TextButton(onClick = cerrar) { Text(stringResource(Res.string.foco_cancelar)) }
+            }
+            BotonWin(stringResource(Res.string.foco_cancelar), alTocar = cerrar)
         }
     )
 }
