@@ -18,6 +18,7 @@
 package org.nsh07.pomodoro.timer
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -47,11 +48,11 @@ class DesktopTimerHelper(
 
     override fun onAction(action: TimerAction) {
         when (action) {
-            TimerAction.ResetTimer -> skipScope.launch {
+            TimerAction.ResetTimer -> alRecuperar {
                 timerManager.resetTimer {}
             }
 
-            is TimerAction.SkipTimer -> skipScope.launch {
+            is TimerAction.SkipTimer -> alRecuperar {
                 timerManager.skipTimer(
                     onStart = { showTimerNotification(complete = false) },
                     onCompletion = { },
@@ -61,13 +62,21 @@ class DesktopTimerHelper(
 
             TimerAction.StopAlarm -> stopAlarm()
 
-            TimerAction.ToggleTimer -> toggleTimer()
+            TimerAction.ToggleTimer -> alRecuperar { toggleTimer() }
 
-            TimerAction.UndoReset -> timerManager.undoReset()
+            TimerAction.UndoReset -> alRecuperar { timerManager.undoReset() }
 
             else -> {
                 System.err.println("Invalid action: $action")
             }
+        }
+    }
+
+    /** Foco: nada cambia el temporizador antes de recuperar la sesión guardada: la pisaría. */
+    private fun alRecuperar(hacer: suspend () -> Unit) {
+        skipScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            timerManager.awaitRestore() // ya recuperada, sigue sin esperar
+            hacer()
         }
     }
 
@@ -91,6 +100,7 @@ class DesktopTimerHelper(
     }
 
     /** Foco: otro equipo ha cambiado el temporizador, ver [TimerManager.applyRemote]. */
+    @Synchronized
     fun aplicarRemoto() {
         // El otro ya ha seguido adelante: lo que sonaba aquí sobra
         if (_timerState.value.alarmRinging) stopAlarm(fromAutoStop = true)
@@ -130,6 +140,7 @@ class DesktopTimerHelper(
 
     private fun stopAlarm(fromAutoStop: Boolean = false) {
         val settingsState = _settingsState.value
+        val sonaba = _timerState.value.alarmRinging
         autoAlarmStopScope?.cancel()
 
         if (settingsState.alarmEnabled) {
@@ -145,7 +156,9 @@ class DesktopTimerHelper(
         showTimerNotification(complete = false)
 
         val currentTopic = stateRepository.currentTopic.value
-        if (currentTopic.autostartNextSession && !fromAutoStop)  // auto start next session
-            toggleTimer()
+        // Foco: si otro equipo ya la ha callado o ha seguido adelante, alternar lo desharía
+        if (currentTopic.autostartNextSession && !fromAutoStop && // auto start next session
+            sonaba && !_timerState.value.timerRunning
+        ) toggleTimer()
     }
 }

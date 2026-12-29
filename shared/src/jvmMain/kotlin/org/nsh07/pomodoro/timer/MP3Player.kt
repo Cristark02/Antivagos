@@ -39,6 +39,7 @@ import java.io.FileInputStream
 class MP3Player(val audioPath: String?) {
 
     private val audioFile = audioPath?.let { File(it) }
+    @Volatile
     private var player: Player? = null
     private var playJob: Job? = null
 
@@ -61,7 +62,8 @@ class MP3Player(val audioPath: String?) {
                         val bufferedInputStream = BufferedInputStream(fileInputStream)
 
                         player = Player(bufferedInputStream)
-                        player?.play()
+                        // Foco: si la han callado mientras se abría, no empieza
+                        if (isActive) player?.play() else player?.close()
                     }
                 }
             } catch (e: Exception) {
