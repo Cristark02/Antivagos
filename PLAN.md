@@ -36,22 +36,23 @@ Antivagos.exe (usuario, sin administrador)  <--UDP o QR-->  Antivagos para Andro
 antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ```
 
-**Propuesta más simple que lo pedido.** El usuario pidió reutilizar el núcleo Go para sincronizar. Se propone usar Go solo en el servicio y sincronizar con el núcleo en Kotlin (`Nodo.kt`, `Control.kt`), que ya está en el código que comparte la app de escritorio, ya mueve su temporizador y pasa los mismos casos de `foco/vectors/`. Con Go harían falta un tercer programa y un protocolo entre él y la ventana, y además hoy no compila en Windows (`reloj.go`, `udp.go`) y depende de Focus Timer. Si el usuario prefiere Go, solo cambia la parte «App» del bloque 19.
+**El núcleo.** Se sincroniza con el núcleo en Kotlin (`Nodo.kt`, `Control.kt`) y Go queda solo para el servicio. Decidido por el usuario el 29 de diciembre de 2026. El de Kotlin ya está en el código que comparte la app de escritorio, ya mueve su temporizador y pasa los mismos casos de `foco/vectors/`. Con Go harían falta un tercer programa y un protocolo entre él y la ventana, y además hoy no compila en Windows (`reloj.go`, `udp.go`) y depende de Focus Timer.
 
 **Condiciones**, en los cinco bloques:
 - Mismo protocolo y mismo emparejamiento: el Pixel no necesita otro APK. Sin servidor ni extensiones.
+- Windows usa el código que ya comparten el Pixel y el Linux, y lo escribe el usuario en la app. No se crea otro sin que lo pida ni se desempareja a nadie. Claude no lo pide en el chat, y no sale en registros, capturas, informes ni commits.
 - Administrador solo al instalar, actualizar y desinstalar.
 - Tres seguros para que nada quede bloqueado: 30 s sin señales, limpieza al arrancar Windows y limpieza al desinstalar.
 - Defender y el cortafuegos no se desactivan ni se les ponen exclusiones. Solo se añade una regla para Antivagos, en redes privadas.
 - Linux y Android no cambian de comportamiento. Cada bloque pasa sus tests.
 - Claude no ejecuta nada como administrador ni toca el `hosts` real: eso lo hace el usuario con la orden exacta.
 
-**Tests.** En Windows: `scripts/test.sh windows` (lo crea el 19) y `apk`. Los de Linux (`go`), en WSL o en el PC de Linux. Un bloque se cierra con los dos en verde.
+**Tests.** En este PC: `scripts/test.sh windows` (lo crea el 19) y `GOOS=linux go vet ./...`, que compila lo de Linux sin ejecutarlo. Sin WSL y sin compilar el APK aquí. Los tests de Linux y el APK los pasa el usuario en su portátil, y cada bloque los lleva apuntados como pendiente suyo. En esta fase, un bloque se cierra con `windows` en verde en vez de `todo`, dejando dicho en el informe qué falta por pasar en el portátil. El 23 no se cierra hasta que estén todos.
 
 **Lo que no se podrá igualar**
 - Tapar apps al instante, como en Android. En Windows se bloquean webs y, como mucho, se cierran programas de la lista (Discord).
 - Impedir que alguien se lo salte: un administrador puede editar `hosts` o parar el servicio.
-- Un navegador con DNS cifrado propio puede ignorar `hosts`. Firefox es el más dudoso: se prueban Edge, Chrome y Firefox en el 19.
+- Un navegador con DNS cifrado propio puede ignorar `hosts`. Firefox es el más dudoso: se prueba lo primero en el 19, antes de programar, y si se lo salta se avisa al usuario.
 - Cortar lo ya abierto: una pestaña cargada puede seguir un rato, y el navegador recuerda direcciones.
 - Con una VPN como ProtonVPN encendida, puede no haber sincronización por la red; queda el QR, solo de PC a móvil.
 - Aspecto idéntico al móvil: mismos colores, formas y personaje, pero sin Live Updates, widgets ni botón rápido.
@@ -62,7 +63,7 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 3 cerrada con la versión 2.1.0. FASE 4 (Windows) planificada y sin empezar: sigue el 19, con el usuario delante (`/bloque-conmigo`) porque necesita el Pixel y administrador. El PC y el Pixel del usuario la llevan; en el Pixel es la de pruebas (`app.foco.pomodoro.debug`).
+- FASE 4 (Windows) planificada y sin empezar: sigue el 19, con el usuario delante (`/bloque-conmigo`) porque necesita el Pixel y administrador. FASE 3 cerrada con la versión 2.1.0. El PC de Linux y el Pixel del usuario la llevan; en el Pixel es la de pruebas (`app.foco.pomodoro.debug`).
 - GitHub: el usuario tiene los pasos para renombrarlo a Antivagos y subir `dev`. Mira `git remote -v` antes de suponer que lo ha hecho. Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
