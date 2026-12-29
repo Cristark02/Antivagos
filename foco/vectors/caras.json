@@ -1,0 +1,12 @@
+{
+  "que_es": "Qué cara pone el personaje. Estado: running, paused (a medias) o stopped",
+  "casos": [
+    {"modo": "focus", "estado": "running", "cara": "foco"},
+    {"modo": "focus", "estado": "paused", "cara": "pausa"},
+    {"modo": "focus", "estado": "stopped", "cara": "descanso"},
+    {"modo": "short_break", "estado": "running", "cara": "descanso"},
+    {"modo": "short_break", "estado": "paused", "cara": "descanso"},
+    {"modo": "long_break", "estado": "running", "cara": "descanso"},
+    {"modo": "long_break", "estado": "stopped", "cara": "descanso"}
+  ]
+}

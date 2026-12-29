@@ -100,8 +100,10 @@ fun PantallaTapada(estado: StateRepository, tapada: StateFlow<String?>, alInicio
                             scaleY = entrada.value
                         }
                 ) {
-                    CuentaAtras(estado)
+                    val sesion by estado.timerState.collectAsStateWithLifecycle()
+                    Personaje(caraDe(sesion), 112.dp)
                     LaApp(paquete)
+                    CuentaAtras(estado)
                 }
                 Button(
                     onClick = alInicio,
@@ -131,7 +133,7 @@ private fun CuentaAtras(estado: StateRepository) {
     val grosor = with(LocalDensity.current) { 14.dp.toPx() }
     val trazo = remember(grosor) { Stroke(grosor, cap = StrokeCap.Round) }
 
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.widthIn(max = 300.dp)) {
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.widthIn(max = 260.dp)) {
         CircularWavyProgressIndicator(
             progress = {
                 if (sesion.totalTime <= 0) 0f
@@ -167,6 +169,9 @@ private fun CuentaAtras(estado: StateRepository) {
     }
 }
 
+/** Cuántas veces se ha tapado algo: cada una lleva su frase. */
+private var veces = 0
+
 /** El icono de la app en una galleta que gira despacio, y qué pasa con ella. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -181,6 +186,7 @@ private fun LaApp(paquete: String?) {
             null to null
         }
     }
+    val frase = remember(paquete) { fraseDe(veces++) }
     val giro by rememberInfiniteTransition().animateFloat(
         0f, 360f, infiniteRepeatable(tween(30_000, easing = LinearEasing))
     )
@@ -200,7 +206,8 @@ private fun LaApp(paquete: String?) {
             Image(icono, contentDescription = null, Modifier.size(48.dp))
         }
         Text(
-            stringResource(Res.string.foco_tapada_titulo),
+            if (nombre != null) stringResource(frase, nombre)
+            else stringResource(Res.string.foco_tapada_titulo),
             style = typography.headlineLarge,
             color = colorScheme.onSurface,
             textAlign = TextAlign.Center

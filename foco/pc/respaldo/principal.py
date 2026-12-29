@@ -107,6 +107,22 @@ class Anillo(Dibujo):
             lienzo.stroke()
 
 
+class Personaje(Gtk.Stack):
+    """El tomate, con la cara de cada momento. Es decoración: la fase va escrita al lado.
+
+    El fundido lo quita GTK si las animaciones están reducidas.
+    """
+
+    def __init__(self, lado):
+        super().__init__(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=400,
+                         halign=Gtk.Align.CENTER, accessible_role=Gtk.AccessibleRole.PRESENTATION)
+        for nombre in CARAS:
+            dibujo = Gtk.DrawingArea(content_width=lado, content_height=lado,
+                                     accessible_role=Gtk.AccessibleRole.PRESENTATION)
+            dibujo.set_draw_func(lambda _, lienzo, ancho, alto, cual: personaje(lienzo, cual, 0, 0, min(ancho, alto)), nombre)
+            self.add_named(dibujo, nombre)
+
+
 class Etapas(Dibujo):
     """Una raya por foco del ciclo."""
     valores = ()
@@ -384,7 +400,7 @@ class Principal(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, child=Adw.Clamp(maximum_size=520, child=todo))
 
     def temporizador(self):
-        self.fase = Gtk.Label(css_classes=["title-2"], wrap=True, justify=Gtk.Justification.CENTER)
+        self.fase = Gtk.Label(css_classes=["title-2"], wrap=True, natural_wrap_mode=Gtk.NaturalWrapMode.NONE, justify=Gtk.Justification.CENTER)
         self.tiempo = Gtk.Label(css_classes=["numeric", "esfera-hora"])
         self.nota = Gtk.Label(css_classes=["dim-label"], wrap=True, justify=Gtk.Justification.CENTER)
         self.ciclo = Etapas(150, 14)
@@ -395,7 +411,11 @@ class Principal(Adw.ApplicationWindow):
         esfera_ = Gtk.Overlay(child=self.anillo, halign=Gtk.Align.CENTER)
         esfera_.add_overlay(dentro)
         titulo = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        titulo.append(self.fase)
+        self.personaje = Personaje(52)
+        quien = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER)  # al lado: encima, el estado no cabría en la ventana
+        quien.append(self.personaje)
+        quien.append(self.fase)
+        titulo.append(quien)
         titulo.append(self.nota)
 
         def boton(icono, texto, accion, *clases):
@@ -524,6 +544,7 @@ class Principal(Adw.ApplicationWindow):
         if self.pidiendo and not e["focus_timer"]:
             nota = "Poniendo en marcha Focus Timer…"
         self.fase.set_label(fase)
+        self.personaje.set_visible_child_name(cara(e))
         self.tiempo.set_label(hora)
         self.nota.set_label("" if nota == "restante" else nota)  # el anillo ya lo dice; vacía, guarda el sitio
         self.anillo.poner(queda)

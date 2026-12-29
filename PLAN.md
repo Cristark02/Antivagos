@@ -25,7 +25,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 3 (bloques 14 a 18; el 18 va antes que el 17). Cerrados el 14, el 15 y el 16, confirmados por el usuario. El 18, a medias: hechos nombre, logo, colores y palabras (falta verlos en el móvil); faltan el personaje, el humor, el test de actualización y las capturas. Las caras ya se generan (`marca.py` y `foco_cara_*.xml`), pero `DibujoGuia.kt` aún pinta el logo viejo. Su Pixel y su PC llevan lo último del 16. El `.deb` sigue siendo 2.0.1: para actualizar sin subir la versión, `sudo apt install --reinstall`.
+- FASE 3 (bloques 14 a 18; el 18 va antes que el 17). Cerrados el 14, el 15 y el 16, confirmados por el usuario. El 18, a medias: todo hecho menos verlo en el Pixel con el usuario, las capturas del móvil y el cierre. Su Pixel y su PC llevan lo último del 16. El `.deb` sigue siendo 2.0.1: para actualizar sin subir la versión, `sudo apt install --reinstall`.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
 - Sin el usuario delante, no uses su móvil ni su sesión de escritorio. Empezar un foco en el móvil también lo empieza en su PC y le cierra apps. No crees su clave de firma.
@@ -161,3 +161,8 @@ Una línea por decisión, con el motivo.
 - La versión anterior guardaba «colores del fondo de pantalla» aunque nadie lo eligiera, y no se distingue de haberlo elegido: al actualizar, esos pasan una sola vez a los de Antivagos. Cualquier otro color se respeta.
 - Con los colores de Antivagos el botón principal es verde también en los descansos. Los widgets siguen con los del sistema, como los demás de la pantalla de inicio.
 - «Iniciar», «Detener», «Omitir» y «Reiniciar» de Tomato pasan en español a las palabras comunes. El foco infinito es «Foco sin límite», como en Linux.
+- El personaje sospecha solo si se pausa un foco; en los descansos, pausados o no, y sin foco, te deja en paz. Los casos están en `foco/vectors/caras.json`.
+- En Linux va al lado del nombre de la fase y no encima: encima empujaba el estado del bloqueo fuera de la ventana.
+- Al tapar una app, la frase va de título y «Estás en foco» pasa a la línea de debajo, para que el estado se lea siempre en serio.
+- En la guía el humor son dos coletillas fijas, no frases que rotan: los textos se comparan uno a uno entre los dos equipos. El personaje sale donde ya estaba el logo.
+- El emparejamiento, los servicios y las apps del móvil van en SharedPreferences, que en los tests no hay: se comprueba que los nombres internos son los de la 2.0.1, y se ve al instalar encima.

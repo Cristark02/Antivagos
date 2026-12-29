@@ -10,12 +10,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import org.nsh07.pomodoro.data.StateRepository
 
 @Composable
 actual fun EstadoBloqueo(abrirAjustes: () -> Unit) {
@@ -25,12 +27,14 @@ actual fun EstadoBloqueo(abrirAjustes: () -> Unit) {
     val ambito = rememberCoroutineScope()
     val situacion by bloqueo.situacion.collectAsStateWithLifecycle()
     val situacionApps by apps.situacion.collectAsStateWithLifecycle()
+    val sesion by koinInject<StateRepository>().timerState.collectAsStateWithLifecycle()
     LifecycleResumeEffect(Unit) {
         bloqueo.comprobar()
         ambito.launch(Dispatchers.Default) { apps.comprobar() }
         onPauseOrDispose {}
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Personaje(caraDe(sesion), 64.dp)
         lineasDeEstado(situacion, situacionApps).forEach { linea ->
             TextButton(
                 onClick = abrirAjustes,

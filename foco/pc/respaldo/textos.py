@@ -125,12 +125,19 @@ def fila_focus_timer(e, instalado):
 
 # --- La guía rápida: los mismos textos y dibujos que en el móvil (foco/vectors/guia.json) ---
 
+def cara(e):
+    """La del personaje: vigila en el foco, sospecha si lo pausas y fuera de él te deja en paz."""
+    if not en_foco(e):
+        return "descanso"
+    return "pausa" if e["estado"] == "paused" else "foco"
+
+
 GUIA = {
-    "que_hace": ("Un foco para los dos", "Empiezas en un equipo y las redes sociales se bloquean en los dos."),
+    "que_hace": ("Un foco para los dos", "Empiezas en un equipo y las redes sociales se bloquean en los dos. El tomate vigila."),
     "emparejar": ("Empareja una sola vez",
                   "El móvil y el ordenador se unen por la wifi o con un QR, y ya no hay que repetirlo."),
     "emparejado": ("Ya están emparejados", "El móvil y el ordenador ya se conocen: no tienes que hacer nada más."),
-    "empezar": ("Empieza un foco", "Pulsa el botón de empezar en cualquiera de los dos y el otro lo sigue."),
+    "empezar": ("Empieza un foco", "Pulsa el botón de empezar en cualquiera de los dos y el otro lo sigue. Se acabaron las excusas."),
     "bloquear": ("Qué se bloquea y cómo parar",
                  "Las redes que elijas, en webs y en apps, hasta que acabe el foco o lo pares: en pausa siguen bloqueadas."),
 }

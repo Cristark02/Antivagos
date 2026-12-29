@@ -110,6 +110,16 @@ def comprobar(app):
     estado()
     assert v.ciclo.get_visible()
 
+    # El personaje cambia de cara, y no se lee: la fase ya está escrita
+    for cambios, cara_, fase in (({}, "foco", "Foco"), ({"estado": "paused"}, "pausa", "Foco en pausa"),
+                                 ({"modo": "short_break"}, "descanso", "Descanso corto")):
+        estado(**cambios)
+        assert v.personaje.get_visible_child_name() == cara_, (cambios, v.personaje.get_visible_child_name())
+        assert v.fase.get_label() == fase, v.fase.get_label()
+    assert v.personaje.get_accessible_role() == Gtk.AccessibleRole.PRESENTATION
+    assert v.personaje.get_transition_type() == Gtk.StackTransitionType.CROSSFADE
+    estado()
+
     # El anillo y las etapas se dibujan y se leen sin verlos
     assert v.anillo.valor == 0.96 and v.ciclo.valores[1:] == [0, 0, 0], (v.anillo.valor, v.ciclo.valores)
     assert v.tiempo.get_label() == "24:00" and v.ciclo.get_tooltip_text() == "Ciclo 1 de 4"

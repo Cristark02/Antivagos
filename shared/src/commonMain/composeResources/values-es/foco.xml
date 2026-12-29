@@ -100,13 +100,13 @@
     <string name="foco_paso_siguiente">Siguiente</string>
     <string name="foco_paso_listo">Listo</string>
     <string name="foco_paso_que_hace">Un foco para los dos</string>
-    <string name="foco_paso_que_hace_texto">Empiezas en un equipo y las redes sociales se bloquean en los dos.</string>
+    <string name="foco_paso_que_hace_texto">Empiezas en un equipo y las redes sociales se bloquean en los dos. El tomate vigila.</string>
     <string name="foco_paso_emparejar">Empareja una sola vez</string>
     <string name="foco_paso_emparejar_texto">El móvil y el ordenador se unen por la wifi o con un QR, y ya no hay que repetirlo.</string>
     <string name="foco_paso_emparejado">Ya están emparejados</string>
     <string name="foco_paso_emparejado_texto">El móvil y el ordenador ya se conocen: no tienes que hacer nada más.</string>
     <string name="foco_paso_empezar">Empieza un foco</string>
-    <string name="foco_paso_empezar_texto">Pulsa el botón de empezar en cualquiera de los dos y el otro lo sigue.</string>
+    <string name="foco_paso_empezar_texto">Pulsa el botón de empezar en cualquiera de los dos y el otro lo sigue. Se acabaron las excusas.</string>
     <string name="foco_paso_bloquear">Qué se bloquea y cómo parar</string>
     <string name="foco_paso_bloquear_texto">Las redes que elijas, en webs y en apps, hasta que acabe el foco o lo pares: en pausa siguen bloqueadas.</string>
     <string name="foco_paso_emparejar_boton">Buscar mi ordenador</string>
@@ -138,9 +138,14 @@
     <string name="foco_estado_apps_bloqueando">Bloqueando apps</string>
     <string name="foco_estado_apps_falta">Las apps no se bloquean: falta un permiso</string>
     <string name="foco_tapada_titulo">Estás en foco</string>
-    <string name="foco_tapada_texto">%1$s vuelve cuando acabe.</string>
+    <string name="foco_tapada_texto">Estás en foco. %1$s vuelve cuando acabe.</string>
     <string name="foco_tapada_quedan">para acabar</string>
     <string name="foco_tapada_pausa">En pausa</string>
     <string name="foco_tapada_boton">Ir al inicio</string>
     <string name="foco_seguir">Seguir</string>
+    <!-- Al tapar una app, una cada vez -->
+    <string name="foco_frase_1">¿Otra vez %1$s?</string>
+    <string name="foco_frase_2">Te he visto abrir %1$s.</string>
+    <string name="foco_frase_3">%1$s puede esperar.</string>
+    <string name="foco_frase_4">Buen intento con %1$s.</string>
 </resources>

@@ -100,13 +100,13 @@
     <string name="foco_paso_siguiente">Next</string>
     <string name="foco_paso_listo">Done</string>
     <string name="foco_paso_que_hace">One focus for both</string>
-    <string name="foco_paso_que_hace_texto">Start on one device and social media is blocked on both.</string>
+    <string name="foco_paso_que_hace_texto">Start on one device and social media is blocked on both. The tomato is watching.</string>
     <string name="foco_paso_emparejar">Pair just once</string>
     <string name="foco_paso_emparejar_texto">Your phone and computer connect over Wi-Fi or with a QR code, and you never have to do it again.</string>
     <string name="foco_paso_emparejado">Already paired</string>
     <string name="foco_paso_emparejado_texto">Your phone and computer already know each other: there is nothing else to do.</string>
     <string name="foco_paso_empezar">Start a focus</string>
-    <string name="foco_paso_empezar_texto">Press the start button on either one and the other follows.</string>
+    <string name="foco_paso_empezar_texto">Press the start button on either one and the other follows. No more excuses.</string>
     <string name="foco_paso_bloquear">What is blocked and how to stop</string>
     <string name="foco_paso_bloquear_texto">The networks you choose, on websites and in apps, until the focus ends or you stop it: they stay blocked while paused.</string>
     <string name="foco_paso_emparejar_boton">Find my computer</string>
@@ -138,9 +138,14 @@
     <string name="foco_estado_apps_bloqueando">Blocking apps</string>
     <string name="foco_estado_apps_falta">Apps aren’t being blocked: permission missing</string>
     <string name="foco_tapada_titulo">You’re in focus</string>
-    <string name="foco_tapada_texto">%1$s will be back when it ends.</string>
+    <string name="foco_tapada_texto">You’re in focus. %1$s will be back when it ends.</string>
     <string name="foco_tapada_quedan">left</string>
     <string name="foco_tapada_pausa">Paused</string>
     <string name="foco_tapada_boton">Go to home screen</string>
     <string name="foco_seguir">Resume</string>
+    <!-- Al tapar una app, una cada vez -->
+    <string name="foco_frase_1">%1$s again?</string>
+    <string name="foco_frase_2">I saw you open %1$s.</string>
+    <string name="foco_frase_3">%1$s can wait.</string>
+    <string name="foco_frase_4">Nice try with %1$s.</string>
 </resources>
