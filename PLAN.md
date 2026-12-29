@@ -25,6 +25,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 20 Windows: que nada quede bloqueado, e instalador
 - [~] 21 Windows: emparejar con QR, y después aspecto de Windows
 - [ ] 22 Windows: aguantar el día a día
+- [ ] 24 Windows: el reloj y las etapas en la barra de tareas
 - [ ] 23 Windows: cierre
 
 ## Fase 4: Antivagos para Windows 10 y 11
@@ -229,3 +230,4 @@ Una línea por decisión, con el motivo.
 - En Windows se elige qué se bloquea con un interruptor por servicio y sin uno general, como en Linux. Lo guarda el servicio en `elegidos.json`, junto a la lista. Al desinstalar se borra: si no, se quedaría la carpeta del programa.
 - Discord se cierra de golpe en Windows: pedírselo de buenas solo lo manda a la bandeja.
 - El QR de emparejar y el código, mientras se ven, no salen en capturas ni al compartir pantalla (`SetWindowDisplayAffinity`).
+- Windows va sin Mica: Compose tapa el fondo de la ventana y solo salía en la barra de título (probado de cinco formas). Se usa el fondo liso que pone Windows 11 cuando no hay Mica, con la barra de título de Windows del mismo color; así también vale para Windows 10.
