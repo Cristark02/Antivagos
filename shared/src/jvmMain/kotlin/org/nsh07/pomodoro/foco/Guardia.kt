@@ -43,6 +43,7 @@ internal class Guardia(
 ) {
     private var bloqueando = false
     private var señal: Long? = null // la última que ha ido bien
+    private var mirado = 0L
 
     private val _situacion = MutableStateFlow(SituacionPc.LISTO)
     val situacion: StateFlow<SituacionPc> = _situacion.asStateFlow()
@@ -51,7 +52,7 @@ internal class Guardia(
     suspend fun revisar(e: Estado) {
         val quiero = debeBloquear(e)
         val reciente = señal.let { it != null && ahora() - it < CADA_SEÑAL }
-        if (quiero == bloqueando && reciente) return
+        if (quiero == bloqueando && reciente && (!quiero || sigueBloqueado())) return
         val orden = if (quiero) "block" else if (bloqueando) "unblock" else "status"
         val respuesta = try {
             pedir(orden)
@@ -67,11 +68,27 @@ internal class Guardia(
         }
         bloqueando = quiero
         señal = ahora()
+        mirado = ahora()
         // «blocked» sin haberlo pedido: hosts está ocupado y el servicio sigue intentándolo
         _situacion.value = if (quiero || respuesta == "blocked") SituacionPc.BLOQUEANDO else SituacionPc.LISTO
     }
 
+    /**
+     * Entre dos señales, el servicio puede haberse reiniciado, u otro usuario de Windows haber
+     * acabado su foco: los dos quitan también nuestro bloqueo.
+     */
+    private suspend fun sigueBloqueado(): Boolean {
+        if (ahora() - mirado < CADA_MIRADA) return true
+        mirado = ahora()
+        return try {
+            pedir("status") != "unblocked"
+        } catch (_: IOException) {
+            false // «block» fallará igual, y lo cuenta
+        }
+    }
+
     private companion object {
+        const val CADA_MIRADA = 2_000L
         const val CADA_SEÑAL = 10_000L // el servicio espera 30 s
     }
 }
