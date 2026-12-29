@@ -26,7 +26,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [~] 21 Windows: emparejar con QR, y después aspecto de Windows
 - [x] 22 Windows: aguantar el día a día
 - [x] 24 Windows: el reloj y las etapas en la barra de tareas
-- [!] 23 Windows: cierre
+- [x] 23 Windows: cierre
 - [x] Unión de `linux-instalar`: instalar Focus Timer desde la ventana de Linux (sin bloque propio; `INFORME.md`, último apartado)
 
 ## Fase 4: Antivagos para Windows 10 y 11
@@ -65,7 +65,7 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- 23 en [!]: lo de Claude está hecho (2.2.0, revisión, documentos, instalador). Unida `linux-instalar`, con los tests de Linux y el `.deb` hechos en el portátil. Falta el usuario: pasos 1 a 4, 7, 9 y 10 del principio de `PRUEBAS.md`, con el instalador vuelto a crear el 29-12-2026, ya con las licencias. Con eso bien se marca [x], y el 21 cuando dé el visto bueno al aspecto. Nada publicado ni subido; `git remote -v` y `git status` dicen si ya subió `dev`.
+- 23 cerrado: la 2.2.0 está publicada en Releases y en la web (rama `gh-pages`), para los tres. Sin probar: corte de luz y Windows 10; lo demás sin marcar en `PRUEBAS.md`, sin confirmar. El 21 sigue en [~] hasta que el usuario dé el visto bueno al aspecto.
 - Windows: instalador con `scripts/instalador.ps1`. `python build/simular.py` (fuera de git) prueba la app empaquetada en 45 s, con datos temporales y un `hosts` de mentira. A mano: `APPDATA`, `LOCALAPPDATA`, `ProgramData` y `ProgramFiles` a carpetas temporales, y `antivagos-servicio.exe probar CARPETA`, siendo esa carpeta `ProgramData\Antivagos`; no pongas la lista en `ProgramFiles`, o la app cerrará el Discord del usuario. Los navegadores recuerdan el fallo hasta 90 s.
 - Sus commits llevan su correo de la universidad: lo sabe y lo deja así. El test de `lintian` se salta porque no está instalado. `foco/marca/capturas/acerca.png` aún dice 2.1.0: se repite en Linux.
 - Si algo falla: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → marcar la red en «Bloquear distracciones».

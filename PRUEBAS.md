@@ -2,64 +2,12 @@
 
 ## Lo que te queda por probar
 
-Lo corto, en orden. Nada de esto está probado de verdad. Si algo no sale como dice, apunta qué paso y qué has visto. Los detalles de cada uno están más abajo.
+La 2.2.0 está publicada para los tres. El usuario la ha instalado y probado el 29 de diciembre de 2026 en su PC con Windows 11, su portátil con Linux y su Pixel, y dice que funciona. Lo probado está marcado más abajo.
 
-**En tu PC con Windows**, después del paso 7. El instalador que tienes no lleva los últimos arreglos: baja los cambios, pasa los tests y créalo otra vez. En PowerShell:
-
-```powershell
-cd C:\Users\mihai\foco
-git pull --ff-only
-& "C:\Program Files\Git\bin\bash.exe" scripts/test.sh windows
-powershell -ExecutionPolicy RemoteSigned -File scripts\instalador.ps1
-```
-
-→ los tests acaban sin ningún `FALLO`. Luego instala `build\Antivagos-2.2.0-setup.exe` encima de la que tienes.
-
-1. **Instalar encima** → acaba sin errores, sigues emparejado y un foco bloquea Instagram.
-2. **Reiniciar a medio foco** → el foco sigue solo e Instagram no carga. *Obligatorio antes de publicar.*
-3. **Desinstalar a medio foco y volver a instalar** → Instagram vuelve a cargar, y al reinstalar sigues emparejado. *Obligatorio antes de publicar.*
-4. **Suspender el PC 5 minutos a medio foco** → al despertar marca lo mismo que el móvil y sigue bloqueando.
-5. **Usarla un día**: mirar si te gusta el aspecto, el icono que se llena y el relojito, y si el móvil la sigue al cambiar de wifi a cable.
-6. **En un Windows 10**, si consigues uno → instalar, emparejar, un foco y desinstalar.
-
-**En tu portátil con Linux**
-
-7. Sube los cambios. Es público, así que hazlo cuando quieras que se vean:
-
-   ```sh
-   cd ~/foco
-   git push origin dev
-   ```
-8. ~~Pasar los tests.~~ Hecho por Claude el 29 de diciembre de 2026 en este portátil: `OK marca`, `OK go`, `OK kotlin` y `OK apk`.
-9. Instala el paquete encima. Ya está creado:
-
-   ```sh
-   sudo apt install ./build/foco_2.2.0_amd64.deb
-   foco version
-   ```
-   → `foco version` dice 2.2.0, sigues emparejado y un foco bloquea como siempre. Al abrir «Antivagos» no sale la pantalla de instalar Focus Timer, porque ya lo tienes.
-
-**En tu Pixel**, conectado por USB al portátil
-
-10. Mira qué versión llevas:
-
-    ```sh
-    adb shell pm list packages | grep app.foco
-    ```
-    Si sale `app.foco.pomodoro` sin `.debug`, es la firmada (pon la ruta de tu clave):
-
-    ```sh
-    scripts/publicar-apk.sh RUTA_DE_TU_CLAVE
-    adb install -r build/foco-2.2.0.apk
-    ```
-    Si sale `app.foco.pomodoro.debug`, es la de pruebas:
-
-    ```sh
-    adb install -r androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk
-    ```
-    → dice `Success`, sigues emparejado y un foco se sigue en los dos. Si da un error, **no desinstales la que tienes**: perderías el emparejamiento y las estadísticas.
-
-Cuando estén los pasos 1 a 4 y 7 a 10, el bloque 23 se puede cerrar.
+Sigue sin probar:
+1. **Un corte de luz en Windows** a medio foco.
+2. **Windows 10**, si consigues uno → instalar, emparejar, un foco y desinstalar.
+3. **Lo demás que sale sin marcar más abajo.** Son casos sueltos que no has confirmado uno a uno. Si ya has hecho alguno, dilo y se marca.
 
 ## Los detalles
 
@@ -85,14 +33,14 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 ## Windows (29 de diciembre de 2026, Windows 11 y Pixel)
 - [x] Servicio instalado, app con el código de siempre, y los dos equipos se siguen. Instagram no carga en el foco y vuelve al parar. Sin avisos de Defender.
 - [x] Finalizar solo la app en pleno foco: `hosts`, limpio a los 24 s. Finalizar también el servicio: Windows lo reinicia y limpia a los 5 s.
-- [ ] **Actualizar a la 2.2.0 (bloque 23, SIN PROBAR).** Doble clic en `build/Antivagos-2.2.0-setup.exe` con la 2.1.0 puesta → sin errores, con tu código y estadísticas de siempre, y «Acerca de» dice 2.2.0. Empezar un foco → Instagram no carga, y al parar vuelve. Importa porque el servicio crea ahora su carpeta de otra forma, y con la cuenta del sistema no se ha podido probar.
+- [x] **Actualizar a la 2.2.0 (bloque 23).** Lo cuenta el usuario, 29 de diciembre de 2026. Doble clic en `build/Antivagos-2.2.0-setup.exe` con la 2.1.0 puesta → sin errores, con tu código y estadísticas de siempre, y «Acerca de» dice 2.2.0. Empezar un foco → Instagram no carga, y al parar vuelve. Importa porque el servicio crea ahora su carpeta de otra forma, y con la cuenta del sistema no se ha podido probar.
 - [ ] **Aspecto y uso en Windows (bloque 21).** Con el instalador nuevo: temporizador, Configuración y Estadísticas en claro y oscuro → parecen de Windows. Quitar y poner una red en «Bloquear distracciones» → se queda puesto. Cerrar la ventana → avisa una vez de que sigue junto al reloj. Durante un foco, «Salir» desde ese icono → pregunta antes.
 - [ ] **QR si no contestan.** Con el móvil sin wifi, empezar un foco en Windows → a los pocos segundos sale «Tus otros equipos no contestan». Con «Mostrar» y la cámara del móvil, el móvil se pone en foco.
 - [ ] **Teclado y Windows 10.** Moverse con el tabulador → se ve un borde en lo elegido. En un Windows 10, la app se lee bien.
 - [ ] **DNS cifrado en Windows.** Con un foco en marcha, Firefox con «DNS sobre HTTPS» en «Protección máxima», y Edge y Chrome con «DNS seguro» y un proveedor elegido → `instagram.com` no carga. Si carga, apuntar en cuál. Dejar los ajustes como estaban.
 - [x] **Instalador** (16:49, encima del servicio del bloque 19; el usuario lo buscó, lo ancló y sincronizó un foco). Doble clic en el instalador 2.1.0, marcando el escritorio → acaba sin errores, abre la app con tu código y ajustes de siempre, sale al buscar «Antivagos» y se puede anclar a la barra. Con ella en la bandeja, abrirla desde el menú Inicio → enseña la ventana, sin un segundo tomate junto al reloj.
-- [ ] **Reinicio a medio foco (sin probar; obligatorio antes de publicar el `.exe`).** Empezar un foco, comprobar que Instagram no carga y reiniciar → al entrar, el tomate está junto al reloj sin ventana, el foco sigue por donde iría e Instagram no carga. Si el foco acabó con el PC apagado, está parado e Instagram carga en un minuto. En Estadísticas no suma el rato apagado. (Cambiado en el 22: antes el foco se perdía.)
-- [ ] **Suspender en pleno foco (bloque 22, SIN PROBAR).** Con el foco también en el móvil, suspender el PC 5 min y despertarlo → en unos 10 s los dos marcan el mismo tiempo e Instagram sigue sin cargar (puede cargar un instante al despertar). Repetir pausando en el móvil mientras el PC duerme → al despertar, el PC queda en pausa. Si puedes, una vez hibernando.
+- [x] **Reinicio a medio foco.** Lo cuenta el usuario, 29 de diciembre de 2026. Sin confirmar aparte: que el foco acabe con el PC apagado, y las estadísticas. Empezar un foco, comprobar que Instagram no carga y reiniciar → al entrar, el tomate está junto al reloj sin ventana, el foco sigue por donde iría e Instagram no carga. Si el foco acabó con el PC apagado, está parado e Instagram carga en un minuto. En Estadísticas no suma el rato apagado. (Cambiado en el 22: antes el foco se perdía.)
+- [x] **Suspender en pleno foco (bloque 22).** Lo cuenta el usuario, 29 de diciembre de 2026. Sin confirmar aparte: pausar en el móvil mientras el PC duerme, e hibernar. Con el foco también en el móvil, suspender el PC 5 min y despertarlo → en unos 10 s los dos marcan el mismo tiempo e Instagram sigue sin cargar (puede cargar un instante al despertar). Repetir pausando en el móvil mientras el PC duerme → al despertar, el PC queda en pausa. Si puedes, una vez hibernando.
 - [ ] **Cambiar de red (bloque 22, SIN PROBAR).** Con un foco en marcha, pasar de cable a wifi y volver → a los 5 o 10 s, pausar en uno pausa en el otro. Quitar la red, pausar en el PC y volver a ponerla → el móvil se pausa en unos 10 s.
 - [ ] **ProtonVPN (bloque 22, SIN PROBAR).** Encenderla en pleno foco → el bloqueo sigue; puede dejar de sincronizar y salir «Tus otros equipos no contestan». Apagarla → en unos 10 s vuelve a sincronizar sin tocar nada.
 - [ ] **Una tarde en la bandeja (bloque 22, SIN PROBAR).** Dejarla abierta y sin ventana varias horas → en el Administrador de tareas, casi siempre 0 % de CPU. Apuntar la memoria al empezar y al acabar: no debería crecer sin parar.
@@ -105,12 +53,12 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [ ] **Un foco entero con el relojito (bloque 24, SIN PROBAR).** Usarlo un foco completo → no estorba. Si estorba, apuntar en qué.
 - [ ] **Corte de luz (sin probar).** Con todo guardado, foco en marcha y el botón de apagado 10 s → al volver, igual que «Reinicio a medio foco».
 - [ ] **Apagar con Inicio rápido (sin probar).** Empezar un foco y «Apagar» normal → 30 s después de entrar, igual que «Reinicio a medio foco».
-- [ ] **Desinstalar en pleno foco y reinstalar (sin probar; obligatorio antes de publicar el `.exe`).** Configuración → Aplicaciones → Antivagos → Desinstalar, y «No» a borrar los datos → Instagram carga en un minuto, y no quedan el acceso del menú Inicio, el servicio, la regla ni la carpeta. Instalar otra vez → sigue emparejado.
+- [x] **Desinstalar en pleno foco y reinstalar.** Lo cuenta el usuario, 29 de diciembre de 2026. Configuración → Aplicaciones → Antivagos → Desinstalar, y «No» a borrar los datos → Instagram carga en un minuto, y no quedan el acceso del menú Inicio, el servicio, la regla ni la carpeta. Instalar otra vez → sigue emparejado.
 
 ## Pendiente en el portátil con Linux
 - [x] `scripts/test.sh` `go`, `kotlin`, `apk` y `marca`, y crear el `.deb` 2.2.0 (Claude, 29 de diciembre de 2026, tras unir `linux-instalar`). Son tests: no demuestran nada de la app instalada.
-- [ ] Instalar el `.deb` y el APK de la 2.2.0 encima (SIN PROBAR): los pasos 9 y 10 del principio.
-- [ ] **Botones del móvil (SIN PROBAR).** Con el APK 2.2.0, mirar los ajustes, borrar un tema y crear otro → los botones se ven como en la 2.1.0.
+- [x] Instalar el `.deb` y el APK firmado de la 2.2.0 encima, y un foco con los dos. Lo cuenta el usuario, 29 de diciembre de 2026.
+- [x] **Botones del móvil.** Lo cuenta el usuario, 29 de diciembre de 2026. Con el APK 2.2.0, mirar los ajustes, borrar un tema y crear otro → los botones se ven como en la 2.1.0.
 - [ ] **Instalar Focus Timer desde la ventana (SIN PROBAR en un ordenador sin nada de Flathub).** En un Linux sin Focus Timer, instalar el `.deb` y abrir «Antivagos» → sale «Falta Focus Timer». Pulsar «Instalar Focus Timer» → se ve el progreso, puede bajar varios cientos de MB, y al acabar sigue con la guía. Empezar un foco → la cuenta arranca sin cerrar la sesión. Repetir sin internet → lo dice y deja reintentar. Para verla sin desinstalar nada: `scripts/simular-instalar.py`.
 
 ## Pendiente

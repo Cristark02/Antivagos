@@ -1,10 +1,11 @@
-# Resumen (29 de diciembre de 2026, bloque 23: versión 2.2.0, con Windows, sin publicar)
+# Resumen (29 de diciembre de 2026, versión 2.2.0, con Windows, publicada)
 
-- **Visto por el usuario en Windows 11**, con la 2.1.0 de pruebas: instalar, emparejar con código y QR, seguir un foco con el Pixel, y que Instagram no carga y vuelve al parar. Al cerrar la app o el servicio de golpe, `hosts` queda limpio.
-- **Solo pasa tests o simulaciones**: reiniciar, suspender, cambiar de red, desinstalar, dos usuarios, el icono y el relojito de la barra, y todo lo nuevo de la 2.2.0.
-- **Linux y el móvil** pasan sus tests con lo último, ya unido el botón que instala Focus Timer (último apartado). La 2.2.0 no se ha instalado aún en ninguno de los dos.
-- **No se sabe**: cómo va en Windows 10.
-- **Qué tienes que hacer tú**: la lista corta del principio de `PRUEBAS.md`. Reiniciar a medio foco, y desinstalar y reinstalar, son obligatorios antes de publicar el `.exe`. Antes hay que volver a crear el instalador en Windows: el que hay no lleva los últimos arreglos.
+- **Publicada** en Releases (`foco-2.2.0`) con el `.deb`, el APK y el `.exe`, y en la web. La suma del `.exe` descargado coincide con su `.sha256`: `97732d9057af7cd9b743434279f61843b9c16065e7b5c0f92e8e444a0cde22c2`.
+- **Probado por el usuario, según cuenta**, en Windows 11, su portátil con Linux y su Pixel: instalar la 2.2.0 encima en los tres, un foco con bloqueo, los botones del móvil y, en Windows, reiniciar a medio foco, desinstalar y volver a instalar, y suspender.
+- **SIN PROBAR**: un corte de luz a medio foco en Windows, y Windows 10.
+- **Sin confirmar uno a uno**, y por eso sin marcar en `PRUEBAS.md`: cambiar de red, VPN, DNS cifrado, dos usuarios, el icono y el relojito de la barra, muchas horas en marcha, e instalar Focus Timer en un ordenador sin nada de Flathub.
+- **No comprobado por Claude**: el contenido del `.exe`. Se creó en el PC con Windows; aquí solo se han mirado su suma y su versión.
+- La etiqueta apunta a `887a8ee9`, de donde salen el `.deb` y el APK. El commit siguiente (`55615937`) añade las licencias al instalador de Windows.
 
 # Resumen (29 de diciembre de 2026, al cerrar el bloque 17: versión 2.1.0)
 
@@ -652,6 +653,8 @@ Cerrado sin el usuario delante, por encargo suyo. **Falta su visto bueno al aspe
 
 ## 23 Windows: cierre
 
+**Cerrado después**: el usuario hizo sus pruebas y se publicó (resumen del principio). Lo de abajo es de cuando se escribió.
+
 **Sin cerrar, a propósito.** Lo que podía hacer Claude está hecho y en verde. Faltan las pruebas del usuario en Windows, en su portátil con Linux y en su Pixel: la lista corta y las órdenes están al principio de `PRUEBAS.md`. No se ha publicado ni subido nada.
 
 - **Hecho**:
@@ -697,4 +700,4 @@ Cerrado sin el usuario delante, por encargo suyo. **Falta su visto bueno al aspe
   - `SettingsViewModelTest` fallaba a veces: el tema se publicaba antes que sus valores. En la app no pasa, porque todo va en un hilo. Cambiado el orden.
 - **El código compartido y Android**: revisado todo lo que cambia desde el bloque 18. Lo de Windows depende de `LocalAspecto`, que en Android es null. `androidApp` no cambia. De lo que Android ejecuta quedan distintos el cierre de la red si se cancela la búsqueda del ordenador (bloque 19) y el orden de arriba.
 - **Comprobado**: `scripts/test.sh` `go`, `marca`, `kotlin` (406 tests, ninguno saltado) y `apk`. El servicio de Windows compila desde Linux. El `.deb` 2.2.0 está en `build/`, y su programa dice 2.2.0. La rama ya se había probado con el flatpak real (1.14.10), en una casa temporal.
-- **SIN COMPROBAR**: el `.deb` y el APK instalados; los botones en un móvil; instalar Focus Timer en un ordenador sin nada de Flathub, donde baja mucho más, o con otra versión de flatpak; `test.sh windows` y un instalador de Windows con estos cambios. `lintian` no está instalado y su test se salta.
+- **SIN COMPROBAR al escribir esto** (lo que se probó después está en el resumen del principio): el `.deb` y el APK instalados; los botones en un móvil; instalar Focus Timer en un ordenador sin nada de Flathub, donde baja mucho más, o con otra versión de flatpak; `test.sh windows` y un instalador de Windows con estos cambios. `lintian` no está instalado y su test se salta.
