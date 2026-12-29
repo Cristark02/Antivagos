@@ -14,9 +14,10 @@ Antivagos se distribuye bajo GPL-3.0, como los proyectos en los que se apoya.
 | [JNA](https://github.com/java-native-access/jna) | Timothy Wall y colaboradores | Apache-2.0 o LGPL-2.1 | Llama a Windows desde la app de escritorio, sin modificar |
 | [ZXing](https://github.com/zxing/zxing) | Los autores de ZXing | Apache-2.0 | Lector de QR, solo en los tests de Windows, sin modificar |
 | [Inno Setup](https://jrsoftware.org/isinfo.php) | Jordan Russell y Martijn Laan | Inno Setup License | Crea el instalador de Windows, que lleva dentro su instalador y desinstalador sin modificar |
-| [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) y [Skiko](https://github.com/JetBrains/skiko) | JetBrains, con código de The Android Open Source Project | Apache-2.0 | Dibujan la app de Windows. Sin modificar |
+| [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) y [Skiko](https://github.com/JetBrains/skiko) | JetBrains, con código de The Android Open Source Project | Apache-2.0 | Dibujan la app de Windows. Sin modificar. Skiko lleva dentro [Skia](https://skia.org/), de Google (BSD-3-Clause), con sus bibliotecas |
 | [Eclipse Temurin](https://adoptium.net/) (OpenJDK 25) | Oracle, Eclipse Adoptium y colaboradores | GPL-2.0 con la excepción Classpath | El Java que va dentro del instalador de Windows, reducido con `jlink`. Sus licencias, en `runtime\legal` |
-| [JLayer](https://github.com/bowbahdoe/java-audio-stack) (`dev.mccue:jlayer-player`) | JavaZOOM; empaquetado por Ethan McCue | LGPL-2.1 | La alarma en Windows. Ya lo usaba Tomato. Va como `.jar` aparte, sin modificar |
+| [Google Sans Flex](https://github.com/googlefonts/googlesans-flex) | The Google Sans Flex Authors | OFL-1.1 | La letra de las apps. Ya la usaba Tomato |
+| [JLayer](https://github.com/bowbahdoe/java-audio-stack) (`dev.mccue:jlayer-player`) | JavaZOOM; empaquetado por Ethan McCue | LGPL-2.1 | La alarma en Windows. Ya lo usaba Tomato. Va como `.jar` aparte, sin modificar y con su código fuente |
 | [Go](https://go.dev/) | Los autores de Go | BSD-3-Clause | Lenguaje y biblioteca estándar del servicio de Windows y del programa de Linux |
 | [golang.org/x/sys](https://pkg.go.dev/golang.org/x/sys) | Los autores de Go | BSD-3-Clause | Servicios y permisos de Windows, sin modificar |
 | [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro DNS en Android, sin copiar su código |
@@ -26,6 +27,8 @@ Antivagos se distribuye bajo GPL-3.0, como los proyectos en los que se apoya.
 La ventana de Linux usa el GTK 4, el libadwaita y el PyGObject del sistema: el paquete los pide, no los lleva dentro. Las demás bibliotecas de las apps de Android y Windows son las que ya usaba Tomato.
 
 En el instalador de Windows van también, sin modificar, las que Tomato usa en el escritorio: AndroidX (Room, SQLite, Navigation y otras), Kotlin y kotlinx, Koin, Vico, Stately y Poko (Apache-2.0), y FileKit, MaterialKolor, Colormath, dbus-java y SLF4J (MIT). SQLite es de dominio público.
+
+Los textos completos de todas estas licencias van dentro del instalador de Windows, en la carpeta `licencias`, y en el repositorio en [foco/pc/windows/licencias](foco/pc/windows/licencias/LEEME.md).
 
 Lo que Antivagos añade se ha generado con Claude Code, un agente de programación con IA. La idea, los requisitos y las pruebas en equipos reales son de quien publica este repositorio, que no se presenta como autor del código.
 

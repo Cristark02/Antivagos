@@ -29,6 +29,7 @@ Invoke-Paso 'Aplicación' { .\gradlew.bat :desktopApp:createDistributable -q --c
 Copy-Item desktopApp\build\compose\binaries\main\app\Antivagos\* $origen -Recurse
 Copy-Item foco\blocklist.json, CREDITS.md $origen
 Copy-Item LICENSE "$origen\LICENSE.txt"
+Copy-Item foco\pc\windows\licencias $origen -Recurse
 Invoke-Paso 'Contenido' { python scripts\comprobar-instalador.py $origen }
 Invoke-Paso 'Instalador' {
     & $iscc /Qp "/DVersion=$version" "/DOrigen=$origen" "/DRaiz=$raiz" "/O$raiz\build" foco\pc\windows\antivagos.iss
