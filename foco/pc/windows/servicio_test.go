@@ -88,13 +88,15 @@ func TestElServicioLimpiaAtiendeYLimpiaAlParar(t *testing.T) {
 }
 
 // En las pruebas quien se conecta es el usuario que las lanza.
-func sddlPrueba(t *testing.T) string {
+func sddlPrueba(t *testing.T) string { return "D:P(A;;FA;;;" + usuario(t) + ")" }
+
+func usuario(t *testing.T) string {
 	t.Helper()
 	u, err := windows.GetCurrentProcessToken().GetTokenUser()
 	if err != nil {
 		t.Fatal(err)
 	}
-	return "D:P(A;;FA;;;" + u.User.Sid.String() + ")"
+	return u.User.Sid.String()
 }
 
 func TestQuienTieneLaSesionSoloPuedeConectarse(t *testing.T) {

@@ -95,11 +95,18 @@ func rutasDeVerdad() (rutas, error) {
 
 // enSistema ejecuta un programa de System32, por su ruta completa.
 func enSistema(programa string, args ...string) error {
+	return enPlazo(time.Minute, programa, args...)
+}
+
+// enPlazo lo corta si no ha acabado a tiempo.
+func enPlazo(plazo time.Duration, programa string, args ...string) error {
+	ctx, parar := context.WithTimeout(context.Background(), plazo)
+	defer parar()
 	sistema, err := windows.GetSystemDirectory()
 	if err != nil {
 		return err
 	}
-	if salida, err := exec.Command(filepath.Join(sistema, programa), args...).CombinedOutput(); err != nil {
+	if salida, err := exec.CommandContext(ctx, filepath.Join(sistema, programa), args...).CombinedOutput(); err != nil {
 		return fmt.Errorf("%s: %w: %s", programa, err, salida)
 	}
 	return nil
@@ -172,8 +179,9 @@ func servir(ctx context.Context, r rutas, sddl string, vaciar, listo func()) err
 	return err
 }
 
+// vaciarDNS se llama con el ayudante ocupado: si se colgara, nadie desbloquearía.
 func vaciarDNS() {
-	if err := enSistema("ipconfig.exe", "/flushdns"); err != nil {
+	if err := enPlazo(5*time.Second, "ipconfig.exe", "/flushdns"); err != nil {
 		log.Print(err)
 	}
 }

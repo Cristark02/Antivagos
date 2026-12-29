@@ -217,3 +217,81 @@ func TestPararLimpiaAunqueElServicioNoConteste(t *testing.T) {
 		t.Errorf("queda %q", got)
 	}
 }
+
+// ProgramData es de todos: un programa cualquiera puede haber creado antes la
+// carpeta, con un enlace dentro que se llame como nuestro registro.
+func TestUnaCarpetaDeOtroSeApartaConLoQueLleve(t *testing.T) {
+	d := t.TempDir()
+	datos := filepath.Join(d, "datos")
+	os.Mkdir(datos, 0o755)
+	os.WriteFile(filepath.Join(datos, "servicio.log"), []byte("ajeno"), 0o644)
+	if err := prepararCarpeta(datos, sddlPrueba(t)); err != nil { // sin dueño: ninguna es nuestra
+		t.Fatal(err)
+	}
+	if dentro, err := os.ReadDir(datos); err != nil || len(dentro) != 0 {
+		t.Errorf("queda %v, %v", dentro, err)
+	}
+	apartada, _ := filepath.Glob(filepath.Join(d, "datos.*", "servicio.log"))
+	if len(apartada) != 1 || leer(t, apartada[0]) != "ajeno" {
+		t.Errorf("no aparta la que había: %v", apartada)
+	}
+}
+
+func TestNuestraCarpetaSeConservaYRecuperaSusPermisos(t *testing.T) {
+	datos := filepath.Join(t.TempDir(), "datos")
+	sddl := "O:" + usuario(t) + sddlPrueba(t)
+	for vez := range 2 {
+		if err := prepararCarpeta(datos, sddl); err != nil {
+			t.Fatal(err)
+		}
+		sd, err := windows.GetNamedSecurityInfo(datos, windows.SE_FILE_OBJECT, windows.DACL_SECURITY_INFORMATION)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := sd.String(); !strings.HasPrefix(got, "D:P") || strings.Count(got, "(") != 1 {
+			t.Errorf("vez %d: permisos %s", vez, got)
+		}
+		if vez == 0 {
+			os.WriteFile(filepath.Join(datos, "suyo"), nil, 0o644)
+			if err := proteger(datos, sddlPrueba(t)+"(A;;FA;;;WD)"); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	if _, err := os.Stat(filepath.Join(datos, "suyo")); err != nil {
+		t.Error(err)
+	}
+}
+
+// Mientras se vacía la caché nadie puede desbloquear: no puede tardar sin fin.
+func TestUnProgramaDelSistemaQueNoAcabaSeCorta(t *testing.T) {
+	antes := time.Now()
+	if enPlazo(300*time.Millisecond, "ping.exe", "-n", "30", "127.0.0.1") == nil {
+		t.Error("no da error")
+	}
+	if tarda := time.Since(antes); tarda > 5*time.Second {
+		t.Errorf("tarda %v", tarda)
+	}
+}
+
+func TestConLaListaDañadaNoBloqueaDeMasYDesbloquea(t *testing.T) {
+	r := rutasDePrueba(t, limpio)
+	parar := arrancarServicio(t, r)
+	defer parar()
+	pedir(t, r, "block", "ok")
+	for _, mala := range []string{"", "{", `{"version":2}`, `{"version":1,"services":[{"id":"a","domains":["a.com\n1.2.3.4 banco.es"]}]}`} {
+		os.WriteFile(r.lista(), []byte(mala), 0o644)
+		for _, orden := range []string{"block", "service a on\r"} {
+			if got, err := bloqueo.Pedir(r.socket(), orden); err != nil || !strings.HasPrefix(got, "error") {
+				t.Errorf("con %q, %q = %q, %v", mala, orden, got, err)
+			}
+		}
+		if got := leer(t, r.hosts); got != sucio {
+			t.Errorf("con %q: hosts %q", mala, got)
+		}
+	}
+	pedir(t, r, "unblock", "ok")
+	if got := leer(t, r.hosts); got != limpio {
+		t.Errorf("queda %q", got)
+	}
+}
