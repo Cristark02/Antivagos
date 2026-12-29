@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Antivagos: pomodoro que bloquea las redes sociales</title>
-  <meta name="description" content="Un pomodoro para Android y Linux que bloquea las redes sociales en los dos a la vez mientras te concentras.">
+  <meta name="description" content="Un pomodoro para Android, Linux y Windows que bloquea las redes sociales en el móvil y en el ordenador a la vez mientras te concentras.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#17423A">
   <link rel="icon" href="imagenes/antivagos.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
     <div class="ancho portada-caja">
       <div class="portada-texto">
         <h1>Antivagos</h1>
-        <p class="lema">Un pomodoro que va a la vez en tu móvil Android y en tu ordenador Linux, y que bloquea las redes sociales en los dos mientras te concentras.</p>
+        <p class="lema">Un pomodoro que va a la vez en tu móvil Android y en tu ordenador con Linux o Windows, y que bloquea las redes sociales en los dos mientras te concentras.</p>
 
         <ul class="descargas" aria-label="Descargas">
           <li>
@@ -33,24 +33,9 @@
             </a>
           </li>
           <li>
-            <!--
-              CÓMO ACTIVAR EL BOTÓN DE WINDOWS
-              Cuando haya instalador, cambia el <a> de abajo por este,
-              con la dirección real del archivo:
-
-              <a class="boton" href="DIRECCION_DEL_INSTALADOR">
-                <strong>Descargar para Windows</strong>
-                <span>Versión X.Y.Z, archivo .exe</span>
-              </a>
-
-              Es decir: añade href, quita role, aria-disabled y la clase
-              "boton-inactivo", y cambia los textos. El CSS no se toca.
-              Revisa también la frase de la portada, la descripción del
-              <head>, los pasos de instalación y los permisos.
-            -->
-            <a class="boton boton-inactivo" role="link" aria-disabled="true">
-              <strong>Windows</strong>
-              <span>Próximamente</span>
+            <a class="boton" href="https://github.com/Cristark02/Antivagos/releases/download/foco-2.2.0/Antivagos-2.2.0-setup.exe">
+              <strong>Descargar para Windows</strong>
+              <span>Versión 2.2.0, archivo .exe</span>
             </a>
           </li>
         </ul>
@@ -67,11 +52,13 @@
           <h3>Instala</h3>
           <p><b>Android:</b> abre el .apk en el móvil. Si Android te lo pide, permite instalar apps desde ahí.</p>
           <p><b>Linux:</b> abre el .deb con doble clic.</p>
+          <p><b>Windows:</b> abre el .exe y acepta el permiso de administrador. No lleva firma de pago, así que Windows puede avisar: el <a href="https://github.com/Cristark02/Antivagos#en-windows">README</a> explica qué hacer.</p>
         </li>
         <li>
           <h3>Abre Antivagos</h3>
           <p><b>Android:</b> sigue la guía rápida.</p>
           <p><b>Linux:</b> búscalo en el menú de aplicaciones. Si te falta <a href="https://flathub.org/apps/io.github.focustimerhq.FocusTimer">Focus Timer</a>, que lleva la cuenta, pulsa «Instalar Focus Timer». Después, pulsa «Activar»: pide la contraseña solo esa vez.</p>
+          <p><b>Windows:</b> búscalo en el menú Inicio. No hay que activar nada.</p>
         </li>
         <li>
           <h3>Empareja los dos</h3>
@@ -79,7 +66,7 @@
           <p>En el ordenador, pulsa «Emparejar móvil» y lee el QR con la cámara del móvil.</p>
         </li>
       </ol>
-      <p class="nota">Necesitas Android 8 o posterior. En el ordenador, un Linux con systemd, paquetes .deb y libadwaita 1.2 o posterior: Debian 12 sirve, Ubuntu 22.04 no. Si solo quieres usar el móvil, sáltate el ordenador y el paso 3.</p>
+      <p class="nota">Necesitas Android 8 o posterior. En el ordenador, un Linux con systemd, paquetes .deb y libadwaita 1.2 o posterior: Debian 12 sirve, Ubuntu 22.04 no; o Windows 10 (1809 o posterior) u 11 de 64 bits. En Windows 10 aún no se ha probado. Si solo quieres usar el móvil, sáltate el ordenador y el paso 3.</p>
     </section>
 
     <section aria-labelledby="permisos">
@@ -118,7 +105,7 @@
       <dl class="permisos">
         <div>
           <dt>Administrador</dt>
-          <dd>Para instalar y activar el ayudante que bloquea las webs en el archivo <code>/etc/hosts</code>.</dd>
+          <dd>Para instalar y activar el ayudante que bloquea las webs en el archivo <code>hosts</code>. En Windows, también para añadir una regla del cortafuegos, solo para Antivagos y tu red local.</dd>
         </div>
       </dl>
 
