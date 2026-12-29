@@ -561,3 +561,26 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - El README de Windows pasa entero al 23; ahora solo dice que está en pruebas y qué falta por probar.
   - Los tests de Kotlin usan su propia carpeta temporal: uno la revisa entera y tropezaba con otros programas.
   - Se cierra sin haber probado todo lo de «Hecho cuando», a petición del usuario.
+
+## 21 Windows: QR y aspecto de Windows 11
+
+Sin cerrar: falta que el usuario la instale y diga si le vale.
+
+- **Hecho**:
+  - Emparejar el móvil con un QR que se oculta solo, y otro QR para pasar la cuenta si los demás no contestan.
+  - Elegir qué redes se bloquean y cerrar Discord durante el foco, como en Linux.
+  - Aspecto de Windows 11 en todas las pantallas, en claro y oscuro, con el coral de acento y el círculo del foco siempre coral.
+  - Guía rápida, aviso al cerrar la ventana, pregunta al salir en pleno foco, las tres caras junto al reloj y «Antivagos» en vez de Tomato.
+- **Comprobado**:
+  - El usuario: emparejar el Pixel con el QR de Windows, y el visto bueno a la muestra del aspecto.
+  - Claude: 362 tests de Kotlin, los de Go para Windows, `marca` y el código de Linux compila. Todas las pantallas dibujadas, al 100 % y al 150 %. La app empaquetada abre con datos temporales.
+  - SIN PROBAR en la app instalada: los interruptores de las redes, el aviso y la pregunta al salir, el QR de sincronizar, el teclado y las animaciones reducidas. Tampoco Windows 10.
+  - SIN COMPROBAR: la parte de Android no se compila aquí, porque falta su plataforma en el SDK. El código común sí.
+- **Pendiente que puede hacer Claude**: lo que salga de la prueba del usuario.
+- **Pendiente que necesita al usuario**: instalar y probar (`PRUEBAS.md`), y en su portátil `scripts/test.sh go`, `kotlin` y `apk`.
+- **Revisar en el futuro**:
+  - En claro, algunas pantallas de Tomato usan un coral más oscuro en lo elegido, para que se lea.
+  - Con una versión nueva de Tomato, sus botones nuevos hay que importarlos de `Piezas.kt`.
+- **Cambios respecto al plan**:
+  - Sin Mica: se probó de cinco maneras y solo se veía en la barra de título. Va el fondo liso de Windows 11.
+  - `DibujoGuia.kt` pasa de Android al código común, para que Windows use los mismos dibujos.

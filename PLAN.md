@@ -64,8 +64,8 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 4 (Windows): cerrados el 19 y el 20, sigue el 21: primero el QR y luego WinUI 3, con el usuario delante (`/bloque-conmigo`). FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
-- Windows: el usuario usa la app instalada en `Archivos de programa\Antivagos`; `build/windows/` ya no hace falta. El instalador se crea con `scripts/instalador.ps1`. Actualizar encima, visto. Sin probar: reiniciar a medio foco, y desinstalar y reinstalar, los dos obligatorios antes de publicar el `.exe`; y el corte de luz (`PRUEBAS.md`). Los navegadores recuerdan el fallo hasta un minuto: tras desbloquear, espera 90 s antes de decir que no va. Para comprobar una prueba suya, mira `hosts` y el visor de eventos: sus respuestas son cortas.
+- FASE 4 (Windows): cerrados el 19 y el 20. El 21 está hecho y espera a que el usuario instale y dé el visto bueno; después van el 22, el 24 y el 23. FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
+- Windows: el usuario usa la app instalada en `Archivos de programa\Antivagos`. El instalador se crea con `scripts/instalador.ps1`. Sin probar: reiniciar a medio foco, y desinstalar y reinstalar, obligatorios antes de publicar el `.exe` (`PRUEBAS.md`). Los navegadores recuerdan el fallo hasta un minuto: espera 90 s antes de decir que no va. Para probar la app sin tocar sus datos: `APPDATA`, `LOCALAPPDATA`, `ProgramData` y `ProgramFiles` a carpetas temporales.
 - GitHub: el usuario tiene los pasos para renombrarlo a Antivagos y subir `dev`. Mira `git remote -v` antes de suponer que lo ha hecho. Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
@@ -223,6 +223,9 @@ Una línea por decisión, con el motivo.
 - En Windows la app escucha solo en la dirección con la que sale a la red, no en todas: menos superficie y ningún aviso del cortafuegos al pasar los tests.
 - Los tests de Go que solo valen en Linux (procesos, usuario del socket y `Guardia`) van en `solo_linux_test.go`, sin cambiarlos.
 - El instalador cierra Antivagos sin preguntar: al pedírselo de buenas solo se esconde en la bandeja. No se pierde nada guardado.
+- Aspecto de Windows: el código común pregunta por `LocalAspecto` (`Aspecto.kt`), que solo pone Windows. En Android es null y todo sale como antes. Los botones de Tomato pasan por `Piezas.kt`, cambiando el `import`.
+- En Windows la barra de título es siempre la de Windows: se quita el ajuste «Custom window decorations». Quien elija otro color lo ve en botones e interruptores, pero el círculo del foco sigue coral.
+- Red «Pública» y VPN en Windows no se detectan: si los otros equipos no contestan, se dice que lo miren.
 - «Una sola copia» pasa del 21 al 20: con el arranque oculto, abrirla desde el menú Inicio habría creado dos equipos con el mismo id.
 - Si al desinstalar no se puede limpiar `hosts`, no se quita nada: el servicio sigue y lo intenta cada segundo.
 - El desinstalador limpia `hosts` con código propio además de con el servicio. Son las mismas reglas dos veces: un test compara los dos en cientos de casos.
