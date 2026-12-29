@@ -22,10 +22,22 @@ internal class AlmacenEscritorio(private val fichero: File) : Almacen, AlmacenPr
 
     init {
         try {
-            if (fichero.isFile) fichero.reader().use(datos::load)
+            if (fichero.isFile) datos.load(leerInsistiendo().reader())
         } catch (_: Exception) { // roto: como si no estuviera
             datos.clear()
         }
+    }
+
+    /** Si otro programa lo tiene cogido un momento, darlo por roto borraría el emparejamiento. */
+    private fun leerInsistiendo(): String {
+        repeat(20) {
+            try {
+                return fichero.readText()
+            } catch (_: IOException) {
+                Thread.sleep(100)
+            }
+        }
+        return fichero.readText()
     }
 
     override var codigo: String?

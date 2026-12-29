@@ -130,6 +130,22 @@ class EscritorioTest {
         assertNull(AlmacenEscritorio(roto).codigo)
     }
 
+    /** Un antivirus lo puede tener cogido justo al iniciar sesión. */
+    @Test
+    fun `si el fichero esta ocupado al abrir no se pierde el emparejamiento`() {
+        almacen.codigo = CODIGO
+        val canal = java.io.RandomAccessFile(fichero, "rw").channel
+        canal.lock()
+        val soltar = kotlin.concurrent.thread {
+            Thread.sleep(400)
+            canal.close()
+        }
+        val otro = AlmacenEscritorio(fichero)
+        soltar.join()
+        assertEquals(CODIGO, otro.codigo)
+        assertEquals(almacen.id, otro.id)
+    }
+
     @Test
     fun `los codigos nuevos valen y no se repiten`() {
         val nuevos = List(50) { codigoNuevo() }
