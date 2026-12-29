@@ -59,9 +59,12 @@ import org.nsh07.pomodoro.foco.Guardia
 import org.nsh07.pomodoro.foco.ServicioWindows
 import org.nsh07.pomodoro.foco.ServiciosPc
 import org.nsh07.pomodoro.foco.PrimerUso
+import org.nsh07.pomodoro.foco.Relojito
+import org.nsh07.pomodoro.foco.VentanaRelojito
 import org.nsh07.pomodoro.foco.abrirRedEscritorio
 import org.nsh07.pomodoro.foco.direccionDeSalida
 import org.nsh07.pomodoro.foco.hayRestos
+import org.nsh07.pomodoro.foco.leerBarras
 import org.nsh07.pomodoro.foco.relojQueNoDuerme
 import org.nsh07.pomodoro.service.TimerHelper
 import org.nsh07.pomodoro.service.TimerManager
@@ -116,6 +119,10 @@ val servicesModule = module {
 val focoModule = module {
     single { AlmacenEscritorio(File(FileKit.filesDir.path, "foco.properties")) }
     single { get<AlmacenEscritorio>().let { PrimerUso(it) { it.codigo != null } } }
+    single {
+        val repositorio = get<StateRepository>()
+        Relojito(get(), ::leerBarras) { VentanaRelojito(it, repositorio) }
+    }
     single<Escritorio> {
         val ayudante = get<DesktopTimerHelper>()
         val servicio = ServicioWindows(

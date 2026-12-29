@@ -15,6 +15,8 @@ import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -27,6 +29,7 @@ import org.nsh07.pomodoro.foco.BloqueoAjustesPc
 import org.nsh07.pomodoro.foco.DatosTemporizador
 import org.nsh07.pomodoro.foco.FocoAjustesPc
 import org.nsh07.pomodoro.foco.PrimerUso
+import org.nsh07.pomodoro.foco.Relojito
 import org.nsh07.pomodoro.settingsScreens
 import org.nsh07.pomodoro.ui.NavItem
 import org.nsh07.pomodoro.ui.Screen
@@ -38,6 +41,8 @@ import tomato.shared.generated.resources.backup_and_restore
 import tomato.shared.generated.resources.foco_bloquear
 import tomato.shared.generated.resources.foco_pc_aplicacion
 import tomato.shared.generated.resources.foco_pc_equipos
+import tomato.shared.generated.resources.foco_pc_relojito
+import tomato.shared.generated.resources.foco_pc_relojito_texto
 import tomato.shared.generated.resources.foco_repetir
 import tomato.shared.generated.resources.foco_repetir_texto
 import tomato.shared.generated.resources.reset_data
@@ -92,6 +97,14 @@ internal object AspectoWin : Aspecto {
             FocoAjustesPc()
             Seccion(stringResource(Res.string.foco_pc_aplicacion))
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                val relojito = koinInject<Relojito>()
+                val puesto by relojito.puesto.collectAsState()
+                Tarjeta {
+                    FilaWin(
+                        stringResource(Res.string.foco_pc_relojito), stringResource(Res.string.foco_pc_relojito_texto),
+                        Icono.RELOJ
+                    ) { InterruptorWin(puesto, alCambiar = relojito::poner) }
+                }
                 for (ajuste in settingsScreens) Enlace(
                     stringResource(ajuste.label),
                     ajuste.innerSettings?.map { stringResource(it) }?.joinToString(", "),

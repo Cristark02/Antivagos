@@ -54,6 +54,7 @@ import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.foco.AlmacenEscritorio
 import org.nsh07.pomodoro.foco.IconoEnBarra
 import org.nsh07.pomodoro.foco.PrimerUso
+import org.nsh07.pomodoro.foco.Relojito
 import org.nsh07.pomodoro.foco.Ventana
 import org.nsh07.pomodoro.foco.winui.BarraWin
 import org.nsh07.pomodoro.foco.winui.DialogoSalir
@@ -96,6 +97,11 @@ fun ApplicationScope.AppWindow(
             almacen.bandejaExplicada = true
             bandeja.sendNotification(aviso)
         }
+    }
+
+    if (currentOS == OS.WINDOWS) {
+        val relojito = koinInject<Relojito>()
+        LaunchedEffect(relojito) { relojito.servir() }
     }
 
     val windowViewModelStoreOwner = remember {

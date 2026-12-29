@@ -196,4 +196,6 @@
     <string name="foco_pc_no_contesta_texto">You can pass the timer to your phone with a QR code.</string>
     <string name="foco_pc_no_avisar">Do not tell me again</string>
     <string name="foco_pc_qr_sync_texto">Open the phone camera, point it at the QR code and tap the link. The phone must already be paired.</string>
+    <string name="foco_pc_relojito">Clock on the taskbar</string>
+    <string name="foco_pc_relojito_texto">The time and the stages, always in sight. Drag it to move it, click it to open Antivagos.</string>
 </resources>

@@ -196,4 +196,6 @@
     <string name="foco_pc_no_contesta_texto">Puedes pasarle el temporizador al móvil con un QR.</string>
     <string name="foco_pc_no_avisar">No volver a avisar</string>
     <string name="foco_pc_qr_sync_texto">Abre la cámara del móvil, apunta al QR y toca el enlace que sale. El móvil tiene que estar ya emparejado.</string>
+    <string name="foco_pc_relojito">Reloj sobre la barra de tareas</string>
+    <string name="foco_pc_relojito_texto">El tiempo y las etapas, siempre a la vista. Arrástralo para moverlo y tócalo para abrir Antivagos.</string>
 </resources>

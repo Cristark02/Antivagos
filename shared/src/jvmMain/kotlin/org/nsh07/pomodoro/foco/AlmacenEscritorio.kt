@@ -60,6 +60,18 @@ internal class AlmacenEscritorio(private val fichero: File) : Almacen, AlmacenPr
     /** «No volver a avisar» de que el móvil no contesta */
     var sinAvisoQr by Apuntado("sin_aviso_qr")
 
+    /** El relojito sobre la barra de tareas: apagado mientras no se pida */
+    var relojito by Apuntado("relojito")
+
+    /** Dónde lo ha dejado el usuario, o null */
+    var sitioRelojito: Sitio?
+        get() = Sitio.leer(leer("relojito_sitio"))
+        set(value) = try {
+            guardar("relojito_sitio", value?.escrito())
+        } catch (_: IOException) {
+            // Vale hasta que se cierre la app
+        }
+
     /** Algo que se apunta una vez. Si no se puede guardar, vale hasta que se cierre la app. */
     private inner class Apuntado(private val clave: String) {
         private var ahora: Boolean? = null
