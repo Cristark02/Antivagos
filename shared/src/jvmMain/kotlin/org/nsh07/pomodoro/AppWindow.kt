@@ -52,6 +52,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.foco.AlmacenEscritorio
+import org.nsh07.pomodoro.foco.IconoEnBarra
 import org.nsh07.pomodoro.foco.PrimerUso
 import org.nsh07.pomodoro.foco.Ventana
 import org.nsh07.pomodoro.foco.winui.BarraWin
@@ -160,7 +161,10 @@ fun ApplicationScope.AppWindow(
                         seedColor = seed,
                         blackTheme = settingsState.blackTheme
                     ) {
-                        if (currentOS == OS.WINDOWS) BarraWin(window)
+                        if (currentOS == OS.WINDOWS) {
+                            BarraWin(window)
+                            IconoEnBarra(window)
+                        }
                         Box(
                             Modifier
                                 .then(

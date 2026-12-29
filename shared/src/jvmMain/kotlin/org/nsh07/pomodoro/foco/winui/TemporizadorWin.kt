@@ -109,7 +109,7 @@ private fun queHacerConLaRed(estado: StringResource) = when (estado) {
     else -> null
 }
 
-private fun nombreDe(modo: TimerMode) = when (modo) {
+internal fun nombreDe(modo: TimerMode) = when (modo) {
     TimerMode.SHORT_BREAK -> Res.string.short_break
     TimerMode.LONG_BREAK -> Res.string.long_break
     else -> Res.string.focus

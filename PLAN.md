@@ -25,7 +25,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 20 Windows: que nada quede bloqueado, e instalador
 - [~] 21 Windows: emparejar con QR, y después aspecto de Windows
 - [x] 22 Windows: aguantar el día a día
-- [ ] 24 Windows: el reloj y las etapas en la barra de tareas
+- [~] 24 Windows: el reloj y las etapas en la barra de tareas
 - [ ] 23 Windows: cierre
 
 ## Fase 4: Antivagos para Windows 10 y 11

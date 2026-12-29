@@ -102,7 +102,7 @@ fun ApplicationScope.AppSystemTray(
         icon = trayIcon,
         state = estado,
         // La cara, siempre con su texto
-        tooltip = stringResource(Res.string.app_name) + " $middleDot $timerModeStr $middleDot " +
+        tooltip = stringResource(Res.string.app_name) + " $middleDot $timerModeStr $middleDot ${timerState.timeStr} $middleDot " +
                 stringResource(palabraDe(caraDe(timerState))),
         onAction = { stateRepository.windowVisible.update { true } }
     ) {
