@@ -17,7 +17,7 @@ internal fun relojQueNoDuerme(): Long = System.nanoTime() / 1_000_000
  * haya código, y el bloqueo según el temporizador, haya código o no.
  *
  * @param salida por dónde se sale a la red, o null sin ella. Si cambia, se vuelve a abrir
- * @param alAplicar tras cada estado remoto aplicado
+ * @param alAplicar al arrancar y tras cada estado remoto aplicado
  */
 internal class Escritorio(
     private val timer: TimerManager,
@@ -26,7 +26,7 @@ internal class Escritorio(
     private val salida: () -> Any?,
     private val guardia: Guardia,
     val servicios: ServiciosPc,
-    alAplicar: suspend () -> Unit,
+    private val alAplicar: suspend () -> Unit,
     private val ambito: CoroutineScope,
     private val cadaVigilancia: Long = 5_000,
     private val ahora: () -> Long = ::relojQueNoDuerme,
@@ -53,6 +53,7 @@ internal class Escritorio(
         arrancado = true
         control.arrancar()
         control.alAbrir()
+        ambito.launch { recuperar() }
         ambito.launch { bloquear() }
         ambito.launch { vigilarRed() }
         ambito.launch { cerrarLoBloqueado() }
@@ -68,6 +69,12 @@ internal class Escritorio(
                 control.servirRed()
             }
         }
+    }
+
+    /** Un foco a medias de antes de reiniciar vuelve a contar solo, haya código o no. */
+    private suspend fun recuperar() {
+        timer.awaitRestore()
+        alAplicar()
     }
 
     private suspend fun bloquear() {

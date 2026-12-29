@@ -53,6 +53,7 @@ import org.nsh07.pomodoro.data.StatRepository
 import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.data.TopicRepository
 import org.nsh07.pomodoro.foco.AlmacenEscritorio
+import org.nsh07.pomodoro.foco.AlmacenSesion
 import org.nsh07.pomodoro.foco.Escritorio
 import org.nsh07.pomodoro.foco.Guardia
 import org.nsh07.pomodoro.foco.ServicioWindows
@@ -61,6 +62,7 @@ import org.nsh07.pomodoro.foco.PrimerUso
 import org.nsh07.pomodoro.foco.abrirRedEscritorio
 import org.nsh07.pomodoro.foco.direccionDeSalida
 import org.nsh07.pomodoro.foco.hayRestos
+import org.nsh07.pomodoro.foco.relojQueNoDuerme
 import org.nsh07.pomodoro.service.TimerHelper
 import org.nsh07.pomodoro.service.TimerManager
 import org.nsh07.pomodoro.timer.DesktopTimerHelper
@@ -101,7 +103,12 @@ val servicesModule = module {
     single<AppPreferenceRepository>() bind PreferenceRepository::class
     single<StateRepository>()
     single<DesktopTimerHelper>() bind TimerHelper::class
-    single<TimerManager> { TimerManager(get(), get(), { System.nanoTime() / 1_000_000L }) }
+    single<TimerManager> {
+        TimerManager(
+            get(), get(), ::relojQueNoDuerme,
+            AlmacenSesion(File(FileKit.filesDir.path, "sesion.properties"), ::relojQueNoDuerme)
+        )
+    }
 
     single<ActivityCallbacks>()
 }
@@ -120,7 +127,7 @@ val focoModule = module {
             almacen = get<AlmacenEscritorio>(),
             abrir = ::abrirRedEscritorio,
             salida = ::direccionDeSalida,
-            guardia = Guardia(servicio::pedir, { System.nanoTime() / 1_000_000 }) { hayRestos(hosts) },
+            guardia = Guardia(servicio::pedir, ::relojQueNoDuerme) { hayRestos(hosts) },
             servicios = ServiciosPc(File(System.getenv("ProgramFiles") ?: "/nada", "Antivagos"), servicio::pedir),
             alAplicar = ayudante::aplicarRemoto,
             ambito = CoroutineScope(SupervisorJob() + Dispatchers.Default),
