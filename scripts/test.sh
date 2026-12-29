@@ -23,7 +23,7 @@ correr() {
 
 go_()     { [[ -d foco/pc ]] || { echo "falta foco/pc"; return 1; }; (cd foco/pc && go vet ./... && go test -race ./...); }
 kotlin_() { ./gradlew :shared:jvmTest -q --console=plain; }
-apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain && manifiesto_ && icono_ && libres_ && publicar_; }
+apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain && manifiesto_ && icono_ && libres_ && publicar_ && reducido_; }
 marca_()  { python3 foco/marca/generar.py --comprobar; }
 
 # La variante de F-Droid no puede llevar nada propietario.
@@ -43,6 +43,19 @@ publicar_() {
   grep -q 'keytool -genkeypair' <<<"$sale" || { echo "no explica cómo crear la clave: $sale"; return 1; }
   sale="$(scripts/publicar-apk.sh scripts/test.sh </dev/null 2>&1)" && { echo "publica con una clave del repositorio"; return 1; }
   grep -q 'dentro del repositorio' <<<"$sale" || { echo "no avisa de la clave del repositorio: $sale"; return 1; }
+}
+
+# La versión que se publica, reducida: que siga estando lo que se crea por su nombre.
+reducido_() {
+  local sdk dexdump apk
+  ./gradlew :androidApp:assembleFossRelease -q --console=plain || return 1
+  sdk="${ANDROID_HOME:-$(sed -n 's/^sdk\.dir=//p' local.properties)}"
+  dexdump="$(ls "$sdk"/build-tools/*/dexdump | sort -V | tail -n1)"
+  [[ -x $dexdump ]] || { echo "falta dexdump en $sdk"; return 1; }
+  # Sin firmar, o firmado si hay un androidApp/keystore.jks
+  apk="$(ls -t androidApp/build/outputs/apk/foss/release/*.apk | head -n1)"
+  python3 scripts/comprobar-reducido.py "$dexdump" "$apk" \
+    androidApp/build/intermediates/packaged_manifests/fossRelease/processFossReleaseManifestForPackage/AndroidManifest.xml
 }
 
 # El manifiesto que va en el APK, con lo que añadan las bibliotecas.

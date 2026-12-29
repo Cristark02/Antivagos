@@ -31,4 +31,10 @@
     public <init>();
 }
 
+# Foco: WorkManager (used by the widgets) creates its Room 2 database via reflection, but the rule
+# in that old Room keeps the class without its constructor. The app crashed on launch.
+-keepclassmembers class * extends androidx.room.RoomDatabase {
+    <init>();
+}
+
 -dontobfuscate
