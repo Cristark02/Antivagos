@@ -7,6 +7,12 @@ import kotlinx.coroutines.launch
 import org.nsh07.pomodoro.service.TimerManager
 
 /**
+ * Milisegundos en un reloj que no salta y que también cuenta el tiempo dormido o hibernado. En
+ * Windows, nanoTime lo hace: es QueryPerformanceCounter. Lo comprueba AguanteTest.
+ */
+internal fun relojQueNoDuerme(): Long = System.nanoTime() / 1_000_000
+
+/**
  * Foco en el ordenador: lo que en Android hacen los servicios. Mantiene la red abierta mientras
  * haya código, y el bloqueo según el temporizador, haya código o no.
  *
@@ -23,8 +29,8 @@ internal class Escritorio(
     alAplicar: suspend () -> Unit,
     private val ambito: CoroutineScope,
     private val cadaVigilancia: Long = 5_000,
+    private val ahora: () -> Long = ::relojQueNoDuerme,
 ) {
-    private val ahora = { System.nanoTime() / 1_000_000 }
     private var escucha: Job? = null
     private var arrancado = false
 
@@ -89,11 +95,16 @@ internal class Escritorio(
         while (true) {
             delay(cadaVigilancia)
             val esta = salida()
-            val suspendido = ahora() - visto > cadaVigilancia + 10_000
+            val suspendido = ahora() - visto > cadaVigilancia + SIESTA
             visto = ahora()
             if (esta != antes || suspendido || esta != null && control.conexion.value == Conexion.SIN_RED)
                 control.cambioDeRed(esta != null)
             antes = esta
         }
+    }
+
+    private companion object {
+        /** Más retraso que este entre dos repasos es que el PC ha dormido. Si no, solo saluda de más */
+        const val SIESTA = 2_000L
     }
 }

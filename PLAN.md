@@ -24,7 +24,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 19 Windows: un .exe que sincroniza con el Pixel y bloquea una web
 - [x] 20 Windows: que nada quede bloqueado, e instalador
 - [~] 21 Windows: emparejar con QR, y después aspecto de Windows
-- [ ] 22 Windows: aguantar el día a día
+- [~] 22 Windows: aguantar el día a día
 - [ ] 24 Windows: el reloj y las etapas en la barra de tareas
 - [ ] 23 Windows: cierre
 
