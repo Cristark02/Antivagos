@@ -2,6 +2,8 @@
 
 # --- Textos: qué se cuenta de cada estado. Sin GTK, para poder probarlos ---
 
+import re
+
 SIN_LIMITE = 24 * 60 * 60 * 1000  # así llega el foco infinito
 FASES = {"focus": "Foco", "short_break": "Descanso corto", "long_break": "Descanso largo"}
 SERVICIOS = {"instagram": "Instagram", "tiktok": "TikTok", "x": "X (Twitter)", "facebook": "Facebook",
@@ -121,6 +123,39 @@ def fila_focus_timer(e, instalado):
         return "alarm-symbolic", "Focus Timer está cerrado", "Se pone en marcha solo al empezar un foco desde aquí.", "Abrir"
     return ("dialog-warning-symbolic", "Focus Timer no está instalado",
             "Es el temporizador de este ordenador. Se instala gratis desde Flathub: pulsa «Install» en su página.", "Ver página")
+
+
+# --- Instalar Focus Timer, si falta. flatpak se ejecuta en inglés para poder leerlo ---
+
+INSTALAR = {  # título, texto, nota y botón
+    "falta": ("Falta Focus Timer",
+              "Es el temporizador que lleva la cuenta en este ordenador. Se instala gratis desde Flathub, "
+              "solo para tu usuario y sin contraseña.",
+              "Si es lo primero que instalas de Flathub, puede bajar varios cientos de MB.", "Instalar Focus Timer"),
+    "instalando": ("Instalando Focus Timer", "Deja esta ventana abierta hasta que acabe.", "Buscándolo en Flathub…", ""),
+    "sin_flatpak": ("Falta Flatpak",
+                    "Es lo que instala aplicaciones de Flathub. Búscalo como «flatpak» en tu centro de software "
+                    "o copia esta orden en un terminal. Después, pulsa «Reintentar».", "", "Reintentar"),
+    "sin_internet": ("No hay conexión con Flathub",
+                     "Comprueba que el ordenador tiene internet y pulsa «Reintentar».", "", "Reintentar"),
+    "sin_sitio": ("No queda sitio en el disco", "Libera espacio y pulsa «Reintentar».", "", "Reintentar"),
+    "fallo": ("No se ha podido instalar", "Pulsa «Reintentar». Si sigue fallando, instálalo desde flathub.org.", "", "Reintentar"),
+}
+
+
+def avance(linea):
+    """Qué parte va, de cuántas y su tanto por ciento, si la línea de flatpak lo dice."""
+    hay = re.match(r"(?:Installing|Updating)(?: (\d+)/(\d+))?…(?:.*?(\d+)%)?", linea.replace("?", "…", 1))
+    return hay and (int(hay[1] or 1), int(hay[2] or 1), int(hay[3] or 0))
+
+
+def fallo_instalar(salida):
+    """Cuál de las explicaciones de INSTALAR toca. Los números son los errores de red de curl."""
+    if re.search(r"\[(5|6|7|28|35|52|55|56)\]|resolv|Could not connect|Network is unreachable|timed out", salida, re.I):
+        return "sin_internet"
+    if re.search(r"disk space|min-free-space|No space left", salida, re.I):
+        return "sin_sitio"
+    return "fallo"
 
 
 # --- La guía rápida: los mismos textos y dibujos que en el móvil (foco/vectors/guia.json) ---

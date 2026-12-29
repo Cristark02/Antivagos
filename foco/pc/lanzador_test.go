@@ -39,11 +39,11 @@ func TestReinstalarNoTocaLoElegido(t *testing.T) {
 	}
 }
 
-// La versión es la misma que la del móvil.
+// La versión es la misma que la del móvil, salvo el último número: hay arreglos solo para Linux.
 func TestLaVersionEsLaDelMovil(t *testing.T) {
 	datos, err := os.ReadFile("../../gradle/libs.versions.toml")
 	if err != nil {
 		t.Fatal(err)
 	}
-	contiene(t, string(datos), `app-versionName = "`+version+`"`)
+	contiene(t, string(datos), `app-versionName = "`+version[:strings.LastIndex(version, ".")+1])
 }

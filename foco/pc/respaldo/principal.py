@@ -8,6 +8,7 @@ FOCUS_TIMER = "io.github.focustimerhq.FocusTimer"
 CODIGO_FUENTE = "https://github.com/Cristark02/Antivagos"
 ICONOS = {"empezar": "media-playback-start-symbolic", "seguir": "media-playback-start-symbolic",
           "pausar": "media-playback-pause-symbolic"}
+FLATHUB = "https://dl.flathub.org/repo/flathub.flatpakrepo"
 CADA_SALUDO = 10  # segundos: así se sabe si el móvil sigue ahí
 
 
@@ -306,6 +307,138 @@ class Guia(Gtk.Box):
             hoja.poner(*textos)
 
 
+class Instalar(Gtk.Box):
+    """Sale si falta Focus Timer. No instala nada hasta que se pulsa, ni sigue si se cierra la ventana."""
+
+    def __init__(self, al_acabar):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        self.al_acabar = al_acabar
+        self.proceso = None
+        self.pulso = 0
+        centrado = {"wrap": True, "justify": Gtk.Justification.CENTER}
+        self.personaje = Personaje(120)
+        self.personaje.set_visible_child_name("descanso")
+        self.titulo = Gtk.Label(css_classes=["title-1"], **centrado)
+        self.texto = Gtk.Label(max_width_chars=36, **centrado)
+        self.orden = Gtk.Label(label="sudo apt install flatpak", selectable=True, css_classes=["monospace"], **centrado)
+        self.barra = Gtk.ProgressBar()
+        self.barra.update_property([Gtk.AccessibleProperty.LABEL], ["Instalación de Focus Timer"])
+        self.nota = Gtk.Label(css_classes=["dim-label"], max_width_chars=40, wrap_mode=Pango.WrapMode.WORD_CHAR, **centrado)
+        self.boton = Gtk.Button(halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"])
+        self.boton.connect("clicked", lambda _: self.empezar())
+        self.salir = Gtk.Button()
+        self.salir.connect("clicked", lambda _: self.cancelar() if self.proceso else al_acabar())
+        cabecera_ = Adw.HeaderBar(title_widget=Adw.WindowTitle(title="Antivagos"))
+        cabecera_.pack_start(self.salir)
+        caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, margin_start=24, margin_end=24,
+                       margin_top=12, margin_bottom=12, valign=Gtk.Align.CENTER)
+        for parte in (self.personaje, self.titulo, self.texto, self.orden, self.barra, self.nota, self.boton):
+            caja.append(parte)
+        self.append(cabecera_)
+        self.append(Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
+                                       child=Adw.Clamp(maximum_size=480, child=caja)))
+        self.poner("falta")
+
+    def poner(self, como, detalle=""):
+        titulo, texto, nota, boton = INSTALAR[como]
+        self.titulo.set_label(titulo)
+        self.texto.set_label(texto)
+        self.nota.set_label(detalle or nota)
+        self.nota.set_visible(bool(detalle or nota))
+        self.orden.set_visible(como == "sin_flatpak")
+        self.boton.set_label(boton)
+        self.boton.set_visible(bool(boton))
+        instalando = como == "instalando"
+        self.salir.set_label("Cancelar" if instalando else "Ahora no")
+        self.barra.set_visible(instalando)
+        self.barra.set_fraction(0)
+        self.quieta()
+        if instalando:  # hasta que se sepa cuánto falta
+            self.pulso = GLib.timeout_add(100, lambda: self.barra.pulse() or GLib.SOURCE_CONTINUE)
+        elif self.get_mapped():
+            self.boton.grab_focus()
+
+    def quieta(self):
+        if self.pulso:
+            GLib.source_remove(self.pulso)
+        self.pulso = 0
+
+    def empezar(self):
+        if not GLib.find_program_in_path("flatpak"):
+            self.poner("sin_flatpak")
+            return
+        self.poner("instalando")
+        # Si ya tiene Flathub, no lo cambia
+        self.ejecutar(("remote-add", "--user", "--if-not-exists", "flathub", FLATHUB), lambda:
+                      self.ejecutar(("install", "--user", "-y", "flathub", FOCUS_TIMER), self.instalado))
+
+    def ejecutar(self, orden, despues):
+        lanzador = Gio.SubprocessLauncher(flags=Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_MERGE)
+        lanzador.setenv("LC_ALL", "C", True)
+        try:
+            proceso = self.proceso = lanzador.spawnv(("flatpak", *orden))
+        except GLib.Error as error:
+            self.proceso = None
+            self.poner("fallo", error.message)
+            return
+        salida = Gio.DataInputStream(base_stream=proceso.get_stdout_pipe())
+        dicho = []
+
+        def leida(_, resultado):
+            try:
+                linea = salida.read_line_finish_utf8(resultado)[0]  # read_line_finish no distingue el final
+            except GLib.Error:
+                linea = ""  # no era UTF-8
+            if linea is None:
+                proceso.wait_async(None, acabado)
+                return
+            linea = linea.strip()
+            if linea:
+                dicho.append(linea)
+            if self.proceso is proceso:
+                self.avanzar(avance(linea))
+            salida.read_line_async(GLib.PRIORITY_DEFAULT, None, leida)
+
+        def acabado(_, resultado):
+            proceso.wait_finish(resultado)
+            if self.proceso is not proceso:  # se ha cancelado
+                return
+            self.proceso = None
+            if proceso.get_successful():
+                despues()
+                return
+            fallos = [linea for linea in dicho if linea.startswith("error:")] or dicho[-1:]
+            como = fallo_instalar("\n".join(fallos))
+            self.poner(como, fallos[-1] if fallos and como == "fallo" else "")
+        salida.read_line_async(GLib.PRIORITY_DEFAULT, None, leida)
+
+    def avanzar(self, lleva):
+        if not lleva:
+            return
+        self.quieta()
+        parte, partes, pct = lleva
+        self.barra.set_fraction(min((parte - 1 + pct / 100) / partes, 1))
+        self.nota.set_label(f"Parte {parte} de {partes}: {pct} %")
+
+    def instalado(self):
+        if lanzador_focus_timer() is None:
+            self.poner("fallo", "Flatpak ha acabado, pero Focus Timer no aparece.")
+            return
+        activable_en_esta_sesion()
+        self.quieta()
+        self.al_acabar()
+
+    def cancelar(self):
+        self.parar()
+        self.poner("falta")
+
+    def parar(self):
+        proceso, self.proceso = self.proceso, None
+        self.quieta()
+        if proceso:
+            proceso.send_signal(15)
+
+
 class Fila(Adw.ActionRow):
     """Una línea del estado, con un botón si hay algo que hacer."""
 
@@ -339,6 +472,7 @@ class Principal(Adw.ApplicationWindow):
         self.accion = "empezar"  # la del botón principal
         self.pidiendo = False
         self.guia = None  # mientras se ve
+        self.instalar = None  # igual
         self.ultimo = None  # el último estado
 
         menu = Gio.Menu()
@@ -375,6 +509,7 @@ class Principal(Adw.ApplicationWindow):
         self.renovar()
         reloj_ventana = GLib.timeout_add(1000, self.renovar)
         self.connect("close-request", lambda _: GLib.source_remove(reloj_ventana) and False)
+        self.connect("close-request", lambda _: self.instalar and self.instalar.parar())
 
     # --- Cómo es ---
 
@@ -468,7 +603,27 @@ class Principal(Adw.ApplicationWindow):
         return Adw.StatusPage(icon_name=NOMBRE, title="Antivagos no está en marcha", child=boton,
                               description="Sin él no hay sincronización ni bloqueo. Si no arranca, vuelve a instalarlo.")
 
-    # --- La guía rápida ---
+    # --- Lo primero: Focus Timer, si falta, y la guía rápida ---
+
+    def primeros_pasos(self):
+        if self.instalar:
+            return
+        if lanzador_focus_timer() is not None:
+            self.guia_si_toca()
+            return
+        self.instalar = Instalar(self.cerrar_instalar)
+        self.capas.add_named(self.instalar, "instalar")
+        self.capas.set_visible_child(self.instalar)
+        self.instalar.boton.grab_focus()
+
+    def cerrar_instalar(self):
+        """Al acabar o con «Ahora no»: entonces vuelve a salir la próxima vez."""
+        pantalla, self.instalar = self.instalar, None
+        self.capas.set_visible_child_name("ventana")
+        self.principal.grab_focus()
+        self.guia_si_toca()
+        self.capas.remove(pantalla)
+        self.renovar()
 
     def guia_si_toca(self):
         if not os.path.exists(guia_vista()):
@@ -525,6 +680,9 @@ class Principal(Adw.ApplicationWindow):
         if self.vueltas % CADA_SALUDO == 0:
             self.llamar("Buscar", None, lambda *_: None)
         self.vueltas += 1
+        if self.instalar and not self.instalar.proceso and lanzador_focus_timer() is not None:
+            self.cerrar_instalar()  # lo han instalado por otro lado
+            return GLib.SOURCE_CONTINUE
         self.llamar("Estado", None, self.con_estado)
         return GLib.SOURCE_CONTINUE
 
@@ -535,6 +693,8 @@ class Principal(Adw.ApplicationWindow):
                 self.pila.set_visible_child_name("parado")
             return
         e = self.ultimo = respuesta[0]
+        if self.instalar and not self.instalar.proceso and e["focus_timer"]:
+            self.cerrar_instalar()  # está abierto, venga de donde venga
         if self.guia:
             self.guia.poner(e)
         self.version = e["version"]
@@ -608,7 +768,7 @@ class Principal(Adw.ApplicationWindow):
         self.llamar("Temporizador", GLib.Variant("(s)", (accion,)), hecho, 35000)
 
     def espacio(self, *_):
-        if self.guia or self.paginas.get_visible_child_name() != "temporizador" or not self.principal.is_sensitive():
+        if self.instalar or self.guia or self.paginas.get_visible_child_name() != "temporizador" or not self.principal.is_sensitive():
             return False
         self.ordenar(self.accion)
         return True
@@ -685,10 +845,42 @@ def guia_vista():
 
 
 def lanzador_focus_timer():
+    """Su ficha, o None si no está instalado, sea para el usuario, para todos o sin flatpak."""
+    # Si la sesión empezó sin flatpak, sus carpetas no están entre las de la sesión
+    for abrir, cual in ((Gio.DesktopAppInfo.new, FOCUS_TIMER + ".desktop"),
+                        *((Gio.DesktopAppInfo.new_from_filename, f"{carpeta}/applications/{FOCUS_TIMER}.desktop")
+                          for carpeta in exportado_por_flatpak())):
+        try:
+            return abrir(cual)
+        except TypeError:  # así dice PyGObject que no existe
+            pass
+    return None
+
+
+def exportado_por_flatpak():
+    return [carpeta + "/exports/share" for carpeta in (
+        os.environ.get("FLATPAK_USER_DIR") or GLib.get_user_data_dir() + "/flatpak",
+        os.environ.get("FLATPAK_SYSTEM_DIR") or "/var/lib/flatpak")]
+
+
+def activable_en_esta_sesion():
+    """Deja que D-Bus arranque Focus Timer aunque la sesión empezara sin flatpak. Dura lo que la sesión."""
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+
+    def pedir(metodo):
+        return bus.call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", metodo,
+                             None, None, Gio.DBusCallFlags.NONE, 3000, None)
+    servicio = f"/dbus-1/services/{FOCUS_TIMER}.service"
     try:
-        return Gio.DesktopAppInfo.new(FOCUS_TIMER + ".desktop")
-    except TypeError:  # así dice PyGObject que no existe
-        return None
+        pedir("ReloadConfig")
+        if FOCUS_TIMER in pedir("ListActivatableNames").unpack()[0]:
+            return
+        aqui = GLib.get_user_runtime_dir() + servicio
+        os.makedirs(os.path.dirname(aqui), 0o700, exist_ok=True)
+        os.symlink(exportado_por_flatpak()[0] + servicio, aqui)
+        pedir("ReloadConfig")
+    except (GLib.Error, OSError) as error:
+        print("Focus Timer no se podrá arrancar hasta volver a entrar en la sesión:", error, file=sys.stderr)
 
 
 def al_ejecutar(app, orden):
@@ -699,7 +891,7 @@ def al_ejecutar(app, orden):
         return 0
     principal = next((w for w in app.get_windows() if isinstance(w, Principal)), None) or Principal(app)
     principal.present()
-    principal.guia_si_toca()
+    principal.primeros_pasos()
     return 0
 
 
