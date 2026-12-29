@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Uso: scripts/test.sh go|kotlin|apk|marca|todo
+# Uso: scripts/test.sh go|kotlin|apk|marca|todo, y en Windows (Git Bash) windows
 # Si todo pasa imprime una línea; si falla, solo lo relevante (máx. 60 líneas).
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -24,7 +24,14 @@ correr() {
 go_()     { [[ -d foco/pc ]] || { echo "falta foco/pc"; return 1; }; (cd foco/pc && go vet ./... && go test -race ./...); }
 kotlin_() { ./gradlew :shared:jvmTest -q --console=plain; }
 apk_()    { ./gradlew :androidApp:assembleFossDebug -q --console=plain && manifiesto_ && icono_ && libres_ && publicar_ && reducido_; }
-marca_()  { python3 foco/marca/generar.py --comprobar; }
+marca_()  { "$(python_)" foco/marca/generar.py --comprobar; }
+
+# En Windows, python3 suele ser solo el acceso directo de la tienda.
+python_() { if python3 -c '' 2>/dev/null; then echo python3; else echo python; fi; }
+
+# Lo de Go que vale en Windows. Sin -race, que necesita gcc.
+gowin_()  { (cd foco/pc && go vet ./bloqueo ./windows && go test ./bloqueo ./windows); }
+linux_()  { (cd foco/pc && GOOS=linux go vet ./...); }
 
 # La variante de F-Droid no puede llevar nada propietario.
 libres_() {
@@ -112,5 +119,12 @@ case "${1:-}" in
     correr apk apk_ || fallo=1
     exit "$fallo"
     ;;
-  *) echo "uso: $0 go|kotlin|apk|marca|todo" >&2; exit 2 ;;
+  windows)
+    fallo=0 pids=()
+    for parte in marca gowin linux; do correr "$parte" "${parte}_" & pids+=($!); done
+    correr kotlin kotlin_ || fallo=1
+    for pid in "${pids[@]}"; do wait "$pid" || fallo=1; done
+    exit "$fallo"
+    ;;
+  *) echo "uso: $0 go|kotlin|apk|marca|windows|todo" >&2; exit 2 ;;
 esac

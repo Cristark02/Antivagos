@@ -1,5 +1,6 @@
 package org.nsh07.pomodoro.foco
 
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -11,8 +12,8 @@ import kotlinx.coroutines.withContext
 enum class Busqueda { BUSCANDO, ENCONTRADO, NO_ENCONTRADO }
 
 // Los dos únicos mensajes sin firma, ver foco/docs/arquitectura.md. No llevan ningún dato.
-private const val BUSCA = """{"type":"find"}"""
-private const val AQUI = """{"type":"here"}"""
+internal const val BUSCA = """{"type":"find"}"""
+internal const val AQUI = """{"type":"here"}"""
 private const val PREGUNTAS = 4
 
 /** Pregunta por la wifi si hay algún ordenador con Foco, durante [plazo] milisegundos como mucho. */
@@ -20,7 +21,8 @@ suspend fun hayOrdenador(abrir: () -> Red, plazo: Long): Boolean = withContext(D
     try {
         val red = abrir()
         coroutineScope {
-            val preguntas = launch {
+            // Empieza ya, aunque se acabe de cancelar: si no, nadie cerraría la red
+            val preguntas = launch(start = CoroutineStart.UNDISPATCHED) {
                 try {
                     repeat(PREGUNTAS) {
                         red.enviar(BUSCA.encodeToByteArray())
