@@ -20,15 +20,17 @@ package org.nsh07.pomodoro
 import androidx.compose.ui.window.application
 import io.github.vinceglb.filekit.FileKit
 import org.koin.core.context.startKoin
+import org.nsh07.pomodoro.di.arrancarFoco
 import org.nsh07.pomodoro.di.dbModule
 import org.nsh07.pomodoro.di.desktopModule
 import org.nsh07.pomodoro.di.flavorModule
 import org.nsh07.pomodoro.di.flavorUiModule
+import org.nsh07.pomodoro.di.focoModule
 import org.nsh07.pomodoro.di.servicesModule
 import org.nsh07.pomodoro.di.viewModels
 
 fun main() = application {
-    FileKit.init(appId = "org.nsh07.pomodoro")
+    FileKit.init(appId = "app.foco.pomodoro")
 
     startKoin {
         modules(
@@ -37,9 +39,10 @@ fun main() = application {
             desktopModule,
             viewModels,
             flavorModule,
-            flavorUiModule
+            flavorUiModule,
+            focoModule
         )
-    }
+    }.koin.arrancarFoco()
 
     AppWindow()
 }

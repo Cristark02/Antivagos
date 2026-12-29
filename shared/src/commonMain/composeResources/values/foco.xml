@@ -150,4 +150,19 @@
     <string name="foco_frase_2">I saw you open %1$s.</string>
     <string name="foco_frase_3">%1$s can wait.</string>
     <string name="foco_frase_4">Nice try with %1$s.</string>
+    <!-- Antivagos for Windows -->
+    <string name="foco_pc_titulo">Sync with your other devices</string>
+    <string name="foco_pc_sin_codigo">Not paired</string>
+    <string name="foco_pc_conectado">Connected</string>
+    <string name="foco_pc_sin_noticias">On the network, no news from your other devices</string>
+    <string name="foco_pc_sin_red">No network</string>
+    <string name="foco_pc_usar">Use the code I already have</string>
+    <string name="foco_pc_crear">Create a new one</string>
+    <string name="foco_pc_crear_texto">Only if you don’t have a code on another device yet. With a new one, this computer won’t sync with those that use the old one.</string>
+    <string name="foco_pc_ayuda">The one your devices already share. On Linux: “Pair phone”, then “Show the code”.</string>
+    <string name="foco_pc_ver">Show</string>
+    <string name="foco_pc_ocultar">Hide</string>
+    <string name="foco_pc_sin_guardar">The code couldn’t be saved on this computer.</string>
+    <string name="foco_pc_sin_servicio">Not blocking: the Antivagos service is missing</string>
+    <string name="foco_pc_fallo">Not blocking: Windows won’t allow changes to the hosts file</string>
 </resources>

@@ -18,6 +18,8 @@
 package org.nsh07.pomodoro.ui.settingsScreen.screens
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SegmentedListItem
@@ -31,9 +33,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import org.nsh07.pomodoro.foco.FocoAjustesPc
 import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
 import org.nsh07.pomodoro.ui.theme.CustomColors.switchColors
 import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
@@ -51,6 +55,8 @@ actual fun PlatformSettings() {
 
     var expanded by remember { mutableStateOf(false) }
 
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    FocoAjustesPc()
     AnimatedContent(expanded) { isExpanded ->
         if (!isExpanded)
             SegmentedListItem(
@@ -90,5 +96,6 @@ actual fun PlatformSettings() {
         ) {
             Text("Custom window decorations")
         }
+    }
     }
 }

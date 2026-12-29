@@ -26,9 +26,13 @@ import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.databasesDir
+import io.github.vinceglb.filekit.filesDir
 import io.github.vinceglb.filekit.path
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import org.koin.core.Koin
 import org.koin.dsl.bind
 import org.koin.dsl.module
 import org.koin.plugin.module.dsl.create
@@ -48,6 +52,12 @@ import org.nsh07.pomodoro.data.SeedDefaultTopicCallback
 import org.nsh07.pomodoro.data.StatRepository
 import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.data.TopicRepository
+import org.nsh07.pomodoro.foco.AlmacenEscritorio
+import org.nsh07.pomodoro.foco.Escritorio
+import org.nsh07.pomodoro.foco.Guardia
+import org.nsh07.pomodoro.foco.ServicioWindows
+import org.nsh07.pomodoro.foco.abrirRedEscritorio
+import org.nsh07.pomodoro.foco.direccionDeSalida
 import org.nsh07.pomodoro.service.TimerHelper
 import org.nsh07.pomodoro.service.TimerManager
 import org.nsh07.pomodoro.timer.DesktopTimerHelper
@@ -92,6 +102,27 @@ val servicesModule = module {
 
     single<ActivityCallbacks>()
 }
+
+val focoModule = module {
+    single<Escritorio> {
+        val ayudante = get<DesktopTimerHelper>()
+        val servicio = ServicioWindows(
+            File(System.getenv("ProgramData") ?: "/nada", "Antivagos/servicio.sock")
+        )
+        Escritorio(
+            timer = get<TimerManager>(),
+            almacen = AlmacenEscritorio(File(FileKit.filesDir.path, "foco.properties")),
+            abrir = ::abrirRedEscritorio,
+            salida = ::direccionDeSalida,
+            guardia = Guardia(servicio::pedir) { System.nanoTime() / 1_000_000 },
+            alAplicar = ayudante::aplicarRemoto,
+            ambito = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+        )
+    }
+}
+
+/** Empieza a sincronizar y a bloquear, tras `startKoin`. */
+fun Koin.arrancarFoco() = get<Escritorio>().arrancar()
 
 val flavorModule = module {
     single<BillingManager> { FossBillingManager() }

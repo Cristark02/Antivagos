@@ -38,7 +38,7 @@ compose.desktop {
         mainClass = "org.nsh07.pomodoro.MainKt"
 
         nativeDistributions {
-            packageName = "Tomato"
+            packageName = "Antivagos"
             packageVersion = libs.versions.app.versionName.get()
             description = "Minimalist, data-oriented pomodoro timer"
             copyright = "Copyright (c) 2025-2026 Nishant Mishra"
@@ -81,7 +81,7 @@ compose.desktop {
             }
             windows {
                 iconFile = project.file("src/main/logo.ico")
-                description = "Tomato"
+                description = "Antivagos"
                 console = false
                 dirChooser = true
                 perUserInstall = true

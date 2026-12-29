@@ -90,6 +90,19 @@ class DesktopTimerHelper(
         )
     }
 
+    /** Foco: otro equipo ha cambiado el temporizador, ver [TimerManager.applyRemote]. */
+    fun aplicarRemoto() {
+        // El otro ya ha seguido adelante: lo que sonaba aquí sobra
+        if (_timerState.value.alarmRinging) stopAlarm(fromAutoStop = true)
+        timerManager.startLoopIfRunning(
+            scope = timerScope,
+            onTick = { _, _, _ -> },
+            onTimerExpired = { showTimerNotification(complete = true) },
+            onSkipComplete = {},
+            setDoNotDisturb = {}
+        )
+    }
+
     private fun showTimerNotification(complete: Boolean = false) {
         if (complete) {
             startAlarm()

@@ -150,4 +150,19 @@
     <string name="foco_frase_2">Te he visto abrir %1$s.</string>
     <string name="foco_frase_3">%1$s puede esperar.</string>
     <string name="foco_frase_4">Buen intento con %1$s.</string>
+    <!-- Antivagos para Windows -->
+    <string name="foco_pc_titulo">Sincronizar con tus otros equipos</string>
+    <string name="foco_pc_sin_codigo">Sin emparejar</string>
+    <string name="foco_pc_conectado">Conectado</string>
+    <string name="foco_pc_sin_noticias">En la red, sin noticias de tus otros equipos</string>
+    <string name="foco_pc_sin_red">Sin red</string>
+    <string name="foco_pc_usar">Usar el código que ya tengo</string>
+    <string name="foco_pc_crear">Crear uno nuevo</string>
+    <string name="foco_pc_crear_texto">Solo si aún no tienes un código en otro equipo. Con uno nuevo, este ordenador no se sincroniza con los que ya usan el de antes.</string>
+    <string name="foco_pc_ayuda">Es el que ya comparten tus equipos. En el Linux: «Emparejar móvil» y «Mostrar el código».</string>
+    <string name="foco_pc_ver">Mostrar</string>
+    <string name="foco_pc_ocultar">Ocultar</string>
+    <string name="foco_pc_sin_guardar">No se ha podido guardar el código en este ordenador.</string>
+    <string name="foco_pc_sin_servicio">No bloquea: falta el servicio de Antivagos</string>
+    <string name="foco_pc_fallo">No bloquea: Windows no deja cambiar el fichero hosts</string>
 </resources>
