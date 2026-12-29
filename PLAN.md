@@ -19,22 +19,24 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 14 Android: bloqueo por app
 - [x] 15 Linux: una sola ventana
 - [x] 16 Guía rápida animada en los dos
-- [~] 18 Antivagos: nombre, logo y estética común
+- [x] 18 Antivagos: nombre, logo y estética común
 - [ ] 17 Cierre de la versión 2.1
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 3 (bloques 14 a 18; el 18 va antes que el 17). Cerrados el 14, el 15 y el 16, confirmados por el usuario. El 18, a medias: todo hecho menos verlo en el Pixel con el usuario, las capturas del móvil y el cierre. Su Pixel y su PC llevan lo último del 16. El `.deb` sigue siendo 2.0.1: para actualizar sin subir la versión, `sudo apt install --reinstall`.
+- FASE 3 (bloques 14 a 18). Cerrados del 14 al 16 y el 18, vistos por el usuario. Queda el 17, que cierra la versión 2.1. Su Pixel lleva lo último del 18; su PC, el `.deb` 2.0.1 rehecho con el logo nuevo. Para actualizar sin subir la versión, `sudo apt install --reinstall`.
+- GitHub: quiere una portada cuidada. El README ya tiene capturas de los dos. En el 17, dale también la descripción corta y las etiquetas del repositorio, y guíale para renombrarlo a Antivagos y subir la rama (lo hace él). Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
+- Capturas del móvil: `Configuración` enseña el código de emparejamiento. Abre la app con `am start --activity-clear-task`, que cae en el temporizador. `uiautomator` no lee sus pantallas.
 - Sin el usuario delante, no uses su móvil ni su sesión de escritorio. Empezar un foco en el móvil también lo empieza en su PC y le cierra apps. No crees su clave de firma.
 - `install.sh` y `uninstall.sh` se paran si está el `.deb`. Al probarlos, nunca sin `--dry-run`: `FOCO_PAQUETE` cambia la ruta que miran.
 - El aviso del README se compara palabra por palabra con el de `foco/docs/bloques/13.md`: se cambian los dos a la vez.
 - Los tests del paquete usan `fakeroot` y `dpkg --root`: nunca contra la raíz de verdad. El de `lintian` se salta porque no está instalado.
 - El SDK va en `local.properties`, fuera de git: cópialo si compilas en otro clon. Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`.
-- Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → «Bloquear apps».
-- Están dos veces y se cambian a la vez: las reglas del nodo (`nodo.go` y `Nodo.kt`) y los dibujos de la guía (`textos.py` y `Guia.kt`, con `foco/vectors/guia.json`). El logo de la guía está copiado a mano en `principal.py` y `DibujoGuia.kt`: si el 18 lo cambia, también ahí.
+- Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → marcar la red en «Bloquear distracciones», que también tapa su app.
+- Están dos veces y se cambian a la vez: las reglas del nodo (`nodo.go` y `Nodo.kt`) y los dibujos de la guía (`textos.py` y `Guia.kt`, con `foco/vectors/guia.json`).
 - `ventana.py` no puede pasar de 100 líneas (lo mira un test): lo nuevo va en `principal.py`. Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y mira las capturas: el README usa dos. Con `FOTOGRAMAS=1` y otra carpeta, saca los fotogramas de la guía.
 - Para probar con el Focus Timer real sin tocar la sesión: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas. Con `unshare -rn`, también la red.
 

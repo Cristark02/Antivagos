@@ -13,7 +13,17 @@ Un pomodoro que va a la vez en tu móvil Android y en tu ordenador Linux, y que 
   <img src="foco/marca/capturas/foco-oscuro.png" alt="La misma ventana en modo oscuro" width="260">
 </p>
 
-La ventana de Linux, con datos de ejemplo. Faltan las capturas del móvil.
+La ventana de Linux, en claro y en oscuro, con datos de ejemplo.
+
+<p>
+  <img src="foco/marca/capturas/movil-foco.png" alt="Antivagos en el móvil durante un foco: quedan 22:38, el tomate está enfadado y pone «Bloqueando distracciones»" width="200">
+  <img src="foco/marca/capturas/movil-tapado.png" alt="Pantalla que tapa TikTok durante el foco: «¿Otra vez TikTok?», el tiempo que queda y un botón para ir al inicio" width="200">
+  <img src="foco/marca/capturas/movil-descanso.png" alt="El descanso corto en el móvil: quedan 03:55 y el tomate está tranquilo" width="200">
+</p>
+
+El móvil, en un Pixel 7a: el foco, lo que sale al abrir TikTok y el descanso.
+
+<img src="foco/marca/capturas/movil-notificacion.png" alt="Notificaciones de Antivagos: 23 minutos restantes, con botones de pausar, parar y saltar, y otra con las redes bloqueadas" width="320">
 
 ### Aviso de no autoría y responsabilidad
 

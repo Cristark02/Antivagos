@@ -428,3 +428,29 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - El logo de los dibujos está copiado a mano en dos ficheros. Si cambia el logo, hay que cambiarlo también ahí.
 - **Cambios respecto al plan**:
   - Con permiso del usuario, se cambió en los tests de «Primeros pasos» la lista de pantallas esperada. Siguen comprobando lo mismo: saltar, repetir, volver atrás y que no se pide nada sin pulsar.
+
+## 18 Antivagos: nombre, logo y estética común
+
+- **Hecho**:
+  - La app se llama Antivagos en todo lo que se ve, en los dos equipos. «Foco» es solo la fase. Los nombres internos no cambian, para actualizar encima sin emparejar otra vez.
+  - Logo nuevo: `foco/marca/generar.py` crea todos los iconos desde `foco/marca/antivagos.svg`.
+  - El tomate tiene tres caras (foco, pausa y descanso). Sale en el temporizador, en la guía y en la pantalla que tapa las apps, con frases que rotan.
+  - Colores en `foco/marca/colores.json` y palabras comunes para los dos equipos. En el móvil se pueden activar los colores del fondo de pantalla.
+  - A petición del usuario: «Bloquear redes sociales» y «Bloquear apps» son ahora una sección, «Bloquear distracciones» (`Distracciones.kt`, `BloqueoAjustes.kt`). Marcar una red vale para su web y su app.
+  - Arreglado lo que encontró el usuario: el aviso «Esperando a tu ordenador» no se dejaba quitar.
+  - Capturas del móvil en el README y en la ficha de `fastlane/`, y un `.deb` 2.0.1 rehecho con el logo nuevo.
+- **Comprobado**:
+  - El usuario, en su Pixel y su PC: «Todo funciona perfecto, y se ve genial», y tras los arreglos y la sección única, «Todo perfe». No contestó punto por punto.
+  - Claude, en el Pixel: los tres estados del temporizador, la notificación y TikTok tapado. Puestas al lado de las de Linux, las capturas parecen de la misma familia: mismo personaje, colores y palabras.
+  - El logo antiguo de la notificación se fue al reiniciar el móvil: era la caché de Android. El APK ya llevaba solo el nuevo.
+  - `scripts/test.sh` pasa entero. Demuestra que no queda «Foco» como nombre de la app, que iconos, colores y palabras coinciden, que el contraste llega a 4,5, que al actualizar se conservan los datos y que, si a un bloqueo le falta un permiso, el otro sigue.
+  - NO demuestran: el icono temático, el botón rápido y el widget en el móvil, ni la app en inglés. Claude no ha visto la sección nueva en el móvil, porque al lado sale el código de emparejamiento: solo la ha mirado el usuario. Tampoco consta que se probara quitando un permiso.
+- **Pendiente que puede hacer Claude**: en el 17, poner al día los textos del README y la ficha con el bloqueo único. La causa de los dos tests de Kotlin que fallan a veces sigue sin buscarse.
+- **Pendiente que necesita al usuario**: renombrar el repositorio de GitHub a Antivagos y subir la rama. Hasta entonces, los enlaces al repositorio no abren lo nuevo. Y el paso 13 de `PRUEBAS.md`.
+- **Revisar en el futuro**:
+  - El anillo del móvil se llena con el tiempo pasado y el de Linux se vacía con el que queda: cada uno hereda el de su app de origen.
+  - Las capturas del móvil se hacen a mano: si cambia la pantalla, hay que repetirlas.
+  - La ficha en inglés usa capturas en español.
+- **Cambios respecto al plan**:
+  - La sección única de bloqueo no estaba en el plan. A cambio, ya no se puede bloquear solo la web o solo la app de una red.
+  - El arreglo del aviso de espera tampoco estaba.
