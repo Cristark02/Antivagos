@@ -24,7 +24,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 19 Windows: un .exe que sincroniza con el Pixel y bloquea una web
 - [x] 20 Windows: que nada quede bloqueado, e instalador
 - [~] 21 Windows: emparejar con QR, y después aspecto de Windows
-- [~] 22 Windows: aguantar el día a día
+- [x] 22 Windows: aguantar el día a día
 - [ ] 24 Windows: el reloj y las etapas en la barra de tareas
 - [ ] 23 Windows: cierre
 
@@ -64,8 +64,8 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 4 (Windows): cerrados el 19 y el 20. El 21 está hecho y espera a que el usuario instale y dé el visto bueno; después van el 22, el 24 y el 23. FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
-- Windows: el usuario usa la app instalada en `Archivos de programa\Antivagos`. El instalador se crea con `scripts/instalador.ps1`. Sin probar: reiniciar a medio foco, y desinstalar y reinstalar, obligatorios antes de publicar el `.exe` (`PRUEBAS.md`). Los navegadores recuerdan el fallo hasta un minuto: espera 90 s antes de decir que no va. Para probar la app sin tocar sus datos: `APPDATA`, `LOCALAPPDATA`, `ProgramData` y `ProgramFiles` a carpetas temporales.
+- FASE 4 (Windows): cerrados el 19 y el 20. El 21 está hecho y espera a que el usuario instale y dé el visto bueno. El 22 se cerró sin él, por encargo suyo: suspender, cambiar de red y reiniciar solo se han simulado (`PRUEBAS.md`). Después van el 24 y el 23. FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
+- Windows: el usuario usa la app instalada en `Archivos de programa\Antivagos`. El instalador se crea con `scripts/instalador.ps1`. Sin probar: reiniciar a medio foco, y desinstalar y reinstalar, obligatorios antes de publicar el `.exe` (`PRUEBAS.md`). Los navegadores recuerdan el fallo hasta un minuto: espera 90 s antes de decir que no va. Para probar la app sin tocar sus datos: `APPDATA`, `LOCALAPPDATA`, `ProgramData` y `ProgramFiles` a carpetas temporales. Con `antivagos-servicio.exe probar CARPETA`, siendo esa carpeta `ProgramData\Antivagos`, también bloquea en un `hosts` de mentira; no pongas la lista en `ProgramFiles`, o la app cerrará el Discord del usuario.
 - GitHub: el usuario tiene los pasos para renombrarlo a Antivagos y subir `dev`. Mira `git remote -v` antes de suponer que lo ha hecho. Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
@@ -234,3 +234,7 @@ Una línea por decisión, con el motivo.
 - Discord se cierra de golpe en Windows: pedírselo de buenas solo lo manda a la bandeja.
 - El QR de emparejar y el código, mientras se ven, no salen en capturas ni al compartir pantalla (`SetWindowDisplayAffinity`).
 - Windows va sin Mica: Compose tapa el fondo de la ventana y solo salía en la barra de título (probado de cinco formas). Se usa el fondo liso que pone Windows 11 cuando no hay Mica, con la barra de título de Windows del mismo color; así también vale para Windows 10.
+- El reloj de Windows sigue siendo `System.nanoTime`: medido en este PC, cuenta el tiempo dormido (99,25 h desde el arranque, con solo 13,95 h despierto). Un test lo compara con el de Windows.
+- En Windows el foco a medias se guarda en `sesion.properties`. Al volver a abrir la app sigue por donde iría, también si se salió con «Salir»: igual que en el móvil, reiniciar no es una forma de librarse. El rato cerrada no suma en las estadísticas.
+- Durante un foco, la app de Windows pregunta al servicio cada 2 s si sigue bloqueando. La señal sigue siendo cada 10 s, pero así un servicio reiniciado no deja huecos de 10 s.
+- Dos usuarios de Windows: el servicio no distingue quién pide, y `hosts` es de todo el PC. El foco de uno bloquea también al otro. Si el otro acaba el suyo, hay unos 2 s sin bloqueo hasta que la app del primero lo repone. Distinguirlos pedía cambiar el servicio y no compensa.

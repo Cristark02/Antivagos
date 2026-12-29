@@ -13,7 +13,7 @@ IMPRESCINDIBLE = [
     "Antivagos.exe", "antivagos-servicio.exe", "blocklist.json", "LICENSE.txt", "CREDITS.md",
     "app/Antivagos.cfg", "runtime/bin/server/jvm.dll",
 ]
-DATOS = {"foco.properties", "app_database", "local.properties"}
+DATOS = {"foco.properties", "sesion.properties", "app_database", "local.properties"}
 CODIGO = re.compile(rb"(?<![A-Z2-7-])[A-Z2-7]{4}(?:-[A-Z2-7]{4}){3}(?![A-Z2-7-])")
 
 

@@ -584,3 +584,36 @@ Sin cerrar: falta que el usuario la instale y diga si le vale.
 - **Cambios respecto al plan**:
   - Sin Mica: se probó de cinco maneras y solo se veía en la barra de título. Va el fondo liso de Windows 11.
   - `DibujoGuia.kt` pasa de Android al código común, para que Windows use los mismos dibujos.
+
+## 22 Windows: aguantar el día a día
+
+Cerrado sin el usuario delante, por encargo suyo. **Suspender, cambiar de red y reiniciar solo se han simulado: en su equipo está SIN PROBAR** (`PRUEBAS.md`).
+
+- **Hecho**:
+  - Al despertar, aunque sean 4 s de siesta, la app vuelve a abrir la red, saluda y se pone al día. Si el foco sigue, vuelve a pedir el bloqueo (`Escritorio.kt`).
+  - Si el servicio se cae, se actualiza o se reinicia en pleno foco, la app bloquea otra vez en unos 2 s; antes podía tardar 10 (`Guardia.kt`).
+  - Al reiniciar el PC o volver a abrir la app, el foco a medias sigue por donde iría y bloquea. El tiempo apagado no suma en las estadísticas (`AlmacenSesion.kt`). Antes se perdía.
+  - Callar la alarma ya no pausa el descanso que acaba de empezar otro equipo, y lo que se pulsa nada más abrir no pisa el foco que se está recuperando (`DesktopTimerHelper.kt`). La alarma tampoco debería seguir sonando si se calla justo al empezar (`MP3Player.kt`), pero eso no tiene test.
+  - El cambio de red y el cambio hecho sin red ya funcionaban: solo faltaban sus tests.
+- **Comprobado**:
+  - El reloj, en este PC y sin suspenderlo: 99,25 h desde el arranque, solo 13,95 h despierto, y `nanoTime` marca 99,25 h. Cuenta el tiempo dormido y no hay que cambiarlo.
+  - 385 tests de Kotlin (23 nuevos), los de Go para Windows, `marca` y el código de Linux compila. Los nuevos, repetidos tres veces más, pasan siempre. Con reloj y red falsos demuestran siestas de 4 s a 8 h, cambios de red, una VPN que va y viene, un cambio hecho sin red, mil mensajes rotos y los choques con la alarma.
+  - La app del instalador, con datos temporales, un `hosts` de mentira y el servicio de verdad en modo de prueba:
+    - Sesión de antes de un reinicio: bloquea a los 2,1 s de abrirla. Si el foco acabó con el PC apagado, no bloquea.
+    - App congelada más de 30 s, que es lo más parecido a suspender: el servicio limpia, y al volver bloquea en 0,2 s.
+    - Servicio finalizado: bloquea en 0,9 s desde que vuelve. Servicio parado: limpia, y al volver bloquea en 0,5 s.
+    - Dos copias con datos distintos, como dos usuarios: la parada no quita el bloqueo de la otra en 25 s. Al cerrar la que está en foco, limpia a los 25 s.
+  - Reposo, sin ventana: parada, 0,2 s de CPU por minuto (0,3 % de un núcleo) y 212-215 MB de memoria privada, de los que Windows deja en uso unos 95. Con un foco en marcha, hasta 1,4 s por minuto (2,3 %) y 227-229 MB. Estable en los 6 minutos medidos, y parada gasta como antes del bloque.
+  - NO demuestran: una suspensión, una hibernación, un cambio de wifi a cable, ProtonVPN ni un reinicio de verdad; dos cuentas de Windows de verdad; ni horas seguidas en la bandeja, porque lo más largo que se ha medido son unos minutos.
+- **Pendiente que puede hacer Claude**: lo que salga de las pruebas del usuario.
+- **Pendiente que necesita al usuario**: los seis pasos de Windows marcados «bloque 22» en `PRUEBAS.md`, y el de reiniciar a medio foco, cuyo resultado esperado ha cambiado. En su portátil, `scripts/test.sh kotlin` y `apk`. `foco/pc/` no ha cambiado en este bloque.
+- **Revisar en el futuro**:
+  - **Riesgo con dos usuarios**: `hosts` es de todo el PC, así que el foco de uno bloquea al otro, también con la sesión en segundo plano. Y cuando el otro acaba su foco, el del primero se queda unos 2 s sin bloqueo.
+  - Con una VPN encendida se elige su interfaz, y por ahí no se llega al móvil: queda el QR, solo de PC a móvil.
+  - Si se cambia la hora de Windows con la app cerrada, el foco recuperado puede ir adelantado o darse por acabado.
+  - Una pausa olvidada sigue en pausa, y bloqueando, tras reiniciar. En el móvil ya era así.
+  - Tras un reinicio se pierde hasta un minuto de estadísticas, como en el móvil.
+- **Cambios respecto al plan**:
+  - Se marca cerrado sin cumplir la parte de «Hecho cuando» que pide probarlo en su equipo.
+  - También sigue el foco si se sale con «Salir» y se vuelve a abrir, no solo al reiniciar. Pendiente de su visto bueno; se deshace en una línea de `desktopModules.kt`.
+  - No hay capturas nuevas en `build/muestras`: este bloque no cambia ninguna pantalla.
