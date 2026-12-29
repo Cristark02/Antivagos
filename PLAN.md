@@ -25,7 +25,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 20 Windows: que nada quede bloqueado, e instalador
 - [~] 21 Windows: emparejar con QR, y después aspecto de Windows
 - [x] 22 Windows: aguantar el día a día
-- [~] 24 Windows: el reloj y las etapas en la barra de tareas
+- [x] 24 Windows: el reloj y las etapas en la barra de tareas
 - [ ] 23 Windows: cierre
 
 ## Fase 4: Antivagos para Windows 10 y 11
@@ -64,8 +64,9 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 4 (Windows): cerrados el 19 y el 20. El 21 está hecho y espera a que el usuario instale y dé el visto bueno. El 22 se cerró sin él, por encargo suyo: suspender, cambiar de red y reiniciar solo se han simulado (`PRUEBAS.md`). Después van el 24 y el 23. FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
+- FASE 4 (Windows): cerrados el 19 y el 20. El 21 está hecho y espera a que el usuario instale y dé el visto bueno. El 22 se cerró sin él, por encargo suyo: suspender, cambiar de red y reiniciar solo se han simulado (`PRUEBAS.md`). El 24 también se cerró sin él: falta su visto bueno al relojito y usarlo un foco entero. Queda el 23. FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
 - Windows: el usuario usa la app instalada en `Archivos de programa\Antivagos`. El instalador se crea con `scripts/instalador.ps1`. Sin probar: reiniciar a medio foco, y desinstalar y reinstalar, obligatorios antes de publicar el `.exe` (`PRUEBAS.md`). Los navegadores recuerdan el fallo hasta un minuto: espera 90 s antes de decir que no va. Para probar la app sin tocar sus datos: `APPDATA`, `LOCALAPPDATA`, `ProgramData` y `ProgramFiles` a carpetas temporales. Con `antivagos-servicio.exe probar CARPETA`, siendo esa carpeta `ProgramData\Antivagos`, también bloquea en un `hosts` de mentira; no pongas la lista en `ProgramFiles`, o la app cerrará el Discord del usuario.
+- La barra de tareas del usuario se oculta sola, es la pequeña y tiene los iconos a la izquierda, en dos pantallas (125 % y 100 %). El relojito solo sale cuando sale ella.
 - GitHub: el usuario tiene los pasos para renombrarlo a Antivagos y subir `dev`. Mira `git remote -v` antes de suponer que lo ha hecho. Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
@@ -238,3 +239,9 @@ Una línea por decisión, con el motivo.
 - En Windows el foco a medias se guarda en `sesion.properties`. Al volver a abrir la app sigue por donde iría, también si se salió con «Salir»: igual que en el móvil, reiniciar no es una forma de librarse. El rato cerrada no suma en las estadísticas.
 - Durante un foco, la app de Windows pregunta al servicio cada 2 s si sigue bloqueando. La señal sigue siendo cada 10 s, pero así un servicio reiniciado no deja huecos de 10 s.
 - Dos usuarios de Windows: el servicio no distingue quién pide, y `hosts` es de todo el PC. El foco de uno bloquea también al otro. Si el otro acaba el suyo, hay unos 2 s sin bloqueo hasta que la app del primero lo repone. Distinguirlos pedía cambiar el servicio y no compensa.
+- El icono de la barra solo se llena en el foco, no en los descansos: llenos igual, se confundirían. Con la ventana cerrada no hay icono, y quedan el de junto al reloj y el relojito.
+- El tiempo se enseña en el título de la ventana: es lo que Windows pone al pasar por el icono.
+- El relojito es una ventana aparte que mira la barra cada 250 ms, y no una metida dentro de la del Explorador: eso Windows 11 no lo admite, y un fallo de uno podría colgar al otro. Apagado no mira nada.
+- El relojito lleva fondo propio, del tono de la barra de Windows y no del de la app: así se lee aunque la barra sea transparente o de color.
+- Se guarda en qué pantalla está y a qué altura de la barra, no los píxeles: vale con otro tamaño o escalado. Si no cabe sin tapar iconos o la bandeja, no sale.
+- Para saber si hay algo a pantalla completa se mira qué ventana hay en cinco puntos de la barra: vale para juegos y vídeos y en cada pantalla, sin adivinar por programa.

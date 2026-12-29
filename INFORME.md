@@ -617,3 +617,27 @@ Cerrado sin el usuario delante, por encargo suyo. **Suspender, cambiar de red y 
   - Se marca cerrado sin cumplir la parte de «Hecho cuando» que pide probarlo en su equipo.
   - También sigue el foco si se sale con «Salir» y se vuelve a abrir, no solo al reiniciar. Pendiente de su visto bueno; se deshace en una línea de `desktopModules.kt`.
   - No hay capturas nuevas en `build/muestras`: este bloque no cambia ninguna pantalla.
+
+## 24 Windows: el reloj en la barra de tareas
+
+Cerrado sin el usuario delante, por encargo suyo. **Falta su visto bueno al aspecto y que lo use un foco entero** (`PRUEBAS.md`).
+
+- **Hecho**:
+  - El icono de Antivagos en la barra se llena con el foco y se pone amarillo en pausa. Al pasar el ratón, etapa y tiempo, con pausar o seguir y saltar (`IconoBarra.kt`).
+  - El icono de junto al reloj dice etapa y tiempo (`AppSystemTray.kt`).
+  - Un relojito sobre la barra, con la cara, el tiempo y una raya por foco. Apagado de serie: se enciende en Configuración, «Reloj sobre la barra de tareas». Se arrastra, recuerda su sitio, un clic abre la app y sale y se va con la barra (`Relojito.kt`, `Colocacion.kt`, `BarrasWindows.kt`, `VentanaRelojito.kt`).
+- **Comprobado**:
+  - 403 tests de Kotlin (18 nuevos), los de Go para Windows, `marca` y el código de Linux compila. Demuestran que tiempo y etapas salen del temporizador en todos los modos, que la posición vale con otras pantallas y escalados, y que apagado no hay ventana.
+  - Con ventanas de verdad sobre una barra falsa, en las dos pantallas (125 % y 100 %): tamaño y sitio exactos, no quita el foco del teclado, vuelve a ponerse encima si la barra se adelanta, se esconde si algo tapa la barra, y al apagarlo desaparece. El clic y el arrastre se simularon dentro de la app.
+  - La app del instalador, con datos temporales, sobre la barra de verdad: sale justo a la izquierda de la bandeja y lejos de los iconos, y no sale con la barra oculta. El título dice «Foco · 19:44 · Antivagos».
+  - Una medida de 25 s con la ventana abierta y un foco en marcha: 1,7 s de CPU con el relojito y 1,1 s sin él; 423 y 376 MB de memoria privada. Las dos copias se midieron a la vez: es orientativo.
+  - NO demuestran: cómo se ven el icono lleno, el amarillo y los botones, porque solo se sabe que Windows acepta las órdenes y que la app entiende la pulsación. Tampoco juegos ni vídeos, reiniciar el Explorador, los iconos en el centro, Windows 10 ni el ratón de verdad. La fila nueva de Configuración no se ha visto dibujada.
+- **Pendiente que puede hacer Claude**: lo que salga de las pruebas del usuario.
+- **Pendiente que necesita al usuario**: ver las muestras (`build/muestras/relojito-todas.png`), los cinco pasos «bloque 24» de `PRUEBAS.md` y, en su portátil, `scripts/test.sh kotlin` y `apk`.
+- **Revisar en el futuro**:
+  - **Lo más dudoso**: su barra se oculta sola. Con el ratón quieto sobre el relojito, Windows podría creer que ya no está en la barra y esconderla.
+  - Windows no dice dónde están los widgets ni el reloj de las otras pantallas: se les deja un hueco fijo. En Windows 10 no se sabe dónde acaban los iconos, y con muchos podría tapar alguno.
+  - Con la ventana cerrada no hay icono en la barra y, por tanto, no se llena. Minimizada, sí.
+- **Cambios respecto al plan**:
+  - La muestra no se enseñó antes de programar, porque no había nadie. Viene apagado y se quita sin tocar lo demás.
+  - En los descansos el icono no se llena, para no confundirlos con un foco.
