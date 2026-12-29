@@ -5,7 +5,7 @@ No se ha enviado nada. Esto es lo que hay y los pasos que faltan.
 ## Ya preparado
 - La variante `foss` no lleva nada propietario: `scripts/test.sh apk` mira sus dependencias y falla si aparece algo.
 - La ficha está en `fastlane/metadata/android/` (inglés y español); un test comprueba los límites de tamaño.
-- La versión reducida que se publica compila (`./gradlew :androidApp:minifyFossReleaseWithR8`), aunque no se ha ejecutado en un móvil.
+- La versión reducida que se publica compila (`./gradlew :androidApp:minifyFossReleaseWithR8`), y funciona en un Pixel 7a. `scripts/test.sh apk` comprueba que no le falte nada de lo que se crea por su nombre.
 
 **No publiques la variante `play`**: lleva RevenueCat con la clave de Tomato.
 

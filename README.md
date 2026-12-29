@@ -150,7 +150,7 @@ Los del móvil son opcionales: sin uno, solo se pierde su función. Antivagos no
 
 **Paquete de Linux**: con Go 1.21 o posterior y `dpkg-deb`, `scripts/paquete.sh` lo deja en `build/`.
 
-**App de Android**: con el SDK de Android y un JDK. Esta es la versión de pruebas; `scripts/publicar-apk.sh` crea la de publicación, firmada con tu clave.
+**App de Android**: con el SDK de Android y un JDK. Esta es la versión de pruebas; `scripts/publicar-apk.sh` crea la de publicación, reducida y firmada con tu clave. `scripts/test.sh apk` compila las dos y comprueba que a la reducida no le falte nada.
 
 ```sh
 ./gradlew :androidApp:assembleFossDebug

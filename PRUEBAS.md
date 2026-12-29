@@ -16,13 +16,14 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [x] El paquete `.deb` 2.0.1 instalado y en uso, y la guía rápida en los dos equipos (abierta desde los ajustes).
 - [x] Versión 2.1.0 (29 de diciembre): el `.deb` se actualiza sin emparejar otra vez e Instagram no carga en el navegador del PC durante el foco.
 - [x] Reiniciar el móvil a medio foco, sin abrir Antivagos: vuelven solas la cuenta atrás y la llave, TikTok se tapa y las estadísticas no suman el tiempo apagado.
+- [x] Versión reducida 2.1.0 (29 de diciembre), firmada con la clave de depuración: abre, guía, emparejar, sincronizar en los dos sentidos, VPN, TikTok tapado, estadísticas y widgets, sin fallos en el registro del móvil.
 
 ## Pendiente
 
 ### Lo que más puede fallar
 - [ ] 1. **Webs con datos móviles y apps normales.** Sin wifi, durante un foco, `tiktok.com` e `instagram.com` no cargan en el navegador del móvil. Mientras, otras webs, WhatsApp y el banco van normal, y se puede contestar una llamada. Al pasar al descanso, la llave desaparece y las redes vuelven.
 - [ ] 2. **Segundo plano.** Móvil bloqueado 30 min sin tocarlo y empezar un foco en el PC → apunta cuánto tarda. Al encender la pantalla está al día en menos de 2 s y ya bloquea.
-- [ ] 3. **APK de publicación** (versión reducida, que nunca se ha ejecutado). `scripts/publicar-apk.sh` sin clave → explica cómo crearla. Crearla con esa orden, guardar una copia y repetir → pide la contraseña y deja `build/foco-2.1.0.apk`. Desinstalar la app de pruebas e instalar esta con `adb install` → abre, y sale la guía rápida, de cuatro pasos: qué hace, emparejar, empezar un foco y qué se bloquea. Cada permiso se pide solo al tocar su botón. En el de emparejar, elegir leer el QR → se abre la cámara y, con el QR de «Emparejar móvil» del PC, pide confirmar y empareja.
+- [ ] 3. **APK de publicación firmado con tu clave.** `scripts/publicar-apk.sh` → pide la contraseña y deja `build/foco-2.1.0.apk`. Desinstalar la app firmada con la clave de depuración e instalar este con `adb install --user 0` (sin eso va también al espacio privado) → abre. Con un foco en marcha, reiniciar el móvil sin abrir Antivagos → vuelven solas la cuenta atrás y la llave, y TikTok se tapa. Con la versión reducida, el reinicio no se ha probado.
 - [ ] 4. **Reiniciar el móvil con todo parado.** Sin abrir Antivagos después, empezar un foco en el PC → el móvil lo sigue y bloquea. Con un foco de 1 min y el móvil apagado más tiempo → al encender está parado y no suena nada.
 
 ### Lo demás
