@@ -166,3 +166,4 @@ Una línea por decisión, con el motivo.
 - Al tapar una app, la frase va de título y «Estás en foco» pasa a la línea de debajo, para que el estado se lea siempre en serio.
 - En la guía el humor son dos coletillas fijas, no frases que rotan: los textos se comparan uno a uno entre los dos equipos. El personaje sale donde ya estaba el logo.
 - El emparejamiento, los servicios y las apps del móvil van en SharedPreferences, que en los tests no hay: se comprueba que los nombres internos son los de la 2.0.1, y se ve al instalar encima.
+- «Esperando a tu ordenador» es un aviso aparte (id 3) y no el del temporizador cambiado, que era fijo y Android lo trataba como actividad en directo: ahora se puede quitar, el servicio sigue escuchando y no vuelve hasta usar otra vez el temporizador.

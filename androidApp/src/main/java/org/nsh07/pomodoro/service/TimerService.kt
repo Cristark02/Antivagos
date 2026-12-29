@@ -97,6 +97,9 @@ class TimerService : Service(), KoinComponent {
 
     private var foreground = false
 
+    /** Foco: se ve el aviso de espera, y no el del temporizador */
+    private var enEspera = false
+
     /** Foco: la red, mientras haya un ordenador emparejado */
     private val foco: Control by inject()
     private var escucha: Job? = null
@@ -140,10 +143,14 @@ class TimerService : Service(), KoinComponent {
         // Noted before promoting, to tell a service that was already showing something apart from
         // one that exists only to carry this action
         val wasForeground = foreground
+        val esperaba = enEspera
+        // Foco: si ya se ve un aviso, el suyo lo pone mostrarSesion. Así no vuelve el que se ha quitado
+        val yaSeVe = foreground &&
+                (action == Actions.FOCO_ESCUCHAR.toString() || action == Actions.FOCO_APLICAR.toString())
 
         // RESUME arrives through plain startService(), and promotes only if a session needs it
         if (action != Actions.RESUME.toString() && action != Actions.UPDATE_ALARM_TONE.toString() &&
-            action != Actions.FOCO_DEJAR.toString()
+            action != Actions.FOCO_DEJAR.toString() && !yaSeVe
         ) startForegroundService()
 
         // Every action below changes the timer, so none may run before the stored session is back
@@ -186,7 +193,7 @@ class TimerService : Service(), KoinComponent {
                 if (expired) updateQSTile()
                 // An alarm that fired early still leaves a session that needs ticking, while a
                 // stale one leaves nothing this service was not already showing
-                else if (!resumeRestoredTimer() && !wasForeground) stopForegroundService()
+                else if (!resumeRestoredTimer() && (!wasForeground || esperaba)) stopForegroundService()
             }
 
             Actions.RESUME.toString() -> skipScope.launch {
@@ -260,28 +267,42 @@ class TimerService : Service(), KoinComponent {
         updateProgressSegments()
         notificationBuilder.clearActions().addTimerActions(this, textoDeArranque())
         if (timerManager.syncState().status == Status.STOPPED) stopForegroundService()
-        else showTimerNotification(stateRepository.time.value.toInt(), paused = true)
+        else {
+            if (enEspera) startForegroundService()
+            showTimerNotification(stateRepository.time.value.toInt(), paused = true)
+        }
     }
 
-    /** Foco: con el temporizador parado, el servicio sigue esperando al ordenador. */
-    @SuppressLint("MissingPermission") // sin permiso no se muestra, y el servicio sigue
+    /**
+     * Foco: con el temporizador parado, el servicio sigue esperando al ordenador.
+     *
+     * Es otro aviso y no el del temporizador cambiado, que Android trata como actividad en directo.
+     * Se puede quitar, el servicio sigue, y no vuelve hasta que se use otra vez el temporizador.
+     */
     private fun mostrarEspera() {
-        notificationManager.notify(
-            1,
-            NotificationCompat.Builder(this, "timer")
-                .setSmallIcon(R.drawable.tomato_logo_notification)
-                .setContentTitle(getString(R.string.foco_esperando))
-                .setContentIntent(
-                    PendingIntent.getActivity(
-                        this, 0, packageManager.getLaunchIntentForPackage(packageName),
-                        PendingIntent.FLAG_IMMUTABLE
-                    )
-                )
-                .setSilent(true)
-                .setOngoing(true)
-                .build()
-        )
+        if (enEspera) return
+        try {
+            startForeground(ID_ESPERA, avisoDeEspera())
+            foreground = true
+            enEspera = true
+            notificationManager.cancel(1)
+        } catch (e: Exception) {
+            Log.e("Foco", "No se puede poner el aviso de espera: ${e.message}")
+        }
     }
+
+    private fun avisoDeEspera() =
+        NotificationCompat.Builder(this, "timer")
+            .setSmallIcon(R.drawable.tomato_logo_notification)
+            .setContentTitle(getString(R.string.foco_esperando))
+            .setContentIntent(
+                PendingIntent.getActivity(
+                    this, 0, packageManager.getLaunchIntentForPackage(packageName),
+                    PendingIntent.FLAG_IMMUTABLE
+                )
+            )
+            .setSilent(true)
+            .build()
 
     private suspend fun onTimerTick(
         remainingTime: Long,
@@ -613,6 +634,7 @@ class TimerService : Service(), KoinComponent {
         try {
             startForeground(1, notificationBuilder.build())
             foreground = true
+            enEspera = false
         } catch (e: Exception) {
             Log.e("TimerService", "Cannot start service in foreground: ${e.message}")
             e.printStackTrace()
@@ -626,6 +648,7 @@ class TimerService : Service(), KoinComponent {
             return
         }
         foreground = false
+        enEspera = false
         notificationManager.cancel(1)
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
@@ -642,6 +665,9 @@ class TimerService : Service(), KoinComponent {
     }
 
     companion object {
+        /** Foco: el 1 es el temporizador y el 2 el bloqueo */
+        private const val ID_ESPERA = 3
+
         /** Whether a service is up to tick the timer */
         var isRunning = false
             private set

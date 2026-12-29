@@ -79,7 +79,8 @@ private fun concedido(context: Context, permiso: Permiso): Boolean {
 internal fun servicio(context: Context, accion: TimerService.Actions) {
     val intent = Intent(context, TimerService::class.java).setAction(accion.toString())
     try {
-        if (accion == TimerService.Actions.FOCO_DEJAR) context.startService(intent)
+        // En marcha no hace falta ascenderlo, que obligaría a poner otra vez el aviso
+        if (accion == TimerService.Actions.FOCO_DEJAR || TimerService.isRunning) context.startService(intent)
         else context.startForegroundService(intent)
     } catch (e: Exception) {
         Log.e("Foco", "No se puede avisar al servicio ($accion): ${e.message}")
