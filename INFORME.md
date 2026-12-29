@@ -547,10 +547,10 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - El usuario: instalar, buscar, anclar y un foco sincronizado. Claude vio en el PC la instalación de las 16:49 encima de la anterior, el servicio en marcha, la regla apuntando a la app instalada y `hosts` igual que antes de empezar el bloque.
   - Claude: la app empaquetada arranca oculta y no se abre dos veces, con datos temporales.
   - Los tests instalan, actualizan y desinstalan en una carpeta temporal, sin administrador ni servicio, y comparan las dos limpiezas de `hosts` en cientos de casos.
-  - NO consta: el usuario dice que también reinició a medio foco, desinstaló en pleno foco y reinstaló, todo bien. El registro de este PC no lo recoge: el último arranque es de las 14:42, solo hay un alta del servicio y su carpeta sigue siendo la de las 15:46.
+  - SIN PROBAR, y obligatorio antes de publicar el `.exe`: reiniciar a medio foco, y desinstalar en pleno foco y reinstalar. Corregido después de cerrar el bloque: aquí ponía que el usuario los había hecho, y ha aclarado que no.
   - SIN PROBAR: el corte de luz en pleno foco, y «Apagar» normal con Inicio rápido.
 - **Pendiente que puede hacer Claude**: emparejar con QR desde Windows, lo primero del 21. El README de Windows y el aviso de SmartScreen, en el 23.
-- **Pendiente que necesita al usuario**: el corte de luz, apagar con Inicio rápido, y repetir el reinicio y la desinstalación (`PRUEBAS.md`). En su portátil, `scripts/test.sh go`, `kotlin` y `apk`.
+- **Pendiente que necesita al usuario**: antes de publicar el `.exe`, reiniciar a medio foco, y desinstalar y reinstalar; además, el corte de luz y apagar con Inicio rápido (`PRUEBAS.md`). En su portátil, `scripts/test.sh go`, `kotlin` y `apk`.
 - **Revisar en el futuro**:
   - `quitar` y el desinstalador no consta que se hayan ejecutado como administrador en un equipo real.
   - Las reglas para limpiar `hosts` están dos veces, en Go y en el desinstalador: se cambian a la vez.
@@ -560,4 +560,4 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - «Una sola copia» era del 21 y se adelantó: con el arranque oculto habría dos equipos con el mismo id.
   - El README de Windows pasa entero al 23; ahora solo dice que está en pruebas y qué falta por probar.
   - Los tests de Kotlin usan su propia carpeta temporal: uno la revisa entera y tropezaba con otros programas.
-  - Se cierra sin que conste todo lo de «Hecho cuando», a petición del usuario.
+  - Se cierra sin haber probado todo lo de «Hecho cuando», a petición del usuario.
