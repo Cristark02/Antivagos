@@ -32,6 +32,7 @@ internal val SituacionPc.texto: StringResource
 actual fun EstadoBloqueo(abrirAjustes: () -> Unit) {
     val foco = koinInject<Escritorio>()
     val situacion by foco.situacion.collectAsState()
+    val lista by foco.servicios.lista.collectAsState()
     val falta = situacion != SituacionPc.LISTO && situacion != SituacionPc.BLOQUEANDO
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         TextButton(
@@ -39,7 +40,7 @@ actual fun EstadoBloqueo(abrirAjustes: () -> Unit) {
             colors = ButtonDefaults.textButtonColors(
                 contentColor = if (falta) colorScheme.error else colorScheme.onSurfaceVariant
             )
-        ) { Text(stringResource(situacion.texto)) }
+        ) { Text(stringResource(textoDelBloqueoPc(situacion, lista))) }
         TextButton(
             onClick = abrirAjustes,
             colors = ButtonDefaults.textButtonColors(contentColor = colorScheme.onSurfaceVariant)

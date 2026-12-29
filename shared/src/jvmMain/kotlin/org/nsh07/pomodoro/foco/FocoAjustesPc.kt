@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
@@ -16,8 +15,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -29,7 +26,6 @@ import org.koin.compose.koinInject
 import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
 import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
 import tomato.shared.generated.resources.Res
-import tomato.shared.generated.resources.foco_bloquear
 import tomato.shared.generated.resources.foco_cancelar
 import tomato.shared.generated.resources.foco_codigo_titulo
 import tomato.shared.generated.resources.foco_desemparejar
@@ -74,7 +70,6 @@ internal fun textoDeConexion(foco: Control): StringResource {
 internal fun FocoAjustesPc() {
     val foco = koinInject<Escritorio>()
     val codigo by foco.control.codigo.collectAsState()
-    val situacion by foco.situacion.collectAsState()
     var escribiendo by remember { mutableStateOf(false) }
     var creando by remember { mutableStateOf(false) }
     if (escribiendo) DialogoCodigoPc(foco.control, codigo) { escribiendo = false }
@@ -88,7 +83,7 @@ internal fun FocoAjustesPc() {
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         val sinCodigo = codigo == null
-        val total = if (sinCodigo) 4 else 3
+        val total = if (sinCodigo) 3 else 2
         SegmentedListItem(
             supportingContent = { Text(stringResource(textoDeConexion(foco.control))) },
             shapes = segmentedListItemShapes(0, total),
@@ -112,13 +107,6 @@ internal fun FocoAjustesPc() {
             colors = listItemColors,
             onClick = { conQr = true }
         ) { Text(stringResource(Res.string.foco_pc_qr)) }
-        // Solo informa: elegir qué se bloquea llega en el bloque 21
-        ListItem(
-            headlineContent = { Text(stringResource(Res.string.foco_bloquear)) },
-            supportingContent = { Text(stringResource(situacion.texto)) },
-            colors = listItemColors,
-            modifier = Modifier.clip(segmentedListItemShapes(total - 1, total).shape)
-        )
     }
 }
 

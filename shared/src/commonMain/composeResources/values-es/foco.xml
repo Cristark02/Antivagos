@@ -167,6 +167,9 @@
     <string name="foco_pc_ver">Mostrar</string>
     <string name="foco_pc_ocultar">Ocultar</string>
     <string name="foco_pc_sin_guardar">No se ha podido guardar el código en este ordenador.</string>
+    <string name="foco_pc_cierra">También cierra la aplicación</string>
+    <string name="foco_pc_solo_anadir">Durante un foco puedes añadir, pero no quitar.</string>
+    <string name="foco_pc_no_cambia">No se ha podido cambiar</string>
     <string name="foco_pc_sin_servicio">No bloquea: falta el servicio de Antivagos</string>
     <string name="foco_pc_fallo">No bloquea: Windows no deja cambiar el fichero hosts</string>
     <string name="foco_pc_restos">Falta el servicio de Antivagos y quedan webs bloqueadas. Vuelve a instalar Antivagos, o desinstálalo, y se desbloquean.</string>

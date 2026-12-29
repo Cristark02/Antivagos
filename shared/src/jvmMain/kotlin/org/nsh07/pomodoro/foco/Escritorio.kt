@@ -19,6 +19,7 @@ internal class Escritorio(
     abrir: () -> Red,
     private val salida: () -> Any?,
     private val guardia: Guardia,
+    val servicios: ServiciosPc,
     alAplicar: suspend () -> Unit,
     private val ambito: CoroutineScope,
     private val cadaVigilancia: Long = 5_000,
@@ -48,6 +49,7 @@ internal class Escritorio(
         control.alAbrir()
         ambito.launch { bloquear() }
         ambito.launch { vigilarRed() }
+        ambito.launch { cerrarLoBloqueado() }
     }
 
     @Synchronized
@@ -67,6 +69,16 @@ internal class Escritorio(
         while (true) {
             guardia.revisar(timer.syncState())
             delay(500)
+        }
+    }
+
+    /** Como en Linux, también lo que se abra durante el foco. */
+    private suspend fun cerrarLoBloqueado() {
+        timer.awaitRestore()
+        while (true) {
+            servicios.leer() // el servicio puede llegar o cambiar después
+            cerrarProgramas(servicios.porCerrar(timer.syncState()))
+            delay(2_000)
         }
     }
 

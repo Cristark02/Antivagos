@@ -130,7 +130,11 @@ func TestInstalarActualizarYDesinstalar(t *testing.T) {
 
 	// Actualizar encima, con otras casillas y otra versión de un .jar.
 	os.WriteFile(filepath.Join(app, "app", "viejo-0.9.jar"), nil, 0o644)
+	os.WriteFile(filepath.Join(app, "elegidos.json"), []byte("{}"), 0o644) // lo crea el servicio
 	instalar("escritorio")
+	if !existe("elegidos.json") {
+		t.Error("al actualizar se pierde lo elegido")
+	}
 	if existe(`app\viejo-0.9.jar`) || !existe(`app\uno-1.0.jar`) {
 		t.Error("al actualizar se mezclan ficheros de dos versiones")
 	}

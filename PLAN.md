@@ -226,3 +226,6 @@ Una línea por decisión, con el motivo.
 - Si al desinstalar no se puede limpiar `hosts`, no se quita nada: el servicio sigue y lo intenta cada segundo.
 - El desinstalador limpia `hosts` con código propio además de con el servicio. Son las mismas reglas dos veces: un test compara los dos en cientos de casos.
 - El arranque al iniciar sesión es para todos los usuarios del PC, y cada uno puede apagarlo en Configuración → Aplicaciones → Inicio.
+- En Windows se elige qué se bloquea con un interruptor por servicio y sin uno general, como en Linux. Lo guarda el servicio en `elegidos.json`, junto a la lista. Al desinstalar se borra: si no, se quedaría la carpeta del programa.
+- Discord se cierra de golpe en Windows: pedírselo de buenas solo lo manda a la bandeja.
+- El QR de emparejar y el código, mientras se ven, no salen en capturas ni al compartir pantalla (`SetWindowDisplayAffinity`).

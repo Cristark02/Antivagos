@@ -44,6 +44,7 @@ class EscritorioTest {
         abrir = { if (salida == null) throw IOException("sin red") else RedFalsa().also { redes += it } },
         salida = { salida },
         guardia = Guardia({ ordenes += it; "ok" }, { System.nanoTime() / 1_000_000 }),
+        servicios = ServiciosPc(carpeta) { "ok" },
         alAplicar = {},
         ambito = ambito,
         cadaVigilancia = 30,

@@ -1,5 +1,6 @@
 package org.nsh07.pomodoro.foco
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -10,6 +11,7 @@ data class Servicio(
     val enabled: Boolean = true,
     val domains: List<String> = emptyList(),
     val android: List<String> = emptyList(),
+    @SerialName("windows_exe") val windowsExe: List<String> = emptyList(),
 ) {
     val nombre: String
         get() = when (id) {

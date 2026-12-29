@@ -56,6 +56,7 @@ import org.nsh07.pomodoro.foco.AlmacenEscritorio
 import org.nsh07.pomodoro.foco.Escritorio
 import org.nsh07.pomodoro.foco.Guardia
 import org.nsh07.pomodoro.foco.ServicioWindows
+import org.nsh07.pomodoro.foco.ServiciosPc
 import org.nsh07.pomodoro.foco.abrirRedEscritorio
 import org.nsh07.pomodoro.foco.direccionDeSalida
 import org.nsh07.pomodoro.foco.hayRestos
@@ -117,6 +118,7 @@ val focoModule = module {
             abrir = ::abrirRedEscritorio,
             salida = ::direccionDeSalida,
             guardia = Guardia(servicio::pedir, { System.nanoTime() / 1_000_000 }) { hayRestos(hosts) },
+            servicios = ServiciosPc(File(System.getenv("ProgramFiles") ?: "/nada", "Antivagos"), servicio::pedir),
             alAplicar = ayudante::aplicarRemoto,
             ambito = CoroutineScope(SupervisorJob() + Dispatchers.Default),
         )

@@ -82,6 +82,11 @@ Type: filesandordirs; Name: "{app}\runtime"
 Source: "{#Origen}\antivagos-servicio.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Origen}\*"; DestDir: "{app}"; Excludes: "\antivagos-servicio.exe"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+[UninstallDelete]
+; Qué se bloquea, que lo guarda el servicio.
+Type: files; Name: "{app}\elegidos.json"
+Type: files; Name: "{app}\elegidos.json.nuevo"
+
 [Icons]
 Name: "{#Menu}\Antivagos"; Filename: "{app}\Antivagos.exe"; WorkingDir: "{app}"; Comment: "{cm:Descripcion}"
 Name: "{#Escritorio}\Antivagos"; Filename: "{app}\Antivagos.exe"; WorkingDir: "{app}"; Comment: "{cm:Descripcion}"; Tasks: escritorio

@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import org.nsh07.pomodoro.foco.BloqueoAjustesPc
 import org.nsh07.pomodoro.foco.FocoAjustesPc
 import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
 import org.nsh07.pomodoro.ui.theme.CustomColors.switchColors
@@ -56,6 +57,7 @@ actual fun PlatformSettings() {
     var expanded by remember { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    BloqueoAjustesPc()
     FocoAjustesPc()
     AnimatedContent(expanded) { isExpanded ->
         if (!isExpanded)
