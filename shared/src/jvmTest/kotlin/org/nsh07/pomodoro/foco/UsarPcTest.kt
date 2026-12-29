@@ -10,8 +10,6 @@ import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-private const val SEGUNDO = 1_000L
-
 /** Lo que hace cómoda la app de Windows: el QR si el móvil no contesta y lo que se dice una vez. */
 class UsarPcTest {
     @Test
