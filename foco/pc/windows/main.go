@@ -129,6 +129,7 @@ func (s servicio) Execute(_ []string, pedidos <-chan svc.ChangeRequest, estado c
 			case svc.Interrogate:
 				estado <- p.CurrentStatus
 			case svc.Stop, svc.Shutdown:
+				log.Print("Windows pide parar: orden ", p.Cmd) // 1, a mano; 5, al apagar
 				estado <- svc.Status{State: svc.StopPending, WaitHint: 10_000}
 				parar()
 			}
