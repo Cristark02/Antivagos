@@ -21,11 +21,48 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 16 Guía rápida animada en los dos
 - [x] 18 Antivagos: nombre, logo y estética común
 - [x] 17 Cierre de la versión 2.1
+- [ ] 19 Windows: un .exe que sincroniza con el Pixel y bloquea una web
+- [ ] 20 Windows: que nada quede bloqueado, e instalador
+- [ ] 21 Windows: la app, con la cara de Antivagos
+- [ ] 22 Windows: aguantar el día a día
+- [ ] 23 Windows: cierre
+
+## Fase 4: Antivagos para Windows 10 y 11
+
+```
+Antivagos.exe (usuario, sin administrador)  <--UDP o QR-->  Antivagos para Android
+  app de escritorio de Tomato + nodo en Kotlin
+        |  socket local: block | unblock | status | service
+antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
+```
+
+**Propuesta más simple que lo pedido.** El usuario pidió reutilizar el núcleo Go para sincronizar. Se propone usar Go solo en el servicio y sincronizar con el núcleo en Kotlin (`Nodo.kt`, `Control.kt`), que ya está en el código que comparte la app de escritorio, ya mueve su temporizador y pasa los mismos casos de `foco/vectors/`. Con Go harían falta un tercer programa y un protocolo entre él y la ventana, y además hoy no compila en Windows (`reloj.go`, `udp.go`) y depende de Focus Timer. Si el usuario prefiere Go, solo cambia la parte «App» del bloque 19.
+
+**Condiciones**, en los cinco bloques:
+- Mismo protocolo y mismo emparejamiento: el Pixel no necesita otro APK. Sin servidor ni extensiones.
+- Administrador solo al instalar, actualizar y desinstalar.
+- Tres seguros para que nada quede bloqueado: 30 s sin señales, limpieza al arrancar Windows y limpieza al desinstalar.
+- Defender y el cortafuegos no se desactivan ni se les ponen exclusiones. Solo se añade una regla para Antivagos, en redes privadas.
+- Linux y Android no cambian de comportamiento. Cada bloque pasa sus tests.
+- Claude no ejecuta nada como administrador ni toca el `hosts` real: eso lo hace el usuario con la orden exacta.
+
+**Tests.** En Windows: `scripts/test.sh windows` (lo crea el 19) y `apk`. Los de Linux (`go`), en WSL o en el PC de Linux. Un bloque se cierra con los dos en verde.
+
+**Lo que no se podrá igualar**
+- Tapar apps al instante, como en Android. En Windows se bloquean webs y, como mucho, se cierran programas de la lista (Discord).
+- Impedir que alguien se lo salte: un administrador puede editar `hosts` o parar el servicio.
+- Un navegador con DNS cifrado propio puede ignorar `hosts`. Firefox es el más dudoso: se prueban Edge, Chrome y Firefox en el 19.
+- Cortar lo ya abierto: una pestaña cargada puede seguir un rato, y el navegador recuerda direcciones.
+- Con una VPN como ProtonVPN encendida, puede no haber sincronización por la red; queda el QR, solo de PC a móvil.
+- Aspecto idéntico al móvil: mismos colores, formas y personaje, pero sin Live Updates, widgets ni botón rápido.
+- Instalar sin avisos: sin una firma de pago, SmartScreen avisa, y con Control inteligente de aplicaciones encendido puede no dejar.
+
+**Lo que prueba el usuario**: emparejar y sincronizar con el Pixel, los tres navegadores, cortar la corriente en pleno foco, instalar y desinstalar, suspender, el aspecto y un Windows 10. Cada bloque dice los pasos.
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 3 cerrada con la versión 2.1.0. No quedan bloques. El PC y el Pixel del usuario la llevan; en el Pixel es la de pruebas (`app.foco.pomodoro.debug`).
+- FASE 3 cerrada con la versión 2.1.0. FASE 4 (Windows) planificada y sin empezar: sigue el 19, con el usuario delante (`/bloque-conmigo`) porque necesita el Pixel y administrador. El PC y el Pixel del usuario la llevan; en el Pixel es la de pruebas (`app.foco.pomodoro.debug`).
 - GitHub: el usuario tiene los pasos para renombrarlo a Antivagos y subir `dev`. Mira `git remote -v` antes de suponer que lo ha hecho. Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
@@ -173,3 +210,5 @@ Una línea por decisión, con el motivo.
 - Al actualizar no se quita nada de lo elegido: si estaba la app de una red sin marcar, se sigue tapando y sale en «Otras apps» para poder quitarla. En cambio, una red marcada tapa siempre su app, aunque antes estuviera quitada.
 - El APK que se publica sigue reducido: el cierre al abrir era un constructor que faltaba y se arregla con una regla. `scripts/test.sh apk` compila también esa versión y tarda unos minutos más, a cambio de no volver a publicar algo que no abre.
 - El README va solo en español, y los créditos y el aviso de no autoría, al final del todo: lo pidió el usuario y sustituye al orden del bloque 13. El test del aviso exige ahora ese sitio.
+- En Windows, `hosts` lo edita un servicio y no la propia app: dar a la cuenta del usuario permiso sobre `hosts` ahorraría el servicio, pero cualquier programa suyo podría desviar webs, y nadie limpiaría si la app se cae.
+- Inno Setup y no el instalador de Compose: hay que instalar un servicio, limpiar `hosts` y quitar la regla del cortafuegos, y el de Compose no lo trae hecho.
