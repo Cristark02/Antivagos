@@ -53,6 +53,13 @@ Para que un escaneo cubra toda la sesión, las dos apps necesitan las mismas dur
 - Apps en Android, aparte de la VPN: `BloqueoApps` decide cuáles y cuándo; `TapaApps` lee cada 400 ms los avisos de uso, `Vigia` deduce qué está delante, y si es una elegida pone una ventana encima y va al inicio. Sin servicio propio: vive mientras viva `TimerService`
 - Al encender el móvil o actualizar la app, `AlEncender` arranca `TimerService` solo si está emparejado o quedaba un foco a medias; el foco sigue con el tiempo apagado descontado y recupera el bloqueo, pero ese tiempo no suma en las estadísticas. Los focos infinitos o ya acabados no se recuperan
 
+## Windows
+- La app es la de escritorio de Tomato con el núcleo de Kotlin. `Escritorio` hace lo que en Android los servicios: mantiene la red (`RedEscritorio`), la vuelve a abrir si cambia la dirección de salida, y lleva la `Guardia`
+- `antivagos-servicio.exe` (`foco/pc/windows/`) corre como SYSTEM, usa `bloqueo.Ayudante` y solo toca su bloque de `hosts`. Mismas órdenes que en Linux, por el socket Unix `C:\ProgramData\Antivagos\servicio.sock`; quién se conecta lo deciden los permisos de Windows
+- Limpia al arrancar, al parar y a los 30 s sin señales. Si se cae, Windows lo reinicia a los 5 s. Su registro, `servicio.log`, está en la misma carpeta y solo lo lee un administrador
+- `instalar RUTA_DE_LA_APP` y `quitar`, como administrador. `probar CARPETA` lo ejecuta sobre un `hosts` de prueba, sin permisos: lo usan los tests de Kotlin
+- Los datos de la app van en `%APPDATA%\app.foco.pomodoro`
+
 ## Límites aceptados
 - Sincroniza en la misma red o por QR
 - Un DNS cifrado puesto a mano, un proxy u otra VPN pueden saltarse el bloqueo

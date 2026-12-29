@@ -21,7 +21,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 16 Guía rápida animada en los dos
 - [x] 18 Antivagos: nombre, logo y estética común
 - [x] 17 Cierre de la versión 2.1
-- [~] 19 Windows: un .exe que sincroniza con el Pixel y bloquea una web
+- [x] 19 Windows: un .exe que sincroniza con el Pixel y bloquea una web
 - [ ] 20 Windows: que nada quede bloqueado, e instalador
 - [ ] 21 Windows: la app, con la cara de Antivagos
 - [ ] 22 Windows: aguantar el día a día
@@ -52,7 +52,7 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 **Lo que no se podrá igualar**
 - Tapar apps al instante, como en Android. En Windows se bloquean webs y, como mucho, se cierran programas de la lista (Discord).
 - Impedir que alguien se lo salte: un administrador puede editar `hosts` o parar el servicio.
-- Un navegador con DNS cifrado propio puede ignorar `hosts`. Firefox es el más dudoso: se prueba lo primero en el 19, antes de programar, y si se lo salta se avisa al usuario.
+- Un navegador con DNS cifrado propio puede ignorar `hosts`. En el PC del usuario, Firefox, Edge y Chrome respetan el bloqueo tal como los tiene; Firefox con «Protección máxima» no consta que se probara.
 - Cortar lo ya abierto: una pestaña cargada puede seguir un rato, y el navegador recuerda direcciones.
 - Con una VPN como ProtonVPN encendida, puede no haber sincronización por la red; queda el QR, solo de PC a móvil.
 - Aspecto idéntico al móvil: mismos colores, formas y personaje, pero sin Live Updates, widgets ni botón rápido.
@@ -63,7 +63,8 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 4 (Windows) planificada y sin empezar: sigue el 19, con el usuario delante (`/bloque-conmigo`) porque necesita el Pixel y administrador. FASE 3 cerrada con la versión 2.1.0. El PC de Linux y el Pixel del usuario la llevan; en el Pixel es la de pruebas (`app.foco.pomodoro.debug`).
+- FASE 4 (Windows): cerrado el 19, sigue el 20, con el usuario delante (`/bloque-conmigo`). FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
+- Windows: el usuario tiene instalado el servicio (`Archivos de programa\Antivagos`) y usa la app desde `build/windows/Antivagos`, ruta de la regla del cortafuegos: no la muevas ni la borres sin avisar. `quitar` no se ha ejecutado de verdad. Los navegadores recuerdan el fallo hasta un minuto: tras desbloquear, espera 90 s antes de decir que no va. Para comprobar una prueba suya, mira `hosts` y el visor de eventos: sus respuestas son cortas.
 - GitHub: el usuario tiene los pasos para renombrarlo a Antivagos y subir `dev`. Mira `git remote -v` antes de suponer que lo ha hecho. Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
@@ -213,3 +214,10 @@ Una línea por decisión, con el motivo.
 - El README va solo en español, y los créditos y el aviso de no autoría, al final del todo: lo pidió el usuario y sustituye al orden del bloque 13. El test del aviso exige ahora ese sitio.
 - En Windows, `hosts` lo edita un servicio y no la propia app: dar a la cuenta del usuario permiso sobre `hosts` ahorraría el servicio, pero cualquier programa suyo podría desviar webs, y nadie limpiaría si la app se cae.
 - Inno Setup y no el instalador de Compose: hay que instalar un servicio, limpiar `hosts` y quitar la regla del cortafuegos, y el de Compose no lo trae hecho.
+- En Windows, el bloque de `hosts` lleva saltos LF aunque el fichero use CRLF: Windows los entiende, y así es el mismo código que en Linux. Al quitarlo se aceptan los dos.
+- Los permisos del socket del servicio dejan a quien tiene la sesión abierta solo conectarse (medido: basta `FILE_WRITE_DATA`). No hace falta tubería con nombre.
+- `instalar` copia el servicio y la lista a `Archivos de programa`: un servicio de SYSTEM en una carpeta del usuario le daría permisos de administrador a cualquier programa suyo.
+- Windows reinicia el servicio a los 5 s si se cae. Era del 20 y se adelantó: el usuario cerró su proceso y se quedó bloqueado.
+- La app de Windows bloquea también sin emparejar, como la de Linux: el bloqueo sigue al temporizador, no a la red.
+- En Windows la app escucha solo en la dirección con la que sale a la red, no en todas: menos superficie y ningún aviso del cortafuegos al pasar los tests.
+- Los tests de Go que solo valen en Linux (procesos, usuario del socket y `Guardia`) van en `solo_linux_test.go`, sin cambiarlos.

@@ -19,6 +19,15 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [x] Versión reducida 2.1.0 (29 de diciembre), firmada con la clave de depuración: abre, guía, emparejar, sincronizar en los dos sentidos, VPN, TikTok tapado, estadísticas y widgets, sin fallos en el registro del móvil.
 - [x] APK 2.1.0 firmado con la clave del usuario: instalado y en uso en el Pixel, y en otro móvil reiniciado a medio foco (lo cuenta el usuario, sin decir el modelo).
 
+## Windows (29 de diciembre de 2026, Windows 11 y Pixel)
+- [x] Servicio instalado, app con el código de siempre, y los dos equipos se siguen. Instagram no carga en el foco y vuelve al parar. Sin avisos de Defender.
+- [x] Finalizar solo la app en pleno foco: `hosts`, limpio a los 24 s. Finalizar también el servicio: Windows lo reinicia y limpia a los 5 s.
+- [ ] **DNS cifrado en Windows.** Con un foco en marcha, Firefox con «DNS sobre HTTPS» en «Protección máxima», y Edge y Chrome con «DNS seguro» y un proveedor elegido → `instagram.com` no carga. Si carga, apuntar en cuál. Dejar los ajustes como estaban.
+- [ ] **Quitarlo.** En PowerShell como administrador, `& "C:\Users\mihai\foco\build\windows\antivagos-servicio.exe" quitar` → dice «Quitado», no queda el servicio Antivagos y las webs cargan.
+
+## Pendiente en el portátil con Linux
+- [ ] `scripts/test.sh go`, `kotlin` y `apk`: Linux y el móvil siguen igual tras el bloque 19.
+
 ## Pendiente
 
 ### Lo que más puede fallar

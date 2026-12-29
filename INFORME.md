@@ -509,3 +509,29 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
   - NO demuestran: que no haya otros fallos de la reducción. La comprobación solo ve clases y constructores que faltan.
 - **README**, a petición del usuario: sin el párrafo en inglés, y con los créditos y el aviso de no autoría al final. Se cambió para eso el test que fijaba el sitio del aviso; sigue exigiendo el texto exacto.
 - **Revisar en el futuro**: la variante `play`, que no se publica, no lleva la regla y seguramente falla igual.
+
+## 19 Windows: lo arriesgado primero
+
+- **Hecho**:
+  - `Antivagos.exe` se sincroniza con el Pixel por la red de casa con el código que ya compartían los equipos (`shared/src/jvmMain/.../foco/`).
+  - Un servicio de Windows bloquea y desbloquea las webs en `hosts` (`foco/pc/windows/`, reutilizando `foco/pc/bloqueo/`). `instalar` y `quitar` son órdenes suyas.
+  - Pantalla mínima en Configuración: usar un código o crear uno, ver la conexión y ver si bloquea.
+  - `scripts/test.sh windows`, en unos 25 s.
+  - Arreglado lo que colgaba `BuscarTest`: cancelar la búsqueda en su primer instante dejaba la red abierta. Va en el próximo APK.
+- **Comprobado**:
+  - El usuario, con su Pixel: «funciona todo y no hay avisos» tras una lista con empezar, pausar, seguir y parar en los dos sentidos, e Instagram en tres navegadores. No contestó punto por punto ni dio tiempos.
+  - Visto por Claude en el registro del PC: `hosts` se bloquea y se limpia con cada foco; al finalizar solo la app, limpio a los 24 s; al finalizar también el servicio, limpio a los 5 s. Al final tiene el mismo tamaño que al empezar. La regla del cortafuegos es la prevista y Defender no ha detectado nada.
+  - Los tests demuestran las reglas de sincronización con tres equipos, la red de verdad dentro del propio PC, que el código no sale en registros ni errores, y que `hosts` queda igual byte a byte.
+  - NO demuestran: Linux y el móvil. Solo se ha comprobado que el código de Go para Linux compila.
+  - NO consta: Firefox con «Protección máxima» ni Edge y Chrome con «DNS seguro». Se le preguntó varias veces y no lo contestó.
+- **Pendiente que puede hacer Claude**: elegir qué webs se bloquean y emparejar con QR desde Windows, las dos en el 21. El usuario pidió el QR para no depender del Linux.
+- **Pendiente que necesita al usuario**: los tests de `go`, `kotlin` y `apk` en su portátil, y las dos pruebas de Windows de `PRUEBAS.md`.
+- **Revisar en el futuro**:
+  - `quitar` solo se ha probado con un gestor de servicios falso.
+  - Si alguien para el servicio a mano, limpia antes, pero no vuelve hasta reiniciar Windows. A las 16:05:39 se paró así; el usuario dice que fue él. En reposo, el programa aguantó 48 s sin pararse.
+  - Un equipo nuevo empieza con `rev` 0. Si los demás se han reiniciado y no tienen un estado vivo, ignorarán su primer cambio hasta que alguno haga uno. Visto al leer el código, y ya pasaba entre Linux y el móvil.
+  - Dos copias de la app abiertas serían dos nodos con el mismo id. Se arregla en el 21.
+  - Los navegadores recuerdan el fallo hasta un minuto después de desbloquear.
+- **Cambios respecto al plan**:
+  - El reinicio del servicio, que era del 20, se adelantó: el usuario finalizó su proceso y se quedó bloqueado hasta reinstalar.
+  - La primera versión tenía una fila que parecía un botón y no hacía nada. Ahora solo informa.
