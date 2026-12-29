@@ -54,13 +54,23 @@ func (scm) Crear(ruta string) error {
 		}
 		actual.StartType, actual.DisplayName, actual.Description = config.StartType, config.DisplayName, config.Description
 		actual.BinaryPathName = windows.EscapeArg(ruta)
-		return s.UpdateConfig(actual)
+		return errors.Join(s.UpdateConfig(actual), siSeCae(s))
 	}
 	s, err := m.CreateService(nombre, ruta, config) // ya pone las comillas
 	if err != nil {
 		return err
 	}
-	return s.Close()
+	return errors.Join(siSeCae(s), s.Close())
+}
+
+// siSeCae hace que Windows lo vuelva a arrancar siempre, también si alguien
+// cierra su proceso: al arrancar limpia hosts, y sin él nadie lo haría.
+func siSeCae(s *mgr.Service) error {
+	otraVez := mgr.RecoveryAction{Type: mgr.ServiceRestart, Delay: 5 * time.Second}
+	return errors.Join(
+		s.SetRecoveryActions([]mgr.RecoveryAction{otraVez, otraVez, otraVez}, 24*60*60),
+		s.SetRecoveryActionsOnNonCrashFailures(true),
+	)
 }
 
 func (scm) Arrancar() error {
