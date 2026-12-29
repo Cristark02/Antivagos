@@ -160,6 +160,17 @@ func TestLaFichaDelPaquete(t *testing.T) {
 	}
 }
 
+// El paquete recomienda flatpak, pero al instalarse no descarga nada: Focus Timer se pide desde la ventana.
+func TestElPaqueteNoDescargaNada(t *testing.T) {
+	hay := contenido(t, elPaquete(t), "--ctrl-tarfile")
+	contiene(t, string(hay["/control"].datos), "\nRecommends: flatpak\n")
+	for _, guion := range []string{"/preinst", "/postinst", "/prerm", "/postrm"} {
+		if orden := regexp.MustCompile(`flatpak|flathub|curl|wget|https?://|\bapt`).Find(hay[guion].datos); orden != nil {
+			t.Errorf("%s: lleva %q", guion, orden)
+		}
+	}
+}
+
 // Nada del equipo que lo compila: ni rutas, ni nombre, ni código.
 func TestElPaqueteNoLlevaNadaDeEsteEquipo(t *testing.T) {
 	deb := elPaquete(t)
