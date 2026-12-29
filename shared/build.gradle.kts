@@ -42,6 +42,8 @@ tasks.withType(Test::class) {
     // Algunos tests revisan el código y el manifiesto
     inputs.dir("$rootDir/androidApp/src")
     inputs.dir("$projectDir/src/androidMain")
+    // Uno revisa toda la carpeta temporal: en la común tropieza con lo que escriban otros programas
+    systemProperty("java.io.tmpdir", temporaryDir.path)
     systemProperty("user.language", "es") // los tests de Foco esperan los textos en español
     systemProperty("user.country", "ES")
     testLogging {

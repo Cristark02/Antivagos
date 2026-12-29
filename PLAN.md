@@ -64,7 +64,7 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
 - FASE 4 (Windows): cerrado el 19, sigue el 20, con el usuario delante (`/bloque-conmigo`). FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
-- Windows: el usuario tiene instalado el servicio (`Archivos de programa\Antivagos`) y usa la app desde `build/windows/Antivagos`, ruta de la regla del cortafuegos: no la muevas ni la borres sin avisar. `quitar` no se ha ejecutado de verdad. Los navegadores recuerdan el fallo hasta un minuto: tras desbloquear, espera 90 s antes de decir que no va. Para comprobar una prueba suya, mira `hosts` y el visor de eventos: sus respuestas son cortas.
+- Windows, bloque 20: todo hecho y con tests; falta que el usuario pruebe el instalador (`PRUEBAS.md`, «Windows»), y entonces se cierra. Se crea con `scripts/instalador.ps1`. Hasta que lo instale, usa la app de `build/windows/Antivagos`, ruta de la regla del cortafuegos: no la borres. El instalador nunca se ha ejecutado como administrador. Los navegadores recuerdan el fallo hasta un minuto: tras desbloquear, espera 90 s antes de decir que no va. Para comprobar una prueba suya, mira `hosts` y el visor de eventos: sus respuestas son cortas.
 - GitHub: el usuario tiene los pasos para renombrarlo a Antivagos y subir `dev`. Mira `git remote -v` antes de suponer que lo ha hecho. Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
@@ -221,3 +221,8 @@ Una línea por decisión, con el motivo.
 - La app de Windows bloquea también sin emparejar, como la de Linux: el bloqueo sigue al temporizador, no a la red.
 - En Windows la app escucha solo en la dirección con la que sale a la red, no en todas: menos superficie y ningún aviso del cortafuegos al pasar los tests.
 - Los tests de Go que solo valen en Linux (procesos, usuario del socket y `Guardia`) van en `solo_linux_test.go`, sin cambiarlos.
+- El instalador cierra Antivagos sin preguntar: al pedírselo de buenas solo se esconde en la bandeja. No se pierde nada guardado.
+- «Una sola copia» pasa del 21 al 20: con el arranque oculto, abrirla desde el menú Inicio habría creado dos equipos con el mismo id.
+- Si al desinstalar no se puede limpiar `hosts`, no se quita nada: el servicio sigue y lo intenta cada segundo.
+- El desinstalador limpia `hosts` con código propio además de con el servicio. Son las mismas reglas dos veces: un test compara los dos en cientos de casos.
+- El arranque al iniciar sesión es para todos los usuarios del PC, y cada uno puede apagarlo en Configuración → Aplicaciones → Inicio.

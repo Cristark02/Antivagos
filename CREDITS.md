@@ -10,6 +10,8 @@ Antivagos se distribuye bajo GPL-3.0, como los proyectos en los que se apoya.
 | [rsc.io/qr](https://github.com/rsc/qr) | Russ Cox | BSD-3-Clause | Biblioteca que dibuja los QR en el programa de PC, sin modificar |
 | [gozxing](https://github.com/makiuchi-d/gozxing) | Daisuke Makiuchi | MIT y Apache-2.0 | Lector de QR, solo en los tests del PC, sin modificar |
 | [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) | JetBrains | Apache-2.0 | Biblioteca de JSON de los mensajes en Android, sin modificar |
+| [Inno Setup](https://jrsoftware.org/isinfo.php) | Jordan Russell y Martijn Laan | Inno Setup License | Crea el instalador de Windows, que lleva dentro su instalador y desinstalador sin modificar |
+| [golang.org/x/sys](https://pkg.go.dev/golang.org/x/sys) | Los autores de Go | BSD-3-Clause | Servicios y permisos de Windows, sin modificar |
 | [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro DNS en Android, sin copiar su código |
 | [Mindful](https://github.com/akaMrNagar/Mindful) | akaMrNagar y colaboradores | GPL-2.0 | Referencia para bloquear apps en Android: de él sale la idea de mirar cada poco qué app está delante y taparla. No se ha copiado código |
 | [Reef](https://github.com/aload0/Reef) | aload0 y colaboradores | MIT | Consultado para bloquear apps en Android. No se ha tomado nada: usa el servicio de accesibilidad y Antivagos no |

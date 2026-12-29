@@ -57,7 +57,9 @@ Para que un escaneo cubra toda la sesión, las dos apps necesitan las mismas dur
 - La app es la de escritorio de Tomato con el núcleo de Kotlin. `Escritorio` hace lo que en Android los servicios: mantiene la red (`RedEscritorio`), la vuelve a abrir si cambia la dirección de salida, y lleva la `Guardia`
 - `antivagos-servicio.exe` (`foco/pc/windows/`) corre como SYSTEM, usa `bloqueo.Ayudante` y solo toca su bloque de `hosts`. Mismas órdenes que en Linux, por el socket Unix `C:\ProgramData\Antivagos\servicio.sock`; quién se conecta lo deciden los permisos de Windows
 - Limpia al arrancar, al parar y a los 30 s sin señales. Si se cae, Windows lo reinicia a los 5 s. Su registro, `servicio.log`, está en la misma carpeta y solo lo lee un administrador
-- `instalar RUTA_DE_LA_APP` y `quitar`, como administrador. `probar CARPETA` lo ejecuta sobre un `hosts` de prueba, sin permisos: lo usan los tests de Kotlin
+- `scripts/instalador.ps1` crea `build/Antivagos-X.Y.Z-setup.exe` con Inno Setup (`foco/pc/windows/antivagos.iss`). Va todo a `Archivos de programa\Antivagos`, con su propio Java. El desinstalador limpia `hosts` también por su cuenta (`limpiar.iss`), y si no puede no desinstala
+- Hay una sola copia de la app abierta por usuario (`UnaSola`): la segunda avisa a la primera y sale. `--oculto`, al iniciar sesión, la deja en la bandeja
+- `instalar RUTA_DE_LA_APP`, `parar` y `quitar`, como administrador: los usa el instalador. `probar CARPETA` lo ejecuta sobre un `hosts` de prueba, sin permisos: lo usan los tests de Kotlin
 - Los datos de la app van en `%APPDATA%\app.foco.pomodoro`
 
 ## Límites aceptados
