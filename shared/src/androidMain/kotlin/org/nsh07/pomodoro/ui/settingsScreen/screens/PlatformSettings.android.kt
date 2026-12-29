@@ -17,7 +17,6 @@
 
 package org.nsh07.pomodoro.ui.settingsScreen.screens
 
-import org.nsh07.pomodoro.foco.AppsAjustes
 import org.nsh07.pomodoro.foco.BloqueoAjustes
 import org.nsh07.pomodoro.foco.FocoAjustes
 import org.nsh07.pomodoro.foco.RepetirPrimerUso
@@ -66,8 +65,6 @@ actual fun PlatformSettings() {
         FocoAjustes()
         Spacer(Modifier.height(12.dp))
         BloqueoAjustes()
-        Spacer(Modifier.height(12.dp))
-        AppsAjustes()
         Spacer(Modifier.height(12.dp))
         RepetirPrimerUso()
         Spacer(Modifier.height(12.dp))

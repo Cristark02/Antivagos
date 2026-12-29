@@ -64,6 +64,8 @@ fun lineasDeEstado(webs: Situacion, apps: SituacionApps): List<LineaDeEstado> = 
  *
  * @param instaladas puede tardar: no se llama con la función apagada
  * @param protegidas teléfono, mensajes, ajustes, inicio y Foco: nunca se tapan
+ * @param redes las marcadas en [Bloqueo]: sus apps se tapan siempre, y aquí solo se guardan las
+ * demás. Con null, la lista de apps va por su cuenta
  */
 class BloqueoApps(
     private val timer: TimerManager,
@@ -72,6 +74,7 @@ class BloqueoApps(
     private val instaladas: () -> List<App>,
     private val protegidas: () -> Set<String>,
     private val concedido: (Permiso) -> Boolean,
+    private val redes: () -> Set<String>? = { null },
 ) {
     private val cerrojo = ReentrantLock()
 
@@ -131,15 +134,20 @@ class BloqueoApps(
     private fun actualizar(): List<App> {
         val prohibidas = protegidas()
         val todas = instaladas().filter { it.paquete !in prohibidas }
-        val marcadas = almacen.apps ?: todas.filter { conocida(it) }.map { it.paquete }.toSet()
+        val marcadas = redes()?.let { marcadas ->
+            deRedes(todas, marcadas) + almacen.apps.orEmpty()
+        } ?: almacen.apps ?: deRedes(todas, lista.filter { it.enabled }.map { it.id }.toSet())
         _elegidas.value = marcadas - prohibidas
         return todas
     }
 
     /** También por el nombre: las versiones modificadas suelen cambiar solo el del paquete. */
-    private fun conocida(app: App) = lista.any {
-        it.enabled && (app.paquete in it.android || app.nombre.equals(it.nombre, ignoreCase = true))
-    }
+    private fun red(app: App) = lista.firstOrNull {
+        app.paquete in it.android || app.nombre.equals(it.nombre, ignoreCase = true)
+    }?.id
+
+    private fun deRedes(todas: List<App>, ids: Set<String>) =
+        todas.filter { red(it) in ids }.map { it.paquete }.toSet()
 
     /** Las que se pueden elegir, con las marcadas primero. Puede tardar. */
     fun paraElegir(): List<App> = cerrojo.withLock {
@@ -148,6 +156,29 @@ class BloqueoApps(
             compareByDescending<App> { it.paquete in _elegidas.value }
                 .thenBy(String.CASE_INSENSITIVE_ORDER) { it.nombre }
         )
+    }
+
+    /**
+     * Las que no van con ninguna red. También la app de una red sin marcar si ya estaba elegida:
+     * antes se elegían por separado, y tiene que poder quitarse. Puede tardar.
+     */
+    fun otras(): List<App> = cerrojo.withLock {
+        val marcadas = redes().orEmpty()
+        paraElegir().filter { app ->
+            red(app).let { it == null || (it !in marcadas && app.paquete in _elegidas.value) }
+        }
+    }
+
+    /** Se ha marcado o quitado una red en [Bloqueo]. */
+    internal fun redCambiada(id: String, si: Boolean): Unit = cerrojo.withLock {
+        val guardadas = almacen.apps
+        if (!si && guardadas != null) {
+            val suyas = lista.filter { it.id == id }.flatMap { it.android } +
+                    if (almacen.appsActivado) deRedes(instaladas(), setOf(id)) else emptySet()
+            almacen.apps = guardadas - suyas.toSet()
+        }
+        if (almacen.appsActivado) actualizar()
+        revisar()
     }
 
     /** Devuelve el permiso que hay que explicar y pedir, si falta alguno. */
@@ -161,9 +192,15 @@ class BloqueoApps(
     fun elegir(paquete: String, si: Boolean): Unit = cerrojo.withLock {
         if (!si && almacen.appsActivado && enFoco()) return
         if (paquete in protegidas()) return
-        if (_elegidas.value.isEmpty()) actualizar() // aún no se ha leído lo guardado
-        _elegidas.value = if (si) _elegidas.value + paquete else _elegidas.value - paquete
-        almacen.apps = _elegidas.value
+        if (redes() == null) {
+            if (_elegidas.value.isEmpty()) actualizar() // aún no se ha leído lo guardado
+            _elegidas.value = if (si) _elegidas.value + paquete else _elegidas.value - paquete
+            almacen.apps = _elegidas.value
+        } else {
+            val guardadas = almacen.apps.orEmpty()
+            almacen.apps = if (si) guardadas + paquete else guardadas - paquete
+            actualizar()
+        }
         revisar()
     }
 }

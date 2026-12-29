@@ -4,7 +4,7 @@
     <!-- Permisos: los comprueba un test contra foco/docs/permisos.md -->
     <string name="foco_vpn_titulo">Para bloquear Instagram y TikTok, Antivagos usa una VPN local</string>
     <string name="foco_vpn_texto">Android te avisará de que una VPN puede supervisar tu tráfico. Antivagos solo mira el nombre de las webs y servicios que se abren (por ejemplo, tiktok.com) para decidir si los bloquea. No ve tus mensajes ni contraseñas, no guarda nada y se apaga al acabar el foco. Mientras esté activa verás una llave en la barra de estado.</string>
-    <string name="foco_vpn_si_no">Temporizador sin bloqueo</string>
+    <string name="foco_vpn_si_no">Las webs no se bloquean</string>
     <string name="foco_red_titulo">Para hablar con tu ordenador</string>
     <string name="foco_red_texto">Android lo llama «dispositivos cercanos». Solo sirve para sincronizar el pomodoro por tu wifi.</string>
     <string name="foco_red_si_no">Sincronizar con QR</string>
@@ -59,17 +59,20 @@
     <string name="foco_qr_ya_emparejado">Ya estabas emparejado con este ordenador.</string>
 
     <!-- Bloqueo -->
-    <string name="foco_bloquear">Bloquear redes sociales</string>
+    <string name="foco_bloquear">Bloquear distracciones</string>
     <string name="foco_bloqueo_apagado">Apagado</string>
+    <string name="foco_bloqueo_nada">Ahora mismo no se bloquea nada</string>
+    <string name="foco_webs_no">Las webs no se bloquean</string>
+    <string name="foco_apps_no">Las apps no se bloquean</string>
     <string name="foco_bloqueo_listo">Se activa solo durante el foco</string>
     <string name="foco_bloqueo_bloqueando">Bloqueando. No se puede cambiar hasta que acabe el foco</string>
-    <string name="foco_bloqueo_sin_permiso">Falta el permiso de VPN. Temporizador sin bloqueo. Toca para concederlo</string>
+    <string name="foco_bloqueo_sin_permiso">Falta el permiso de VPN. Toca para concederlo</string>
     <string name="foco_bloqueo_otra_vpn">Hay otra VPN activa y Android solo permite una: Antivagos no bloqueará</string>
     <string name="foco_bloqueo_retirada">Se ha desconectado la VPN: sin bloqueo hasta el próximo foco</string>
     <string name="foco_bloqueo_fallo">Android no ha dejado abrir la VPN: ahora no se bloquea</string>
     <string name="foco_vpn_concedida">Permiso concedido. La llave aparecerá cuando empieces un foco</string>
-    <string name="foco_vpn_rechazada">Has dicho que ahora no: el temporizador funciona, pero no bloquea. Toca si cambias de idea</string>
-    <string name="foco_vpn_cerrada">El aviso de Android se ha cerrado sin dar el permiso, así que aún no se bloquea nada. Toca para repetirlo y acepta el aviso</string>
+    <string name="foco_vpn_rechazada">Has dicho que ahora no: el temporizador funciona, pero no bloquea webs. Toca si cambias de idea</string>
+    <string name="foco_vpn_cerrada">El aviso de Android se ha cerrado sin dar el permiso. Toca para repetirlo y acepta el aviso</string>
     <string name="foco_dns_privado">Tienes un DNS privado</string>
     <string name="foco_dns_privado_texto">Mientras esté puesto, el bloqueo puede no funcionar. Se cambia en Ajustes de Android → Red → DNS privado → Automático</string>
     <string name="foco_canal_bloqueo">Bloqueo</string>
@@ -89,7 +92,7 @@
     <!-- Pantalla del temporizador -->
     <string name="foco_estado_apagado">Bloqueo apagado</string>
     <string name="foco_estado_listo">Bloqueo listo para el foco</string>
-    <string name="foco_estado_bloqueando">Bloqueando redes sociales</string>
+    <string name="foco_estado_bloqueando">Bloqueando distracciones</string>
     <string name="foco_estado_sin_permiso">No bloquea: falta un permiso</string>
     <string name="foco_estado_otra_vpn">No bloquea: hay otra VPN</string>
     <string name="foco_estado_parado">No bloquea: la VPN se ha parado</string>
@@ -123,16 +126,15 @@
     <string name="foco_encima_titulo">Para tapar las apps bloqueadas</string>
     <string name="foco_encima_texto">Android lo llama «mostrar sobre otras apps». Durante el foco, Antivagos pone su pantalla delante de la app que hayas elegido y te lleva al inicio. No lee lo que hay debajo ni sale en ningún otro momento.</string>
     <string name="foco_encima_si_no">Las apps se siguen pudiendo usar</string>
-    <string name="foco_apps_bloquear">Bloquear apps</string>
-    <string name="foco_apps_apagado">Apagado: las apps de redes sociales se pueden abrir</string>
+    <string name="foco_apps_apagado">Está apagado. Toca para activarlo</string>
     <string name="foco_apps_listo">Se tapan solo durante el foco</string>
-    <string name="foco_apps_bloqueando">Bloqueando. Puedes añadir apps, pero no quitarlas hasta que acabe el foco</string>
-    <string name="foco_apps_sin_uso">Las apps no se bloquean: falta el permiso de acceso a datos de uso. Toca para darlo</string>
-    <string name="foco_apps_sin_encima">Las apps no se bloquean: falta el permiso de mostrar sobre otras apps. Toca para darlo</string>
+    <string name="foco_apps_bloqueando">Bloqueando. Puedes añadir apps, pero no quitar nada hasta que acabe el foco</string>
+    <string name="foco_apps_sin_uso">Falta el permiso de acceso a datos de uso. Toca para darlo</string>
+    <string name="foco_apps_sin_encima">Falta el permiso de mostrar sobre otras apps. Toca para darlo</string>
     <string name="foco_apps_restringido">¿Android no te deja activarlo?</string>
     <string name="foco_apps_restringido_texto">Si dice que es un ajuste restringido, toca aquí para abrir la ficha de Antivagos. Arriba a la derecha, en los tres puntos, elige «Permitir ajustes restringidos» y vuelve a probar.</string>
-    <string name="foco_apps_elegir">Elegir apps</string>
-    <string name="foco_apps_ninguna">Ninguna: no se bloquea nada</string>
+    <string name="foco_apps_elegir">Otras apps</string>
+    <string name="foco_apps_ninguna">Ninguna. Toca para añadir, por ejemplo, un juego</string>
     <string name="foco_apps_hecho">Hecho</string>
     <string name="foco_estado_apps_listo">Bloqueo de apps listo para el foco</string>
     <string name="foco_estado_apps_bloqueando">Bloqueando apps</string>

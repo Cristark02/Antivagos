@@ -4,7 +4,7 @@
     <!-- Permissions -->
     <string name="foco_vpn_titulo">To block Instagram and TikTok, Antivagos uses a local VPN</string>
     <string name="foco_vpn_texto">Android will warn you that a VPN can monitor your traffic. Antivagos only looks at the names of the websites and services being opened (for example, tiktok.com) to decide whether to block them. It can’t see your messages or passwords, stores nothing, and turns off when the focus ends. While it’s on, you’ll see a key in the status bar.</string>
-    <string name="foco_vpn_si_no">Timer without blocking</string>
+    <string name="foco_vpn_si_no">Websites won’t be blocked</string>
     <string name="foco_red_titulo">To talk to your computer</string>
     <string name="foco_red_texto">Android calls it “nearby devices”. It’s only used to sync the pomodoro over your Wi-Fi.</string>
     <string name="foco_red_si_no">Sync with a QR code</string>
@@ -59,17 +59,20 @@
     <string name="foco_qr_ya_emparejado">You were already paired with this computer.</string>
 
     <!-- Blocking -->
-    <string name="foco_bloquear">Block social media</string>
+    <string name="foco_bloquear">Block distractions</string>
     <string name="foco_bloqueo_apagado">Off</string>
+    <string name="foco_bloqueo_nada">Nothing is being blocked right now</string>
+    <string name="foco_webs_no">Websites aren’t being blocked</string>
+    <string name="foco_apps_no">Apps aren’t being blocked</string>
     <string name="foco_bloqueo_listo">Turns on only during focus</string>
     <string name="foco_bloqueo_bloqueando">Blocking. It can’t be changed until the focus ends</string>
-    <string name="foco_bloqueo_sin_permiso">VPN permission missing. Timer without blocking. Tap to grant it</string>
+    <string name="foco_bloqueo_sin_permiso">The VPN permission is missing. Tap to grant it</string>
     <string name="foco_bloqueo_otra_vpn">Another VPN is on and Android only allows one: Antivagos won’t block</string>
     <string name="foco_bloqueo_retirada">The VPN was disconnected: no blocking until the next focus</string>
     <string name="foco_bloqueo_fallo">Android didn’t allow the VPN to open: nothing is being blocked</string>
     <string name="foco_vpn_concedida">Permission granted. The key will appear when you start a focus</string>
-    <string name="foco_vpn_rechazada">You said not now: the timer works, but doesn’t block. Tap if you change your mind</string>
-    <string name="foco_vpn_cerrada">Android’s prompt was closed without granting permission, so nothing is blocked yet. Tap to try again and accept the prompt</string>
+    <string name="foco_vpn_rechazada">You said not now: the timer works, but websites aren’t blocked. Tap if you change your mind</string>
+    <string name="foco_vpn_cerrada">The Android prompt was closed without granting the permission. Tap to open it again and accept it</string>
     <string name="foco_dns_privado">You have a private DNS set</string>
     <string name="foco_dns_privado_texto">While it’s set, blocking may not work. Change it in Android Settings → Network → Private DNS → Automatic</string>
     <string name="foco_canal_bloqueo">Blocking</string>
@@ -89,7 +92,7 @@
     <!-- Timer screen -->
     <string name="foco_estado_apagado">Blocking is off</string>
     <string name="foco_estado_listo">Ready to block during focus</string>
-    <string name="foco_estado_bloqueando">Blocking social media</string>
+    <string name="foco_estado_bloqueando">Blocking distractions</string>
     <string name="foco_estado_sin_permiso">Not blocking: permission missing</string>
     <string name="foco_estado_otra_vpn">Not blocking: another VPN is on</string>
     <string name="foco_estado_parado">Not blocking: the VPN stopped</string>
@@ -123,16 +126,15 @@
     <string name="foco_encima_titulo">To cover blocked apps</string>
     <string name="foco_encima_texto">Android calls it “display over other apps”. During focus, Antivagos puts its own screen in front of the app you chose and takes you to the home screen. It doesn’t read what’s underneath and never appears at any other time.</string>
     <string name="foco_encima_si_no">Apps can still be used</string>
-    <string name="foco_apps_bloquear">Block apps</string>
-    <string name="foco_apps_apagado">Off: social media apps can be opened</string>
+    <string name="foco_apps_apagado">It’s off. Tap to turn it on</string>
     <string name="foco_apps_listo">They’re covered only during focus</string>
-    <string name="foco_apps_bloqueando">Blocking. You can add apps, but not remove them until the focus ends</string>
-    <string name="foco_apps_sin_uso">Apps aren’t being blocked: usage access is missing. Tap to grant it</string>
-    <string name="foco_apps_sin_encima">Apps aren’t being blocked: the display over other apps permission is missing. Tap to grant it</string>
+    <string name="foco_apps_bloqueando">Blocking. You can add apps, but not remove anything until the focus ends</string>
+    <string name="foco_apps_sin_uso">Usage access is missing. Tap to grant it</string>
+    <string name="foco_apps_sin_encima">The display over other apps permission is missing. Tap to grant it</string>
     <string name="foco_apps_restringido">Android won’t let you turn it on?</string>
     <string name="foco_apps_restringido_texto">If it says the setting is restricted, tap here to open the Antivagos app info. In the three-dot menu at the top right, choose “Allow restricted settings” and try again.</string>
-    <string name="foco_apps_elegir">Choose apps</string>
-    <string name="foco_apps_ninguna">None: nothing is blocked</string>
+    <string name="foco_apps_elegir">Other apps</string>
+    <string name="foco_apps_ninguna">None. Tap to add one, such as a game</string>
     <string name="foco_apps_hecho">Done</string>
     <string name="foco_estado_apps_listo">Ready to block apps during focus</string>
     <string name="foco_estado_apps_bloqueando">Blocking apps</string>

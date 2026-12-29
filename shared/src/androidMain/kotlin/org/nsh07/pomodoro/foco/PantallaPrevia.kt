@@ -54,19 +54,30 @@ fun PantallaPrevia(permiso: Permiso, desdeAjustes: Boolean = false) {
     Explicacion(permiso, foco) { pedir.launch(nombre(permiso)) }
 }
 
-/** Como [PantallaPrevia], para la VPN: Android la pide con su propia pantalla. */
+/**
+ * Como [PantallaPrevia], para la VPN: Android la pide con su propia pantalla.
+ *
+ * @param alAcabar con la respuesta ya dada, sea la que sea
+ */
 @Composable
-fun PantallaPreviaVpn() {
+internal fun PantallaPreviaVpn(alAcabar: () -> Unit) {
     val foco = koinInject<Control>()
     val bloqueo = koinInject<Bloqueo>()
     val context = LocalContext.current
     val pedir = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
-    ) { bloqueo.respuesta() }
+    ) {
+        bloqueo.respuesta()
+        alAcabar()
+    }
 
-    Explicacion(Permiso.VPN, foco, alRechazar = bloqueo::rechazada) {
+    Explicacion(Permiso.VPN, foco, alRechazar = { bloqueo.rechazada(); alAcabar() }) {
         val intent = VpnService.prepare(context)
-        if (intent != null) pedir.launch(intent) else bloqueo.respuesta()
+        if (intent != null) pedir.launch(intent)
+        else {
+            bloqueo.respuesta()
+            alAcabar()
+        }
     }
 }
 

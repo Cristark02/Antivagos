@@ -9,13 +9,13 @@
 ## Textos
 | Permiso | Cuándo | Título | Texto | Si dice que no |
 |---|---|---|---|---|
-| VPN | Al activar el bloqueo | Para bloquear Instagram y TikTok, Antivagos usa una VPN local | Android te avisará de que una VPN puede supervisar tu tráfico. Antivagos solo mira el nombre de las webs y servicios que se abren (por ejemplo, tiktok.com) para decidir si los bloquea. No ve tus mensajes ni contraseñas, no guarda nada y se apaga al acabar el foco. Mientras esté activa verás una llave en la barra de estado. | Temporizador sin bloqueo |
+| VPN | Al activar el bloqueo | Para bloquear Instagram y TikTok, Antivagos usa una VPN local | Android te avisará de que una VPN puede supervisar tu tráfico. Antivagos solo mira el nombre de las webs y servicios que se abren (por ejemplo, tiktok.com) para decidir si los bloquea. No ve tus mensajes ni contraseñas, no guarda nada y se apaga al acabar el foco. Mientras esté activa verás una llave en la barra de estado. | Las webs no se bloquean |
 | Red local | Al emparejar el PC | Para hablar con tu ordenador | Android lo llama «dispositivos cercanos». Solo sirve para sincronizar el pomodoro por tu wifi. | Sincronizar con QR |
 | Notificaciones | Al empezar el primer pomodoro | Para ver la cuenta atrás | También te avisa cuando toca descansar. | Temporizador sin avisos |
-| Datos de uso | Al activar «Bloquear apps» | Para saber si tienes delante una app bloqueada | Android lo llama «acceso a datos de uso». Durante el foco, y con la pantalla encendida, Antivagos mira qué app está abierta para tapar solo las que elijas. No ve lo que haces dentro, y no guarda ni envía qué apps usas. | Las apps no se bloquean |
+| Datos de uso | Después del de la VPN | Para saber si tienes delante una app bloqueada | Android lo llama «acceso a datos de uso». Durante el foco, y con la pantalla encendida, Antivagos mira qué app está abierta para tapar solo las que elijas. No ve lo que haces dentro, y no guarda ni envía qué apps usas. | Las apps no se bloquean |
 | Mostrar sobre otras apps | Después del anterior | Para tapar las apps bloqueadas | Android lo llama «mostrar sobre otras apps». Durante el foco, Antivagos pone su pantalla delante de la app que hayas elegido y te lleva al inicio. No lee lo que hay debajo ni sale en ningún otro momento. | Las apps se siguen pudiendo usar |
 
-También se piden en la guía rápida, cada uno al pulsar su botón: los avisos en «Empieza un foco», y el de bloquear webs y los dos de bloquear apps en «Qué se bloquea y cómo parar». Se puede saltar y repetir desde Ajustes.
+También se piden en la guía rápida, cada uno al pulsar su botón: los avisos en «Empieza un foco», y los tres del bloqueo, seguidos, en «Qué se bloquea y cómo parar». Se puede saltar y repetir desde Ajustes.
 
 ## Permisos que Android no pregunta
 Internet, estado de la red y multicast: para hablar con el ordenador emparejado por la red local y, con el bloqueo activo, reenviar las consultas DNS permitidas al DNS de tu red. Antivagos no envía nada más.

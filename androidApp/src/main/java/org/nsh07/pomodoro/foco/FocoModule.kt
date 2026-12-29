@@ -130,8 +130,10 @@ val focoModule = module {
             instaladas = { appsInstaladas(context) },
             protegidas = { appsProtegidas(context) },
             concedido = { concedido(context, it) },
+            redes = { get<Bloqueo>().elegidos.value },
         )
     }
+    single<Distracciones> { Distracciones(get(), get()) }
     single<TapaApps> { TapaApps(get(), get(), get()) }
     single<Control> {
         val context = get<Context>()

@@ -19,12 +19,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.SegmentedListItem
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -36,33 +33,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.net.toUri
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
-import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
 import tomato.shared.generated.resources.Res
-import tomato.shared.generated.resources.foco_apps_bloquear
 import tomato.shared.generated.resources.foco_apps_elegir
 import tomato.shared.generated.resources.foco_apps_hecho
-import tomato.shared.generated.resources.foco_apps_ninguna
-import tomato.shared.generated.resources.foco_apps_restringido
-import tomato.shared.generated.resources.foco_apps_restringido_texto
 
-private fun abrir(context: Context, accion: String) =
+internal fun abrir(context: Context, accion: String) =
     context.startActivity(Intent(accion, "package:${context.packageName}".toUri()))
+
+/** Las explicaciones de todo lo que hace falta para bloquear: la VPN y, detrás, lo de las apps. */
+@Composable
+internal fun PantallasPreviasBloqueo(alVolverSin: () -> Unit) {
+    val foco = koinInject<Control>()
+    val distracciones = koinInject<Distracciones>()
+    val ambito = rememberCoroutineScope()
+    PantallaPreviaVpn {
+        ambito.launch {
+            withContext(Dispatchers.Default) { distracciones.faltaParaApps() }?.let(foco::pedir)
+        }
+    }
+    PantallasPreviasApps(foco, koinInject(), alVolverSin)
+}
 
 /** Explica los dos permisos de bloquear apps, uno tras otro, y abre los ajustes de Android. */
 @Composable
-internal fun PantallasPreviasApps(foco: Control, apps: BloqueoApps, alVolverSin: () -> Unit) {
+private fun PantallasPreviasApps(foco: Control, apps: BloqueoApps, alVolverSin: () -> Unit) {
     val context = LocalContext.current
     val ambito = rememberCoroutineScope()
     var pedido by rememberSaveable { mutableStateOf<Permiso?>(null) }
@@ -86,78 +88,8 @@ internal fun PantallasPreviasApps(foco: Control, apps: BloqueoApps, alVolverSin:
     }
 }
 
-/** La parte de Ajustes para bloquear apps: encenderlo, permisos que faltan y cuáles. */
 @Composable
-fun AppsAjustes() {
-    if (LocalInspectionMode.current) return
-    val foco = koinInject<Control>()
-    val apps = koinInject<BloqueoApps>()
-    val context = LocalContext.current
-    val ambito = rememberCoroutineScope()
-    val situacion by apps.situacion.collectAsStateWithLifecycle()
-    val elegidas by apps.elegidas.collectAsStateWithLifecycle()
-    val fijo by apps.fijo.collectAsStateWithLifecycle()
-    val activado = situacion != SituacionApps.APAGADO
-    var volvioSin by rememberSaveable { mutableStateOf(false) }
-    var eligiendo by rememberSaveable { mutableStateOf(false) }
-    // Leer las instaladas tarda: fuera del hilo de la pantalla
-    val todas by produceState(emptyList<App>(), activado, eligiendo) {
-        if (activado) value = withContext(Dispatchers.Default) { apps.paraElegir() }
-    }
-
-    LifecycleResumeEffect(Unit) {
-        ambito.launch(Dispatchers.Default) { apps.comprobar() }
-        onPauseOrDispose {}
-    }
-    LaunchedEffect(situacion) { if (!situacion.faltaAlgo) volvioSin = false }
-    PantallasPreviasApps(foco, apps) { volvioSin = true }
-    if (eligiendo) ElegirApps(apps, todas, elegidas, fijo) { eligiendo = false }
-
-    fun activar(si: Boolean) {
-        ambito.launch {
-            withContext(Dispatchers.Default) { apps.activar(si) }?.let(foco::pedir)
-        }
-    }
-
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        val ayuda = volvioSin && situacion.faltaAlgo
-        val total = 1 + (if (ayuda) 1 else 0) + (if (activado) 1 else 0)
-        SegmentedListItem(
-            supportingContent = { Text(stringResource(textoDeLasApps(situacion))) },
-            trailingContent = {
-                Switch(checked = activado, enabled = !fijo, onCheckedChange = ::activar)
-            },
-            shapes = segmentedListItemShapes(0, total),
-            colors = listItemColors,
-            onClick = {
-                if (situacion.faltaAlgo) apps.falta()?.let(foco::pedir)
-                else if (!fijo) activar(!activado)
-            }
-        ) { Text(stringResource(Res.string.foco_apps_bloquear)) }
-
-        if (ayuda) SegmentedListItem(
-            supportingContent = { Text(stringResource(Res.string.foco_apps_restringido_texto)) },
-            shapes = segmentedListItemShapes(1, total),
-            colors = listItemColors,
-            onClick = { abrir(context, Settings.ACTION_APPLICATION_DETAILS_SETTINGS) }
-        ) { Text(stringResource(Res.string.foco_apps_restringido)) }
-
-        if (activado) SegmentedListItem(
-            supportingContent = {
-                Text(
-                    todas.filter { it.paquete in elegidas }.joinToString { it.nombre }
-                        .ifEmpty { stringResource(Res.string.foco_apps_ninguna) }
-                )
-            },
-            shapes = segmentedListItemShapes(total - 1, total),
-            colors = listItemColors,
-            onClick = { eligiendo = true }
-        ) { Text(stringResource(Res.string.foco_apps_elegir)) }
-    }
-}
-
-@Composable
-private fun ElegirApps(
+internal fun ElegirApps(
     apps: BloqueoApps, todas: List<App>, elegidas: Set<String>, fijo: Boolean, cerrar: () -> Unit
 ) {
     val ambito = rememberCoroutineScope()

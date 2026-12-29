@@ -42,7 +42,7 @@ import org.koin.compose.koinInject
 import org.nsh07.pomodoro.ui.theme.CustomColors.listItemColors
 import org.nsh07.pomodoro.ui.theme.TomatoShapeDefaults.segmentedListItemShapes
 import tomato.shared.generated.resources.Res
-import tomato.shared.generated.resources.foco_apps_bloquear
+import tomato.shared.generated.resources.foco_apps_no
 import tomato.shared.generated.resources.foco_apps_restringido_texto
 import tomato.shared.generated.resources.foco_paso
 import tomato.shared.generated.resources.foco_paso_avisos_boton
@@ -54,6 +54,7 @@ import tomato.shared.generated.resources.foco_paso_saltar
 import tomato.shared.generated.resources.foco_paso_siguiente
 import tomato.shared.generated.resources.foco_repetir
 import tomato.shared.generated.resources.foco_repetir_texto
+import tomato.shared.generated.resources.foco_webs_no
 
 /** La guía rápida, en lugar de la app mientras duran. */
 @Composable
@@ -95,10 +96,7 @@ fun PantallaPrimerUso(primerUso: PrimerUso, paso: Paso) {
                         Paso.QUE_HACE -> {}
                         Paso.EMPAREJAR -> Emparejar(foco, codigo != null)
                         Paso.EMPEZAR -> Avisos(foco)
-                        Paso.BLOQUEAR -> {
-                            BloquearWebs(foco)
-                            BloquearApps(foco)
-                        }
+                        Paso.BLOQUEAR -> Bloquear(foco)
                     }
                 }
             }
@@ -142,49 +140,40 @@ private fun Emparejar(foco: Control, emparejado: Boolean) {
 }
 
 @Composable
-private fun BloquearWebs(foco: Control) {
+private fun Bloquear(foco: Control) {
     val bloqueo = koinInject<Bloqueo>()
-    val situacion by bloqueo.situacion.collectAsStateWithLifecycle()
-    val respuesta by bloqueo.respuestaVpn.collectAsStateWithLifecycle()
-    LifecycleResumeEffect(Unit) {
-        bloqueo.comprobar()
-        onPauseOrDispose {}
-    }
-    PantallaPreviaVpn()
-    Accion(
-        estado = if (situacion == Situacion.APAGADO) null
-        else stringResource(textoDelBloqueo(situacion, respuesta)),
-        boton = if (situacion == Situacion.APAGADO || situacion == Situacion.SIN_PERMISO)
-            stringResource(Res.string.foco_paso_bloquear_boton) else null,
-        alPulsar = {
-            if (situacion == Situacion.SIN_PERMISO || bloqueo.activar(true)) foco.pedir(Permiso.VPN)
-        }
-    )
-}
-
-@Composable
-private fun BloquearApps(foco: Control) {
     val apps = koinInject<BloqueoApps>()
+    val distracciones = koinInject<Distracciones>()
     val ambito = rememberCoroutineScope()
-    val situacion by apps.situacion.collectAsStateWithLifecycle()
+    val webs by bloqueo.situacion.collectAsStateWithLifecycle()
+    val respuesta by bloqueo.respuestaVpn.collectAsStateWithLifecycle()
+    val situacionApps by apps.situacion.collectAsStateWithLifecycle()
     var volvioSin by rememberSaveable { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
+        bloqueo.comprobar()
         ambito.launch(Dispatchers.Default) { apps.comprobar() }
         onPauseOrDispose {}
     }
-    LaunchedEffect(situacion) { if (!situacion.faltaAlgo) volvioSin = false }
-    PantallasPreviasApps(foco, apps) { volvioSin = true }
+    LaunchedEffect(situacionApps) { if (!situacionApps.faltaAlgo) volvioSin = false }
+    PantallasPreviasBloqueo { volvioSin = true }
+
+    val resumen = resumen(webs, respuesta, situacionApps)
+    val apagado = webs == Situacion.APAGADO && situacionApps == SituacionApps.APAGADO
+    val textos = if (apagado) emptyList() else listOfNotNull(
+        stringResource(resumen.general),
+        resumen.webs?.let { stringResource(Res.string.foco_webs_no) + ". " + stringResource(it) },
+        resumen.apps?.let { stringResource(Res.string.foco_apps_no) + ". " + stringResource(it) },
+        if (volvioSin && situacionApps.faltaAlgo) stringResource(Res.string.foco_apps_restringido_texto)
+        else null,
+    )
     Accion(
-        estado = when {
-            situacion == SituacionApps.APAGADO -> null
-            volvioSin && situacion.faltaAlgo -> stringResource(Res.string.foco_apps_restringido_texto)
-            else -> stringResource(textoDeLasApps(situacion))
-        },
-        boton = if (situacion == SituacionApps.APAGADO || situacion.faltaAlgo)
-            stringResource(Res.string.foco_apps_bloquear) else null,
+        estado = textos.joinToString("\n\n").ifEmpty { null },
+        boton = if (apagado || resumen.webs != null || resumen.apps != null)
+            stringResource(Res.string.foco_paso_bloquear_boton) else null,
         alPulsar = {
-            ambito.launch {
-                withContext(Dispatchers.Default) { apps.activar(true) }?.let(foco::pedir)
+            if (webs == Situacion.SIN_PERMISO) foco.pedir(Permiso.VPN)
+            else ambito.launch {
+                withContext(Dispatchers.Default) { distracciones.activar(true) }?.let(foco::pedir)
             }
         }
     )
