@@ -72,7 +72,8 @@ fun FilledTonalButton(
     shapes: ButtonShapes,
     modifier: Modifier = Modifier,
     colors: ButtonColors = ButtonDefaults.filledTonalButtonColors(),
-    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    contentPadding: PaddingValues = // el de Material no es ContentPadding
+        if (enWindows) ButtonDefaults.ContentPadding else ButtonDefaults.contentPaddingFor(ButtonDefaults.MinHeight),
     content: @Composable RowScope.() -> Unit,
 ) = BotonTonalMaterial(
     onClick = onClick, shapes = formas(shapes), modifier = modifier, colors = colors,

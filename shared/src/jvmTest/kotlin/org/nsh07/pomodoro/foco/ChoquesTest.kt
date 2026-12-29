@@ -16,6 +16,7 @@ import org.nsh07.pomodoro.timer.DesktopTimerHelper
 import org.nsh07.pomodoro.ui.timerScreen.viewModel.TimerAction
 import org.nsh07.pomodoro.ui.timerScreen.viewModel.TimerMode
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -70,6 +71,29 @@ class ChoquesTest {
         val app = App().lista()
         app.acabarFoco()
         app.ayudante.onAction(TimerAction.StopAlarm)
+        hasta("empieza el descanso") { app.timer.syncState() == descanso(Status.RUNNING, 0) }
+        app.remoto(PARADO)
+    }
+
+    /** La alarma suena un instante antes de que la fase acabe de cerrarse. */
+    @Test
+    fun `callar la alarma nada mas sonar tambien empieza lo siguiente`() = runBlocking {
+        val cerrando = CountDownLatch(1)
+        val parar = AtomicBoolean()
+        val app = App(object : TimerStateStore {
+            override fun load(): PersistedTimerState? = null
+            override fun save(state: PersistedTimerState) {
+                if (parar.get()) cerrando.await()
+            }
+        }).lista()
+        app.ayudante.onAction(TimerAction.ToggleTimer)
+        hasta("empieza") { app.pantalla.timerRunning }
+        parar.set(true)
+        reloj += 26 * MINUTO
+        hasta("alarma") { app.pantalla.alarmRinging }
+        app.ayudante.onAction(TimerAction.StopAlarm)
+        parar.set(false)
+        cerrando.countDown()
         hasta("empieza el descanso") { app.timer.syncState() == descanso(Status.RUNNING, 0) }
         app.remoto(PARADO)
     }

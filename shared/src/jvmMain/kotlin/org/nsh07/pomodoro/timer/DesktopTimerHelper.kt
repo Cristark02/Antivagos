@@ -156,9 +156,13 @@ class DesktopTimerHelper(
         showTimerNotification(complete = false)
 
         val currentTopic = stateRepository.currentTopic.value
-        // Foco: si otro equipo ya la ha callado o ha seguido adelante, alternar lo desharía
-        if (currentTopic.autostartNextSession && !fromAutoStop && // auto start next session
-            sonaba && !_timerState.value.timerRunning
-        ) toggleTimer()
+        if (currentTopic.autostartNextSession && !fromAutoStop && sonaba) { // auto start next session
+            alRecuperar {
+                // Foco: suena un instante antes de que la fase acabe de cerrarse
+                timerManager.awaitExpiry()
+                // Si otro equipo ya ha seguido adelante, alternar lo desharía
+                if (!_timerState.value.timerRunning) toggleTimer()
+            }
+        }
     }
 }

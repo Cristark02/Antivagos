@@ -404,6 +404,9 @@ class TimerManager(
         true
     }
 
+    /** Foco: waits for an interval that is ending right now to be over. Only used on desktop. */
+    suspend fun awaitExpiry() = expiryLock.withLock {}
+
     /**
      * Writes the part of the current interval that has elapsed since the last save to the database.
      */

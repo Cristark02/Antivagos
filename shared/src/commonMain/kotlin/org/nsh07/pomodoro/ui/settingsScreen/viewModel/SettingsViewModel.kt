@@ -224,9 +224,9 @@ class SettingsViewModel(
     }
 
     private fun showTopic(topic: Topic) {
-        _editingTopic.update { topic }
         minuteInputs = MinuteInputs(topic)
         sessionsSliderState.value = topic.sessionLength.toFloat()
+        _editingTopic.update { topic } // Foco: last, so whoever sees the topic also sees the rest
     }
 
     /**
