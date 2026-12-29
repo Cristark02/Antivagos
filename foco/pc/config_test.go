@@ -42,3 +42,34 @@ func TestElRevSeGuarda(t *testing.T) {
 		}
 	}
 }
+
+// El nombre que se ve ha cambiado; el de dentro no, o la versión nueva no encontraría lo guardado.
+func TestLoGuardadoPorLaVersionAnteriorSeEncuentra(t *testing.T) {
+	casa := t.TempDir()
+	t.Setenv("HOME", casa)
+	t.Setenv("XDG_CONFIG_HOME", "")
+	t.Setenv("XDG_STATE_HOME", "")
+	t.Setenv("FOCO_CODIGO", "")
+	for ruta, texto := range map[string]string{
+		".config/foco/codigo":   "AAAA-BBBB-CCCC-DDDD\n",
+		".local/state/foco/rev": "41\n",
+	} {
+		ruta = filepath.Join(casa, ruta)
+		if err := os.MkdirAll(filepath.Dir(ruta), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(ruta, []byte(texto), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if codigo, err := codigoDeSiempre(); err != nil || codigo != "AAAA-BBBB-CCCC-DDDD" {
+		t.Errorf("código %q, %v: habría que emparejar otra vez", codigo, err)
+	}
+	ruta, err := rutaRev()
+	if rev := leerRev(ruta); err != nil || rev != 41 {
+		t.Errorf("rev %d, %v", rev, err)
+	}
+	if listaBloqueo != "/etc/foco/blocklist.json" || usuarioAyudante != "/etc/foco/usuario" {
+		t.Errorf("los servicios elegidos o el permiso cambian de sitio: %s, %s", listaBloqueo, usuarioAyudante)
+	}
+}
