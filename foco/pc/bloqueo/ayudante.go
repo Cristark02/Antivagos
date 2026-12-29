@@ -10,7 +10,6 @@ import (
 	"os"
 	"strings"
 	"sync"
-	"syscall"
 	"time"
 )
 
@@ -35,6 +34,8 @@ type Ayudante struct {
 	uid      int // el único usuario al que atiende
 	ahora    func() time.Time
 	Procesos Procesos
+	// AlCambiar, si lo hay, se llama tras poner o quitar el bloqueo en hosts.
+	AlCambiar func()
 
 	mu        sync.Mutex
 	bloqueado bool
@@ -116,7 +117,9 @@ func (a *Ayudante) aplicar() error {
 	if err := a.hosts.Aplicar(l.Dominios()); err != nil {
 		return err
 	}
+	antes := a.bloqueado
 	a.bloqueado, a.cerrar = true, l.Procesos()
+	a.avisar(antes)
 	a.Procesos.Cerrar(a.cerrar)
 	return nil
 }
@@ -125,8 +128,16 @@ func (a *Ayudante) desbloquear() error {
 	if err := a.hosts.Quitar(); err != nil {
 		return err
 	}
+	antes := a.bloqueado
 	a.bloqueado = false
+	a.avisar(antes)
 	return nil
+}
+
+func (a *Ayudante) avisar(antes bool) {
+	if a.AlCambiar != nil && antes != a.bloqueado {
+		a.AlCambiar()
+	}
 }
 
 // Escuchar abre el socket. Puede conectarse cualquiera: quién es se comprueba
@@ -196,25 +207,8 @@ func (a *Ayudante) atender(conn *net.UnixConn) {
 		return
 	}
 	respuesta := "error: usuario no autorizado"
-	if uid, err := quien(conn); err == nil && uid == a.uid {
+	if autorizado(conn, a.uid) {
 		respuesta = a.Orden(strings.TrimSuffix(linea, "\n"))
 	}
 	io.WriteString(conn, respuesta+"\n")
-}
-
-// quien da el usuario del otro extremo, según el núcleo.
-func quien(conn *net.UnixConn) (int, error) {
-	crudo, err := conn.SyscallConn()
-	if err != nil {
-		return 0, err
-	}
-	var cred *syscall.Ucred
-	var fallo error
-	err = crudo.Control(func(fd uintptr) {
-		cred, fallo = syscall.GetsockoptUcred(int(fd), syscall.SOL_SOCKET, syscall.SO_PEERCRED)
-	})
-	if err := errors.Join(err, fallo); err != nil {
-		return 0, err
-	}
-	return int(cred.Uid), nil
 }

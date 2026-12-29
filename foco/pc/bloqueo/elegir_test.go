@@ -1,13 +1,11 @@
 package bloqueo
 
 import (
-	"net"
 	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
-	"time"
 )
 
 const listaElegir = `{"version":1,"services":[
@@ -70,41 +68,6 @@ func TestElegirRechazaLoQueNoEsUnServicioDeLaLista(t *testing.T) {
 	}
 	if quedan, _ := os.ReadDir(filepath.Dir(a.lista)); len(quedan) != 1 {
 		t.Fatalf("ficheros = %v", quedan)
-	}
-}
-
-func TestElegirPorElSocket(t *testing.T) {
-	a, _, _ := ayudanteParaElegir(t)
-	socket, parar := servir(t, a)
-	c, err := net.Dial("unix", socket)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer c.Close()
-	c.SetDeadline(time.Now().Add(2 * time.Second))
-	c.Write([]byte("service a off" + strings.Repeat(" ", 100) + "\n"))
-	buf := make([]byte, 64)
-	if n, _ := c.Read(buf); strings.HasPrefix(string(buf[:n]), "ok") {
-		t.Fatal("acepta una línea demasiado larga")
-	}
-	if got := activos(t, a); got != "a" {
-		t.Fatalf("activos = %q", got)
-	}
-	if err := Elegir(socket, "b", true); err != nil {
-		t.Fatal(err)
-	}
-	if got := activos(t, a); got != "a b" {
-		t.Fatalf("activos = %q", got)
-	}
-	parar()
-
-	a.uid++ // otro usuario
-	socket, _ = servir(t, a)
-	if Elegir(socket, "b", false) == nil {
-		t.Fatal("atiende a otro usuario")
-	}
-	if got := activos(t, a); got != "a b" {
-		t.Fatalf("activos = %q", got)
 	}
 }
 

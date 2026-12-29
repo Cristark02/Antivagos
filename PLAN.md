@@ -21,7 +21,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 16 Guía rápida animada en los dos
 - [x] 18 Antivagos: nombre, logo y estética común
 - [x] 17 Cierre de la versión 2.1
-- [ ] 19 Windows: un .exe que sincroniza con el Pixel y bloquea una web
+- [~] 19 Windows: un .exe que sincroniza con el Pixel y bloquea una web
 - [ ] 20 Windows: que nada quede bloqueado, e instalador
 - [ ] 21 Windows: la app, con la cara de Antivagos
 - [ ] 22 Windows: aguantar el día a día

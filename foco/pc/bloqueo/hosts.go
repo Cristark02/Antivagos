@@ -2,6 +2,7 @@
 package bloqueo
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -63,6 +64,10 @@ func (h Hosts) Bloqueado() (bool, error) {
 func (h Hosts) cambiar(como func(string) string) (err error) {
 	f, err := os.OpenFile(h.Ruta, os.O_RDWR, 0)
 	if err != nil {
+		// De solo lectura, pero sin nada que cambiar: no es un fallo.
+		if datos, errLeer := os.ReadFile(h.Ruta); errLeer == nil && como(string(datos)) == string(datos) {
+			return nil
+		}
 		return err
 	}
 	defer func() {
@@ -77,6 +82,10 @@ func (h Hosts) cambiar(como func(string) string) (err error) {
 	antes, despues := string(datos), como(string(datos))
 	if antes == despues {
 		return nil
+	}
+	// En UTF-16 el sistema no lo entiende, y un bloque en UTF-8 lo estropearía más.
+	if strings.HasPrefix(antes, "\xff\xfe") || strings.HasPrefix(antes, "\xfe\xff") {
+		return errors.New(h.Ruta + " está en UTF-16: no se toca")
 	}
 	igual := 0
 	for igual < len(antes) && igual < len(despues) && antes[igual] == despues[igual] {
@@ -105,20 +114,25 @@ func sinBloque(s string) string {
 			linea, _, entera := strings.Cut(s[hasta:], "\n")
 			nuestra := strings.HasPrefix(linea, nulo4) || strings.HasPrefix(linea, nulo6) ||
 				!entera && (strings.HasPrefix(nulo4, linea) || strings.HasPrefix(nulo6, linea) || strings.HasPrefix(fin, linea))
-			if !nuestra && linea != fin {
+			esFin := strings.TrimSuffix(linea, "\r") == fin // un editor pudo cambiar los saltos
+			if !nuestra && !esFin {
 				break
 			}
 			hasta += len(linea)
 			if entera {
 				hasta++
 			}
-			if linea == fin {
+			if esFin {
 				break
 			}
 		}
 		antes, despues := s[:desde], s[hasta:]
-		if despues == "" && len(marca) > len(inicio) && strings.HasPrefix(inicioSinSalto, marca) {
+		sinRetorno := strings.TrimSuffix(marca, "\r")
+		if despues == "" && len(sinRetorno) > len(inicio) && strings.HasPrefix(inicioSinSalto, sinRetorno) {
 			antes = strings.TrimSuffix(antes, "\n")
+			if sinRetorno != marca {
+				antes = strings.TrimSuffix(antes, "\r")
+			}
 		}
 		s = antes + despues
 	}

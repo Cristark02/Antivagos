@@ -1,11 +1,8 @@
+//go:build !windows
+
 package bloqueo
 
 import (
-	"bufio"
-	"errors"
-	"io"
-	"net"
-	"strings"
 	"time"
 
 	"foco/sincro"
@@ -17,21 +14,6 @@ const cadaSeñal = 10 * time.Second
 // DebeBloquear es la regla común: en foco, también en pausa.
 func DebeBloquear(e sincro.Estado) bool {
 	return e.Mode == sincro.Focus && e.Status != sincro.Stopped
-}
-
-// Pedir manda una orden al ayudante y devuelve su respuesta.
-func Pedir(socket, orden string) (string, error) {
-	conn, err := net.DialTimeout("unix", socket, plazo)
-	if err != nil {
-		return "", err
-	}
-	defer conn.Close()
-	conn.SetDeadline(time.Now().Add(plazo))
-	if _, err := io.WriteString(conn, orden+"\n"); err != nil {
-		return "", err
-	}
-	linea, err := bufio.NewReader(conn).ReadString('\n')
-	return strings.TrimSuffix(linea, "\n"), err
 }
 
 // Guardia es la parte de usuario: según el estado, pide bloquear o desbloquear.
@@ -70,11 +52,3 @@ func (g *Guardia) Revisar(e sincro.Estado) error {
 }
 
 func (g *Guardia) pedir(orden string) error { return pedirOk(g.socket, orden) }
-
-func pedirOk(socket, orden string) error {
-	respuesta, err := Pedir(socket, orden)
-	if err == nil && respuesta != "ok" {
-		err = errors.New("el ayudante responde: " + respuesta)
-	}
-	return err
-}
