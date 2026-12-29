@@ -82,6 +82,7 @@ class ArranqueTest {
     fun `un foco a medias sigue donde toca y recupera el bloqueo`() = runBlocking {
         banco.pulsar()
         banco.reloj += 10 * MINUTO
+        banco.timer.saveTimeToDb() // con la cuenta en marcha se guarda cada minuto
         reiniciarMovil(apagado = 2 * MINUTO)
 
         assertEquals(foco(Status.RUNNING, 12 * MINUTO), banco.timer.syncState())
@@ -93,7 +94,38 @@ class ArranqueTest {
         assertTrue(banco.acabar())
         bloqueo.revisar()
         assertNull(bloqueo.dominios.value)
-        assertEquals(25 * MINUTO, banco.estadisticas.focusTime)
+        assertEquals(23 * MINUTO, banco.estadisticas.focusTime) // sin los 2 apagado
+    }
+
+    @Test
+    fun `en las estadisticas, lo que no se sabe si fue apagado no cuenta`() = runBlocking {
+        banco.pulsar()
+        banco.reloj += 10 * MINUTO
+        banco.timer.saveTimeToDb()
+        banco.reloj += MINUTO / 2 // sin guardar aún
+        reiniciarMovil(apagado = 5 * MINUTO)
+        banco.timer.saveTimeToDb()
+        assertEquals(10 * MINUTO, banco.estadisticas.focusTime)
+
+        // Otro reinicio, y lo de después sí cuenta
+        banco.reloj += MINUTO
+        banco.timer.saveTimeToDb()
+        reiniciarMovil(apagado = 3 * MINUTO)
+        banco.reloj += MINUTO
+        banco.timer.saveTimeToDb()
+        assertEquals(12 * MINUTO, banco.estadisticas.focusTime)
+    }
+
+    @Test
+    fun `lo hecho antes de una pausa cuenta aunque se reinicie en pausa`() = runBlocking {
+        banco.pulsar()
+        banco.reloj += 10 * MINUTO
+        banco.pulsar()
+        reiniciarMovil(apagado = 60 * MINUTO)
+        banco.pulsar()
+        banco.reloj += MINUTO
+        banco.timer.saveTimeToDb()
+        assertEquals(11 * MINUTO, banco.estadisticas.focusTime)
     }
 
     @Test

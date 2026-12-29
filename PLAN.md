@@ -20,7 +20,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 15 Linux: una sola ventana
 - [x] 16 Guía rápida animada en los dos
 - [x] 18 Antivagos: nombre, logo y estética común
-- [ ] 17 Cierre de la versión 2.1
+- [~] 17 Cierre de la versión 2.1
 
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
@@ -135,7 +135,7 @@ Una línea por decisión, con el motivo.
 - El binario del paquete es estático y se comprime con xz: vale en más distribuciones.
 - `install.sh` y `uninstall.sh` no siguen con el `.deb` puesto, en vez de intentar convivir: es una comprobación, y quien los necesite puede quitar antes el paquete.
 - «Acerca de», en Linux, no nombra autor: el README dice que nadie se presenta como tal. El mantenedor del paquete sí va, porque Debian lo exige.
-- El tiempo apagado de un foco a medias sigue contando en estadísticas, como ya comprobaba su test: es la excepción a «solo lo que ha medido él».
+- El tiempo apagado de un foco a medias adelanta el temporizador, pero no cuenta en estadísticas. Se pierde también lo medido desde el último guardado (un minuto como mucho): no se sabe cuándo se apagó, y ante la duda cuenta de menos.
 - El test de los enlaces y el aviso del README va con los de Go: son los más rápidos y ya leen ficheros del repositorio.
 - «Bloquear apps» es aparte de la VPN y viene apagado: cada uno funciona sin el otro y tiene sus permisos.
 - Sin servicio nuevo: el vigilante vive en el proceso que ya mantiene `TimerService`, y solo mira en foco y con la pantalla encendida, cada 400 ms.

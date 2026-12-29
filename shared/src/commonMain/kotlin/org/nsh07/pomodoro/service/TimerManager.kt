@@ -162,6 +162,10 @@ class TimerManager(
             _timerState.value = fresh
             return
         }
+        // Foco: the time it was off moves the timer on, but is not focus time for the statistics
+        if (stored.afterReboot && stored.timerRunning) {
+            lastSavedDuration = maxOf(lastSavedDuration, elapsedInInterval())
+        }
         time = remaining
         _timerState.update { it.copy(timeStr = remainingStr(it, remaining)) }
 
