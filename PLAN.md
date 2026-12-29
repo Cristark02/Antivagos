@@ -22,8 +22,8 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 18 Antivagos: nombre, logo y estética común
 - [x] 17 Cierre de la versión 2.1
 - [x] 19 Windows: un .exe que sincroniza con el Pixel y bloquea una web
-- [ ] 20 Windows: que nada quede bloqueado, e instalador
-- [ ] 21 Windows: la app, con la cara de Antivagos
+- [~] 20 Windows: que nada quede bloqueado, e instalador
+- [ ] 21 Windows: la app, con aspecto de Windows, y emparejar con QR
 - [ ] 22 Windows: aguantar el día a día
 - [ ] 23 Windows: cierre
 
@@ -55,7 +55,7 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 - Un navegador con DNS cifrado propio puede ignorar `hosts`. En el PC del usuario, Firefox, Edge y Chrome respetan el bloqueo tal como los tiene; Firefox con «Protección máxima» no consta que se probara.
 - Cortar lo ya abierto: una pestaña cargada puede seguir un rato, y el navegador recuerda direcciones.
 - Con una VPN como ProtonVPN encendida, puede no haber sincronización por la red; queda el QR, solo de PC a móvil.
-- Aspecto idéntico al móvil: mismos colores, formas y personaje, pero sin Live Updates, widgets ni botón rápido.
+- El móvil en el escritorio: mismo personaje, pero con aspecto de Windows (WinUI 3) desde el bloque 21, y sin Live Updates, widgets ni botón rápido.
 - Instalar sin avisos: sin una firma de pago, SmartScreen avisa, y con Control inteligente de aplicaciones encendido puede no dejar.
 
 **Lo que prueba el usuario**: emparejar y sincronizar con el Pixel, los tres navegadores, cortar la corriente en pleno foco, instalar y desinstalar, suspender, el aspecto y un Windows 10. Cada bloque dice los pasos.
