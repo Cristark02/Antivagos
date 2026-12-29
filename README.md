@@ -2,8 +2,6 @@
 
 # Antivagos
 
-**In English.** Antivagos keeps a Pomodoro timer in step between an Android phone and a Linux computer, and blocks social media on both while you focus. No server, no account. The Android app is a fork of [Tomato](https://github.com/nsh07/Tomato); on Linux it drives an unmodified [Focus Timer](https://github.com/focustimerhq/FocusTimer). The Android app is in Spanish and English; the Linux window and these pages are in Spanish only. **Notice of non-authorship and liability — read this before evaluating or using this repository.** *No authorship:* I do not present myself as the author of Antivagos’s code, technical architecture or design; I provided the idea, the requirements and the testing. *AI experiment:* what Antivagos adds was generated with Claude Code, a coding agent that worked in a highly automated way. The base of the Android app is neither the AI’s nor mine: it is Tomato, by nsh07 and its contributors; see `CREDITS.md`. *Not a professional sample:* this code does not reflect my experience or technical skills; it is the result of delegating a task to an AI. *No warranty or support:* it is provided “as is”. I do not promise maintenance, or that it is secure, efficient or free of errors. It edits `/etc/hosts` with administrator rights and uses a local VPN on Android: use it at your own risk. To the extent permitted by law, I am not liable for data loss or any other damage. *License:* GPL-3.0, like Tomato. You may use, modify and share it under its terms, which include the absence of warranty.
-
 ## Qué es
 
 Un pomodoro que va a la vez en tu móvil Android y en tu ordenador Linux, y que bloquea las redes sociales en los dos mientras te concentras.
@@ -24,16 +22,6 @@ La ventana de Linux, en claro y en oscuro, con datos de ejemplo.
 El móvil, en un Pixel 7a: el foco, lo que sale al abrir TikTok y el descanso.
 
 <img src="foco/marca/capturas/movil-notificacion.png" alt="Notificaciones de Antivagos: 23 minutos restantes, con botones de pausar, parar y saltar, y otra con las redes bloqueadas" width="320">
-
-### Aviso de no autoría y responsabilidad
-
-Lee esto antes de evaluar o usar este repositorio.
-
-- **No autoría:** no me presento como autor del código, la arquitectura técnica ni el diseño de Antivagos. Yo puse la idea, los requisitos y las pruebas.
-- **Experimento con IA:** lo que Antivagos añade se ha generado con Claude Code, un agente de programación que ha trabajado de forma muy automatizada. La base de la app Android no es de la IA ni mía: es Tomato, de nsh07 y sus colaboradores. Ver `CREDITS.md`.
-- **No es una muestra profesional:** este código no refleja mi experiencia ni mis habilidades técnicas. Es el resultado de delegar una tarea en una IA.
-- **Sin garantía ni soporte:** se ofrece «tal cual». No prometo mantenimiento ni que sea seguro, eficiente o libre de errores. Edita `/etc/hosts` con permisos de administrador y usa una VPN local en Android: úsalo bajo tu responsabilidad. En la medida que permita la ley, no respondo de pérdidas de datos ni de otros daños.
-- **Licencia:** GPL-3.0, como Tomato. Puedes usarlo, modificarlo y compartirlo según sus condiciones, que incluyen la ausencia de garantía.
 
 ## Por qué existe
 
@@ -67,21 +55,9 @@ Focus Timer <--> Antivagos  <--- red local o QR --->  Antivagos
 
 Los detalles están en [arquitectura](foco/docs/arquitectura.md).
 
-## De dónde sale
-
-| Proyecto | De quién | Licencia | Qué aporta |
-|---|---|---|---|
-| [Tomato](https://github.com/nsh07/Tomato) | nsh07 y colaboradores | GPL-3.0 | La base de la app Android: temporizador, interfaz, estadísticas y widgets |
-| [Focus Timer](https://github.com/focustimerhq/FocusTimer) | Kamil Prusko y colaboradores | GPL-3.0 | El temporizador en Linux. Se usa sin modificar |
-| [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro del móvil |
-
-Antivagos añade la sincronización, el bloqueo en los dos equipos, los QR, la ventana de Linux y su paquete, la guía rápida en los dos y los ajustes propios en el móvil.
-
-Antivagos no está afiliado a estos proyectos ni avalado por ellos. Sus fallos se cuentan aquí, no allí. La lista completa está en [créditos](CREDITS.md).
-
 ## Instalar, emparejar y desinstalar
 
-Los ficheros para instalar se publicarán en [Releases](https://github.com/Cristark02/Antivagos/releases). Si aún no hay ninguno, tendrás que [compilarlos](#compilar-y-contribuir).
+Los ficheros para instalar están en [Releases](https://github.com/Cristark02/Antivagos/releases/latest). También puedes [compilarlos](#compilar-y-contribuir).
 
 ### En el ordenador
 Hace falta un Linux con systemd y paquetes `.deb`, y libadwaita 1.2 o posterior: Debian 12 la trae; Ubuntu 22.04, no.
@@ -164,3 +140,25 @@ adb install androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk
 ## Licencia
 
 [GPL-3.0](LICENSE), como Tomato y Focus Timer. La app de Tomato se ha modificado aquí desde diciembre de 2026.
+
+## De dónde sale
+
+| Proyecto | De quién | Licencia | Qué aporta |
+|---|---|---|---|
+| [Tomato](https://github.com/nsh07/Tomato) | nsh07 y colaboradores | GPL-3.0 | La base de la app Android: temporizador, interfaz, estadísticas y widgets |
+| [Focus Timer](https://github.com/focustimerhq/FocusTimer) | Kamil Prusko y colaboradores | GPL-3.0 | El temporizador en Linux. Se usa sin modificar |
+| [DNSNet](https://github.com/t895/DNSNet) | t895 y colaboradores | GPL-3.0 | Referencia para el filtro del móvil |
+
+Antivagos añade la sincronización, el bloqueo en los dos equipos, los QR, la ventana de Linux y su paquete, la guía rápida en los dos y los ajustes propios en el móvil.
+
+Antivagos no está afiliado a estos proyectos ni avalado por ellos. Sus fallos se cuentan aquí, no allí. La lista completa está en [créditos](CREDITS.md).
+
+### Aviso de no autoría y responsabilidad
+
+Lee esto antes de evaluar o usar este repositorio.
+
+- **No autoría:** no me presento como autor del código, la arquitectura técnica ni el diseño de Antivagos. Yo puse la idea, los requisitos y las pruebas.
+- **Experimento con IA:** lo que Antivagos añade se ha generado con Claude Code, un agente de programación que ha trabajado de forma muy automatizada. La base de la app Android no es de la IA ni mía: es Tomato, de nsh07 y sus colaboradores. Ver `CREDITS.md`.
+- **No es una muestra profesional:** este código no refleja mi experiencia ni mis habilidades técnicas. Es el resultado de delegar una tarea en una IA.
+- **Sin garantía ni soporte:** se ofrece «tal cual». No prometo mantenimiento ni que sea seguro, eficiente o libre de errores. Edita `/etc/hosts` con permisos de administrador y usa una VPN local en Android: úsalo bajo tu responsabilidad. En la medida que permita la ley, no respondo de pérdidas de datos ni de otros daños.
+- **Licencia:** GPL-3.0, como Tomato. Puedes usarlo, modificarlo y compartirlo según sus condiciones, que incluyen la ausencia de garantía.

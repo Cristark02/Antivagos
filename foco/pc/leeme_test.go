@@ -63,7 +63,7 @@ func TestLosEnlacesInternosNoEstanRotos(t *testing.T) {
 	}
 }
 
-// El aviso va palabra por palabra, justo detrás de «Qué es».
+// El aviso va palabra por palabra, al final del todo.
 func TestElLeemeLlevaElAvisoTalCual(t *testing.T) {
 	_, cita, hay := strings.Cut(leerDoc(t, "foco/docs/bloques/13.md"), "> ### Aviso")
 	if !hay {
@@ -79,12 +79,11 @@ func TestElLeemeLlevaElAvisoTalCual(t *testing.T) {
 	if len(lineas) < 9 {
 		t.Fatalf("el aviso de 13.md sale cortado: %q", lineas)
 	}
-	leeme, aviso := leerDoc(t, "README.md"), strings.Join(lineas, "\n")
-	que, donde, porQue := strings.Index(leeme, "\n## Qué es\n"), strings.Index(leeme, aviso), strings.Index(leeme, "\n## Por qué existe\n")
-	if donde < 0 {
+	leeme, aviso := strings.TrimSpace(leerDoc(t, "README.md")), strings.TrimSpace(strings.Join(lineas, "\n"))
+	if !strings.Contains(leeme, aviso) {
 		t.Fatal("el README no lleva el aviso tal cual")
 	}
-	if que < 0 || que > donde || donde > porQue || strings.Contains(leeme[que+4:donde], "\n## ") {
-		t.Error("el aviso no va justo detrás de «Qué es»")
+	if !strings.HasSuffix(leeme, aviso) {
+		t.Error("el aviso no va al final del todo")
 	}
 }

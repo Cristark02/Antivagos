@@ -8,13 +8,12 @@
   - La ventana de Linux, el `.deb` (instalar y actualizar) y la guía rápida.
   - Reiniciar el móvil a medio foco: sigue solo, vuelve a bloquear y no suma el tiempo apagado.
 - **Solo pasa tests**: desinstalar y purgar el `.deb`, saltar de fase, los cortes de red, la suspensión y la app en inglés.
-- **No se sabe**: si las webs se bloquean con datos móviles, cómo aguanta horas en segundo plano, cuánta batería gasta y si la versión reducida del APK aguanta un reinicio a medio foco. Esa versión se cerraba al abrirse; ya está arreglada y probada en el Pixel (último apartado).
-- **Falta**: firmar el APK con la clave del usuario y publicar.
+- **No se sabe**: si las webs se bloquean con datos móviles, cómo aguanta horas en segundo plano y cuánta batería gasta.
+- **Publicada** en Releases el 29 de diciembre, con el `.deb` y el APK. El APK reducido se cerraba al abrirse; se arregló antes de publicar (último apartado).
 - **Qué tienes que hacer tú, en orden**:
-  1. Ejecutar `scripts/publicar-apk.sh` con tu clave. El `build/foco-2.1.0.apk` creado el 29 de diciembre a las 14:07 es el roto: no lo publiques.
-  2. Seguir `PRUEBAS.md`: 10 pasos, los tres primeros son los que importan.
-  3. Guardar una copia de la clave fuera del equipo y publicar en Releases con la etiqueta `foco-2.1.0`.
-  4. Opcional: avisar a los autores (`foco/docs/aviso.md`) y F-Droid (`foco/docs/fdroid.md`).
+  1. Guardar una copia de la clave de firma fuera del equipo.
+  2. Seguir `PRUEBAS.md`: 9 pasos, los tres primeros son los que importan.
+  3. Opcional: avisar a los autores (`foco/docs/aviso.md`) y F-Droid (`foco/docs/fdroid.md`).
 
 Los números de `PRUEBAS.md` que citan los informes de abajo son los de cuando se escribieron.
 
@@ -506,5 +505,7 @@ Reconstruida desde `git log`, los cambios y `PLAN.md`; puede faltar algún detal
 - **Comprobado**:
   - La comprobación falla con el APK roto y pasa con el arreglado. `go`, `kotlin`, `apk` y `marca` pasan.
   - En el Pixel 7a, con el APK reducido y firmado con la clave de depuración: Claude vio que abre y que el registro no tiene fallos. El usuario probó la guía, emparejar, sincronizar, VPN, TikTok, estadísticas y widgets: «Funciona absolutamente todo». No contestó punto por punto.
-  - NO demuestran: reiniciar a medio foco con la versión reducida. El usuario lo dio por probado, pero el móvil no se había reiniciado desde que se instaló: aquella prueba fue con la versión de pruebas. Tampoco se ha ejecutado el APK firmado con la clave del usuario. La comprobación solo ve constructores que faltan, no cualquier fallo de la reducción.
+  - El APK firmado con la clave del usuario pasa la comprobación y es idéntico al instalado en el Pixel. El usuario dice haber probado el reinicio a medio foco en otro móvil. Claude no lo ha visto: el Pixel no se había reiniciado con esta versión.
+  - NO demuestran: que no haya otros fallos de la reducción. La comprobación solo ve clases y constructores que faltan.
+- **README**, a petición del usuario: sin el párrafo en inglés, y con los créditos y el aviso de no autoría al final. Se cambió para eso el test que fijaba el sitio del aviso; sigue exigiendo el texto exacto.
 - **Revisar en el futuro**: la variante `play`, que no se publica, no lleva la regla y seguramente falla igual.
