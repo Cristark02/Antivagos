@@ -22,6 +22,14 @@ Internet, estado de la red y multicast: para hablar con el ordenador emparejado 
 
 Arrancar al encender el móvil: para volver a escuchar al ordenador, solo si está emparejado, y para seguir con un foco a medias y su bloqueo. Sin emparejar y sin foco a medias no hace nada. Funciona después del primer desbloqueo.
 
+## Windows
+La app no pide nada: funciona con la cuenta del usuario. Administrador, solo en el instalador y el desinstalador, para:
+- El servicio, con la cuenta del sistema. Solo su bloque de `hosts`. Cualquier programa con la sesión abierta puede pedirle `block`, `unblock`, `status` y `service ID on|off`; nunca dominios, rutas ni programas
+- Una regla del cortafuegos: entrada UDP 53570, solo `Antivagos.exe`, red privada y subred local
+- El arranque al iniciar sesión, si se deja marcado
+
+Quién puede escribir: en `Archivos de programa\Antivagos`, administradores; en `ProgramData\Antivagos`, SYSTEM y administradores (quien tiene la sesión abierta solo pasa y se conecta al socket); en `%APPDATA%\app.foco.pomodoro`, el usuario.
+
 ## Reglas para el código
 - Qué apps se abren no se escribe en disco, registros ni informes de error: solo está en memoria, durante el foco. Tampoco se registra cuál se ha tapado.
 - Los dominios consultados no se escriben en disco, registros ni informes de error, y no salen del móvil salvo la consulta DNS normal.

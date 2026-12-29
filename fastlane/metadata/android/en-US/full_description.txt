@@ -3,14 +3,14 @@
 It is a fork of Tomato, with its Material 3 Expressive interface, statistics, widgets and Live Updates. Antivagos adds:
 
 <ul>
-<li><b>Sync with GNOME Focus Timer</b>: start, pause or skip on either device and the other follows, over your local network. No server and no account.</li>
+<li><b>Sync with your computer</b>, on Linux (GNOME Focus Timer) or Windows: start, pause or skip on either device and the other follows, over your local network. No server and no account.</li>
 <li><b>Blocking during focus</b>: Instagram, TikTok, X, Facebook, Reddit, Discord and YouTube, whichever you choose. Websites are blocked with a local VPN that only handles DNS lookups and turns itself off when focus ends. Their apps, and any other you add, are covered by a screen that takes you back home. It does not use the accessibility service.</li>
 <li><b>QR fallback</b>: if the network keeps your devices apart, scan a code with your camera app. Antivagos itself never asks for the camera.</li>
 </ul>
 
-Sync needs a small companion program on a Linux computer running Focus Timer; it is in the same repository. Without it, the timer and the blocking work on their own.
+Sync needs a small companion program on a computer, either Linux with Focus Timer or Windows; it is in the same repository. Without it, the timer and the blocking work on their own.
 
-Every permission is optional and is explained before Android asks for it. No ads, analytics or tracking. The computer program is in Spanish only for now.
+Every permission is optional and is explained before Android asks for it. No ads, analytics or tracking. The Linux program is in Spanish only for now.
 
 What Antivagos adds was generated with Claude Code, an AI coding agent, and comes with no warranty or promise of support.
 

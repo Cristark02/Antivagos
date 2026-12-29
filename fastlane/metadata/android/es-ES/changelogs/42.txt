@@ -1,0 +1,2 @@
+- Antivagos llega a Windows: empareja el móvil con el QR del ordenador, como en Linux.
+- Al buscar tu ordenador, la búsqueda se cierra bien si la cancelas.

@@ -31,6 +31,8 @@ python_() { if python3 -c '' 2>/dev/null; then echo python3; else echo python; f
 
 # Lo de Go que vale en Windows. Sin -race, que necesita gcc.
 gowin_()  { (cd foco/pc && go vet ./bloqueo ./windows && go test ./bloqueo ./windows); }
+# Los del README no dependen de lo de Linux, y valen aquí.
+leeme_()  { (cd foco/pc && go test leeme_test.go); }
 linux_()  { (cd foco/pc && GOOS=linux go vet ./...); }
 
 # La variante de F-Droid no puede llevar nada propietario.
@@ -121,7 +123,7 @@ case "${1:-}" in
     ;;
   windows)
     fallo=0 pids=()
-    for parte in marca gowin linux; do correr "$parte" "${parte}_" & pids+=($!); done
+    for parte in marca gowin leeme linux; do correr "$parte" "${parte}_" & pids+=($!); done
     correr kotlin kotlin_ || fallo=1
     for pid in "${pids[@]}"; do wait "$pid" || fallo=1; done
     exit "$fallo"

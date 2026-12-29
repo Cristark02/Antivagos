@@ -87,3 +87,23 @@ func TestElLeemeLlevaElAvisoTalCual(t *testing.T) {
 		t.Error("el aviso no va al final del todo")
 	}
 }
+
+// Los ficheros que se descargan llevan la versión en el nombre.
+func TestElLeemeNombraLosFicherosDeEstaVersion(t *testing.T) {
+	version := regexp.MustCompile(`(?m)^app-versionName = "(.+)"`).FindStringSubmatch(leerDoc(t, "gradle/libs.versions.toml"))
+	if version == nil {
+		t.Fatal("no encuentro la versión")
+	}
+	leeme := leerDoc(t, "README.md")
+	for _, forma := range []string{`foco_([\d.]+)_amd64\.deb`, `Antivagos-([\d.]+)-setup\.exe`} {
+		nombres := regexp.MustCompile(forma).FindAllStringSubmatch(leeme, -1)
+		if len(nombres) == 0 {
+			t.Errorf("no nombra %s", forma)
+		}
+		for _, n := range nombres {
+			if n[1] != version[1] {
+				t.Errorf("%s no es de la %s", n[0], version[1])
+			}
+		}
+	}
+}

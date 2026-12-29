@@ -1,6 +1,69 @@
 # Pruebas a mano
 
-Lo que los tests no pueden ver. Quedan 9 pasos, lo más arriesgado primero. Si algo no sale como dice, apunta qué paso y qué has visto.
+## Lo que te queda por probar
+
+Lo corto, en orden. Nada de esto está probado de verdad. Si algo no sale como dice, apunta qué paso y qué has visto. Los detalles de cada uno están más abajo.
+
+**En tu PC con Windows** (instala `build\Antivagos-2.2.0-setup.exe` encima de la que tienes)
+1. **Instalar encima** → acaba sin errores, sigues emparejado y un foco bloquea Instagram.
+2. **Reiniciar a medio foco** → el foco sigue solo e Instagram no carga. *Obligatorio antes de publicar.*
+3. **Desinstalar a medio foco y volver a instalar** → Instagram vuelve a cargar, y al reinstalar sigues emparejado. *Obligatorio antes de publicar.*
+4. **Suspender el PC 5 minutos a medio foco** → al despertar marca lo mismo que el móvil y sigue bloqueando.
+5. **Usarla un día**: mirar si te gusta el aspecto, el icono que se llena y el relojito, y si el móvil la sigue al cambiar de wifi a cable.
+6. **En un Windows 10**, si consigues uno → instalar, emparejar, un foco y desinstalar.
+
+**En tu portátil con Linux**
+
+7. Antes, en el PC con Windows, sube los cambios. Es público, así que hazlo cuando quieras que se vean:
+
+   ```powershell
+   cd C:\Users\mihai\foco
+   git push origin dev
+   ```
+8. En el portátil, entra en la carpeta del proyecto (cambia `~/foco` si es otra) y pasa los tests. Tarda unos minutos:
+
+   ```sh
+   cd ~/foco
+   git status --short
+   git switch dev
+   git pull --ff-only
+   scripts/test.sh todo
+   ```
+   → `git status` no enseña nada, y al final salen `OK marca`, `OK go`, `OK kotlin` y `OK apk`. Si sale `FALLO`, copia todo lo que ponga.
+9. Crea el paquete e instálalo encima:
+
+   ```sh
+   scripts/paquete.sh
+   sudo apt install ./build/foco_2.2.0_amd64.deb
+   foco version
+   ```
+   → `foco version` dice 2.2.0, sigues emparejado y un foco bloquea como siempre.
+
+**En tu Pixel**, conectado por USB al portátil
+
+10. Mira qué versión llevas:
+
+    ```sh
+    adb shell pm list packages | grep app.foco
+    ```
+    Si sale `app.foco.pomodoro` sin `.debug`, es la firmada (pon la ruta de tu clave):
+
+    ```sh
+    scripts/publicar-apk.sh RUTA_DE_TU_CLAVE
+    adb install -r build/foco-2.2.0.apk
+    ```
+    Si sale `app.foco.pomodoro.debug`, es la de pruebas:
+
+    ```sh
+    adb install -r androidApp/build/outputs/apk/foss/debug/androidApp-foss-debug.apk
+    ```
+    → dice `Success`, sigues emparejado y un foco se sigue en los dos. Si da un error, **no desinstales la que tienes**: perderías el emparejamiento y las estadísticas.
+
+Cuando estén los pasos 1 a 4 y 7 a 10, el bloque 23 se puede cerrar.
+
+## Los detalles
+
+Los pasos con número del final son del móvil y de Linux, lo más arriesgado primero.
 
 Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance automático en los dos equipos, y la misma wifi. Si no puedes hacerlos todos, los tres primeros son los que importan.
 
@@ -22,11 +85,12 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 ## Windows (29 de diciembre de 2026, Windows 11 y Pixel)
 - [x] Servicio instalado, app con el código de siempre, y los dos equipos se siguen. Instagram no carga en el foco y vuelve al parar. Sin avisos de Defender.
 - [x] Finalizar solo la app en pleno foco: `hosts`, limpio a los 24 s. Finalizar también el servicio: Windows lo reinicia y limpia a los 5 s.
+- [ ] **Actualizar a la 2.2.0 (bloque 23, SIN PROBAR).** Doble clic en `build/Antivagos-2.2.0-setup.exe` con la 2.1.0 puesta → sin errores, con tu código y estadísticas de siempre, y «Acerca de» dice 2.2.0. Empezar un foco → Instagram no carga, y al parar vuelve. Importa porque el servicio crea ahora su carpeta de otra forma, y con la cuenta del sistema no se ha podido probar.
 - [ ] **Aspecto y uso en Windows (bloque 21).** Con el instalador nuevo: temporizador, Configuración y Estadísticas en claro y oscuro → parecen de Windows. Quitar y poner una red en «Bloquear distracciones» → se queda puesto. Cerrar la ventana → avisa una vez de que sigue junto al reloj. Durante un foco, «Salir» desde ese icono → pregunta antes.
 - [ ] **QR si no contestan.** Con el móvil sin wifi, empezar un foco en Windows → a los pocos segundos sale «Tus otros equipos no contestan». Con «Mostrar» y la cámara del móvil, el móvil se pone en foco.
 - [ ] **Teclado y Windows 10.** Moverse con el tabulador → se ve un borde en lo elegido. En un Windows 10, la app se lee bien.
 - [ ] **DNS cifrado en Windows.** Con un foco en marcha, Firefox con «DNS sobre HTTPS» en «Protección máxima», y Edge y Chrome con «DNS seguro» y un proveedor elegido → `instagram.com` no carga. Si carga, apuntar en cuál. Dejar los ajustes como estaban.
-- [x] **Instalador** (16:49, encima del servicio del bloque 19; el usuario lo buscó, lo ancló y sincronizó un foco). Doble clic en `build/Antivagos-2.1.0-setup.exe`, marcando el escritorio → acaba sin errores, abre la app con tu código y ajustes de siempre, sale al buscar «Antivagos» y se puede anclar a la barra. Con ella en la bandeja, abrirla desde el menú Inicio → enseña la ventana, sin un segundo tomate junto al reloj.
+- [x] **Instalador** (16:49, encima del servicio del bloque 19; el usuario lo buscó, lo ancló y sincronizó un foco). Doble clic en el instalador 2.1.0, marcando el escritorio → acaba sin errores, abre la app con tu código y ajustes de siempre, sale al buscar «Antivagos» y se puede anclar a la barra. Con ella en la bandeja, abrirla desde el menú Inicio → enseña la ventana, sin un segundo tomate junto al reloj.
 - [ ] **Reinicio a medio foco (sin probar; obligatorio antes de publicar el `.exe`).** Empezar un foco, comprobar que Instagram no carga y reiniciar → al entrar, el tomate está junto al reloj sin ventana, el foco sigue por donde iría e Instagram no carga. Si el foco acabó con el PC apagado, está parado e Instagram carga en un minuto. En Estadísticas no suma el rato apagado. (Cambiado en el 22: antes el foco se perdía.)
 - [ ] **Suspender en pleno foco (bloque 22, SIN PROBAR).** Con el foco también en el móvil, suspender el PC 5 min y despertarlo → en unos 10 s los dos marcan el mismo tiempo e Instagram sigue sin cargar (puede cargar un instante al despertar). Repetir pausando en el móvil mientras el PC duerme → al despertar, el PC queda en pausa. Si puedes, una vez hibernando.
 - [ ] **Cambiar de red (bloque 22, SIN PROBAR).** Con un foco en marcha, pasar de cable a wifi y volver → a los 5 o 10 s, pausar en uno pausa en el otro. Quitar la red, pausar en el PC y volver a ponerla → el móvil se pausa en unos 10 s.
@@ -44,7 +108,7 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [ ] **Desinstalar en pleno foco y reinstalar (sin probar; obligatorio antes de publicar el `.exe`).** Configuración → Aplicaciones → Antivagos → Desinstalar, y «No» a borrar los datos → Instagram carga en un minuto, y no quedan el acceso del menú Inicio, el servicio, la regla ni la carpeta. Instalar otra vez → sigue emparejado.
 
 ## Pendiente en el portátil con Linux
-- [ ] `scripts/test.sh go`, `kotlin` y `apk`: Linux y el móvil siguen igual tras el bloque 19.
+- [ ] `scripts/test.sh todo`, el `.deb` y el APK de la 2.2.0: Linux y el móvil siguen igual tras los bloques 19 a 24. Son los pasos 7 a 10 del principio.
 
 ## Pendiente
 

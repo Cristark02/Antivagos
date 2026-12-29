@@ -3,12 +3,12 @@
 Es un fork de Tomato, con su interfaz Material 3 Expressive, sus estadísticas, widgets y Live Updates. Antivagos añade:
 
 <ul>
-<li><b>Sincronización con Focus Timer de GNOME</b>: empieza, pausa o salta en un equipo y el otro lo sigue, por tu red local. Sin servidor ni cuenta.</li>
+<li><b>Sincronización con tu ordenador</b>, con Linux (Focus Timer de GNOME) o Windows: empieza, pausa o salta en un equipo y el otro lo sigue, por tu red local. Sin servidor ni cuenta.</li>
 <li><b>Bloqueo durante el foco</b>: Instagram, TikTok, X, Facebook, Reddit, Discord y YouTube, los que elijas. Sus webs, con una VPN local por la que solo pasan las consultas DNS y que se apaga al acabar el foco. Sus apps, y cualquier otra que añadas, con una pantalla que las tapa y te lleva al inicio. No usa el servicio de accesibilidad.</li>
 <li><b>QR de respaldo</b>: si la red no deja que los equipos se vean, escanea un código con la cámara del móvil. Antivagos nunca pide la cámara.</li>
 </ul>
 
-La sincronización necesita un programa en un ordenador Linux con Focus Timer; está en el mismo repositorio. Sin él, el temporizador y el bloqueo funcionan solos.
+La sincronización necesita un programa en el ordenador, con Linux y Focus Timer o con Windows; está en el mismo repositorio. Sin él, el temporizador y el bloqueo funcionan solos.
 
 Cada permiso es opcional y se explica antes de que Android lo pida. Sin anuncios, analíticas ni seguimiento.
 

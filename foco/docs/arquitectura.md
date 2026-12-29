@@ -56,6 +56,8 @@ Para que un escaneo cubra toda la sesión, las dos apps necesitan las mismas dur
 ## Windows
 - La app es la de escritorio de Tomato con el núcleo de Kotlin. `Escritorio` hace lo que en Android los servicios: mantiene la red (`RedEscritorio`), la vuelve a abrir si cambia la dirección de salida, y lleva la `Guardia`
 - `antivagos-servicio.exe` (`foco/pc/windows/`) corre como SYSTEM, usa `bloqueo.Ayudante` y solo toca su bloque de `hosts`. Mismas órdenes que en Linux, por el socket Unix `C:\ProgramData\Antivagos\servicio.sock`; quién se conecta lo deciden los permisos de Windows
+- Crea esa carpeta ya con sus permisos. Si existía y no es de Administradores, no se fía: la aparta con otro nombre, porque en `ProgramData` cualquiera puede crear carpetas. Un enlace no se sigue
+- Con la lista dañada contesta con un error y no escribe nada: lo que hubiera bloqueado se quita al parar o a los 30 s
 - Limpia al arrancar, al parar y a los 30 s sin señales. Si se cae, Windows lo reinicia a los 5 s. Su registro, `servicio.log`, está en la misma carpeta y solo lo lee un administrador
 - El aspecto de Windows 11 está en `shared/src/jvmMain/.../foco/winui/`: colores en `Tema.kt`, piezas en `WinUi.kt`, pantallas propias en `AspectoWin.kt`, `TemporizadorWin.kt` y `GuiaWin.kt`. Las demás son las de Tomato con esos colores, letra y esquinas
 - En la barra de tareas: `Vistazo.kt` saca tiempo y etapas del estado del temporizador, `IconoBarra.kt` llena el icono y pone sus botones (`ITaskbarList3`), y el relojito son `Relojito.kt` (cuándo), `Colocacion.kt` (dónde), `BarrasWindows.kt` (lee las barras) y `VentanaRelojito.kt`

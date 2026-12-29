@@ -15,7 +15,7 @@ No se ha enviado nada. Esto es lo que hay y los pasos que faltan.
 3. El icono ya está en `fastlane/`. Sale de `foco/marca/antivagos.svg`: para cambiarlo, edita ese fichero y ejecuta `foco/marca/generar.py`.
 4. Avisa a quien hace Tomato (borrador en `foco/docs/aviso.md`).
 5. Sube la rama a tu GitHub. Los enlaces de «Acerca de» funcionan cuando la rama principal del fork tenga estos ficheros.
-6. Crea y sube la etiqueta: `git tag foco-2.1.0 && git push origin foco-2.1.0`. No uses `v…`: son las de Tomato y lanzan sus paquetes en GitHub Actions.
+6. Crea y sube la etiqueta: `git tag foco-2.2.0 && git push origin foco-2.2.0`. No uses `v…`: son las de Tomato y lanzan sus paquetes en GitHub Actions.
 
 En cada versión nueva, sube `app-versionCode` en `gradle/libs.versions.toml` y escribe `changelogs/<versionCode>.txt` en los dos idiomas.
 
@@ -41,8 +41,8 @@ RepoType: git
 Repo: https://github.com/Cristark02/Antivagos.git
 
 Builds:
-  - versionName: 2.1.0
-    versionCode: 41
+  - versionName: 2.2.0
+    versionCode: 42
     commit: <hash completo del commit de la etiqueta>
     subdir: androidApp
     gradle:
@@ -52,8 +52,8 @@ Builds:
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^foco-[\d.]+$
 UpdateCheckData: gradle/libs.versions.toml|app-versionCode\s*=\s*"(\d+)"|gradle/libs.versions.toml|app-versionName\s*=\s*"([\d.]+)"
-CurrentVersion: 2.1.0
-CurrentVersionCode: 41
+CurrentVersion: 2.2.0
+CurrentVersionCode: 42
 ```
 
 Para dar el APK por tu cuenta (por ejemplo, en GitHub): `scripts/publicar-apk.sh RUTA_DE_TU_CLAVE` lo deja firmado en `build/`. Sin clave, explica cómo crearla.

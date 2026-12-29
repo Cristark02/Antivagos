@@ -1,3 +1,10 @@
+# Resumen (29 de diciembre de 2026, bloque 23: versión 2.2.0, con Windows, sin publicar)
+
+- **Visto por el usuario en Windows 11**, con la 2.1.0 de pruebas: instalar, emparejar con código y QR, seguir un foco con el Pixel, y que Instagram no carga y vuelve al parar. Al cerrar la app o el servicio de golpe, `hosts` queda limpio.
+- **Solo pasa tests o simulaciones**: reiniciar, suspender, cambiar de red, desinstalar, dos usuarios, el icono y el relojito de la barra, y todo lo nuevo de la 2.2.0.
+- **No se sabe**: cómo va en Windows 10, ni si Linux y el móvil pasan sus tests con lo último. Se ve en el portátil.
+- **Qué tienes que hacer tú**: la lista corta del principio de `PRUEBAS.md`. Reiniciar a medio foco, y desinstalar y reinstalar, son obligatorios antes de publicar el `.exe`.
+
 # Resumen (29 de diciembre de 2026, al cerrar el bloque 17: versión 2.1.0)
 
 **Los 19 bloques están cerrados. Lo principal funciona en un Pixel 7a con Android 17 y en el PC del usuario.** En otros equipos no se ha probado.
@@ -641,3 +648,33 @@ Cerrado sin el usuario delante, por encargo suyo. **Falta su visto bueno al aspe
 - **Cambios respecto al plan**:
   - La muestra no se enseñó antes de programar, porque no había nadie. Viene apagado y se quita sin tocar lo demás.
   - En los descansos el icono no se llena, para no confundirlos con un foco.
+
+## 23 Windows: cierre
+
+**Sin cerrar, a propósito.** Lo que podía hacer Claude está hecho y en verde. Faltan las pruebas del usuario en Windows, en su portátil con Linux y en su Pixel: la lista corta y las órdenes están al principio de `PRUEBAS.md`. No se ha publicado ni subido nada.
+
+- **Hecho**:
+  - Revisión de lo de Windows desde el bloque 18, con ojos nuevos en el servicio. Tres fallos encontrados y arreglados:
+    - **Carpeta plantada (seguridad)**: cualquier programa podía crear `C:\ProgramData\Antivagos` antes de instalar, y el servicio, que corre como SYSTEM, la usaba con lo que llevara dentro. Con un enlace puesto ahí podía hacerle escribir en otro fichero. Ahora la crea ya con sus permisos, y si existe y no es de Administradores la aparta (`permisos.go`).
+    - **Servicio colgado**: si `ipconfig` no acababa, nadie podía desbloquear. Ahora se corta a los 5 s (`main.go`).
+    - **Emparejamiento perdido**: si otro programa tenía cogido `foco.properties` justo al abrir la app, se tomaba por roto y se escribía encima. Ahora insiste 2 s (`AlmacenEscritorio.kt`).
+  - Versión 2.2.0 en los tres sistemas, README, privacidad, créditos, permisos, arquitectura, ficha y pruebas. Los tests del README se pasan también en Windows y miran que nombre los ficheros de la versión actual.
+  - `build/Antivagos-2.2.0-setup.exe`, con su SHA-256 al lado, en `.sha256`.
+- **Qué puede hacer un programa cualquiera del usuario**, según el código:
+  - Pedir al servicio bloquear, desbloquear o cambiar qué servicios de la lista se bloquean. Nunca un dominio, una ruta ni un programa. Lo peor es dejarte sin bloqueo o con esas webs cortadas.
+  - Leer el código de emparejamiento: está sin cifrar en la carpeta del usuario, como en Linux.
+  - Saturar el servicio con conexiones, o impedir que arranque poniendo un enlace en el lugar de su carpeta antes de instalar. Fastidia, pero no da permisos.
+  - No puede escribir en `Archivos de programa\Antivagos` ni entrar en la carpeta del servicio. Mirado en el PC: los permisos de la primera son los de Windows, y la segunda no deja ni listarla.
+- **Lista dañada**: ni un JSON roto, ni otra versión, ni un dominio con una línea de más escriben nada en `hosts`. El servicio contesta con un error y a los 30 s quita lo que hubiera.
+- **Comprobado**:
+  - Los tests desde cero, antes de tocar nada: 403 de Kotlin y 44 de Go para Windows. Al acabar, 404 y 48, más 3 del README, `marca` y el código de Linux, que compila. Ninguno saltado, y de los que ya había no ha cambiado lo que comprueban (solo se ha sacado a una función, `usuario`, un trozo que se repetía).
+  - La app del instalador nuevo, con datos temporales y un `hosts` de mentira (`build/simular.py`): recupera un foco de antes de reiniciar y bloquea en 1,7 s; tras matar el servicio, 1,9 s desde que vuelve; con la app congelada, como al suspender, limpia a los 28 s y al volver bloquea en 0,1 s; con la lista dañada, limpia a los 30 s y al arreglarla bloquea en 0,5 s; un foco acabado con el PC apagado no bloquea; otra copia sin foco, como otro usuario, no quita el bloqueo, y al cerrar la del foco limpia a los 25 s. Siempre deja `hosts` igual que estaba.
+  - NO demuestran: nada con el servicio instalado de verdad. En concreto, **crear la carpeta con la cuenta del sistema solo se ha probado como usuario normal**: por eso instalar la 2.2.0 encima es el primer paso. Tampoco un reinicio, una suspensión, una desinstalación, dos cuentas ni un Windows 10 de verdad.
+  - SIN COMPROBAR: los tests de Go que solo valen en Linux, el `.deb` y el APK de la 2.2.0. Aquí no se pueden pasar.
+- **Pendiente que puede hacer Claude**: lo que salga de las pruebas. Antes de publicar el `.exe`, conviene meter en el instalador los textos completos de las licencias MIT, BSD y LGPL de las bibliotecas: ahora lleva la GPL, las de Java y `CREDITS.md`, que las nombra.
+- **Pendiente que necesita al usuario**: los diez pasos del principio de `PRUEBAS.md`, el visto bueno al aspecto y al relojito, y decidir si publica.
+- **Revisar en el futuro**:
+  - Con la lista dañada, la app dice que Windows no deja cambiar `hosts`, que no es la causa. Volver a instalar lo arregla igual.
+  - Quien compruebe el SHA-256 con el fichero descargado del mismo sitio sabe que la descarga está entera, no quién la hizo. Eso solo lo da una firma de pago.
+  - El README no enseña aún la app de Windows, y `foco/marca/capturas/acerca.png` dice 2.1.0.
+- **Cambios respecto al plan**: el bloque queda en [!] y no en [x], por encargo del usuario, porque «Hecho cuando» pide lo del portátil.

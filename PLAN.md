@@ -26,7 +26,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [~] 21 Windows: emparejar con QR, y después aspecto de Windows
 - [x] 22 Windows: aguantar el día a día
 - [x] 24 Windows: el reloj y las etapas en la barra de tareas
-- [ ] 23 Windows: cierre
+- [!] 23 Windows: cierre
 
 ## Fase 4: Antivagos para Windows 10 y 11
 
@@ -64,19 +64,18 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- FASE 4 (Windows): cerrados el 19 y el 20. El 21 está hecho y espera a que el usuario instale y dé el visto bueno. El 22 se cerró sin él, por encargo suyo: suspender, cambiar de red y reiniciar solo se han simulado (`PRUEBAS.md`). El 24 también se cerró sin él: falta su visto bueno al relojito y usarlo un foco entero. Queda el 23. FASE 3 cerrada con la 2.1.0, que llevan su PC de Linux y su Pixel (en el Pixel, la de pruebas, `app.foco.pomodoro.debug`).
-- Windows: el usuario usa la app instalada en `Archivos de programa\Antivagos`. El instalador se crea con `scripts/instalador.ps1`. Sin probar: reiniciar a medio foco, y desinstalar y reinstalar, obligatorios antes de publicar el `.exe` (`PRUEBAS.md`). Los navegadores recuerdan el fallo hasta un minuto: espera 90 s antes de decir que no va. Para probar la app sin tocar sus datos: `APPDATA`, `LOCALAPPDATA`, `ProgramData` y `ProgramFiles` a carpetas temporales. Con `antivagos-servicio.exe probar CARPETA`, siendo esa carpeta `ProgramData\Antivagos`, también bloquea en un `hosts` de mentira; no pongas la lista en `ProgramFiles`, o la app cerrará el Discord del usuario.
+- 23 en [!]: lo de Claude está hecho (2.2.0, revisión, documentos, instalador). Falta el usuario: pasos 1 a 4 y 7 a 10 del principio de `PRUEBAS.md` (Windows, `test.sh todo`, `.deb` y APK en su portátil y su Pixel). Con eso bien se marca [x], y el 21 cuando dé el visto bueno al aspecto. Nada publicado ni subido; `git remote -v` y `git status` dicen si ya subió `dev`.
+- Windows: instalador con `scripts/instalador.ps1`. `python build/simular.py` (fuera de git) prueba la app empaquetada en 45 s, con datos temporales y un `hosts` de mentira. A mano: `APPDATA`, `LOCALAPPDATA`, `ProgramData` y `ProgramFiles` a carpetas temporales, y `antivagos-servicio.exe probar CARPETA`, siendo esa carpeta `ProgramData\Antivagos`; no pongas la lista en `ProgramFiles`, o la app cerrará el Discord del usuario. Los navegadores recuerdan el fallo hasta 90 s.
+- Sus commits llevan su correo de la universidad: lo sabe y lo deja así. El test de `lintian` se salta porque no está instalado. `foco/marca/capturas/acerca.png` aún dice 2.1.0: se repite en Linux.
+- Si algo falla: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → marcar la red en «Bloquear distracciones».
 - La barra de tareas del usuario se oculta sola, es la pequeña y tiene los iconos a la izquierda, en dos pantallas (125 % y 100 %). El relojito solo sale cuando sale ella.
-- GitHub: el usuario tiene los pasos para renombrarlo a Antivagos y subir `dev`. Mira `git remote -v` antes de suponer que lo ha hecho. Sabe que los commits llevan su correo de la universidad y lo deja así: no lo cambies.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
 - Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
 - Capturas del móvil: `Configuración` enseña el código de emparejamiento. Abre la app con `am start --activity-clear-task`, que cae en el temporizador. `uiautomator` no lee sus pantallas.
 - Sin el usuario delante, no uses su móvil ni su sesión de escritorio. Empezar un foco en el móvil también lo empieza en su PC y le cierra apps. No crees su clave de firma.
 - `install.sh` y `uninstall.sh` se paran si está el `.deb`. Al probarlos, nunca sin `--dry-run`: `FOCO_PAQUETE` cambia la ruta que miran.
 - El aviso del README se compara palabra por palabra con el de `foco/docs/bloques/13.md`: se cambian los dos a la vez.
-- Los tests del paquete usan `fakeroot` y `dpkg --root`: nunca contra la raíz de verdad. El de `lintian` se salta porque no está instalado.
 - El SDK va en `local.properties`, fuera de git: cópialo si compilas en otro clon. Si Kotlin da `OutOfMemoryError`: `GRADLE_OPTS=-Dorg.gradle.jvmargs=-Xmx3g`.
-- Si algo falla en las pruebas, lo previsto: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → marcar la red en «Bloquear distracciones», que también tapa su app.
 - Están dos veces y se cambian a la vez: las reglas del nodo (`nodo.go` y `Nodo.kt`) y los dibujos de la guía (`textos.py` y `Guia.kt`, con `foco/vectors/guia.json`).
 - `ventana.py` no puede pasar de 100 líneas (lo mira un test): lo nuevo va en `principal.py`. Si cambia la ventana, repite `foco/marca/capturar.py foco/marca/capturas` y mira las capturas: el README usa dos. Con `FOTOGRAMAS=1` y otra carpeta, saca los fotogramas de la guía.
 - Para probar con el Focus Timer real sin tocar la sesión: bus sin servicios activables, `HOME` y `XDG_RUNTIME_DIR` temporales y `GDK_BACKEND=broadway`, las cuatro cosas. Con `unshare -rn`, también la red.
@@ -245,3 +244,8 @@ Una línea por decisión, con el motivo.
 - El relojito lleva fondo propio, del tono de la barra de Windows y no del de la app: así se lee aunque la barra sea transparente o de color.
 - Se guarda en qué pantalla está y a qué altura de la barra, no los píxeles: vale con otro tamaño o escalado. Si no cabe sin tapar iconos o la bandeja, no sale.
 - Para saber si hay algo a pantalla completa se mira qué ventana hay en cinco puntos de la barra: vale para juegos y vídeos y en cada pantalla, sin adivinar por programa.
+- La versión 2.2.0 va en los tres, aunque Linux y Android casi no cambian: un número por equipo confundiría, y hay un test que los compara.
+- Si `ProgramData\Antivagos` ya existe y no es de Administradores, el servicio la aparta con otro nombre en vez de usarla o borrarla: puede llevar enlaces puestos por otro programa, y borrar lo ajeno como SYSTEM es peor.
+- El servicio no limita cuántas conexiones acepta: quien ya puede pedirle «desbloquear» no gana nada saturándolo.
+- `test.sh windows` pasa también los tests del README, que no dependen de Linux.
+- El README explica SmartScreen y cómo comprobar la suma, y dice que no se desactive nada. Con «Control inteligente de aplicaciones», puede no poder instalarse.

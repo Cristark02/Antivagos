@@ -1,0 +1,2 @@
+- Antivagos comes to Windows: pair your phone with the QR on your computer, as on Linux.
+- Cancelling the search for your computer now closes it properly.
