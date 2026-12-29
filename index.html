@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antivagos: pomodoro que bloquea las redes sociales</title>
+  <meta name="description" content="Un pomodoro para Android y Linux que bloquea las redes sociales en los dos a la vez mientras te concentras.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#17423A">
+  <link rel="icon" href="imagenes/antivagos.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="portada">
+    <div class="ancho portada-caja">
+      <div class="portada-texto">
+        <h1>Antivagos</h1>
+        <p class="lema">Un pomodoro que va a la vez en tu móvil Android y en tu ordenador Linux, y que bloquea las redes sociales en los dos mientras te concentras.</p>
+
+        <ul class="descargas" aria-label="Descargas">
+          <li>
+            <a class="boton" href="https://github.com/Cristark02/Antivagos/releases/download/foco-2.1.0/foco-2.1.0.apk">
+              <strong>Descargar para Android</strong>
+              <span>Versión 2.1.0, archivo .apk</span>
+            </a>
+          </li>
+          <li>
+            <a class="boton" href="https://github.com/Cristark02/Antivagos/releases/download/foco-2.1.0/foco_2.1.0_amd64.deb">
+              <strong>Descargar para Linux</strong>
+              <span>Versión 2.1.0, archivo .deb (amd64)</span>
+            </a>
+          </li>
+          <li>
+            <!--
+              CÓMO ACTIVAR EL BOTÓN DE WINDOWS
+              Cuando haya instalador, cambia el <a> de abajo por este,
+              con la dirección real del archivo:
+
+              <a class="boton" href="DIRECCION_DEL_INSTALADOR">
+                <strong>Descargar para Windows</strong>
+                <span>Versión X.Y.Z, archivo .exe</span>
+              </a>
+
+              Es decir: añade href, quita role, aria-disabled y la clase
+              "boton-inactivo", y cambia los textos. El CSS no se toca.
+              Revisa también la frase de la portada, la descripción del
+              <head>, los pasos de instalación y los permisos.
+            -->
+            <a class="boton boton-inactivo" role="link" aria-disabled="true">
+              <strong>Windows</strong>
+              <span>Próximamente</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <img class="tomate" src="imagenes/tomate.svg" width="780" height="810" alt="El tomate vigilante de Antivagos, con el ceño fruncido">
+    </div>
+  </header>
+
+  <main id="contenido" class="ancho">
+    <section aria-labelledby="instalar">
+      <h2 id="instalar">Cómo se instala</h2>
+      <ol class="pasos">
+        <li>
+          <h3>Instala</h3>
+          <p><b>Android:</b> abre el .apk en el móvil. Si Android te lo pide, permite instalar apps desde ahí.</p>
+          <p><b>Linux:</b> instala primero <a href="https://flathub.org/apps/io.github.focustimerhq.FocusTimer">Focus Timer</a>, que lleva la cuenta, y luego abre el .deb con doble clic.</p>
+        </li>
+        <li>
+          <h3>Abre Antivagos</h3>
+          <p><b>Android:</b> sigue la guía rápida.</p>
+          <p><b>Linux:</b> búscalo en el menú de aplicaciones y pulsa «Activar». Pide la contraseña solo esa vez.</p>
+        </li>
+        <li>
+          <h3>Empareja los dos</h3>
+          <p>Conéctalos a la misma wifi. En el móvil, entra en Configuración y «Sincronizar con tu ordenador».</p>
+          <p>En el ordenador, pulsa «Emparejar móvil» y lee el QR con la cámara del móvil.</p>
+        </li>
+      </ol>
+      <p class="nota">Necesitas Android 8 o posterior. En el ordenador, un Linux con systemd, paquetes .deb y libadwaita 1.2 o posterior: Debian 12 sirve, Ubuntu 22.04 no. Si solo quieres usar el móvil, sáltate el ordenador y el paso 3.</p>
+    </section>
+
+    <section aria-labelledby="permisos">
+      <h2 id="permisos">Qué permisos pide y por qué</h2>
+      <p>Los del móvil son opcionales: sin uno, solo se pierde su función.</p>
+
+      <h3>En el móvil</h3>
+      <dl class="permisos">
+        <div>
+          <dt>VPN</dt>
+          <dd>Para bloquear webs durante el foco. Es local: no hay ningún servidor detrás.</dd>
+        </div>
+        <div>
+          <dt>Acceso a datos de uso</dt>
+          <dd>Para saber si tienes delante una app que has elegido bloquear.</dd>
+        </div>
+        <div>
+          <dt>Mostrar sobre otras apps</dt>
+          <dd>Para tapar esa app.</dd>
+        </div>
+        <div>
+          <dt>Red local <small>(Android 17)</small></dt>
+          <dd>Para hablar con tu ordenador.</dd>
+        </div>
+        <div>
+          <dt>Notificaciones <small>(Android 13 o posterior)</small></dt>
+          <dd>Para la cuenta atrás y el aviso de fin de fase.</dd>
+        </div>
+        <div>
+          <dt>Acceso a No molestar</dt>
+          <dd>Para activarlo durante el foco, si lo eliges.</dd>
+        </div>
+      </dl>
+
+      <h3>En el ordenador</h3>
+      <dl class="permisos">
+        <div>
+          <dt>Administrador</dt>
+          <dd>Para instalar y activar el ayudante que bloquea las webs en el archivo <code>/etc/hosts</code>.</dd>
+        </div>
+      </dl>
+
+      <p class="nota">El móvil usa además algunos permisos que Android concede sin preguntar. Están todos en la página de <a href="https://github.com/Cristark02/Antivagos/blob/dev/PRIVACY.md">privacidad</a>.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho">
+      <ul class="enlaces">
+        <li><a href="https://github.com/Cristark02/Antivagos">Código</a></li>
+        <li><a href="https://github.com/Cristark02/Antivagos/blob/dev/PRIVACY.md">Privacidad</a></li>
+        <li><a href="https://github.com/Cristark02/Antivagos/blob/dev/CREDITS.md">Créditos</a></li>
+        <li><a href="https://github.com/Cristark02/Antivagos/blob/dev/LICENSE">Licencia GPL-3.0</a></li>
+      </ul>
+      <p>La app de Android parte de <a href="https://github.com/nsh07/Tomato">Tomato</a>, de nsh07 y colaboradores. Antivagos no está afiliado a Tomato ni avalado por sus autores.</p>
+      <p>Lo que añade Antivagos está hecho con IA (Claude Code). Se ofrece tal cual, sin garantía: úsalo bajo tu responsabilidad.</p>
+    </div>
+  </footer>
+</body>
+</html>
