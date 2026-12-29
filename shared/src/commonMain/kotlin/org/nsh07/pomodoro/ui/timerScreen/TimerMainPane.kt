@@ -494,7 +494,12 @@ fun SharedTransitionScope.TimerMainPane(
                                         }
                                     },
                                     checked = timerState.timerRunning,
-                                    colors = IconButtonDefaults.filledIconToggleButtonColors(
+                                    colors = if (deMarca) IconButtonDefaults.filledIconToggleButtonColors(
+                                        containerColor = color,
+                                        contentColor = onColor,
+                                        checkedContainerColor = color,
+                                        checkedContentColor = onColor
+                                    ) else IconButtonDefaults.filledIconToggleButtonColors(
                                         checkedContainerColor = color,
                                         checkedContentColor = onColor
                                     ),
