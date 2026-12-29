@@ -159,6 +159,10 @@
     <string name="foco_pc_usar">Use the code I already have</string>
     <string name="foco_pc_crear">Create a new one</string>
     <string name="foco_pc_crear_texto">Only if you don’t have a code on another device yet. With a new one, this computer won’t sync with those that use the old one.</string>
+    <string name="foco_pc_qr">Pair your phone with a QR code</string>
+    <string name="foco_pc_qr_fila">It carries the code of this computer. It hides by itself.</string>
+    <string name="foco_pc_qr_texto">Open the camera on your phone, point it at the QR code and tap the link. Do not show it to anyone: it carries your code.</string>
+    <string name="foco_pc_qr_oculta">Hides by itself in %1$d s</string>
     <string name="foco_pc_ayuda">The one your devices already share. On Linux: “Pair phone”, then “Show the code”.</string>
     <string name="foco_pc_ver">Show</string>
     <string name="foco_pc_ocultar">Hide</string>

@@ -39,6 +39,8 @@ import tomato.shared.generated.resources.foco_pc_conectado
 import tomato.shared.generated.resources.foco_pc_crear
 import tomato.shared.generated.resources.foco_pc_crear_texto
 import tomato.shared.generated.resources.foco_pc_ocultar
+import tomato.shared.generated.resources.foco_pc_qr
+import tomato.shared.generated.resources.foco_pc_qr_fila
 import tomato.shared.generated.resources.foco_pc_sin_codigo
 import tomato.shared.generated.resources.foco_pc_sin_guardar
 import tomato.shared.generated.resources.foco_pc_sin_noticias
@@ -76,6 +78,8 @@ internal fun FocoAjustesPc() {
     var escribiendo by remember { mutableStateOf(false) }
     var creando by remember { mutableStateOf(false) }
     if (escribiendo) DialogoCodigoPc(foco.control, codigo) { escribiendo = false }
+    var conQr by remember { mutableStateOf(false) }
+    codigo?.let { if (conQr) DialogoQr(it) { conQr = false } }
     if (creando) DialogoCrear({ creando = false }) {
         creando = false
         // Se enseña al momento: hay que copiarlo en los otros equipos
@@ -84,7 +88,7 @@ internal fun FocoAjustesPc() {
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         val sinCodigo = codigo == null
-        val total = if (sinCodigo) 4 else 2
+        val total = if (sinCodigo) 4 else 3
         SegmentedListItem(
             supportingContent = { Text(stringResource(textoDeConexion(foco.control))) },
             shapes = segmentedListItemShapes(0, total),
@@ -102,7 +106,12 @@ internal fun FocoAjustesPc() {
                 colors = listItemColors,
                 onClick = { creando = true }
             ) { Text(stringResource(Res.string.foco_pc_crear)) }
-        }
+        } else SegmentedListItem(
+            supportingContent = { Text(stringResource(Res.string.foco_pc_qr_fila)) },
+            shapes = segmentedListItemShapes(1, total),
+            colors = listItemColors,
+            onClick = { conQr = true }
+        ) { Text(stringResource(Res.string.foco_pc_qr)) }
         // Solo informa: elegir qué se bloquea llega en el bloque 21
         ListItem(
             headlineContent = { Text(stringResource(Res.string.foco_bloquear)) },
@@ -139,6 +148,7 @@ private fun DialogoCodigoPc(foco: Control, actual: String?, cerrar: () -> Unit) 
     var error by remember { mutableStateOf<String?>(null) }
     var ver by remember { mutableStateOf(false) }
 
+    if (ver) SinCapturas()
     AlertDialog(
         onDismissRequest = cerrar,
         title = { Text(stringResource(Res.string.foco_codigo_titulo)) },

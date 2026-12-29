@@ -138,11 +138,15 @@ kotlin {
             implementation(libs.filekit.dialogs.compose)
 
             implementation(libs.jlayer.player) // MP3 playback
+
+            implementation(libs.qrcodegen) // QR de emparejar
+            implementation(libs.jna.platform) // lo de Windows que Java no trae
         }
 
         jvmTest.dependencies {
             implementation(libs.androidx.room.testing)
             implementation(libs.androidx.sqlite.bundled)
+            implementation(libs.zxing.core) // lee los QR con otra biblioteca
         }
     }
 }

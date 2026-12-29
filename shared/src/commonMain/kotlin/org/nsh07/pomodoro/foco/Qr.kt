@@ -13,7 +13,7 @@ sealed interface EnlaceFoco {
 }
 
 private const val SYNC = "foco://sync?m="
-private const val PAIR = "foco://pair?c="
+internal const val PAIR = "foco://pair?c="
 
 /** Un mensaje de 1024 bytes, que es el máximo, ocupa menos. Lo puede abrir cualquier web. */
 private const val MAXIMO = 1500

@@ -159,6 +159,10 @@
     <string name="foco_pc_usar">Usar el código que ya tengo</string>
     <string name="foco_pc_crear">Crear uno nuevo</string>
     <string name="foco_pc_crear_texto">Solo si aún no tienes un código en otro equipo. Con uno nuevo, este ordenador no se sincroniza con los que ya usan el de antes.</string>
+    <string name="foco_pc_qr">Emparejar el móvil con un QR</string>
+    <string name="foco_pc_qr_fila">Lleva el código de este ordenador. Se oculta solo.</string>
+    <string name="foco_pc_qr_texto">Abre la cámara del móvil, apunta al QR y toca el enlace que sale. No se lo enseñes a nadie: lleva tu código.</string>
+    <string name="foco_pc_qr_oculta">Se oculta solo en %1$d s</string>
     <string name="foco_pc_ayuda">Es el que ya comparten tus equipos. En el Linux: «Emparejar móvil» y «Mostrar el código».</string>
     <string name="foco_pc_ver">Mostrar</string>
     <string name="foco_pc_ocultar">Ocultar</string>
