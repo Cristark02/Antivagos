@@ -5,6 +5,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -41,7 +42,7 @@ type gestor interface {
 type correr func(programa string, args ...string) error
 
 // instalar copia el servicio y la lista a donde un usuario normal no puede
-// cambiarlos, y deja entrar por el cortafuegos solo a app.
+// cambiarlos, si no están ya allí, y deja entrar por el cortafuegos solo a app.
 func instalar(r rutas, yo, app string, g gestor, ejecutar correr) error {
 	if !filepath.IsAbs(app) {
 		return errors.New("falta la ruta completa de Antivagos.exe")
@@ -61,7 +62,7 @@ func instalar(r rutas, yo, app string, g gestor, ejecutar correr) error {
 	if err != nil {
 		return err
 	}
-	if err := g.Parar(); err != nil {
+	if err := pararTodo(r, g); err != nil {
 		return err
 	}
 	if err := os.MkdirAll(r.programa, 0o755); err != nil {
@@ -86,14 +87,28 @@ func instalar(r rutas, yo, app string, g gestor, ejecutar correr) error {
 	return g.Arrancar()
 }
 
-// quitar deja hosts limpio antes que nada, y sigue aunque algo falle.
+// pararTodo para el servicio y limpia hosts, conteste o no: para actualizar.
+func pararTodo(r rutas, g gestor) error {
+	return errors.Join(g.Parar(), limpiar(r))
+}
+
+// quitar deja hosts limpio antes que nada. Si no puede, no toca lo demás: el
+// servicio sigue intentándolo. Después sigue aunque algo falle. La carpeta del
+// programa la borra el desinstalador.
 func quitar(r rutas, g gestor, ejecutar correr) error {
-	hosts := bloqueo.Hosts{Ruta: r.hosts}
-	hosts.Quitar() // si falla, se repite al final
+	if err := limpiar(r); err != nil {
+		return err
+	}
 	fallos := []error{g.Quitar(), quitarRegla(ejecutar)}
 	// Otra vez, ya sin servicio: la app pudo pedir bloquear entretanto.
-	fallos = append(fallos, insistir(hosts.Quitar), os.RemoveAll(r.datos), os.RemoveAll(r.programa))
-	return errors.Join(fallos...)
+	return errors.Join(append(fallos, limpiar(r), os.RemoveAll(r.datos))...)
+}
+
+func limpiar(r rutas) error {
+	if _, err := os.Stat(r.hosts); errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	return insistir(bloqueo.Hosts{Ruta: r.hosts}.Quitar)
 }
 
 func quitarRegla(ejecutar correr) error {

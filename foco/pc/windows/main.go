@@ -42,11 +42,14 @@ func principal(args []string) error {
 		return probar(args[1])
 	}
 	instala := len(args) == 2 && args[0] == "instalar"
-	if !instala && !(len(args) == 1 && args[0] == "quitar") {
-		return errors.New("uso: " + exeServicio + " instalar RUTA_DE_ANTIVAGOS.EXE | quitar")
+	if !instala && !(len(args) == 1 && (args[0] == "quitar" || args[0] == "parar")) {
+		return errors.New("uso: " + exeServicio + " instalar RUTA_DE_ANTIVAGOS.EXE | parar | quitar")
 	}
 	if !windows.GetCurrentProcessToken().IsElevated() {
 		return errors.New("hay que abrir PowerShell como administrador")
+	}
+	if args[0] == "parar" {
+		return pararTodo(r, scm{})
 	}
 	if !instala {
 		if err := quitar(r, scm{}, enSistema); err != nil {
@@ -161,7 +164,12 @@ func servir(ctx context.Context, r rutas, sddl string, vaciar, listo func()) err
 		return err
 	}
 	listo()
-	return ayudante.Servir(ctx, oyente)
+	err = ayudante.Servir(ctx, oyente)
+	// Al salir limpia. Si hosts estaba ocupado, insiste: después no queda nadie.
+	if estado := ayudante.Orden(bloqueo.OrdenEstado); estado != "unblocked" {
+		return insistir(ayudante.Arrancar)
+	}
+	return err
 }
 
 func vaciarDNS() {

@@ -48,11 +48,16 @@ func NuevoAyudante(h Hosts, lista string, uid int, ahora func() time.Time) *Ayud
 		Procesos: Procesos{Dir: "/proc", UID: uid, Matar: terminar}}
 }
 
-// Arrancar limpia lo que dejara una ejecución anterior.
+// Arrancar limpia lo que dejara una ejecución anterior. Si no puede, cuenta como
+// bloqueado: Tick lo sigue intentando.
 func (a *Ayudante) Arrancar() error {
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	return a.desbloquear()
+	err := a.desbloquear()
+	if err != nil {
+		a.bloqueado = true
+	}
+	return err
 }
 
 // Orden atiende una orden y devuelve la respuesta.
