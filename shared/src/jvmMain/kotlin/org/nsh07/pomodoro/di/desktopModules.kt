@@ -58,6 +58,7 @@ import org.nsh07.pomodoro.foco.Guardia
 import org.nsh07.pomodoro.foco.ServicioWindows
 import org.nsh07.pomodoro.foco.abrirRedEscritorio
 import org.nsh07.pomodoro.foco.direccionDeSalida
+import org.nsh07.pomodoro.foco.hayRestos
 import org.nsh07.pomodoro.service.TimerHelper
 import org.nsh07.pomodoro.service.TimerManager
 import org.nsh07.pomodoro.timer.DesktopTimerHelper
@@ -109,12 +110,13 @@ val focoModule = module {
         val servicio = ServicioWindows(
             File(System.getenv("ProgramData") ?: "/nada", "Antivagos/servicio.sock")
         )
+        val hosts = File(System.getenv("SystemRoot") ?: "/nada", "System32/drivers/etc/hosts")
         Escritorio(
             timer = get<TimerManager>(),
             almacen = AlmacenEscritorio(File(FileKit.filesDir.path, "foco.properties")),
             abrir = ::abrirRedEscritorio,
             salida = ::direccionDeSalida,
-            guardia = Guardia(servicio::pedir) { System.nanoTime() / 1_000_000 },
+            guardia = Guardia(servicio::pedir, { System.nanoTime() / 1_000_000 }) { hayRestos(hosts) },
             alAplicar = ayudante::aplicarRemoto,
             ambito = CoroutineScope(SupervisorJob() + Dispatchers.Default),
         )

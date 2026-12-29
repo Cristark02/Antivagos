@@ -71,6 +71,35 @@ class GuardiaTest {
         assertEquals(listOf("unblock"), revisar(PARADO))
     }
 
+    @Test
+    fun `si faltan el servicio y su limpieza, dice que quedan webs bloqueadas`() {
+        val hosts = File.createTempFile("hosts", "")
+        val guardia = Guardia({ throw IOException("no hay nadie") }, { 0 }) { hayRestos(hosts) }
+        fun situacion(texto: String) = runBlocking {
+            hosts.writeText(texto)
+            guardia.revisar(PARADO)
+            guardia.situacion.value
+        }
+        try {
+            assertEquals(
+                SituacionPc.RESTOS,
+                situacion("127.0.0.1 localhost\r\n# >>> foco >>>\n0.0.0.0 a.com\n# <<< foco <<<\n")
+            )
+            assertEquals(SituacionPc.RESTOS, situacion("localhost\n# >>> foco >>> sin-salto\n"))
+            assertEquals(SituacionPc.SIN_SERVICIO, situacion("127.0.0.1 localhost\r\n"))
+        } finally {
+            hosts.delete()
+        }
+        assertEquals(false, hayRestos(hosts), "sin fichero no hay restos")
+    }
+
+    @Test
+    fun `si el servicio aun no ha podido desbloquear, no dice que esta listo`() {
+        responde = { if (it == "status") "blocked" else "ok" }
+        revisar(PARADO)
+        assertEquals(SituacionPc.BLOQUEANDO, guardia.situacion.value)
+    }
+
     /** El servicio de foco/pc/windows, con un hosts temporal y sin administrador. */
     @Test
     fun `habla con el servicio de verdad`() {

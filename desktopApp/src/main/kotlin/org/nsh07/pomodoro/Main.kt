@@ -18,8 +18,12 @@
 package org.nsh07.pomodoro
 
 import androidx.compose.ui.window.application
+import androidx.compose.ui.window.isTraySupported
 import io.github.vinceglb.filekit.FileKit
+import io.github.vinceglb.filekit.filesDir
+import io.github.vinceglb.filekit.path
 import org.koin.core.context.startKoin
+import org.nsh07.pomodoro.data.StateRepository
 import org.nsh07.pomodoro.di.arrancarFoco
 import org.nsh07.pomodoro.di.dbModule
 import org.nsh07.pomodoro.di.desktopModule
@@ -28,11 +32,20 @@ import org.nsh07.pomodoro.di.flavorUiModule
 import org.nsh07.pomodoro.di.focoModule
 import org.nsh07.pomodoro.di.servicesModule
 import org.nsh07.pomodoro.di.viewModels
+import org.nsh07.pomodoro.foco.UnaSola
+import org.nsh07.pomodoro.foco.Ventana
+import java.io.File
 
-fun main() = application {
+fun main(args: Array<String>) {
     FileKit.init(appId = "app.foco.pomodoro")
+    val una = UnaSola(File(FileKit.filesDir.path))
+    if (!una.abrir(Ventana::pedir)) return
+    una.use { abrirAntivagos(oculto = "--oculto" in args && isTraySupported) }
+}
 
-    startKoin {
+/** @param oculto al iniciar sesión: solo en la bandeja */
+private fun abrirAntivagos(oculto: Boolean) = application {
+    val koin = startKoin {
         modules(
             dbModule,
             servicesModule,
@@ -42,7 +55,9 @@ fun main() = application {
             flavorUiModule,
             focoModule
         )
-    }.koin.arrancarFoco()
+    }.koin
+    if (oculto) koin.get<StateRepository>().windowVisible.value = false
+    koin.arrancarFoco()
 
     AppWindow()
 }

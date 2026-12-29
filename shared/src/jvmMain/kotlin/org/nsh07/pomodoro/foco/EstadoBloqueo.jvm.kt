@@ -16,6 +16,7 @@ import tomato.shared.generated.resources.Res
 import tomato.shared.generated.resources.foco_estado_bloqueando
 import tomato.shared.generated.resources.foco_estado_listo
 import tomato.shared.generated.resources.foco_pc_fallo
+import tomato.shared.generated.resources.foco_pc_restos
 import tomato.shared.generated.resources.foco_pc_sin_servicio
 
 internal val SituacionPc.texto: StringResource
@@ -24,13 +25,14 @@ internal val SituacionPc.texto: StringResource
         SituacionPc.BLOQUEANDO -> Res.string.foco_estado_bloqueando
         SituacionPc.SIN_SERVICIO -> Res.string.foco_pc_sin_servicio
         SituacionPc.FALLO -> Res.string.foco_pc_fallo
+        SituacionPc.RESTOS -> Res.string.foco_pc_restos
     }
 
 @Composable
 actual fun EstadoBloqueo(abrirAjustes: () -> Unit) {
     val foco = koinInject<Escritorio>()
     val situacion by foco.situacion.collectAsState()
-    val falta = situacion == SituacionPc.SIN_SERVICIO || situacion == SituacionPc.FALLO
+    val falta = situacion != SituacionPc.LISTO && situacion != SituacionPc.BLOQUEANDO
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         TextButton(
             onClick = abrirAjustes,

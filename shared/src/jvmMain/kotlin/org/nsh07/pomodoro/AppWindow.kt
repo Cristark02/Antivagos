@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -48,6 +49,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.nsh07.pomodoro.data.StateRepository
+import org.nsh07.pomodoro.foco.Ventana
 import org.nsh07.pomodoro.ui.AppScreen
 import org.nsh07.pomodoro.ui.LocalContentWindowInsets
 import org.nsh07.pomodoro.ui.settingsScreen.viewModel.SettingsViewModel
@@ -68,6 +70,9 @@ fun ApplicationScope.AppWindow(
     val windowVisible by stateRepository.windowVisible.collectAsState()
 
     val settingsState by settingsViewModel.settingsState.collectAsState()
+
+    val pedida by Ventana.pedida.collectAsState()
+    LaunchedEffect(pedida) { if (pedida > 0) stateRepository.windowVisible.value = true }
 
     val windowViewModelStoreOwner = remember {
         object : ViewModelStoreOwner {
@@ -102,6 +107,13 @@ fun ApplicationScope.AppWindow(
                     transparent = customWindowDecorsEnabled,
                     alwaysOnTop = BuildKonfig.DEBUG
                 ) {
+                    LaunchedEffect(pedida) {
+                        if (pedida > 0) {
+                            windowState.isMinimized = false
+                            Ventana.traerDelante(window)
+                        }
+                    }
+
                     if (isMacOS && settingsState.customWindowDecor) {
                         window.rootPane.apply {
                             putClientProperty("apple.awt.fullWindowContent", true)

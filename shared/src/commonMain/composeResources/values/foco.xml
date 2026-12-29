@@ -165,4 +165,5 @@
     <string name="foco_pc_sin_guardar">The code couldn’t be saved on this computer.</string>
     <string name="foco_pc_sin_servicio">Not blocking: the Antivagos service is missing</string>
     <string name="foco_pc_fallo">Not blocking: Windows won’t allow changes to the hosts file</string>
+    <string name="foco_pc_restos">The Antivagos service is missing and some websites are still blocked. Reinstall Antivagos, or uninstall it, to unblock them.</string>
 </resources>

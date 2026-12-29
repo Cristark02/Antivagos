@@ -14,7 +14,19 @@ import java.nio.ByteBuffer
 import java.nio.channels.SocketChannel
 
 /** Cómo está el bloqueo en el ordenador. */
-enum class SituacionPc { LISTO, BLOQUEANDO, SIN_SERVICIO, FALLO }
+enum class SituacionPc {
+    LISTO, BLOQUEANDO, SIN_SERVICIO, FALLO,
+
+    /** No hay servicio y sus webs siguen en hosts: nadie las va a quitar. */
+    RESTOS
+}
+
+/** Si hosts tiene el bloque que pone foco/pc/bloqueo/hosts.go. Leerlo no pide administrador. */
+internal fun hayRestos(hosts: File): Boolean = try {
+    hosts.readLines(Charsets.ISO_8859_1).any { it.startsWith("# >>> foco >>>") }
+} catch (_: IOException) {
+    false
+}
 
 /**
  * Pide bloquear o desbloquear según el estado, como bloqueo.Guardia en Go. Sin haber bloqueado no
@@ -22,10 +34,12 @@ enum class SituacionPc { LISTO, BLOQUEANDO, SIN_SERVICIO, FALLO }
  *
  * @param pedir manda una orden al servicio. Lanza IOException si no está
  * @param ahora un reloj que no salte, en milisegundos
+ * @param restos si quedan webs bloqueadas en hosts. Solo se mira sin servicio
  */
 internal class Guardia(
     private val pedir: suspend (String) -> String,
     private val ahora: () -> Long,
+    private val restos: () -> Boolean = { false },
 ) {
     private var bloqueando = false
     private var señal: Long? = null // la última que ha ido bien
@@ -43,7 +57,7 @@ internal class Guardia(
             pedir(orden)
         } catch (_: IOException) {
             señal = null
-            _situacion.value = SituacionPc.SIN_SERVICIO
+            _situacion.value = if (restos()) SituacionPc.RESTOS else SituacionPc.SIN_SERVICIO
             return
         }
         if (respuesta.startsWith("error")) {
@@ -53,7 +67,8 @@ internal class Guardia(
         }
         bloqueando = quiero
         señal = ahora()
-        _situacion.value = if (quiero) SituacionPc.BLOQUEANDO else SituacionPc.LISTO
+        // «blocked» sin haberlo pedido: hosts está ocupado y el servicio sigue intentándolo
+        _situacion.value = if (quiero || respuesta == "blocked") SituacionPc.BLOQUEANDO else SituacionPc.LISTO
     }
 
     private companion object {
