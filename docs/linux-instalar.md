@@ -1,5 +1,7 @@
 # Instalar Focus Timer desde Antivagos (Linux 2.1.1)
 
+**Unida en `dev` con la 2.2.0, la misma versión en los tres.** Lo vigente está en `INFORME.md`; esto queda como estaba en la rama.
+
 Notas de la rama `linux-instalar`. No toca Android, Windows, `PLAN.md` ni `INFORME.md`.
 
 ## Qué hace

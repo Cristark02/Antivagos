@@ -27,6 +27,7 @@ Estados: `[ ]` pendiente, `[~]` a medias, `[x]` cerrado, `[!]` bloqueado (necesi
 - [x] 22 Windows: aguantar el día a día
 - [x] 24 Windows: el reloj y las etapas en la barra de tareas
 - [!] 23 Windows: cierre
+- [x] Unión de `linux-instalar`: instalar Focus Timer desde la ventana de Linux (sin bloque propio; `INFORME.md`, último apartado)
 
 ## Fase 4: Antivagos para Windows 10 y 11
 
@@ -64,13 +65,13 @@ antivagos-servicio.exe (Go, servicio de Windows)  -->  su bloque de hosts
 ## Traspaso
 Máximo 15 líneas. Se REESCRIBE al cerrar cada bloque. Solo lo que no se deduce del código.
 
-- 23 en [!]: lo de Claude está hecho (2.2.0, revisión, documentos, instalador). Falta el usuario: pasos 1 a 4 y 7 a 10 del principio de `PRUEBAS.md` (Windows, `test.sh todo`, `.deb` y APK en su portátil y su Pixel). Con eso bien se marca [x], y el 21 cuando dé el visto bueno al aspecto. Nada publicado ni subido; `git remote -v` y `git status` dicen si ya subió `dev`.
+- 23 en [!]: lo de Claude está hecho (2.2.0, revisión, documentos, instalador). Unida `linux-instalar`, con los tests de Linux y el `.deb` hechos en el portátil. Falta el usuario: pasos 1 a 4, 7, 9 y 10 del principio de `PRUEBAS.md`, y antes volver a crear el instalador en Windows, que cambió código de escritorio. Con eso bien se marca [x], y el 21 cuando dé el visto bueno al aspecto. Nada publicado ni subido; `git remote -v` y `git status` dicen si ya subió `dev`.
 - Windows: instalador con `scripts/instalador.ps1`. `python build/simular.py` (fuera de git) prueba la app empaquetada en 45 s, con datos temporales y un `hosts` de mentira. A mano: `APPDATA`, `LOCALAPPDATA`, `ProgramData` y `ProgramFiles` a carpetas temporales, y `antivagos-servicio.exe probar CARPETA`, siendo esa carpeta `ProgramData\Antivagos`; no pongas la lista en `ProgramFiles`, o la app cerrará el Discord del usuario. Los navegadores recuerdan el fallo hasta 90 s.
 - Sus commits llevan su correo de la universidad: lo sabe y lo deja así. El test de `lintian` se salta porque no está instalado. `foco/marca/capturas/acerca.png` aún dice 2.1.0: se repite en Linux.
 - Si algo falla: cámara sin `foco://` → `foco/docs/bloques/07.md`; apps que se saltan el DNS → marcar la red en «Bloquear distracciones».
 - La barra de tareas del usuario se oculta sola, es la pequeña y tiene los iconos a la izquierda, en dos pantallas (125 % y 100 %). El relojito solo sale cuando sale ella.
 - Si una app se tapa cuando no toca, o se escapa: `adb shell dumpsys usagestats` da el orden real de avisos. Pásalo por las reglas de `Vigia` antes de cambiarlas; así salió el fallo del 14.
-- Dos tests de Kotlin fallan a veces, y repetidos pasan: `SettingsViewModelTest` («session length…») y `ControlTest` («al emparejar con otro codigo…»). Sin causa confirmada.
+- `ControlTest` («al emparejar con otro codigo…») falla a veces, y repetido pasa. Sin causa confirmada.
 - Capturas del móvil: `Configuración` enseña el código de emparejamiento. Abre la app con `am start --activity-clear-task`, que cae en el temporizador. `uiautomator` no lee sus pantallas.
 - Sin el usuario delante, no uses su móvil ni su sesión de escritorio. Empezar un foco en el móvil también lo empieza en su PC y le cierra apps. No crees su clave de firma.
 - `install.sh` y `uninstall.sh` se paran si está el `.deb`. Al probarlos, nunca sin `--dry-run`: `FOCO_PAQUETE` cambia la ruta que miran.
@@ -244,6 +245,9 @@ Una línea por decisión, con el motivo.
 - El relojito lleva fondo propio, del tono de la barra de Windows y no del de la app: así se lee aunque la barra sea transparente o de color.
 - Se guarda en qué pantalla está y a qué altura de la barra, no los píxeles: vale con otro tamaño o escalado. Si no cabe sin tapar iconos o la bandeja, no sale.
 - Para saber si hay algo a pantalla completa se mira qué ventana hay en cinco puntos de la barra: vale para juegos y vídeos y en cada pantalla, sin adivinar por programa.
+- En Linux, si falta Focus Timer, lo instala la ventana con flatpak, solo para el usuario y solo al pulsar. El `.deb` no descarga nada: así se ve qué baja y no hace falta `sudo`.
+- Cerrar la ventana para esa descarga: nada se instala sin que se vea. flatpak se ejecuta con `LC_ALL=C` para poder leer su progreso y sus errores.
+- Lo que `Piezas.kt` pone por defecto tiene que ser lo de Material: Android también pasa por ahí. Lo mira `PiezasTest`.
 - La versión 2.2.0 va en los tres, aunque Linux y Android casi no cambian: un número por equipo confundiría, y hay un test que los compara.
 - Si `ProgramData\Antivagos` ya existe y no es de Administradores, el servicio la aparta con otro nombre en vez de usarla o borrarla: puede llevar enlaces puestos por otro programa, y borrar lo ajeno como SYSTEM es peor.
 - El servicio no limita cuántas conexiones acepta: quien ya puede pedirle «desbloquear» no gana nada saturándolo.

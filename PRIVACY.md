@@ -48,6 +48,8 @@ Antivagos no pide la cámara: el QR lo lee la cámara de tu móvil.
 ## En Linux
 Un ayudante con permisos de administrador edita `/etc/hosts` y cierra las apps que hayas puesto en la lista. Solo acepta «bloquear», «desbloquear», «estado» y activar o quitar un servicio de su lista, y solo de tu usuario. No usa la red.
 
+La ventana solo se conecta a internet si falta Focus Timer y pulsas «Instalar Focus Timer»: entonces Flatpak lo descarga de Flathub, y Flathub ve esa descarga como la de cualquier otra aplicación.
+
 ## En Windows
 El instalador pide permiso de administrador para poner un servicio y una regla del cortafuegos. La app funciona sin él.
 

@@ -63,11 +63,11 @@ Los ficheros para instalar están en [Releases](https://github.com/Cristark02/An
 ### En Linux
 Hace falta un Linux con systemd y paquetes `.deb`, y libadwaita 1.2 o posterior: Debian 12 la trae; Ubuntu 22.04, no.
 
-1. Instala [Focus Timer](https://flathub.org/apps/io.github.focustimerhq.FocusTimer) desde Flathub.
-2. Haz doble clic en `foco_2.2.0_amd64.deb` e instálalo.
-3. Abre «Antivagos» desde el menú de aplicaciones y pulsa «Activar». Pide la contraseña solo esa vez.
+1. Haz doble clic en `foco_2.2.0_amd64.deb` e instálalo.
+2. Abre «Antivagos» desde el menú de aplicaciones. Si falta [Focus Timer](https://flathub.org/apps/io.github.focustimerhq.FocusTimer), pulsa «Instalar Focus Timer»: lo baja de Flathub solo para tu usuario, sin contraseña.
+3. Pulsa «Activar». Pide la contraseña solo esa vez.
 
-Con terminal, el paso 2 es `sudo apt install ./foco_2.2.0_amd64.deb`.
+Con terminal, el paso 1 es `sudo apt install ./foco_2.2.0_amd64.deb`.
 
 ### En Windows
 Hace falta Windows 10 (versión 1809 o posterior) u 11, de 64 bits, y ser administrador del equipo o tener su contraseña. No hace falta Focus Timer ni Java.

@@ -2,8 +2,9 @@
 
 - **Visto por el usuario en Windows 11**, con la 2.1.0 de pruebas: instalar, emparejar con código y QR, seguir un foco con el Pixel, y que Instagram no carga y vuelve al parar. Al cerrar la app o el servicio de golpe, `hosts` queda limpio.
 - **Solo pasa tests o simulaciones**: reiniciar, suspender, cambiar de red, desinstalar, dos usuarios, el icono y el relojito de la barra, y todo lo nuevo de la 2.2.0.
-- **No se sabe**: cómo va en Windows 10, ni si Linux y el móvil pasan sus tests con lo último. Se ve en el portátil.
-- **Qué tienes que hacer tú**: la lista corta del principio de `PRUEBAS.md`. Reiniciar a medio foco, y desinstalar y reinstalar, son obligatorios antes de publicar el `.exe`.
+- **Linux y el móvil** pasan sus tests con lo último, ya unido el botón que instala Focus Timer (último apartado). La 2.2.0 no se ha instalado aún en ninguno de los dos.
+- **No se sabe**: cómo va en Windows 10.
+- **Qué tienes que hacer tú**: la lista corta del principio de `PRUEBAS.md`. Reiniciar a medio foco, y desinstalar y reinstalar, son obligatorios antes de publicar el `.exe`. Antes hay que volver a crear el instalador en Windows: el que hay no lleva los últimos arreglos.
 
 # Resumen (29 de diciembre de 2026, al cerrar el bloque 17: versión 2.1.0)
 
@@ -678,3 +679,22 @@ Cerrado sin el usuario delante, por encargo suyo. **Falta su visto bueno al aspe
   - Quien compruebe el SHA-256 con el fichero descargado del mismo sitio sabe que la descarga está entera, no quién la hizo. Eso solo lo da una firma de pago.
   - El README no enseña aún la app de Windows, y `foco/marca/capturas/acerca.png` dice 2.1.0.
 - **Cambios respecto al plan**: el bloque queda en [!] y no en [x], por encargo del usuario, porque «Hecho cuando» pide lo del portátil.
+
+## Unión de `linux-instalar` en `dev` (29 de diciembre de 2026)
+
+- **La unión**: un merge normal. El único conflicto era la versión de `main.go`: queda la 2.2.0, la de Windows, en los tres. La rama había relajado `TestLaVersionEsLaDelMovil` para poder tener una 2.1.1 solo en Linux; vuelve a exigir la misma versión entera.
+- **Qué trae: instalar Focus Timer desde la ventana de Linux.**
+  - Si falta, al abrir sale una pantalla con «Instalar Focus Timer». Solo al pulsar añade Flathub y lo instala con `flatpak … --user`, sin `sudo`. Enseña el progreso y sigue con la guía o la ventana, sin reiniciar.
+  - Si falla, dice si es que falta flatpak, no hay internet, no queda sitio u otra cosa, y ofrece «Reintentar». «Ahora no» deja usar el resto, y vuelve a salir la próxima vez. «Cancelar» o cerrar la ventana paran la descarga.
+  - Si flatpak se instaló en esta misma sesión, D-Bus no ve Focus Timer: se enlaza su servicio en `$XDG_RUNTIME_DIR/dbus-1/services`, que se borra al salir.
+  - El `.deb` recomienda flatpak, y sus guiones no descargan nada (hay un test).
+  - Para verla sin desinstalar nada: `scripts/simular-instalar.py [bien|sin-internet|sin-flatpak|sin-sitio|falla]`.
+- **Fallos que venían de `dev`, arreglados**:
+  - Los tests de Kotlin no compilaban en Linux: `SEGUNDO` estaba dos veces, con el mismo valor.
+  - Dos frases de `PRUEBAS.md` usaban «Foco» sin ser la fase, y un test de Go lo prohíbe.
+  - **Android**: los `FilledTonalButton` («Cancelar», «Borrar tema»…) habían pasado de 16 a 24 dp de margen a cada lado por el valor por defecto de `Piezas.kt`. Corregido. `PiezasTest` compara cada pieza con la de Material, en tamaño y píxel a píxel.
+  - **App de escritorio (Windows)**: al callar la alarma justo al empezar a sonar, el descanso no arrancaba, porque la fase aún se estaba cerrando. Ahora espera (`DesktopTimerHelper.kt`). Hacía fallar a veces a `ChoquesTest`; un test nuevo fuerza ese momento.
+  - `SettingsViewModelTest` fallaba a veces: el tema se publicaba antes que sus valores. En la app no pasa, porque todo va en un hilo. Cambiado el orden.
+- **El código compartido y Android**: revisado todo lo que cambia desde el bloque 18. Lo de Windows depende de `LocalAspecto`, que en Android es null. `androidApp` no cambia. De lo que Android ejecuta quedan distintos el cierre de la red si se cancela la búsqueda del ordenador (bloque 19) y el orden de arriba.
+- **Comprobado**: `scripts/test.sh` `go`, `marca`, `kotlin` (406 tests, ninguno saltado) y `apk`. El servicio de Windows compila desde Linux. El `.deb` 2.2.0 está en `build/`, y su programa dice 2.2.0. La rama ya se había probado con el flatpak real (1.14.10), en una casa temporal.
+- **SIN COMPROBAR**: el `.deb` y el APK instalados; los botones en un móvil; instalar Focus Timer en un ordenador sin nada de Flathub, donde baja mucho más, o con otra versión de flatpak; `test.sh windows` y un instalador de Windows con estos cambios. `lintian` no está instalado y su test se salta.

@@ -4,7 +4,17 @@
 
 Lo corto, en orden. Nada de esto está probado de verdad. Si algo no sale como dice, apunta qué paso y qué has visto. Los detalles de cada uno están más abajo.
 
-**En tu PC con Windows** (instala `build\Antivagos-2.2.0-setup.exe` encima de la que tienes)
+**En tu PC con Windows**, después del paso 7. El instalador que tienes no lleva los últimos arreglos: baja los cambios, pasa los tests y créalo otra vez. En PowerShell:
+
+```powershell
+cd C:\Users\mihai\foco
+git pull --ff-only
+& "C:\Program Files\Git\bin\bash.exe" scripts/test.sh windows
+powershell -ExecutionPolicy RemoteSigned -File scripts\instalador.ps1
+```
+
+→ los tests acaban sin ningún `FALLO`. Luego instala `build\Antivagos-2.2.0-setup.exe` encima de la que tienes.
+
 1. **Instalar encima** → acaba sin errores, sigues emparejado y un foco bloquea Instagram.
 2. **Reiniciar a medio foco** → el foco sigue solo e Instagram no carga. *Obligatorio antes de publicar.*
 3. **Desinstalar a medio foco y volver a instalar** → Instagram vuelve a cargar, y al reinstalar sigues emparejado. *Obligatorio antes de publicar.*
@@ -14,30 +24,20 @@ Lo corto, en orden. Nada de esto está probado de verdad. Si algo no sale como d
 
 **En tu portátil con Linux**
 
-7. Antes, en el PC con Windows, sube los cambios. Es público, así que hazlo cuando quieras que se vean:
-
-   ```powershell
-   cd C:\Users\mihai\foco
-   git push origin dev
-   ```
-8. En el portátil, entra en la carpeta del proyecto (cambia `~/foco` si es otra) y pasa los tests. Tarda unos minutos:
+7. Sube los cambios. Es público, así que hazlo cuando quieras que se vean:
 
    ```sh
    cd ~/foco
-   git status --short
-   git switch dev
-   git pull --ff-only
-   scripts/test.sh todo
+   git push origin dev
    ```
-   → `git status` no enseña nada, y al final salen `OK marca`, `OK go`, `OK kotlin` y `OK apk`. Si sale `FALLO`, copia todo lo que ponga.
-9. Crea el paquete e instálalo encima:
+8. ~~Pasar los tests.~~ Hecho por Claude el 29 de diciembre de 2026 en este portátil: `OK marca`, `OK go`, `OK kotlin` y `OK apk`.
+9. Instala el paquete encima. Ya está creado:
 
    ```sh
-   scripts/paquete.sh
    sudo apt install ./build/foco_2.2.0_amd64.deb
    foco version
    ```
-   → `foco version` dice 2.2.0, sigues emparejado y un foco bloquea como siempre.
+   → `foco version` dice 2.2.0, sigues emparejado y un foco bloquea como siempre. Al abrir «Antivagos» no sale la pantalla de instalar Focus Timer, porque ya lo tienes.
 
 **En tu Pixel**, conectado por USB al portátil
 
@@ -97,18 +97,21 @@ Salvo que se diga otra cosa: Focus Timer abierto, las mismas duraciones y avance
 - [ ] **ProtonVPN (bloque 22, SIN PROBAR).** Encenderla en pleno foco → el bloqueo sigue; puede dejar de sincronizar y salir «Tus otros equipos no contestan». Apagarla → en unos 10 s vuelve a sincronizar sin tocar nada.
 - [ ] **Una tarde en la bandeja (bloque 22, SIN PROBAR).** Dejarla abierta y sin ventana varias horas → en el Administrador de tareas, casi siempre 0 % de CPU. Apuntar la memoria al empezar y al acabar: no debería crecer sin parar.
 - [ ] **Salir y volver (bloque 22, SIN PROBAR).** En pleno foco, «Salir» desde el icono y abrir Antivagos un minuto después → la cuenta va un minuto más adelante y bloquea. En Estadísticas, ese minuto no suma.
-- [ ] **Dos usuarios de Windows (bloque 22, SIN PROBAR; solo si hay otra cuenta).** Foco en tu cuenta y «Cambiar de usuario» → en la otra tampoco carga Instagram, porque el bloqueo es de todo el PC. Cerrar tu sesión → en menos de un minuto carga.
+- [ ] **Dos usuarios de Windows (bloque 22, SIN PROBAR; solo si hay otra cuenta).** Empezar un foco en tu cuenta y «Cambiar de usuario» → en la otra tampoco carga Instagram, porque el bloqueo es de todo el PC. Cerrar tu sesión → en menos de un minuto carga.
 - [ ] **Icono de la barra (bloque 24, SIN PROBAR).** Con la ventana de Antivagos abierta o minimizada, empezar un foco → su icono se va llenando. Pausar → amarillo. Pasar el ratón por encima → etapa y tiempo, con pausar o seguir y saltar, y los dos funcionan. En el descanso no se llena. Pasar por el tomate de junto al reloj → etapa y tiempo.
 - [ ] **Relojito (bloque 24, SIN PROBAR; falta tu visto bueno).** Las muestras están en `build/muestras/relojito-todas.png`. Configuración → «Reloj sobre la barra de tareas» → sale junto a la bandeja, con la cara, el tiempo y una raya por foco. Tu barra se oculta sola: el relojito sale y se va con ella, con un cuarto de segundo de retraso. **Lo que más puede fallar**: dejar el ratón quieto encima → la barra no debería esconderse. Un clic abre Antivagos. Escribiendo en otro programa, sigues escribiendo ahí. No sale en Alt+Tab.
 - [ ] **Mover el relojito (bloque 24, SIN PROBAR).** Arrastrarlo por la barra → no se pone sobre los iconos ni sobre el reloj de Windows. Con las dos barras a la vista, pasarlo a la otra pantalla → se queda, con buen tamaño. Cerrar Antivagos y abrirlo → sigue donde lo dejaste. Desconectar esa pantalla → pasa a la principal.
 - [ ] **Relojito y pantalla completa (bloque 24, SIN PROBAR).** Un vídeo con F11 y un juego → no se ve encima. Al salir, vuelve con la barra. En el Administrador de tareas, reiniciar «Explorador de Windows» → vuelve solo, y el icono sigue llenándose. Repetir con la barra siempre visible, si algún día la pones así, y con los iconos en el centro.
 - [ ] **Un foco entero con el relojito (bloque 24, SIN PROBAR).** Usarlo un foco completo → no estorba. Si estorba, apuntar en qué.
 - [ ] **Corte de luz (sin probar).** Con todo guardado, foco en marcha y el botón de apagado 10 s → al volver, igual que «Reinicio a medio foco».
-- [ ] **Apagar con Inicio rápido (sin probar).** Foco y «Apagar» normal → 30 s después de entrar, igual que «Reinicio a medio foco».
+- [ ] **Apagar con Inicio rápido (sin probar).** Empezar un foco y «Apagar» normal → 30 s después de entrar, igual que «Reinicio a medio foco».
 - [ ] **Desinstalar en pleno foco y reinstalar (sin probar; obligatorio antes de publicar el `.exe`).** Configuración → Aplicaciones → Antivagos → Desinstalar, y «No» a borrar los datos → Instagram carga en un minuto, y no quedan el acceso del menú Inicio, el servicio, la regla ni la carpeta. Instalar otra vez → sigue emparejado.
 
 ## Pendiente en el portátil con Linux
-- [ ] `scripts/test.sh todo`, el `.deb` y el APK de la 2.2.0: Linux y el móvil siguen igual tras los bloques 19 a 24. Son los pasos 7 a 10 del principio.
+- [x] `scripts/test.sh` `go`, `kotlin`, `apk` y `marca`, y crear el `.deb` 2.2.0 (Claude, 29 de diciembre de 2026, tras unir `linux-instalar`). Son tests: no demuestran nada de la app instalada.
+- [ ] Instalar el `.deb` y el APK de la 2.2.0 encima (SIN PROBAR): los pasos 9 y 10 del principio.
+- [ ] **Botones del móvil (SIN PROBAR).** Con el APK 2.2.0, mirar los ajustes, borrar un tema y crear otro → los botones se ven como en la 2.1.0.
+- [ ] **Instalar Focus Timer desde la ventana (SIN PROBAR en un ordenador sin nada de Flathub).** En un Linux sin Focus Timer, instalar el `.deb` y abrir «Antivagos» → sale «Falta Focus Timer». Pulsar «Instalar Focus Timer» → se ve el progreso, puede bajar varios cientos de MB, y al acabar sigue con la guía. Empezar un foco → la cuenta arranca sin cerrar la sesión. Repetir sin internet → lo dice y deja reintentar. Para verla sin desinstalar nada: `scripts/simular-instalar.py`.
 
 ## Pendiente
 
