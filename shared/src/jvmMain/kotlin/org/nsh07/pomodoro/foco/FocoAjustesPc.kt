@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
@@ -15,6 +16,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -100,12 +103,13 @@ internal fun FocoAjustesPc() {
                 onClick = { creando = true }
             ) { Text(stringResource(Res.string.foco_pc_crear)) }
         }
-        SegmentedListItem(
+        // Solo informa: elegir qué se bloquea llega en el bloque 21
+        ListItem(
+            headlineContent = { Text(stringResource(Res.string.foco_bloquear)) },
             supportingContent = { Text(stringResource(situacion.texto)) },
-            shapes = segmentedListItemShapes(total - 1, total),
             colors = listItemColors,
-            onClick = {}
-        ) { Text(stringResource(Res.string.foco_bloquear)) }
+            modifier = Modifier.clip(segmentedListItemShapes(total - 1, total).shape)
+        )
     }
 }
 
